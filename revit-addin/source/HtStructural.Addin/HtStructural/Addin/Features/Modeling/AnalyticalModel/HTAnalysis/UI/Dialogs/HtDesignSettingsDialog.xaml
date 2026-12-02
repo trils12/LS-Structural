@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs.HtDesignSettingsDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Thiết lập thiết kế" StandardText="— TCVN 5574:2018" TitleIcon="M8,1 L8,4 M8,12 L8,15 M1,8 L4,8 M12,8 L15,8 M3,3 L5,5 M11,11 L13,13 M13,3 L11,5 M5,11 L3,13 M5,8 A3,3 0 1 0 11,8A3,3 0 1 0 5,8" ListHeader="LOẠI CẤU KIỆN" GroupPropertyName="Group" ShowListActions="False" UnitsText="mm · kN · m" Width="1100" Height="720" MinWidth="900" MinHeight="560" xmlns:dialogs="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs" ItemsSource="{Binding Elements}" SelectedItem="{Binding Selected, Mode=TwoWay}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="ChipList" TargetType="{x:Type ItemsControl}">
+        <Setter Property="ItemsPanel">
+          <Setter.Value>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="ItemTemplate">
+          <Setter.Value>
+            <DataTemplate>
+              <CheckBox Style="{StaticResource Cad.ChipCheck}" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ChipLabel" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{StaticResource Cad.Text.Label}" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="0,5,10,0" />
+      </Style>
+      <Style x:Key="Hint" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{StaticResource Cad.Text.Muted}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <DataTemplate x:Key="ComboCheckCell">
+        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Cad.CheckBox}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+      </DataTemplate>
+      <DataTemplate x:Key="ComboFormulaCell">
+        <TextBlock FontSize="11" VerticalAlignment="Center" Margin="6,0" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource Cad.Font.Mono}" Text="{Binding FormulaDisplay}">
+          <FrameworkElement.ToolTip>
+            <StackPanel MaxWidth="420">
+              <TextBlock FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding FormulaDisplay}" />
+              <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Opacity="0.8" Text="{Binding Purpose}" />
+            </StackPanel>
+          </FrameworkElement.ToolTip>
+        </TextBlock>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui:HtDialogShell.ItemTemplate>
+    <DataTemplate>
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" FontSize="11" Opacity="0.7" VerticalAlignment="Center" FontFamily="{StaticResource Cad.Font.Mono}" Text="{Binding CountText}" />
+        <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Title}" />
+      </DockPanel>
+    </DataTemplate>
+  </ui:HtDialogShell.ItemTemplate>
+  <ui:HtDialogShell.FooterLeftContent>
+    <Button Style="{StaticResource Cad.Button.Primary}" MinWidth="150" Padding="14,0" ToolTip="Lưu thiết lập và chạy thiết kế cho loại cấu kiện đang chọn (Ctrl+Enter)" Content="{Binding DesignButtonText}" Click="YQdcGCMO9RF" />
+  </ui:HtDialogShell.FooterLeftContent>
+  <ui:HtDialogShell.FormContent>
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Margin="2,0,0,10">
+        <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Cad.Text.Strong}" Text="{Binding Selected.Title}" />
+        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="{Binding HeaderSubtitle}" />
+      </StackPanel>
+      <TabControl Style="{StaticResource Cad.TabControl}" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+        <TabItem Header="Tổ hợp thiết kế">
+          <DockPanel Margin="0,8,0,0">
+            <GroupBox DockPanel.Dock="Bottom" Style="{StaticResource Cad.Group}" Header="{Binding SlsTitle}">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <DockPanel Grid.Column="0">
+                    <TextBlock DockPanel.Dock="Left" Text="Ngắn hạn" Width="64" Style="{StaticResource ChipLabel}" ToolTip="Tổ hợp SLS toàn phần (tác dụng ngắn hạn)" />
+                    <StackPanel>
+                      <ComboBox Style="{StaticResource Cad.ComboBox}" ItemsSource="{Binding Main.AvailableCurrentSlsCombos}" SelectedItem="{Binding Main.CurrentSlsShortTermCombo, Mode=TwoWay}" />
+                      <TextBlock Style="{StaticResource Hint}" Margin="0,3,0,0" Text="{Binding Main.CurrentSlsShortTermPurpose}" />
+                    </StackPanel>
+                  </DockPanel>
+                  <DockPanel Grid.Column="2">
+                    <TextBlock DockPanel.Dock="Left" Text="Dài hạn" Width="64" Style="{StaticResource ChipLabel}" />
+                    <StackPanel>
+                      <ComboBox Style="{StaticResource Cad.ComboBox}" ItemsSource="{Binding Main.AvailableCurrentSlsCombos}" SelectedItem="{Binding Main.CurrentSlsLongTermCombo, Mode=TwoWay}" />
+                      <TextBlock Style="{StaticResource Hint}" Margin="0,3,0,0" Text="{Binding Main.CurrentSlsLongTermPurpose}" />
+                    </StackPanel>
+                  </DockPanel>
+                </Grid>
+                <StackPanel Margin="0,10,0,0" Visibility="{Binding IsSlab, Converter={StaticResource Cad.BoolToVis}}">
+                  <DockPanel LastChildFill="False">
+                    <CheckBox Style="{StaticResource Cad.CheckBox}" Content="Kiểm tra nứt / võng sàn theo nhiều tổ hợp SLS" IsChecked="{Binding ShowSlsList, Mode=TwoWay}" />
+                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Hint}" VerticalAlignment="Center" Text="{Binding SlsCountText}" />
+                  </DockPanel>
+                  <DockPanel Margin="0,8,0,0" Visibility="{Binding ShowSlsList, Converter={StaticResource Cad.BoolToVis}}">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                      <Button Style="{StaticResource Cad.Button}" Content="Chọn tất cả" Padding="10,0" Command="{Binding SelectAllSlsCommand}" />
+                      <Button Style="{StaticResource Cad.Button}" Content="Bỏ chọn" Padding="10,0" Margin="6,0,0,0" Command="{Binding ClearSlsCommand}" />
+                    </StackPanel>
+                    <DataGrid Style="{StaticResource Cad.DataGrid}" AutoGenerateColumns="False" Height="170" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding SlsCombos}">
+                      <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="" Width="34" CellTemplate="{StaticResource ComboCheckCell}" />
+                        <DataGridTextColumn Header="Tổ hợp" Width="110" IsReadOnly="True" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Tác dụng" Width="80" IsReadOnly="True" Binding="{Binding SlsRoleDisplay}" />
+                        <DataGridTemplateColumn Header="Công thức" Width="*" CellTemplate="{StaticResource ComboFormulaCell}" />
+                      </DataGrid.Columns>
+                    </DataGrid>
+                  </DockPanel>
+                </StackPanel>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="CƯỜNG ĐỘ (ULS) — tổ hợp dùng tính cốt thép" Style="{StaticResource Cad.Group}">
+              <DockPanel>
+                <DockPanel Dock="Top" Margin="0,0,0,8" LastChildFill="False">
+                  <Button Style="{StaticResource Cad.Button}" Content="Chọn tất cả" Padding="10,0" Command="{Binding SelectAllUlsCommand}" />
+                  <Button Style="{StaticResource Cad.Button}" Content="Bỏ chọn" Padding="10,0" Margin="6,0,0,0" Command="{Binding ClearUlsCommand}" />
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Hint}" VerticalAlignment="Center" Text="{Binding UlsCountText}" />
+                </DockPanel>
+                <DataGrid Style="{StaticResource Cad.DataGrid}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding UlsCombos}">
+                  <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="" Width="34" CellTemplate="{StaticResource ComboCheckCell}" />
+                    <DataGridTextColumn Header="Tổ hợp" Width="110" IsReadOnly="True" Binding="{Binding Name}" />
+                    <DataGridTemplateColumn Header="Công thức" Width="*" CellTemplate="{StaticResource ComboFormulaCell}" />
+                    <DataGridTextColumn Header="Mục đích" Width="1.2*" IsReadOnly="True" Binding="{Binding Purpose}">
+                      <DataGridBoundColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                          <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                          <Setter Property="VerticalAlignment" Value="Center" />
+                          <Setter Property="Margin" Value="6,0" />
+                          <Setter Property="UIElement.Opacity" Value="0.75" />
+                          <Setter Property="FrameworkElement.ToolTip" Value="{Binding Purpose}" />
+                        </Style>
+                      </DataGridBoundColumn.ElementStyle>
+                    </DataGridTextColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </DockPanel>
+            </GroupBox>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Lớp bảo vệ">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+            <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+              <GroupBox Header="LỚP BÊ TÔNG BẢO VỆ" Style="{StaticResource Cad.Group}">
+                <StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsColumnWallVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <unsorted:LabeledValueField xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" Label="Cột" Symbol="c" Unit="mm">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.ColumnCover, UpdateSourceTrigger=LostFocus}" />
+                    </unsorted:LabeledValueField>
+                    <LabeledValueField Label="Vách" Symbol="c" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.WallCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsBeamVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <LabeledValueField Label="Mặt trên" Symbol="c,t" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.BeamTopCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt dưới" Symbol="c,b" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.BeamBotCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt bên" Symbol="c,s" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.BeamSideCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsSlabVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <LabeledValueField Label="Lớp dưới" Symbol="c,b" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.SlabBotCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Lớp trên" Symbol="c,t" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.SlabTopCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsFoundationBeamVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <LabeledValueField Label="Mặt dưới" Symbol="c,b" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.FoundationBeamBotCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt trên" Symbol="c,t" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.FoundationBeamTopCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt bên" Symbol="c,s" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.FoundationBeamSideCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsStripSlabVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <LabeledValueField Label="Mặt dưới" Symbol="c,b" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.StripSlabBotCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt trên" Symbol="c,t" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.StripSlabTopCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                  <StackPanel Visibility="{Binding Cover.IsPileCapVisible, Converter={StaticResource Cad.BoolToVis}}">
+                    <LabeledValueField Label="Mặt dưới" Symbol="c,b" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.PileCapBotCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt trên" Symbol="c,t" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.PileCapTopCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                    <LabeledValueField Label="Mặt bên" Symbol="c,s" Unit="mm" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                      <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Cover.PileCapSideCover, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                    </LabeledValueField>
+                  </StackPanel>
+                </StackPanel>
+              </GroupBox>
+              <DockPanel Margin="0,4,0,0" LastChildFill="True">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Cad.Button}" Content="Giá trị mặc định" Padding="12,0" VerticalAlignment="Top" Command="{Binding ResetCoverCommand}" />
+                <TextBlock Style="{StaticResource Hint}" Margin="0,0,12,0" Text="Khoảng cách từ mép bê tông đến mép cốt thép chịu lực, áp dụng cho toàn bộ cấu kiện loại này. Mặc định trả về giá trị ban đầu cho cả 6 loại cấu kiện." />
+              </DockPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Cốt thép">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Hint}" Margin="2,0,0,10" Text="Bấm để chọn các đường kính φ và bước a được phép dùng. Chương trình chọn phương án tiết kiệm nhất trong các giá trị đã chọn." />
+              <StackPanel Visibility="{Binding Cover.IsColumnWallVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="THÉP DỌC" Style="{StaticResource Cad.Group}">
+                  <StackPanel>
+                    <ItemsControl Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.ColumnLongitudinalDiameters}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                      <LabeledValueField Label="Hàm lượng tối thiểu" Symbol="μmin" Unit="%" Width="300" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                        <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Rebar.ColumnMinMu, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                      </LabeledValueField>
+                      <LabeledValueField Label="Hàm lượng tối đa" Symbol="μmax" Unit="%" Width="300" Margin="16,0,0,0" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                        <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Rebar.ColumnMaxMu, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                      </LabeledValueField>
+                    </StackPanel>
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Header="THÉP ĐAI" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.ColumnStirrupDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.ColumnStirrupSpacings}" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Visibility="{Binding Cover.IsBeamVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="THÉP DỌC" Style="{StaticResource Cad.Group}">
+                  <ItemsControl Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.BeamLongitudinalDiameters}" />
+                </GroupBox>
+                <GroupBox Header="THÉP ĐAI" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.BeamStirrupDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.BeamStirrupSpacings}" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Visibility="{Binding Cover.IsSlabVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="LỚP DƯỚI" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.SlabBotDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.SlabBotSpacings}" />
+                    <CheckBox Grid.Row="2" Grid.Column="1" Style="{StaticResource Cad.CheckBox}" Content="Tự động chọn thép lớp dưới" Margin="0,2,0,0" IsChecked="{Binding Rebar.SlabAutoBotRebar}" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="LỚP TRÊN" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.SlabTopDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.SlabTopSpacings}" />
+                    <CheckBox Grid.Row="2" Grid.Column="1" Style="{StaticResource Cad.CheckBox}" Content="Tự động chọn thép lớp trên" Margin="0,2,0,0" IsChecked="{Binding Rebar.SlabAutoTopRebar}" />
+                  </Grid>
+                </GroupBox>
+                <LabeledValueField Label="Hệ số an toàn tối thiểu" Symbol="Fs" Unit="—" MaxWidth="360" HorizontalAlignment="Left" xmlns="clr-namespace:HtStructural.Addin.Unsorted">
+                  <TextBox Style="{StaticResource Cad.Input}" Text="{Binding Rebar.SlabMinFs, UpdateSourceTrigger=LostFocus}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+                </LabeledValueField>
+              </StackPanel>
+              <StackPanel Visibility="{Binding Cover.IsFoundationBeamVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="THÉP DỌC" Style="{StaticResource Cad.Group}">
+                  <ItemsControl Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.FoundationBeamLongitudinalDiameters}" />
+                </GroupBox>
+                <GroupBox Header="THÉP ĐAI" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.FoundationBeamStirrupDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.FoundationBeamStirrupSpacings}" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Visibility="{Binding Cover.IsStripSlabVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="THÉP PHƯƠNG NGẮN (CHỊU LỰC)" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.StripSlabShortDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.StripSlabShortSpacings}" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="THÉP PHƯƠNG DÀI (CẤU TẠO)" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.StripSlabLongDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.StripSlabLongSpacings}" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Visibility="{Binding Cover.IsPileCapVisible, Converter={StaticResource Cad.BoolToVis}}">
+                <GroupBox Header="LƯỚI THÉP ĐÁY" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.PileCapBottomDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.PileCapBottomSpacings}" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="LƯỚI THÉP ĐỈNH" Style="{StaticResource Cad.Group}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="110" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Đường kính φ" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.PileCapTopDiameters}" />
+                    <TextBlock Grid.Row="1" Text="Bước a (mm)" Style="{StaticResource ChipLabel}" />
+                    <ItemsControl Grid.Row="1" Grid.Column="1" Style="{StaticResource ChipList}" ItemsSource="{Binding Rebar.PileCapTopSpacings}" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <Button Style="{StaticResource Cad.Button}" Content="Giá trị mặc định" HorizontalAlignment="Left" Padding="12,0" Margin="0,4,0,0" Command="{Binding ResetRebarCommand}" />
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Tùy chọn">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+              <GroupBox Header="UỐN DỌC CỘT (φl, η)" Style="{StaticResource Cad.Group}" Visibility="{Binding IsColumn, Converter={StaticResource Cad.BoolToVis}}">
+                <StackPanel>
+                  <RadioButton Style="{StaticResource Cad.Chip}" GroupName="LongTerm" Content="Tự động từ tổ hợp ULS" HorizontalAlignment="Left" Margin="0,0,0,6" IsChecked="{Binding Main.IsColumnLongTermAuto, Mode=TwoWay}" />
+                  <RadioButton Style="{StaticResource Cad.Chip}" GroupName="LongTerm" Content="Lực dọc dài hạn từ tổ hợp SLS dài hạn" HorizontalAlignment="Left" Margin="0,0,0,6" IsChecked="{Binding Main.IsColumnLongTermCombo, Mode=TwoWay}" />
+                  <RadioButton Style="{StaticResource Cad.Chip}" GroupName="LongTerm" Content="Bỏ qua uốn dọc (η = 1,0)" HorizontalAlignment="Left" Margin="0,0,0,6" IsChecked="{Binding Main.IsColumnLongTermIgnore, Mode=TwoWay}" />
+                  <TextBlock Style="{StaticResource Hint}" Text="Tổ hợp SLS dài hạn chọn ở tab Tổ hợp thiết kế." />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="CẤU HÌNH NÂNG CAO" Style="{StaticResource Cad.Group}" Visibility="{Binding IsBeam, Converter={StaticResource Cad.BoolToVis}}">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource Cad.Button}" Content="Cấu hình thép dầm…" Padding="12,0" Command="{Binding Main.OpenBeamRebarConfigCommand}" />
+                  <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,12,0" Text="Số lớp thép, thép gia cường gối, chiều dài neo, bố trí đai theo vùng." />
+                </DockPanel>
+              </GroupBox>
+              <GroupBox Header="CẤU HÌNH NÂNG CAO" Style="{StaticResource Cad.Group}" Visibility="{Binding IsSlab, Converter={StaticResource Cad.BoolToVis}}">
+                <StackPanel>
+                  <CheckBox Style="{StaticResource Cad.CheckBox}" Content="Thêm thép gia cường mép lỗ mở" Margin="0,0,0,8" IsChecked="{Binding Main.AddOpeningEdgeRebar}" />
+                  <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Cad.Button}" Content="Cấu hình thép sàn…" Padding="12,0" Command="{Binding Main.OpenSlabRebarConfigCommand}" />
+                    <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,12,0" Text="Dải thiết kế, thép mũ, thép phân bố và các tùy chọn bố trí khác của sàn." />
+                  </DockPanel>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="THIẾT LẬP MÓNG" Style="{StaticResource Cad.Group}" Visibility="{Binding IsFoundation, Converter={StaticResource Cad.BoolToVis}}">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource Cad.Button}" Content="Thiết lập móng…" Padding="12,0" Command="{Binding Main.OpenFoundationSettingsDialogCommand}" />
+                  <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,12,0" Text="Cọc, đất nền, hệ số nền, kích thước đài và móng băng." />
+                </DockPanel>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </ui:HtDialogShell.FormContent>
+</ui:HtDialogShell>

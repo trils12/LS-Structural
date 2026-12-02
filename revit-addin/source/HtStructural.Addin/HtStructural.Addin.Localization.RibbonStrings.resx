@@ -1,0 +1,370 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Ribbon_Tip_TomtctdcchuidmLon" xml:space="preserve"><value>Tạo mặt cắt dọc chuỗi dầm (Longitudinal Section)</value></data>
+  <data name="Ribbon_Tip_VvbtriththpmngbngStr" xml:space="preserve"><value>Bố trí thép móng băng</value></data>
+  <data name="Ribbon_Tip_Vvbtrthpcttrn" xml:space="preserve"><value>Vẽ và bố trí thép cột tròn</value></data>
+  <data name="Ribbon_Btn_GnMTXD" xml:space="preserve"><value>Gán Mã ĐTXD</value></data>
+  <data name="Ribbon_Tip_Chuynnccthanhthpsnrir" xml:space="preserve"><value>Chuyển thép rời → V.Set</value></data>
+  <data name="Ribbon_Tip_Chiaviewdmthnhnhiusect" xml:space="preserve"><value>Chia view dầm thành nhiều section</value></data>
+  <data name="Ribbon_Tip_Xaccitngkhngsdn" xml:space="preserve"><value>Xóa các đối tượng không sử dụng</value></data>
+  <data name="Ribbon_Btn_VThpVch" xml:space="preserve"><value>Vẽ Thép Vách</value></data>
+  <data name="Ribbon_Tip_TinchanhsSheet" xml:space="preserve"><value>Đánh số Sheet</value></data>
+  <data name="Ribbon_Btn_VThpiCc" xml:space="preserve"><value>Vẽ Thép Đài Cọc</value></data>
+  <data name="Ribbon_Tip_Vvbtrthpctchitit" xml:space="preserve"><value>Vẽ và bố trí thép cột chi tiết</value></data>
+  <data name="Ribbon_Panel_Dm" xml:space="preserve"><value>Dầm</value></data>
+  <data name="Ribbon_Panel_Ct" xml:space="preserve"><value>Cột</value></data>
+  <data name="Ribbon_Panel_Sn" xml:space="preserve"><value>Sàn</value></data>
+  <data name="Ribbon_Btn_TaiSanAM" xml:space="preserve"><value>Tải Sàn</value></data>
+  <data name="Ribbon_Btn_TaiTuong" xml:space="preserve"><value>Tải Tường</value></data>
+  <data name="Ribbon_Panel_TiTrng" xml:space="preserve"><value>Tải Trọng</value></data>
+  <data name="Ribbon_Btn_ToViewPlan" xml:space="preserve"><value>Tạo View Plan</value></data>
+  <data name="Ribbon_Tip_TinchnhsSheet" xml:space="preserve"><value>Tiện ích đánh số Sheet</value></data>
+  <data name="Ribbon_Btn_SChiTit" xml:space="preserve"><value>Số Chi Tiết</value></data>
+  <data name="Ribbon_Btn_iCctCAD" xml:space="preserve"><value>Đài Cọc từ CAD</value></data>
+  <data name="Ribbon_Btn_CnDmCt" xml:space="preserve"><value>Căn Dầm/Cột</value></data>
+  <data name="Ribbon_Btn_CnSnDm" xml:space="preserve"><value>Căn Sàn Dầm</value></data>
+  <data name="Ribbon_Btn_CctCAD" xml:space="preserve"><value>Cọc từ CAD</value></data>
+  <data name="Ribbon_Btn_ChiaSn" xml:space="preserve"><value>Chia Sàn</value></data>
+  <data name="Ribbon_Btn_ChnThp" xml:space="preserve"><value>Chọn Thép</value></data>
+  <data name="Ribbon_Btn_CttCAD" xml:space="preserve"><value>Cột từ CAD</value></data>
+  <data name="Ribbon_Btn_FloorLegend" xml:space="preserve"><value>Floor Legend</value></data>
+  <data name="Ribbon_Btn_DngMng" xml:space="preserve"><value>Dựng Móng</value></data>
+  <data name="Ribbon_Btn_DmtCAD" xml:space="preserve"><value>Dầm từ CAD</value></data>
+  <data name="Ribbon_Tip_Qunltptrungfilecuhn" xml:space="preserve"><value>Quản lý tập trung file cấu hình (Dầm, Cột, Móng, Vách) và Excel Import/Export</value></data>
+  <data name="Ribbon_Tip_Btrithpsndcrampe" xml:space="preserve"><value>Bố trí thép sàn Ramp</value></data>
+  <data name="Ribbon_Tip_Vvbtrthpdmchitit" xml:space="preserve"><value>Vẽ và bố trí thép dầm chi tiết</value></data>
+  <data name="Ribbon_Tip_nttcththpkhngthuccuj" xml:space="preserve"><value>Ẩn thép ngoài chọn</value></data>
+  <data name="Ribbon_Tip_DichuynCropView" xml:space="preserve"><value>Di chuyển Crop View</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctdcdm" xml:space="preserve"><value>Tạo BV MC dọc dầm</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctdc_1" xml:space="preserve"><value>Tự động tạo bản vẽ mặt cắt dọc cột (Dim, Tag, Bending Detail)</value></data>
+  <data name="Ribbon_Tip_VvbtrthpmngbFou" xml:space="preserve"><value>Vẽ và bố trí thép móng bè (Foundation Slab)</value></data>
+  <data name="Ribbon_Tip_VvbtrthpmngbngS" xml:space="preserve"><value>Vẽ và bố trí thép móng băng (Strip Foundation)</value></data>
+  <data name="Ribbon_Btn_TagMultiRebar" xml:space="preserve"><value>Tag Multi Rebar</value></data>
+  <data name="Ribbon_Tip_Saochpgitrgiacctham" xml:space="preserve"><value>Sao chép giá trị giữa các tham số cho category được chọn</value></data>
+  <data name="Ribbon_Btn_GpDim" xml:space="preserve"><value>Gộp Dim</value></data>
+  <data name="Ribbon_Btn_Btrai" xml:space="preserve"><value>Bố trí Đai</value></data>
+  <data name="Ribbon_Btn_CnTag" xml:space="preserve"><value>Căn Tag</value></data>
+  <data name="Ribbon_Btn_Chn2D" xml:space="preserve"><value>Chọn 2D</value></data>
+  <data name="Ribbon_Btn_DngCt" xml:space="preserve"><value>Dựng Cột</value></data>
+  <data name="Ribbon_Btn_DimDm" xml:space="preserve"><value>Dim Dầm</value></data>
+  <data name="Ribbon_Btn_DmtMi" xml:space="preserve"><value>Dầm từ Mái</value></data>
+  <data name="Ribbon_Btn_KhaHc" xml:space="preserve"><value>Khóa Học</value></data>
+  <data name="Ribbon_Btn_MCMng" xml:space="preserve"><value>MC Móng</value></data>
+  <data name="Ribbon_Btn_MCNCt" xml:space="preserve"><value>MCN Cột</value></data>
+  <data name="Ribbon_Btn_MCNDm" xml:space="preserve"><value>MCN Dầm</value></data>
+  <data name="Ribbon_Btn_MCDDm" xml:space="preserve"><value>MCD Dầm</value></data>
+  <data name="Ribbon_Btn_MCDCt" xml:space="preserve"><value>MCD Cột</value></data>
+  <data name="Ribbon_Btn_HngDn" xml:space="preserve"><value>Hướng Dẫn</value></data>
+  <data name="Ribbon_Btn_SaiDm" xml:space="preserve"><value>Sửa đai</value></data>
+  <data name="Ribbon_Btn_Thvin" xml:space="preserve"><value>Thư viện</value></data>
+  <data name="Ribbon_Btn_Thp3D" xml:space="preserve"><value>Thép 3D</value></data>
+  <data name="Ribbon_Btn_TiTng" xml:space="preserve"><value>Tải Tường</value></data>
+  <data name="Ribbon_Btn_Purge" xml:space="preserve"><value>Purge</value></data>
+  <data name="Ribbon_Btn_QutCt" xml:space="preserve"><value>Quét Cột</value></data>
+  <data name="Ribbon_Btn_QutDm" xml:space="preserve"><value>Quét Dầm</value></data>
+  <data name="Ribbon_Tip_Btrithpvchhm vchchn" xml:space="preserve"><value>Thép vách hầm/chắn</value></data>
+  <data name="Ribbon_Tip_Qunlgnmuchodituingthe" xml:space="preserve"><value>Gán màu theo t.số</value></data>
+  <data name="Ribbon_Btn_AutoSn" xml:space="preserve"><value>Auto Sàn</value></data>
+  <data name="Ribbon_Tip_TngtobnvmtctngangctD" xml:space="preserve"><value>Tạo BV MC ngang cột</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctngangmng" xml:space="preserve"><value>Tạo BV MC ngang móng</value></data>
+  <data name="Ribbon_Tip_Vvbtriththpvchchitit" xml:space="preserve"><value>Bố trí thép vách CT</value></data>
+  <data name="Ribbon_Btn_MCNMng" xml:space="preserve"><value>MCN Móng</value></data>
+  <data name="Ribbon_Tip_Tosntngtdmbokn" xml:space="preserve"><value>Tạo sàn từ dầm bao</value></data>
+  <data name="Ribbon_Btn_Move3D" xml:space="preserve"><value>Move 3D</value></data>
+  <data name="Ribbon_Btn_GridLevel" xml:space="preserve"><value>Grid &amp; Level</value></data>
+  <data name="Ribbon_Tip_XuatETABS" xml:space="preserve"><value>Xuất mô hình sơ đồ tính sang ETABS v22 qua API</value></data>
+  <data name="Ribbon_Tip_Chnitngktcu" xml:space="preserve"><value>Chọn đối tượng kết cấu</value></data>
+  <data name="Ribbon_Btn_MCDChuiCt" xml:space="preserve"><value>MCD Nhiều Cột</value></data>
+  <data name="Ribbon_Btn_MCDChuiDm" xml:space="preserve"><value>MCD Nhiều Dầm</value></data>
+  <data name="Ribbon_Btn_ShaftOpening" xml:space="preserve"><value>Shaft Opening</value></data>
+  <data name="Ribbon_Btn_VThpSn" xml:space="preserve"><value>Vẽ Thép Sàn</value></data>
+  <data name="Ribbon_Btn_VThpDm" xml:space="preserve"><value>Vẽ Thép Dầm</value></data>
+  <data name="Ribbon_Btn_VThpCt" xml:space="preserve"><value>Vẽ Thép Cột</value></data>
+  <data name="Ribbon_Tip_ToGridtCAD" xml:space="preserve"><value>Tạo Grid từ CAD</value></data>
+  <data name="Ribbon_Panel_Mng" xml:space="preserve"><value>Móng</value></data>
+  <data name="Ribbon_Panel_BnV" xml:space="preserve"><value>Bản Vẽ</value></data>
+  <data name="Ribbon_Panel_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="Ribbon_Panel_nhS" xml:space="preserve"><value>Đánh Số</value></data>
+  <data name="Ribbon_Btn_QLSection" xml:space="preserve"><value>QL Section</value></data>
+  <data name="Ribbon_Btn_MBCTMng" xml:space="preserve"><value>MBCT Móng</value></data>
+  <data name="Ribbon_Btn_JoinCuKin" xml:space="preserve"><value>Join Cấu Kiện</value></data>
+  <data name="Ribbon_Tip_Tngghichmtbngchit" xml:space="preserve"><value>Tự động ghi chú mặt bằng chi tiết móng cọc</value></data>
+  <data name="Ribbon_Tip_TomtctdcchuidmLongitu" xml:space="preserve"><value>Tạo MC dọc chuỗi dầm</value></data>
+  <data name="Ribbon_Panel_DTon" xml:space="preserve"><value>Dự Toán</value></data>
+  <data name="Ribbon_Panel_ToMi" xml:space="preserve"><value>Tạo Mới</value></data>
+  <data name="Ribbon_Panel_View" xml:space="preserve"><value>View</value></data>
+  <data name="Ribbon_Tip_GnPartitionchothptHost" xml:space="preserve"><value>Gán Partition cho thép từ Host Mark</value></data>
+  <data name="Ribbon_Btn_SSheet" xml:space="preserve"><value>Số Sheet</value></data>
+  <data name="Ribbon_Btn_SCuKin" xml:space="preserve"><value>Số Cấu Kiện</value></data>
+  <data name="Ribbon_Tip_Joincukinbtn" xml:space="preserve"><value>Join cấu kiện bê tông</value></data>
+  <data name="Ribbon_Btn_SaaiDm" xml:space="preserve"><value>Sửa Đai Dầm</value></data>
+  <data name="Ribbon_Tip_Dimlitruc" xml:space="preserve"><value>Dim lưới trục</value></data>
+  <data name="Ribbon_Tip_Tosntngtdmbaokn" xml:space="preserve"><value>Tạo sàn tự động từ dầm bao kín</value></data>
+  <data name="Ribbon_Tip_BlcView" xml:space="preserve"><value>Bộ lọc View</value></data>
+  <data name="Ribbon_Tip_TnhtotitrngsntheoTCVN" xml:space="preserve"><value>Tính tải trọng sàn (TCVN)</value></data>
+  <data name="Ribbon_Btn_TaiGio" xml:space="preserve"><value>Tải Gió</value></data>
+  <data name="Ribbon_Tip_nhschitit" xml:space="preserve"><value>Đánh số chi tiết</value></data>
+  <data name="Ribbon_Tip_Dimoffset" xml:space="preserve"><value>Dim offset</value></data>
+  <data name="Ribbon_Tip_ChnthpthuccategoryHost" xml:space="preserve"><value>Chọn thép thuộc category Host</value></data>
+  <data name="Ribbon_Tip_Joincukinbtng" xml:space="preserve"><value>Join cấu kiện bê tông</value></data>
+  <data name="Ribbon_Tip_VvbtrthpmngnPa" xml:space="preserve"><value>Vẽ và bố trí thép móng đơn (Pad Foundation)</value></data>
+  <data name="Ribbon_Tip_SaochpSheet" xml:space="preserve"><value>Sao chép Sheet</value></data>
+  <data name="Ribbon_Btn_GridtCAD" xml:space="preserve"><value>Grid từ CAD</value></data>
+  <data name="Ribbon_Tip_Cnchinhdmcttheolihocref" xml:space="preserve"><value>Căn dầm/cột theo lưới</value></data>
+  <data name="Ribbon_Tip_GntrongsutgnmutheoCat" xml:space="preserve"><value>Gán trong suốt/màu theo Cat</value></data>
+  <data name="Ribbon_Panel_ThietKe" xml:space="preserve"><value>Thiết Kế</value></data>
+  <data name="Ribbon_Btn_QunlMu" xml:space="preserve"><value>Quản lý Màu</value></data>
+  <data name="Ribbon_Btn_QutMng" xml:space="preserve"><value>Quét Móng</value></data>
+  <data name="Ribbon_Tip_ngbdngtext" xml:space="preserve"><value>Đồng bộ dòng text</value></data>
+  <data name="Ribbon_Tip_SoDoTinh" xml:space="preserve"><value>Chuyển mô hình vật lý sang sơ đồ tính (Analytical Model)</value></data>
+  <data name="Ribbon_Tip_QunlSection" xml:space="preserve"><value>Quản lý Section</value></data>
+  <data name="Ribbon_Tip_XutcukinraExcel" xml:space="preserve"><value>Xuất cấu kiện ra Excel</value></data>
+  <data name="Ribbon_Btn_ViewFilter" xml:space="preserve"><value>View Filter</value></data>
+  <data name="Ribbon_Tip_Vvbtrithpdmxinslopedbe" xml:space="preserve"><value>Bố trí thép dầm xiên</value></data>
+  <data name="Ribbon_Btn_ToThumbnail" xml:space="preserve"><value>Tạo Thumbnail</value></data>
+  <data name="Ribbon_Btn_GnPartition" xml:space="preserve"><value>Gán Partition</value></data>
+  <data name="Ribbon_Tip_Hiu chnh ai dmchn mu c sn" xml:space="preserve"><value>Sửa đai dầm (preset)</value></data>
+  <data name="Ribbon_Tip_Tngtoghichmtbngchiti" xml:space="preserve"><value>Ghi chú MB móng</value></data>
+  <data name="Ribbon_Btn_XaDim0" xml:space="preserve"><value>Xóa Dim 0</value></data>
+  <data name="Ribbon_Tip_ChnCropView" xml:space="preserve"><value>Chọn Crop View</value></data>
+  <data name="Ribbon_Tip_Chnitung2D" xml:space="preserve"><value>Chọn t.tử 2D</value></data>
+  <data name="Ribbon_Panel_TagVnBn" xml:space="preserve"><value>Tag &amp; Văn Bản</value></data>
+  <data name="Ribbon_Tip_TolmShaftdmsn" xml:space="preserve"><value>Tạo Shaft từ dầm/sàn</value></data>
+  <data name="Ribbon_Tip_Vthpdmphlanhtdm" xml:space="preserve"><value>Vẽ thép dầm phụ (lanh tô, dầm nhỏ)</value></data>
+  <data name="Ribbon_Tip_Cnchnhviewporttrnsheet" xml:space="preserve"><value>Căn chỉnh viewport trên sheet và điều chỉnh vị trí tiêu đề</value></data>
+  <data name="Ribbon_Tip_Gnmnhmxydng" xml:space="preserve"><value>Gán mã hạng mục XD</value></data>
+  <data name="Ribbon_Btn_ExportCK" xml:space="preserve"><value>Export CK</value></data>
+  <data name="Ribbon_Btn_ToView3D" xml:space="preserve"><value>Tạo View 3D</value></data>
+  <data name="Ribbon_Tip_BtrthpsntngLpd" xml:space="preserve"><value>Bố trí thép sàn tự động (Lớp dưới full, lớp trên L/4)</value></data>
+  <data name="Ribbon_Tip_Dnghdmtmi" xml:space="preserve"><value>Dựng hệ dầm từ mái</value></data>
+  <data name="Ribbon_Btn_ChiaViewDm" xml:space="preserve"><value>Chia View Dầm</value></data>
+  <data name="Ribbon_Tip_Tomtctdchnglotct" xml:space="preserve"><value>Tạo mặt cắt dọc hàng loạt cột</value></data>
+  <data name="Ribbon_Tip_Dngctktcu" xml:space="preserve"><value>Dựng cột kết cấu</value></data>
+  <data name="Ribbon_Tip_DngcttCAD" xml:space="preserve"><value>Dựng cột từ CAD</value></data>
+  <data name="Ribbon_Tip_XutSheetrafDWGCAD" xml:space="preserve"><value>Xuất Sheet ra DWG (CAD)</value></data>
+  <data name="Ribbon_Tip_DngcctCAD" xml:space="preserve"><value>Dựng cọc từ CAD</value></data>
+  <data name="Ribbon_Tip_Saochpgitrgiacacthams" xml:space="preserve"><value>Copy giá trị tham số</value></data>
+  <data name="Ribbon_Tip_TngtobnvmtctdcctDim" xml:space="preserve"><value>Tạo BV MC dọc cột</value></data>
+  <data name="Ribbon_Tip_DngdmtCAD" xml:space="preserve"><value>Dựng dầm từ CAD</value></data>
+  <data name="Ribbon_Tip_VvbtriththpmngbFoun" xml:space="preserve"><value>Bố trí thép sàn móng</value></data>
+  <data name="Ribbon_Tip_VvbtriththpmngdnPad" xml:space="preserve"><value>Bố trí thép móng đơn</value></data>
+  <data name="Ribbon_Btn_ExportSchedule" xml:space="preserve"><value>Export Schedule</value></data>
+  <data name="Ribbon_Tip_Btrithpchovchliph" xml:space="preserve"><value>Thép vách lõi phức hợp</value></data>
+  <data name="Ribbon_Btn_ExportDWG" xml:space="preserve"><value>Export DWG</value></data>
+  <data name="Ribbon_Tip_SaochpitngttRevitLink" xml:space="preserve"><value>Sao chép t.tử từ Link</value></data>
+  <data name="Ribbon_Btn_TinhSanDesign" xml:space="preserve"><value>Tính Sàn</value></data>
+  <data name="Ribbon_Btn_XuatETABS" xml:space="preserve"><value>Xuất ETABS</value></data>
+  <data name="Ribbon_Tip_CtcukintheoLevel" xml:space="preserve"><value>Chia cột kết cấu tại ranh giới tầng, giữ nguyên cột gốc làm đoạn dưới cùng</value></data>
+  <data name="Ribbon_Tip_Tnhtotitrngtnhgxytrn" xml:space="preserve"><value>Tính tải tường lên dầm</value></data>
+  <data name="Ribbon_Tip_Chuyn section thnh tham chi" xml:space="preserve"><value>Chuyển Section → Tham chiếu</value></data>
+  <data name="Ribbon_Tip_BttthinththpniV" xml:space="preserve"><value>Bật/Tắt thép 3D</value></data>
+  <data name="Ribbon_Tip_Cnchnhmpsnvodm" xml:space="preserve"><value>Căn chỉnh mép sàn vào dầm</value></data>
+  <data name="Ribbon_Btn_TinhMongCoc" xml:space="preserve"><value>Tính Móng Cọc</value></data>
+  <data name="Ribbon_Tip_TinhSanDesign" xml:space="preserve"><value>Tính toán thép Sàn Strip theo TCVN 5574-2018</value></data>
+  <data name="Ribbon_Btn_mCuKin" xml:space="preserve"><value>Đếm Cấu Kiện</value></data>
+  <data name="Ribbon_Tip_BtrthpaiCtVch" xml:space="preserve"><value>Bố trí thép đai Cột/Vách</value></data>
+  <data name="Ribbon_Btn_CopyView" xml:space="preserve"><value>Copy View</value></data>
+  <data name="Ribbon_Btn_GnLevel" xml:space="preserve"><value>Gán Level</value></data>
+  <data name="Ribbon_Tip_Chuynccthanhthpsnri" xml:space="preserve"><value>Chuyển các thanh thép sàn rời rạc thành Varying Rebar Set</value></data>
+  <data name="Ribbon_Tip_BtraidmmngtrnCanva" xml:space="preserve"><value>Bố trí đai dầm/móng trên Canvas</value></data>
+  <data name="Ribbon_Btn_aiCtVch" xml:space="preserve"><value>Đai Cột/Vách</value></data>
+  <data name="Ribbon_Btn_CauThang" xml:space="preserve"><value>Cầu Thang</value></data>
+  <data name="Ribbon_Tip_ThuyetMinh" xml:space="preserve"><value>Tự động xuất hồ sơ thuyết minh kết cấu (PDF/Word) tích hợp ETABS</value></data>
+  <data name="Ribbon_Tip_Btrthpchovchliphc" xml:space="preserve"><value>Bố trí thép cho vách lõi phức tạp (C, L, I...)</value></data>
+  <data name="Ribbon_Tip_nhscukin" xml:space="preserve"><value>Đánh số cấu kiện</value></data>
+  <data name="Ribbon_Tip_Btriththpcuthang" xml:space="preserve"><value>Bố trí thép cầu thang</value></data>
+  <data name="Ribbon_Btn_BtTtThpSn" xml:space="preserve"><value>Bật/Tắt Thép Sàn</value></data>
+  <data name="Ribbon_Tip_Gnmnhmcxydng" xml:space="preserve"><value>Gán mã định mức xây dựng</value></data>
+  <data name="Ribbon_Tip_LmtrnCropView" xml:space="preserve"><value>Làm tròn Crop View</value></data>
+  <data name="Ribbon_Btn_GpThpSn" xml:space="preserve"><value>Gộp Thép Sàn</value></data>
+  <data name="Ribbon_Tip_MoveArray3D" xml:space="preserve"><value>Move/Array 3D</value></data>
+  <data name="Ribbon_Tip_Qunlvloadfamilytthvinl" xml:space="preserve"><value>Quản lý &amp; load Family</value></data>
+  <data name="Ribbon_Btn_AlignViewport" xml:space="preserve"><value>Align Viewport</value></data>
+  <data name="Ribbon_Tip_Tomtctdchngltct" xml:space="preserve"><value>Tạo MC dọc chuỗi cột</value></data>
+  <data name="Ribbon_Btn_RoundCrop" xml:space="preserve"><value>Round Crop</value></data>
+  <data name="Ribbon_Tip_Btrthpvchhmvchch" xml:space="preserve"><value>Bố trí thép vách hầm / vách chắn đất</value></data>
+  <data name="Ribbon_Tip_Chnituingtheothams" xml:space="preserve"><value>Chọn t.tử theo tham số</value></data>
+  <data name="Ribbon_Tip_Qutct" xml:space="preserve"><value>Quét cột</value></data>
+  <data name="Ribbon_Tip_Qutdm" xml:space="preserve"><value>Quét dầm</value></data>
+  <data name="Ribbon_Tip_Tomtctngangmng" xml:space="preserve"><value>Tạo mặt cắt ngang móng</value></data>
+  <data name="Ribbon_Tip_Dimdm" xml:space="preserve"><value>Dim dầm</value></data>
+  <data name="Ribbon_Tip_GpDim" xml:space="preserve"><value>Gộp Dim</value></data>
+  <data name="Ribbon_Btn_ThpCuThang" xml:space="preserve"><value>Thép Cầu Thang</value></data>
+  <data name="Ribbon_Btn_DimMngGrid" xml:space="preserve"><value>Dim Móng Grid</value></data>
+  <data name="Ribbon_Btn_CttheoLevel" xml:space="preserve"><value>Chia Cột theo Level</value></data>
+  <data name="Ribbon_Tip_Tnhtontitrngtngxy" xml:space="preserve"><value>Tính toán tải trọng tường xây trên dầm</value></data>
+  <data name="Ribbon_Tip_Vthdmphlanhtdmnh" xml:space="preserve"><value>Thép dầm phụ/lanh tô</value></data>
+  <data name="Ribbon_Tip_Tngtonh thumbnail chottt" xml:space="preserve"><value>Tạo Thumbnail Family</value></data>
+  <data name="Ribbon_Tip_TolmShafttdmsn" xml:space="preserve"><value>Tạo lỗ mở Shaft từ dầm/sàn</value></data>
+  <data name="Ribbon_Tip_Chuynsectionthnhthamchi" xml:space="preserve"><value>Chuyển section thành tham chiếu</value></data>
+  <data name="Ribbon_Tip_Qunlvloadfamilytth" xml:space="preserve"><value>Quản lý và load family từ thư viện local</value></data>
+  <data name="Ribbon_Tip_CnchinhmpsnvodmCnch" xml:space="preserve"><value>Căn mép sàn vào dầm</value></data>
+  <data name="Ribbon_Btn_DimLevel" xml:space="preserve"><value>Dim Level</value></data>
+  <data name="Ribbon_Btn_DimMngCc" xml:space="preserve"><value>Dim Móng Cọc</value></data>
+  <data name="Ribbon_Tip_Chnitngtheothams" xml:space="preserve"><value>Chọn đối tượng theo tham số</value></data>
+  <data name="Ribbon_Tip_nhtncttheovtr" xml:space="preserve"><value>Đánh tên cột theo vị trí</value></data>
+  <data name="Ribbon_Tip_Dngmngktcu" xml:space="preserve"><value>Dựng móng kết cấu</value></data>
+  <data name="Ribbon_Tip_Vvbtrithdmchitit" xml:space="preserve"><value>Bố trí dầm chi tiết</value></data>
+  <data name="Ribbon_Tip_Niccondmcngphngn" xml:space="preserve"><value>Nối các đoạn dầm cùng phương nối tiếp thành một dầm liên tục</value></data>
+  <data name="Ribbon_Tip_Btrithdmmngchititdci" xml:space="preserve"><value>Thép dầm móng CT</value></data>
+  <data name="Ribbon_Panel_Excel" xml:space="preserve"><value>Excel</value></data>
+  <data name="Ribbon_Tip_HinthduicuichoaiD6D8" xml:space="preserve"><value>Hiện đai đầu+cuối D6/D8</value></data>
+  <data name="Ribbon_Btn_ChnKtCu" xml:space="preserve"><value>Chọn Kết Cấu</value></data>
+  <data name="Ribbon_Panel_TrGip" xml:space="preserve"><value>Trợ Giúp</value></data>
+  <data name="Ribbon_Panel_ThpDm" xml:space="preserve"><value>Thép Dầm</value></data>
+  <data name="Ribbon_Panel_ThamS" xml:space="preserve"><value>Tham Số</value></data>
+  <data name="Ribbon_Panel_Tinch" xml:space="preserve"><value>Tiện Ích</value></data>
+  <data name="Ribbon_Tip_BtTthinthththpsn" xml:space="preserve"><value>Bật/Tắt thép sàn</value></data>
+  <data name="Ribbon_Tip_Btriaidmmngtrncanvas" xml:space="preserve"><value>Đai dầm/móng (Canvas)</value></data>
+  <data name="Ribbon_Tip_Btrthpcuthang" xml:space="preserve"><value>Bố trí thép cầu thang</value></data>
+  <data name="Ribbon_Btn_SyncText" xml:space="preserve"><value>Sync Text</value></data>
+  <data name="Ribbon_Tip_ToViewmtbngtLevel" xml:space="preserve"><value>Tạo View mặt bằng từ Level</value></data>
+  <data name="Ribbon_Tip_Tngdngdmlanhttc" xml:space="preserve"><value>Tự động dựng dầm lanh tô từ cửa/cửa sổ Linked</value></data>
+  <data name="Ribbon_Tip_CnchnhTag" xml:space="preserve"><value>Căn chỉnh Tag</value></data>
+  <data name="Ribbon_Tip_CauThang" xml:space="preserve"><value>Dựng sơ đồ tính cầu thang 2 vế/3 vế</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctdc" xml:space="preserve"><value>Tự động tạo bản vẽ mặt cắt dọc dầm</value></data>
+  <data name="Ribbon_Tip_DngicctCAD" xml:space="preserve"><value>Dựng đài cọc từ CAD</value></data>
+  <data name="Ribbon_Tip_Cnchinhviewporttrnsheetve" xml:space="preserve"><value>Căn Viewport trên Sheet</value></data>
+  <data name="Ribbon_Tip_Vvbtrthpdmxinsl" xml:space="preserve"><value>Vẽ và bố trí thép dầm xiên (sloped beam)</value></data>
+  <data name="Ribbon_Tip_TnhtontitrngsntheoT" xml:space="preserve"><value>Tính toán tải trọng sàn theo TCVN</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctnga_2" xml:space="preserve"><value>Tự động tạo bản vẽ mặt cắt ngang móng cọc (Dim, Tag, Detail)</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctnga_1" xml:space="preserve"><value>Tự động tạo bản vẽ mặt cắt ngang cột (Dim, Tag, Detail)</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctngang" xml:space="preserve"><value>Tạo BV MC ngang dầm</value></data>
+  <data name="Ribbon_Tip_Dtonkhilng" xml:space="preserve"><value>Dự toán khối lượng</value></data>
+  <data name="Ribbon_Btn_ToHopTL" xml:space="preserve"><value>Tổ Hợp TL</value></data>
+  <data name="Ribbon_Tip_ToView3DtLevel" xml:space="preserve"><value>Tạo View 3D từ Level</value></data>
+  <data name="Ribbon_Panel_ThpCtVch" xml:space="preserve"><value>Thép Cột Vách</value></data>
+  <data name="Ribbon_Btn_ThpMngn" xml:space="preserve"><value>Thép Móng Đơn</value></data>
+  <data name="Ribbon_Btn_ThpDmPh" xml:space="preserve"><value>Thép Dầm Phụ</value></data>
+  <data name="Ribbon_Panel_ThpSnMng" xml:space="preserve"><value>Thép Sàn Móng</value></data>
+  <data name="Ribbon_Tip_Tngtobnvmtctnga" xml:space="preserve"><value>Tự động tạo bản vẽ mặt cắt ngang dầm</value></data>
+  <data name="Ribbon_Btn_TinhDam" xml:space="preserve"><value>Tính Dầm</value></data>
+  <data name="Ribbon_Btn_TinhCot" xml:space="preserve"><value>Tính Cột</value></data>
+  <data name="Ribbon_Btn_SelectCrop" xml:space="preserve"><value>Select Crop</value></data>
+  <data name="Ribbon_Tip_BtriththpaiCtVch" xml:space="preserve"><value>Đai cột/vách</value></data>
+  <data name="Ribbon_Tip_Bttthinththpni3D" xml:space="preserve"><value>Bật tắt hiển thị thép nổi 3D (View Unobscured) theo category host</value></data>
+  <data name="Ribbon_Tip_nhsbnv" xml:space="preserve"><value>Đánh số bản vẽ</value></data>
+  <data name="Ribbon_Tip_Tagnhiuthanhthpcnglc" xml:space="preserve"><value>Tag nhiều thanh thép cùng lúc</value></data>
+  <data name="Ribbon_Btn_DngLanhT" xml:space="preserve"><value>Dựng Lanh Tô</value></data>
+  <data name="Ribbon_Tip_Xutbngthngk" xml:space="preserve"><value>Xuất bảng thống kê</value></data>
+  <data name="Ribbon_Tip_Tmvthayth text" xml:space="preserve"><value>Tìm &amp; thay thế Text</value></data>
+  <data name="Ribbon_Tip_QunlFamily" xml:space="preserve"><value>Quản lý Family</value></data>
+  <data name="Ribbon_Btn_ConfigThp" xml:space="preserve"><value>Config Thép</value></data>
+  <data name="Ribbon_Tip_Btrthpsndcrampe" xml:space="preserve"><value>Bố trí thép sàn dốc (rampe)</value></data>
+  <data name="Ribbon_Tip_KhahcRevit" xml:space="preserve"><value>Khóa học Revit</value></data>
+  <data name="Ribbon_Panel_Dimension" xml:space="preserve"><value>Dimension</value></data>
+  <data name="Ribbon_Tip_Hiuchnhaidmchnmuc" xml:space="preserve"><value>Hiệu chỉnh đai dầm (chọn mẫu có sẵn)</value></data>
+  <data name="Ribbon_Tip_TaiGio" xml:space="preserve"><value>Tính toán tải trọng gió tĩnh theo TCVN 2737:2023</value></data>
+  <data name="Ribbon_Tip_XaDimcgitr0" xml:space="preserve"><value>Xóa Dim có giá trị 0</value></data>
+  <data name="Ribbon_Btn_Btri" xml:space="preserve"><value>Bố trí đai</value></data>
+  <data name="Ribbon_Btn_DTon" xml:space="preserve"><value>Dự Toán</value></data>
+  <data name="Ribbon_Btn_NiDm" xml:space="preserve"><value>Nối Dầm</value></data>
+  <data name="Ribbon_Btn_SBnV" xml:space="preserve"><value>Số Bản Vẽ</value></data>
+  <data name="Ribbon_Btn_TnCt" xml:space="preserve"><value>Tên Cột</value></data>
+  <data name="Ribbon_Btn_TiSn" xml:space="preserve"><value>Tải Sàn</value></data>
+  <data name="Ribbon_Tip_mscukincngMarkvg" xml:space="preserve"><value>Đếm số cấu kiện cùng Mark và gán vào parameter</value></data>
+  <data name="Ribbon_Tip_Tngdngdmlanhtltcas" xml:space="preserve"><value>Tạo dầm lanh tô từ Link</value></data>
+  <data name="Ribbon_Tip_Chnitng2D" xml:space="preserve"><value>Chọn đối tượng 2D</value></data>
+  <data name="Ribbon_Tip_Xaccitngkhngsdng" xml:space="preserve"><value>Xóa t.tử không dùng</value></data>
+  <data name="Ribbon_Tip_Dimctli" xml:space="preserve"><value>Dim cột - lưới</value></data>
+  <data name="Ribbon_Tip_Qutmng" xml:space="preserve"><value>Quét móng</value></data>
+  <data name="Ribbon_Tip_HinthucuichoaiD6" xml:space="preserve"><value>Hiển thị đầu + cuối cho thép đai của dầm được chọn (nhận mọi đường kính đai D6-D12+)</value></data>
+  <data name="Ribbon_Tip_XutSheetrafileDWGCAD" xml:space="preserve"><value>Xuất Sheet ra file DWG (CAD)</value></data>
+  <data name="Ribbon_Btn_FirstLast" xml:space="preserve"><value>First &amp; Last</value></data>
+  <data name="Ribbon_Tip_Qunlhngdnsdng" xml:space="preserve"><value>Quản lý hướng dẫn sử dụng</value></data>
+  <data name="Ribbon_Tip_Legendlcsn" xml:space="preserve"><value>Legend lọc sàn</value></data>
+  <data name="Ribbon_Btn_SoDoTinh" xml:space="preserve"><value>Sơ Đồ Tính</value></data>
+  <data name="Ribbon_Tip_Tmvthaythtext" xml:space="preserve"><value>Tìm và thay thế text</value></data>
+  <data name="Ribbon_Tip_ChiasntheongDetailLin" xml:space="preserve"><value>Chia sàn theo đường Detail Line (Line, Arc, Spline)</value></data>
+  <data name="Ribbon_Tip_Gntrongsutgnmuth" xml:space="preserve"><value>Gán độ trong suốt / gán màu theo Category</value></data>
+  <data name="Ribbon_Tip_Qunlttptrungfilcuhnh" xml:space="preserve"><value>QL cấu hình thép</value></data>
+  <data name="Ribbon_Btn_ThuyetMinh" xml:space="preserve"><value>Thuyết Minh</value></data>
+  <data name="Ribbon_Tip_mscukins cngMarkv gn" xml:space="preserve"><value>Đếm &amp; gán Mark</value></data>
+  <data name="Ribbon_Btn_DimCtGrid" xml:space="preserve"><value>Dim Cột Grid</value></data>
+  <data name="Ribbon_Tip_Vvbtriththpcttrnkha" xml:space="preserve"><value>Bố trí thép cột tròn</value></data>
+  <data name="Ribbon_Btn_ChntheoParam" xml:space="preserve"><value>Chọn theo Param</value></data>
+  <data name="Ribbon_Btn_MoveCrop" xml:space="preserve"><value>Move Crop</value></data>
+  <data name="Ribbon_Tip_nttcthpkhngthuccu" xml:space="preserve"><value>Ẩn tất cả thép không thuộc cấu kiện được chọn trên view hiện tại</value></data>
+  <data name="Ribbon_Tip_DimMngLi" xml:space="preserve"><value>Dim Móng - Lưới</value></data>
+  <data name="Ribbon_Tip_CnchinhTag" xml:space="preserve"><value>Căn chỉnh Tag</value></data>
+  <data name="Ribbon_Btn_IsolateThp" xml:space="preserve"><value>Isolate Thép</value></data>
+  <data name="Ribbon_Btn_DimOffset" xml:space="preserve"><value>Dim Offset</value></data>
+  <data name="Ribbon_Tip_Dimlitrc" xml:space="preserve"><value>Dim lưới trục</value></data>
+  <data name="Ribbon_Tip_DichynCropView" xml:space="preserve"><value>Dịch chuyển Crop View</value></data>
+  <data name="Ribbon_Tip_Dimmngcc" xml:space="preserve"><value>Dim móng cọc</value></data>
+  <data name="Ribbon_Tip_TaiTuong" xml:space="preserve"><value>Tự động tính và gán tải phân bố đều lên sơ đồ tính</value></data>
+  <data name="Ribbon_Tip_TaiSanAM" xml:space="preserve"><value>Tự động thiết lập cấu tạo và gán tải phân bố đều lên sàn giải tích</value></data>
+  <data name="Ribbon_Tip_ChnththpcategoryHost" xml:space="preserve"><value>Chọn thép theo Host</value></data>
+  <data name="Ribbon_Tip_SaochpitngtfileRev" xml:space="preserve"><value>Sao chép đối tượng từ file Revit Link</value></data>
+  <data name="Ribbon_Tip_Qunlctthp" xml:space="preserve"><value>Quản lý cốt thép</value></data>
+  <data name="Ribbon_Btn_QLCtThp" xml:space="preserve"><value>QL Cốt Thép</value></data>
+  <data name="Ribbon_Tip_GnliLevelchoDmSn" xml:space="preserve"><value>Gán lại Level cho Dầm/Sàn mà giữ nguyên vị trí</value></data>
+  <data name="Ribbon_Btn_QunlFamily" xml:space="preserve"><value>Quản lý Family</value></data>
+  <data name="Ribbon_Tip_Cnchnhdmcttheoliho" xml:space="preserve"><value>Căn chỉnh dầm/cột theo lưới hoặc reference plane</value></data>
+  <data name="Ribbon_Tip_ChiasnthodngDetailLineLi" xml:space="preserve"><value>Chia sàn theo Detail Line</value></data>
+  <data name="Ribbon_Btn_ReferenceView" xml:space="preserve"><value>Reference View</value></data>
+  <data name="Ribbon_Btn_DimGrid" xml:space="preserve"><value>Dim Grid</value></data>
+  <data name="Ribbon_Tip_Chnituingktcu" xml:space="preserve"><value>Chọn t.tử kết cấu</value></data>
+  <data name="Ribbon_Tip_Dimcao" xml:space="preserve"><value>Dim cao độ</value></data>
+  <data name="Ribbon_Tip_ToGridvLevel" xml:space="preserve"><value>Tạo Grid và Level</value></data>
+  <data name="Ribbon_Tip_TinhMongCoc" xml:space="preserve"><value>Tính toán và bố trí móng cọc theo TCVN 10304</value></data>
+  <data name="Ribbon_Panel_BnVThp" xml:space="preserve"><value>Bản Vẽ Thép</value></data>
+  <data name="Ribbon_Tip_Qunlgnmuchoitng" xml:space="preserve"><value>Quản lý gán màu cho đối tượng theo category và parameter</value></data>
+  <data name="Ribbon_Panel_ChiTit" xml:space="preserve"><value>Chi Tiết</value></data>
+  <data name="Ribbon_Btn_FindReplace" xml:space="preserve"><value>Find &amp; Replace</value></data>
+  <data name="Ribbon_Tip_CtcukintheLevel" xml:space="preserve"><value>Cắt cấu kiện theo Level</value></data>
+  <data name="Ribbon_Tip_Vvbtrthpvchchiti" xml:space="preserve"><value>Vẽ và bố trí thép vách chi tiết</value></data>
+  <data name="Ribbon_Tip_nhtnctttheovtr" xml:space="preserve"><value>Đặt tên cột theo vị trí</value></data>
+  <data name="Ribbon_Tip_BtTthinththpsn" xml:space="preserve"><value>Bật/Tắt hiển thị thép sàn</value></data>
+  <data name="Ribbon_Panel_Family" xml:space="preserve"><value>Family</value></data>
+  <data name="Ribbon_Btn_AnHienTai" xml:space="preserve"><value>Ẩn/Hiện</value></data>
+  <data name="Ribbon_Tip_Tngtonhthumbnailcho" xml:space="preserve"><value>Tự động tạo ảnh thumbnail cho tất cả family trong thư viện</value></data>
+  <data name="Ribbon_Panel_SoDoTinh" xml:space="preserve"><value>Sơ Đồ Tính</value></data>
+  <data name="Ribbon_Tip_BtriththpsntngtLps" xml:space="preserve"><value>Thép sàn tự động (L/4)</value></data>
+  <data name="Ribbon_Btn_CopytLink" xml:space="preserve"><value>Copy từ Link</value></data>
+  <data name="Ribbon_Tip_ToHopTL" xml:space="preserve"><value>Tạo tự động các Tổ Hợp Tải Trọng (Load Combinations) theo TCVN 2737-2023</value></data>
+  <data name="Ribbon_Btn_ThpCtTrn" xml:space="preserve"><value>Thép Cột Tròn</value></data>
+  <data name="Ribbon_Tip_Btrthpdmmngchitit" xml:space="preserve"><value>Bố trí thép dầm móng chi tiết (Dọc/Đai/Giá)</value></data>
+  <data name="Ribbon_Btn_CopySheet" xml:space="preserve"><value>Copy Sheet</value></data>
+  <data name="Ribbon_Btn_ThpDmMng" xml:space="preserve"><value>Thép Dầm Móng</value></data>
+  <data name="Ribbon_Btn_ThpDmXin" xml:space="preserve"><value>Thép Dầm Xiên</value></data>
+  <data name="Ribbon_Btn_CopyThamS" xml:space="preserve"><value>Copy Tham Số</value></data>
+  <data name="Ribbon_Tip_Vvbtriththpctchitit" xml:space="preserve"><value>Bố trí thép cột CT</value></data>
+  <data name="Ribbon_Tip_TinhCot" xml:space="preserve"><value>Tính toán cột BTCT theo TCVN 5574-2018 (Biểu đồ tương tác N-M)</value></data>
+  <data name="Ribbon_Tip_TinhDam" xml:space="preserve"><value>Tính toán dầm BTCT theo TCVN 5574-2018 (Uốn, Cắt, Nứt, Võng)</value></data>
+  <data name="Ribbon_Btn_ThpRampe" xml:space="preserve"><value>Thép Rampe</value></data>
+  <data name="Ribbon_Tip_Nicccondmcngphngnit" xml:space="preserve"><value>Nối dầm cùng phương</value></data>
+  <data name="Ribbon_Tip_SaochpView" xml:space="preserve"><value>Sao chép View</value></data>
+  <data name="Ribbon_Btn_ThpVchLi" xml:space="preserve"><value>Thép Vách Lõi</value></data>
+  <data name="Ribbon_Btn_ThpVchHm" xml:space="preserve"><value>Thép Vách Hầm</value></data>
+  <data name="Ribbon_Tip_AnHienTai" xml:space="preserve"><value>Quản lý hiển thị tải trọng trên sơ đồ tính</value></data>
+  <data name="Ribbon_Btn_HinThCategory" xml:space="preserve"><value>Hiển Thị Category</value></data>
+  <data name="Ribbon_Btn_ThpMngBng" xml:space="preserve"><value>Thép Móng Băng</value></data>
+  </root>

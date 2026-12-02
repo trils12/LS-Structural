@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui2:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtFoundationSettingsDialog" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Thiết lập thông số móng &amp; cọc" OkText="Lưu thiết lập" ShowList="False" ShowApply="False" Width="680" Height="520" MinWidth="620" MinHeight="480" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="DialogCardBorderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#181920" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1.2" />
+        <Setter Property="Border.CornerRadius" Value="6" />
+        <Setter Property="Border.Padding" Value="10,8" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="DialogSectionTitleStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+      </Style>
+      <Style x:Key="DialogLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="DialogTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Background" Value="#070B12" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Width" Value="95" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui2:HtDialogShell.FooterLeftContent>
+    <Button Content="Sinh đài cọc ngay" Style="{StaticResource Cad.Button.Accent}" ToolTip="Lưu thiết lập rồi tự động tính lại số cọc và kích thước đài" Click="rJwNoYPPZJY" />
+  </ui2:HtDialogShell.FooterLeftContent>
+  <ui2:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Visibility="Collapsed" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,12">
+        <DockPanel LastChildFill="True">
+          <Path Data="{StaticResource SymbolSettings}" Width="16" Height="16" Stretch="Uniform" Stroke="#CBD5E1" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="THIẾT LẬP THÔNG SỐ ĐẦU VÀO MÓNG &amp; CỌC" FontSize="12" FontWeight="Bold" Foreground="#CBD5E1" />
+            <TextBlock Text="Cấu hình kích thước đài, đường kính cọc, sức chịu tải và dầm giằng trước khi tính toán" FontSize="9.5" Foreground="#A0A4B8" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+          <Border Style="{StaticResource DialogCardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="THÔNG SỐ ĐÀI MÓNG (PILE CAPS)" Style="{StaticResource DialogSectionTitleStyle}" />
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Chiều cao đài Hd (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultCapHeight, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Mép đài đến tim cọc c0 (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultEdgeDistanceC0, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Khoảng cách tim cọc s (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultPileSpacing, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Hình dạng đài 3 cọc:" Style="{StaticResource DialogLabelStyle}" />
+                <ComboBox Grid.Column="1" SelectedValuePath="Tag" Width="105" Height="22" Background="#282A34" Foreground="#E0E2EC" BorderBrush="#4A5268" FontSize="11" SelectedValue="{Binding FoundationEngine.DefaultCapShapeType3P, Mode=TwoWay}">
+                  <ComboBoxItem Content="Vát cạnh" Tag="Chamfered" />
+                  <ComboBoxItem Content="Chữ nhật" Tag="Rectangular" />
+                </ComboBox>
+              </Grid>
+              <CheckBox Content="Căn mép đài sát mép ngoài dầm" Foreground="#CBD5E1" FontSize="11" Margin="0,2,0,2" IsChecked="{Binding FoundationEngine.DefaultAlignWithBeamEdge, Mode=TwoWay}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource DialogCardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="DẦM GIẰNG MÓNG (TIE BEAMS)" Style="{StaticResource DialogSectionTitleStyle}" Foreground="#A78BFA" />
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Bề rộng dầm giằng b (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultBeamWidth, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Chiều cao dầm giằng h (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultBeamHeight, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <Border Style="{StaticResource DialogCardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="THÔNG SỐ CỌC (PILES)" Style="{StaticResource DialogSectionTitleStyle}" Foreground="#4FD18B" />
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Đường kính / Cạnh d (m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Text="{Binding FoundationEngine.DefaultPileDiameter, StringFormat='{}{0:F2}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Loại cọc (Hình dạng):" Style="{StaticResource DialogLabelStyle}" />
+                <ComboBox Grid.Column="1" SelectedValuePath="Tag" Height="24" FontSize="10" Background="#070B12" Foreground="#CBD5E1" Width="95" HorizontalAlignment="Right" SelectedValue="{Binding FoundationEngine.DefaultPileShape, Mode=TwoWay}">
+                  <ComboBoxItem Content="Cọc Tròn" Tag="Round" />
+                  <ComboBoxItem Content="Cọc Vuông" Tag="Square" />
+                </ComboBox>
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Sức chịu tải Rc (kN):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Foreground="#4FD18B" Text="{Binding FoundationEngine.DefaultRallow, StringFormat='{}{0:F0}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Độ cứng lò xo Kz (kN/m):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Foreground="#CBD5E1" Text="{Binding FoundationEngine.DefaultPileKz, StringFormat='{}{0:F0}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource DialogCardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="ĐỊA KỸ THUẬT &amp; NỀN ĐẤT" Style="{StaticResource DialogSectionTitleStyle}" Foreground="#FFB35C" />
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Hệ số nền đất Cz (kN/m³):" Style="{StaticResource DialogLabelStyle}" />
+                <TextBox Grid.Column="1" Style="{StaticResource DialogTextBoxStyle}" Foreground="#FFB35C" Text="{Binding FoundationEngine.DefaultSoilCz, StringFormat='{}{0:F0}', UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+      <Border Grid.Row="2" Visibility="Collapsed" Background="#14151B" BorderBrush="#282A34" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,6,0,0">
+        <DockPanel LastChildFill="False">
+          <TextBlock DockPanel.Dock="Left" Text="* Bấm 'Sinh đài cọc ngay' để tự động tính toán lại số lượng cọc và kích thước đài." FontSize="9.5" Foreground="#6E7388" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+            <Button Content="Hủy bỏ" Style="{DynamicResource DefaultButtonStyle}" Height="28" Padding="12,0" Margin="0,0,8,0" FontSize="11" Cursor="Hand" Click="FWiNodQEOoB" />
+            <Button Content="Lưu thiết lập" Style="{DynamicResource DefaultButtonStyle}" Height="28" Padding="12,0" Margin="0,0,8,0" FontSize="11" Cursor="Hand" Click="GOqNoF3wnma" />
+            <Button Content="Sinh đài cọc ngay" Height="28" Padding="14,0" FontSize="11" FontWeight="Bold" Cursor="Hand" Background="#4A5268" BorderBrush="#CBD5E1" BorderThickness="1" Foreground="#FFFFFFFF" Click="rJwNoYPPZJY" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ui2:HtDialogShell.FormContent>
+</ui2:HtDialogShell>

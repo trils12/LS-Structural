@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.ViewUnobscured.RebarViewUnobscuredWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.RebarViewUnobscured_HinThThp3dViewUnobscured}" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ShowInTaskbar="False" MinWidth="400" xmlns:viewunobscured="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.ViewUnobscured">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <TabControl>
+      <TabItem Header="{x:Static loc:GeneralStrings.RebarViewUnobscured_HinThUnobscuredmu}">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="{x:Static loc:GeneralStrings.RebarViewUnobscured_ChnCategoryHostPDng}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ChnTtC}" Margin="0,0,10,0" Padding="10,5" Click="d0B8mUcWer" />
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_BChnTtC}" Padding="10,5" Click="tbv8j5Sh7R" />
+          </StackPanel>
+          <UniformGrid Grid.Row="2" Columns="2" Margin="0,0,0,15">
+            <CheckBox Name="ColumnsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_CtStructuralColumns}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="WallsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_VchWalls}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="FramingCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_DmStructuralFraming}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="FloorsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_SnFloors}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="FoundationsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_MngStructuralFoundations}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="GenericCheckBox" Content="Generic Models" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="StairsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_CuThangStairs}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="AreaReinCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ThpDinTchArea}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="PathReinCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ThpNgDnPath}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+          </UniformGrid>
+          <Separator Grid.Row="3" Margin="0,0,0,10" />
+          <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <TextBlock Text="{x:Static loc:GeneralStrings.RebarViewUnobscured_BngMuTheoNgKnh}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" VerticalAlignment="Center" Margin="0,0,10,0" />
+              <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_QutNgKnh}" Padding="10,4" ToolTip="{x:Static loc:GeneralStrings.RebarViewUnobscured_QutModelLyDanhSchNgKnhThpAngSD}" Click="X5l80m8hrC" />
+            </StackPanel>
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" MaxHeight="180" Margin="0,0,0,5">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="DiameterColorList">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal" Margin="5,3">
+                        <Border Width="24" Height="24" BorderBrush="{StaticResource BorderDarkBrush}" BorderThickness="1" CornerRadius="3" Cursor="Hand" Margin="0,0,8,0" ToolTip="{x:Static loc:GeneralStrings.RebarViewUnobscured_ClickIMu}" Background="{Binding DisplayBrush}" MouseLeftButtonDown="FY282ZAHWS" />
+                        <TextBlock VerticalAlignment="Center" FontSize="{StaticResource FontSizeMedium}" Text="{Binding DiameterName}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Border>
+          </StackPanel>
+          <Separator Grid.Row="5" Margin="0,0,0,10" />
+          <StackPanel Grid.Row="6" Orientation="Vertical" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+              <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_TMuTheoK}" Margin="0,0,10,0" Width="130" Padding="10,6" ToolTip="{x:Static loc:GeneralStrings.RebarViewUnobscured_TMuThpTheoBngNgKnhTrn}" Click="Xi18DQ8QIB" />
+              <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ResetMu}" Margin="0,0,10,0" Width="130" Padding="10,6" ToolTip="{x:Static loc:GeneralStrings.RebarViewUnobscured_XaMuTTrVMcNh}" Click="l4Z8bdHUQl" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_BtUnobscured}" Style="{DynamicResource PrimaryButtonStyle}" Margin="0,0,10,0" Width="130" Click="LXk8ZwxOC7" />
+              <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_TtUnobscured}" Margin="0,0,10,0" Width="130" Padding="10,6" Click="aZH8PHZyeL" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </TabItem>
+      <TabItem Header="{x:Static loc:GeneralStrings.RebarViewUnobscured_NhinThp}">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="{x:Static loc:GeneralStrings.RebarViewUnobscured_ChnCategoryHostNhinThp}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ChnTtC}" Margin="0,0,10,0" Padding="10,5" Click="uPr8cmm9f5" />
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_BChnTtC}" Padding="10,5" Click="vAi8TCDPmG" />
+          </StackPanel>
+          <UniformGrid Grid.Row="2" Columns="2" Margin="0,0,0,15">
+            <CheckBox Name="VisColumnsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_CtStructuralColumns}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisWallsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_VchWalls}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisFramingCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_DmStructuralFraming}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisFloorsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_SnFloors}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisFoundationsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_MngStructuralFoundations}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisGenericCheckBox" Content="Generic Models" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisStairsCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_CuThangStairs}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisAreaReinCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ThpDinTchArea}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+            <CheckBox Name="VisPathReinCheckBox" Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_ThpNgDnPath}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+          </UniformGrid>
+          <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_HinThp}" Style="{DynamicResource PrimaryButtonStyle}" Margin="0,0,10,0" Width="130" Padding="10,6" Click="dZt8BOZBcd" />
+            <Button Content="{x:Static loc:GeneralStrings.RebarViewUnobscured_NThp}" Margin="0,0,10,0" Width="130" Padding="10,6" Click="H9y8GLVgMR" />
+          </StackPanel>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</uicore:BaseWindow>

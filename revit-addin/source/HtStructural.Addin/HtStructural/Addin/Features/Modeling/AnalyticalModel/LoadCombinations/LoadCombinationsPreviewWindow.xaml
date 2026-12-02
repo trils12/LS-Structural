@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations.LoadCombinationsPreviewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" Title="Xem trước Tổ Hợp Tải Trọng" Height="660" Width="1100" WindowStartupLocation="CenterOwner" xmlns:loadcombinations="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="180" />
+        <RowDefinition Height="8" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <GroupBox Grid.Row="0" Header="Load Cases" Style="{StaticResource {x:Type GroupBox}}">
+        <DataGrid Name="LoadCasesGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" Background="#00FFFFFF" HeadersVisibility="Column" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding LoadCases}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Name" Width="2*" Binding="{Binding Name}" />
+            <DataGridTextColumn Header="Nature" Width="*" Binding="{Binding Nature}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </GroupBox>
+      <GroupBox Grid.Row="2" Header="Load Combinations" Style="{StaticResource {x:Type GroupBox}}">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Chỉnh sửa hệ số trực tiếp trong ô. Để trống = không dùng load case đó." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+          <DataGrid Name="CombosGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" Background="#00FFFFFF" HeadersVisibility="Column" ScrollViewer.HorizontalScrollBarVisibility="Auto" EnableRowVirtualization="True" ItemsSource="{Binding Combinations}" />
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <Border Grid.Row="1" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+      <Grid Margin="16,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource PrimaryBrush}">
+          <Run Text="Tổng:  " /> <Run FontWeight="SemiBold" Text="{Binding Combinations.Count, Mode=OneWay}" /> <Run Text="  tổ hợp tải trọng" /></TextBlock>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button Content="Hủy" Style="{DynamicResource SecondaryButtonStyle}" Width="90" Margin="0,0,12,0" Command="{Binding CancelCommand}" />
+          <Button Content="OK – Tạo Tổ Hợp" Style="{DynamicResource PrimaryButtonStyle}" Width="140" Command="{Binding OkCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local:BaseWindow>

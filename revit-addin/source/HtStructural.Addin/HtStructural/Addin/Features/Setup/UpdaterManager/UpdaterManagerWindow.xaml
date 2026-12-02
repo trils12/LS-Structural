@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Setup.UpdaterManager.UpdaterManagerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Quản Lý &amp; Khắc Phục Cảnh Báo Updater (Worksharing Guard)" Width="820" Height="580" MinWidth="750" MinHeight="480" WindowStartupLocation="CenterScreen" xmlns:updatermanager="clr-namespace:HtStructural.Addin.Features.Setup.UpdaterManager">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="QUẢN LÝ &amp; KHẮC PHỤC CẢNH BÁO UPDATER" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource PrimaryBrush}" />
+      <TextBlock Text="Kiểm tra, chuyển đổi trạng thái Tùy chọn (Optional) hoặc gỡ bỏ Dynamic Model Updaters để tránh lỗi khi Synchronize with Central." FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0" />
+    </StackPanel>
+    <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" CornerRadius="4" Padding="8,6" Margin="0,0,0,10" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+      <DockPanel LastChildFill="False">
+        <Button Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,0" Height="28" Padding="10,0" Command="{Binding ScanCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolRefresh}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Quét lại" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Style="{DynamicResource PrimaryButtonStyle}" Margin="0,0,8,0" Height="28" Padding="12,0" ToolTip="Đăng ký lại Updater được chọn với cờ isOptional = true để không bị cảnh báo khi Sync" Command="{Binding FixSelectedCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolCheck}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Khắc phục cảnh báo (Set Optional)" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,0" Height="28" Padding="12,0" ToolTip="Tự động chuyển toàn bộ Updaters của HtStructural sang chế độ Tùy chọn (Optional)" Command="{Binding FixAllHtCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolApply}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Chuyển tất cả HtStructural sang Optional" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button DockPanel.Dock="Right" Style="{DynamicResource DangerButtonStyle}" Height="28" Padding="10,0" ToolTip="Gỡ bỏ hoàn toàn Updater được chọn khỏi Document hiện hành" Command="{Binding RemoveSelectedCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolDelete}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Gỡ khỏi Document" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </DockPanel>
+    </Border>
+    <DataGrid Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" SelectionMode="Single" GridLinesVisibility="Horizontal" HeadersVisibility="Column" RowHeight="28" FontSize="12" Margin="0,0,0,8" ItemsSource="{Binding Updaters}" SelectedItem="{Binding SelectedUpdater}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Tên Updater" Width="260" Binding="{Binding Name}" />
+        <DataGridTextColumn Header="Module / Nguồn" Width="120" Binding="{Binding ModuleName}" />
+        <DataGridTemplateColumn Header="Trạng thái" Width="210">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Border Background="{DynamicResource BackgroundBrush}" CornerRadius="3" Padding="6,2" Margin="2,1" HorizontalAlignment="Left">
+                <TextBlock FontWeight="SemiBold" FontSize="11" Text="{Binding StatusText}" Foreground="{Binding RiskColor}" />
+              </Border>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="GUID định danh" Width="160" Binding="{Binding GuidString}" />
+        <DataGridTextColumn Header="Mô tả bổ sung" Width="*" Binding="{Binding AdditionalInfo}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <Border Grid.Row="3" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,0,0,8">
+      <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding StatusMessage}" />
+    </Border>
+    <GroupBox Grid.Row="4" Header="Hướng dẫn nhanh cho máy Client không cài Add-in" Margin="0,0,0,10">
+      <StackPanel Margin="6,4">
+        <TextBlock Text="• Đối với máy nhận file bị hiện popup vàng: Nhấp chọn 'Do not warn about this updater again and continue working with the file' -&gt; Bấm Continue. Revit sẽ vĩnh viễn tắt cảnh báo này trên máy đó." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,3" />
+        <TextBlock Text="• Đối với máy chủ Central Model: Bấm nút 'Khắc phục cảnh báo' ở trên -&gt; Sau đó bấm 'Synchronize with Central' một lần để đồng bộ trạng thái Optional lên Central Model cho toàn bộ dự án." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+      </StackPanel>
+    </GroupBox>
+    <DockPanel Grid.Row="5" LastChildFill="False">
+      <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Content="Đóng" Width="90" Height="28" Click="F5SLaI5Y5wL" />
+    </DockPanel>
+  </Grid>
+</local_core:BaseWindow>

@@ -1,0 +1,819 @@
+<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.StairFamily.UI.StairFamilyDesignerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" xmlns:export_ui="clr-namespace:HtStructural.Addin.Services.DraftingExport" xmlns:sd="clr-namespace:HtStructural.Addin.Features.Rebar.Slab.StairDetailing" PreviewKeyDown="StairDesignerWindow_PreviewKeyDown" Title="HT Stair Family Designer" Height="880" Width="1400" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="210" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="235" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="400" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="Đầu ra:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,0" />
+        <ComboBox Name="OutputModeCombo" Grid.Column="1" Height="26" VerticalContentAlignment="Center" SelectedIndex="0" Padding="6,2" SelectionChanged="QnHcyREAl3D">
+          <ComboBoxItem Content="Family bê tông (Generic Model)" />
+          <ComboBoxItem Content="Thang kiến trúc (Native Revit Stair)" />
+        </ComboBox>
+        <TextBlock Grid.Column="3" Text="Mẫu thang:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,0" />
+        <ComboBox Name="PresetCombo" Grid.Column="4" Height="26" VerticalContentAlignment="Center" SelectedIndex="0" Padding="6,2" SelectionChanged="gFecyccZ1vu">
+          <ComboBoxItem Content="1 vế thẳng (Straight)" />
+          <ComboBoxItem Content="2 vế chữ L (L-Shape)" />
+          <ComboBoxItem Content="2 vế chữ U (U-Shape)" />
+          <ComboBoxItem Content="2 vế chữ L - Chẻ bậc (L-Winder)" />
+          <ComboBoxItem Content="3 vế chữ U - 2 Góc chẻ (3-Flight U-Winder)" />
+          <ComboBoxItem Content="3 vế chữ U - 2 Chiếu nghỉ (3-Flight U)" />
+          <ComboBoxItem Content="Mặt bằng nhập từ Project (Góc bất kỳ)" />
+        </ComboBox>
+        <UniformGrid Grid.Column="6" Rows="1">
+          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,4,0" Padding="6,0" ToolTip="Chọn một Stair, Stair Run hoặc Stair Landing có sẵn trong Project" AutomationProperties.Name="Đọc mặt bằng cầu thang từ Native Revit Stair" Click="OH2cSUNIq6G">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolStair}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Đọc Stair" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="6,0" ToolTip="Chọn một Stair, Stair Run hoặc Stair Landing trong file Revit Link đã nạp" AutomationProperties.Name="Đọc mặt bằng cầu thang từ Revit Link" Click="GudcSL337T9">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolRevit}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Stair Link" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="6,0" ToolTip="Chọn các đường chia bậc theo thứ tự từ dưới lên trên" AutomationProperties.Name="Đọc mặt bằng cầu thang từ Detail Line" Click="nb4cSHcrHBD">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolBreakline}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Detail Line" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="4,0,0,0" Padding="6,0" ToolTip="Lấy lại dữ liệu từ thang đã được chọn trước đó trong dự án" Click="mYqcSsBrE7F">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolImport}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Lấy dữ liệu" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </Grid>
+    </Border>
+    <Grid Row="1" Margin="10,8,10,6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Name="LeftSidebarColumn" Width="345" />
+        <ColumnDefinition Name="LeftSidebarGapColumn" Width="10" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ScrollViewer Name="LeftSidebarScrollViewer" Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+          <StackPanel Name="NativeStairOptionsPanel" Visibility="Collapsed" Margin="0,0,0,6">
+            <GroupBox Header="0. Thiết Lập Native Revit Stair">
+              <StackPanel>
+                <TextBlock Text="Base Level" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeBaseLevelCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,5" SelectionChanged="OlicyJgLEsa" />
+                <TextBlock Text="Top Level" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeTopLevelCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,5" SelectionChanged="OlicyJgLEsa" />
+                <TextBlock Text="Stairs Type" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeStairTypeCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,5" SelectionChanged="LjccyDs1MCY" />
+                <TextBlock Text="Run Type" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeRunTypeCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,5" />
+                <TextBlock Text="Landing Type" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeLandingTypeCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,5" />
+                <TextBlock Text="Lan can" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,2" />
+                <ComboBox Name="NativeRailingCombo" Height="26" DisplayMemberPath="Name" Margin="0,0,0,4" />
+                <TextBlock Text="Hỗ trợ: thẳng, L, U, U ba vế và các mẫu L/U có bậc rẽ quạt." TextWrapping="Wrap" Style="{DynamicResource CaptionTextStyle}" />
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+          <GroupBox Header="1. Thông Số Bậc &amp; Hình Học Thang" Margin="0,0,0,6">
+            <StackPanel>
+              <TextBlock Text="Phương thức tính bậc" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,3" />
+              <ComboBox Name="InputModeCombo" Height="26" VerticalContentAlignment="Center" SelectedIndex="0" Margin="0,0,0,8" Padding="6,2" SelectionChanged="cnqcy37b0Vr">
+                <ComboBoxItem Content="Theo cổ bậc giả định (mm)" />
+                <ComboBoxItem Content="Theo số bậc từng vế (bậc)" />
+                <ComboBoxItem Content="Theo chiều dài vế thang (mm)" />
+              </ComboBox>
+              <controls:LabeledTextBox xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" x:Name="FlightCountBox" TextChanged="Input_TextChanged" Label="Số vế" Text="1" Unit="vế" LabelWidth="135" Margin="0,0,0,5" />
+              <controls:LabeledTextBox x:Name="FloorToFloorBox" TextChanged="Input_TextChanged" Label="Chiều cao tầng" Text="3600" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="WidthBox" TextChanged="Input_TextChanged" Label="Rộng vế thang" Text="1200" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="RiserBox" TextChanged="Input_TextChanged" Label="Cổ bậc giả định" Text="160" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight1RisersBox" TextChanged="Input_TextChanged" Label="Số bậc Vế 1" Text="11" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight2RisersBox" TextChanged="Input_TextChanged" Label="Số bậc Vế 2" Text="11" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight3RisersBox" TextChanged="Input_TextChanged" Label="Số bậc Vế 3" Text="4" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight1LengthBox" TextChanged="Input_TextChanged" Label="Chiều dài Vế 1" Text="3300" Unit="mm" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight2LengthBox" TextChanged="Input_TextChanged" Label="Chiều dài Vế 2" Text="3300" Unit="mm" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="Flight3LengthBox" TextChanged="Input_TextChanged" Label="Chiều dài Vế 3" Text="1200" Unit="mm" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="WinderStepBox" TextChanged="Input_TextChanged" Label="Số bậc chẻ chiếu nghỉ" Text="4" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="FirstWinderStepBox" TextChanged="Input_TextChanged" Label="Bậc quạt CN1 (V1→V2)" Text="3" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="SecondWinderStepBox" TextChanged="Input_TextChanged" Label="Bậc quạt CN2 (V2→V3)" Text="3" Unit="bậc" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="TreadBox" TextChanged="Input_TextChanged" Label="Chiều rộng mặt bậc" Text="300" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="LandingBox" TextChanged="Input_TextChanged" Label="Dày/rộng chiếu nghỉ" Text="1200" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="WaistBox" TextChanged="Input_TextChanged" Label="Chiều dày bản nghiêng" Text="150" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <CheckBox Name="IsZigzagCheckBox" Content="Bản thang ZicZac (Gấp giấy)" Margin="0,2,0,5" Foreground="{DynamicResource TextPrimaryBrush}" ToolTip="Đổ bê tông nguyên khối giật cấp ziczac 90 độ dày đều cả mặt bậc và cổ bậc." Checked="SD3cyNWNExu" Unchecked="SD3cyNWNExu" />
+              <controls:LabeledTextBox x:Name="ZigzagThicknessBox" TextChanged="Input_TextChanged" Label="Chiều dày bản ziczac" Text="100" Unit="mm" LabelWidth="135" Margin="0,0,0,5" Visibility="Collapsed" ToolTip="Chiều dày bản bê tông ziczac cho cả mặt bậc và cổ bậc (thường là 100mm)." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="MortarBox" TextChanged="Input_TextChanged" Label="Chiều dày vữa lót" Text="20" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="FlightGapBox" TextChanged="Input_TextChanged" Label="Khe hở giữa 2 vế" Text="100" Unit="mm" LabelWidth="135" Margin="0,0,0,0" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="2. Hướng Đặt, Hoàn Thiện &amp; Dầm Chiếu Nghỉ" Margin="0,0,0,6">
+            <StackPanel>
+              <controls:LabeledTextBox x:Name="PlanRotationBox" TextChanged="Input_TextChanged" Label="Góc xoay mặt bằng" Text="0" Unit="độ" LabelWidth="135" Margin="0,0,0,5" ToolTip="Ngược chiều kim đồng hồ. Nhập 90 / 180 / 270 hoặc góc bất kỳ." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <CheckBox Name="PlanMirroredCheckBox" Content="Lật đối xứng mặt bằng" Margin="0,0,0,5" ToolTip="Lật qua trục đứng. Áp TRƯỚC phép xoay." Checked="Input_TextChanged" Unchecked="Input_TextChanged" />
+              <CheckBox Name="ReverseDirectionCheckBox" Content="Đảo chiều hướng đi lên (Đổi Bậc 1)" Margin="0,0,0,6" ToolTip="Đảo ngược vị trí bậc 1 sang đầu đối diện của thang, đảo chiều đường dẫn và cập nhật cao độ bậc." Checked="bp4cyQgY1Md" Unchecked="bp4cyQgY1Md" />
+              <controls:LabeledTextBox x:Name="TreadFinishBox" TextChanged="Input_TextChanged" Label="Gạch lát mặt bậc" Text="0" Unit="mm" LabelWidth="135" Margin="0,0,0,5" ToolTip="Tread Thickness trong Stair Type. Toàn bộ phần kết cấu sẽ hạ xuống đúng bằng trị số này." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="RiserFinishBox" TextChanged="Input_TextChanged" Label="Gạch ốp cổ bậc" Text="0" Unit="mm" LabelWidth="135" Margin="0,0,0,5" ToolTip="Riser Thickness trong Stair Type. Mặt đứng bậc bê tông/xây sẽ thụt vào đúng trị số này." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="NosingBox" TextChanged="Input_TextChanged" Label="Mũi bậc nhô ra" Text="0" Unit="mm" LabelWidth="135" Margin="0,0,0,6" ToolTip="Nosing Length trong Stair Type. Chỉ ảnh hưởng viên gạch lát, không đổi cote." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="LandingBeamWidthBox" TextChanged="Input_TextChanged" Label="Rộng dầm CN" Text="200" Unit="mm" LabelWidth="135" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="LandingBeamHeightBox" TextChanged="Input_TextChanged" Label="Cao dầm CN" Text="300" Unit="mm" LabelWidth="135" Margin="0,0,0,6" ToolTip="Đỉnh dầm bằng mặt kết cấu chiếu nghỉ. Chiều cao này đã bao gồm chiều dày bản." xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <UniformGrid Rows="1">
+                <Button Name="PickLandingBeamButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Padding="4,0" ToolTip="Bấm rồi nhấp vào các cạnh trên tab Mặt bằng 2D để đặt hoặc bỏ dầm chiếu nghỉ." Click="M1fcyfUCild">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Path Data="{StaticResource SymbolBeam}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Đặt dầm" FontSize="11" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button Name="ClearLandingBeamButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="4,0" ToolTip="Xoá hết tất cả các vị trí dầm chiếu nghỉ đã chọn" Click="djDcyIZTR7v">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Path Data="{StaticResource SymbolDelete}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Xoá dầm" FontSize="11" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Padding="4,0" ToolTip="Vẽ đúng sketch native ra View mặt bằng bằng Detail Line để kiểm tra" AutomationProperties.Name="Vẽ mặt bằng Detail Line kiểm tra sketch thang" Click="wr7cSjnlu8f">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Path Data="{StaticResource SymbolConstructionJoint}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Vẽ KT" FontSize="11" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="3. Tóm Tắt &amp; Cập Nhật">
+            <StackPanel>
+              <UniformGrid Rows="1" Margin="0,0,0,6">
+                <Button Style="{DynamicResource PrimaryButtonStyle}" Height="26" ToolTip="Cập nhật lại mô hình 2D, phối cảnh 3D và bản vẽ chi tiết 2D" Click="faAcyj9liyg">
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path Data="{StaticResource SymbolRefresh}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Cập nhật xem trước" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </UniformGrid>
+              <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+                <TextBlock Name="CalculationSummary" Style="{DynamicResource CaptionTextStyle}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" />
+              </Border>
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </ScrollViewer>
+      <TabControl Name="MainTabControl" Grid.Column="2" SelectionChanged="MPgcSVxvKPe">
+        <TabItem Header="Mặt bằng &amp; 3D">
+          <Grid>
+            <TabControl Name="Plan3DSubTabControl" Margin="6,4,6,6" SelectionChanged="xaVcyzkoFv9">
+              <TabItem Name="PlanSubTabItem" Header="MB" ToolTip="Mặt bằng 2D &amp; Dim">
+                <Grid Margin="6">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6,4" Margin="0,0,0,6">
+                    <DockPanel LastChildFill="True">
+                      <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="6,0,0,0" VerticalAlignment="Top" ToolTip="Thu phóng xem toàn bộ mặt bằng (Fit View)" Click="MVMcy2ZC8LR">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <Path Data="{StaticResource SymbolZoom}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Vừa khung" VerticalAlignment="Center" FontSize="11" />
+                        </StackPanel>
+                      </Button>
+                      <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                        <StackPanel Name="RawProfileToolsPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,4">
+                          <ComboBox Name="ProfileViewModeCombo" Width="130" Height="26" SelectedIndex="0" VerticalContentAlignment="Center" Margin="0,0,4,0" AutomationProperties.Name="Chế độ hiển thị mặt bằng" SelectionChanged="iujcyWN1feR">
+                            <ComboBoxItem Content="Profile gốc" />
+                            <ComboBoxItem Content="Kết quả nhận diện" />
+                          </ComboBox>
+                          <Button Tag="RunBoundary" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán cạnh đang chọn là Biên Run" Click="TbGcy8nmlra">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolStair}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Biên Run" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Riser" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán cạnh đang chọn là Riser (Cổ bậc)" Click="TbGcy8nmlra">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolBreakline}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Riser" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="StairPath" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán cạnh đang chọn là Stair Path (Hướng đi)" Click="TbGcy8nmlra">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolArrow}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Stair Path" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="LandingBoundary" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Vẽ polygon chiếu nghỉ bằng cách pick lần lượt các đỉnh và khép kín" Click="TbGcy8nmlra">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolSlab}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Chiếu nghỉ" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Unclassified" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Bỏ phân loại cạnh đang chọn" Click="TbGcy8nmlra">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolHelp}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Chưa loại" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Tạo thêm một đường Riser trùng vị trí cạnh đang chọn" Click="Cxscyux2h3t">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolAdd}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="+Bậc CN" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Khôi phục lại gán profile gốc ban đầu" Click="xNicyg01lts">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolUndo}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Hoàn tác" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Style="{DynamicResource PrimaryButtonStyle}" Height="26" Padding="8,0" Margin="2,0" ToolTip="Dựng lại kết quả nhận diện từ các đường profile đã gán thủ công" Click="yhvcyaKeePn">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolSuccess}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Dựng lại" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" />
+                            </StackPanel>
+                          </Button>
+                        </StackPanel>
+                        <StackPanel Name="IntervalRoleToolsPanel" Orientation="Horizontal" Visibility="Collapsed">
+                          <TextBlock Name="IntervalRoleLabel" Text="Chọn ô:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{DynamicResource CaptionTextStyle}" />
+                          <Button Tag="Landing" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán ô đang chọn là Chiếu nghỉ" Click="qZXcydBLFTc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolSlab}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Chiếu nghỉ" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Winder" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán ô đang chọn là Bậc rẽ quạt" Click="qZXcydBLFTc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolBendingDetail}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Rẽ quạt" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Step" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán ô đang chọn là Bậc thường" Click="qZXcydBLFTc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolStair}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Bậc thường" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Curved" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Gán ô đang chọn là Bậc cong (arc)" Click="qZXcydBLFTc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolMoment}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Cong (arc)" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Tag="Auto" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="2,0" ToolTip="Chuyển ô đang chọn về chế độ nhận diện Tự động" Click="qZXcydBLFTc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolSettings}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Tự động" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                          </Button>
+                          <Button Style="{DynamicResource PrimaryButtonStyle}" Height="26" Padding="8,0" Margin="2,0" ToolTip="Tách ô đang chọn thành 2 bậc tam giác theo đường chéo" Click="gSAcypOPKuX">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolSplitVertical}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                              <TextBlock Text="Tách chéo" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" />
+                            </StackPanel>
+                          </Button>
+                        </StackPanel>
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                  <Border Grid.Row="1" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                    <Canvas Name="PlanPreviewCanvas" ClipToBounds="True" Background="#00FFFFFF" Cursor="SizeAll" SizeChanged="jptcSTuh0Di" MouseWheel="XjWcSPeoi9q" MouseDown="IqfcSJdDySS" MouseMove="vOicSvefeV4" MouseUp="o5VcSGK7rlC" />
+                  </Border>
+                  <TextBlock Name="PlanLegendText" Grid.Row="2" Margin="0,6,0,0" Text="Cyan: Vế thang  •  Purple: Chiếu nghỉ &amp; Bậc quạt  •  Đỏ/Cam: Dim  •  Mũi tên: Hướng đi lên  •  Số: Thứ tự bậc  •  Đỏ: Đường cắt (1-1, 2-2, 3-3)" Style="{DynamicResource CaptionTextStyle}" />
+                </Grid>
+              </TabItem>
+              <TabItem Name="IsometricSubTabItem" Header="3D" ToolTip="Phối cảnh 3D Preview">
+                <Grid Margin="6">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Border Name="IsometricCanvasBorder" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+                    <Grid>
+                      <Viewport3D Name="IsometricViewport" ClipToBounds="True" IsHitTestVisible="False">
+                        <Viewport3D.Camera>
+                          <OrthographicCamera x:Name="IsometricCamera" />
+                        </Viewport3D.Camera>
+                      </Viewport3D>
+                      <Canvas Name="IsometricPreviewCanvas" ClipToBounds="True" Background="#00FFFFFF" Cursor="SizeAll" SizeChanged="AyQcSZjts87" MouseLeftButtonDown="uTycWZCDLjA" MouseMove="AhncWPP3JOC" MouseLeftButtonUp="WVRcWROFnRq" PreviewMouseDown="nFjcWJACKYi" PreviewMouseUp="s2icWD1isgI" MouseWheel="sMJcWbiSYYe" />
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                        <CheckBox Name="IsoShowRebar3DCheck" Content="Hiện thép 3D" IsChecked="False" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="Hiển thị cốt thép 3D bên trong khối thang bê tông (tự động làm trong suốt bê tông để kiểm tra cốt thép)" Checked="qKucWrSNwFG" Unchecked="qKucWrSNwFG" />
+                        <UniformGrid Rows="1" Width="210">
+                          <Button Name="ToggleBgButton" Content="Nền sáng" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Click="go8cW3HRZh6" />
+                          <Button Content="Đặt lại góc" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="btVcWvmUnMD" />
+                        </UniformGrid>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                  <TextBlock Name="IsometricHelpText" Grid.Row="1" Margin="0,6,0,0" Text="Kéo chuột giữa hoặc trái để xoay 3D • Lăn chuột để phóng to/thu nhỏ • Cyan: Bản BTCT • Cam: Vữa lót • Purple: Bậc gạch &amp; Bậc quạt • Nâu sáng: Gạch lát mặt bậc • Nâu đậm: Gạch ốp cổ bậc" Style="{DynamicResource CaptionTextStyle}" />
+                </Grid>
+              </TabItem>
+            </TabControl>
+            <Grid Visibility="Collapsed" IsHitTestVisible="False">
+              <ComboBox Name="SectionSelectorCombo" />
+              <Canvas Name="SectionPreviewCanvas" />
+              <ComboBox Name="StairPlanTypeCombo" />
+              <ComboBox Name="StairSectionTypeCombo" />
+              <ComboBox Name="StairPlanTemplateCombo" />
+              <ComboBox Name="StairSectionTemplateCombo" />
+              <controls:LabeledTextBox x:Name="StairPlanNamePatternBox" Text="MẶT BẰNG THANG {Level}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairSectionNamePatternBox" Text="THANG {Level} _ MC{Index}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairPlanScaleBox" Text="50" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairSectionScaleBox" Text="25" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairCropMarginBox" Text="500" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairFarClipOffsetBox" Text="1500" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls:LabeledTextBox x:Name="StairTextOffsetBox" Text="250" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <ComboBox Name="StairTextTypeCombo" />
+              <ComboBox Name="StairPathLineStyleCombo" />
+              <CheckBox Name="AddStepNumbersCheckBox" IsChecked="True" />
+              <CheckBox Name="AddStairPathCheckBox" IsChecked="True" />
+              <Button Name="CreateStairViewsButton" />
+            </Grid>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Bản vẽ 2D (CAD &amp; Drafting)">
+          <Grid Margin="8">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6,4" Margin="0,0,0,6">
+              <DockPanel LastChildFill="False">
+                <TextBlock Text="Sheet:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                <ComboBox Name="Stair2DTitleBlockCombo" Width="175" Height="26" VerticalContentAlignment="Center" DisplayMemberPath="DisplayName" Margin="0,0,3,0" SelectionChanged="Mh1c8BhJoh4" />
+                <Button Name="PickStair2DRegionButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="0,0,3,0" ToolTip="Chọn 2 góc vùng bố trí bản vẽ trực tiếp trên Khung tên thật" Click="EaHc84xJpVA">
+                  <TextBlock Name="PickStair2DRegionButtonText" Text="Pick vùng" FontSize="11" VerticalAlignment="Center" />
+                </Button>
+                <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="6,0" Margin="0,0,6,0" ToolTip="Đặt lại vùng bố trí tự động theo Khung tên" Click="cZhc8kNRSBL">
+                  <TextBlock Text="Reset vùng" FontSize="11" VerticalAlignment="Center" />
+                </Button>
+                <TextBlock Text="Xem:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                <ComboBox Name="Stair2DViewFocusCombo" Width="118" Height="26" VerticalContentAlignment="Center" SelectedIndex="0" Margin="0,0,6,0" ToolTip="Mở riêng Mặt bằng, từng Mặt cắt (1-1..4-4) hoặc Dầm DCN để chỉnh vị trí Dầm, Cột, Lưới, Vết cắt dễ dàng hơn" SelectionChanged="RoCc8GPm1mX">
+                  <ComboBoxItem Content="Toàn bộ Sheet" Tag="SHEET" />
+                  <ComboBoxItem Content="Chỉ Mặt bằng" Tag="PLAN" />
+                  <ComboBoxItem Content="Chỉ Mặt cắt 1-1" Tag="MC_1" />
+                  <ComboBoxItem Content="Chỉ Mặt cắt 2-2" Tag="MC_2" />
+                  <ComboBoxItem Content="Chỉ Mặt cắt 3-3" Tag="MC_3" />
+                  <ComboBoxItem Content="Chỉ Mặt cắt 4-4" Tag="MC_4" />
+                  <ComboBoxItem Content="Chỉ Dầm DCN" Tag="DCN" />
+                  <ComboBoxItem Content="Xem 3D Thép" Tag="REBAR_3D" />
+                </ComboBox>
+                <TextBlock Text="TL MC:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,3,0" />
+                <ComboBox Name="Stair2DSectionScaleCombo" Width="62" Height="26" IsEditable="True" VerticalContentAlignment="Center" SelectedIndex="3" Margin="0,0,6,0" ToolTip="Chọn hoặc nhập tỷ lệ Mặt cắt bất kỳ (ví dụ: 1:20, 1:25, 30, 50)" SelectionChanged="B5qc8KJ9eXx" LostFocus="ikZc8bbfSRT" KeyUp="PMCc8vcVLGQ">
+                  <ComboBoxItem Content="1:10" Tag="10" />
+                  <ComboBoxItem Content="1:15" Tag="15" />
+                  <ComboBoxItem Content="1:20" Tag="20" />
+                  <ComboBoxItem Content="1:25" Tag="25" />
+                  <ComboBoxItem Content="1:30" Tag="30" />
+                  <ComboBoxItem Content="1:35" Tag="35" />
+                  <ComboBoxItem Content="1:40" Tag="40" />
+                  <ComboBoxItem Content="1:50" Tag="50" />
+                  <ComboBoxItem Content="1:75" Tag="75" />
+                  <ComboBoxItem Content="1:100" Tag="100" />
+                </ComboBox>
+                <TextBlock Text="TL MB:" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,3,0" />
+                <ComboBox Name="Stair2DPlanScaleCombo" Width="62" Height="26" IsEditable="True" VerticalContentAlignment="Center" SelectedIndex="6" Margin="0,0,6,0" ToolTip="Chọn hoặc nhập tỷ lệ Mặt bằng bất kỳ (ví dụ: 1:25, 1:35, 1:50, 75)" SelectionChanged="B5qc8KJ9eXx" LostFocus="ikZc8bbfSRT" KeyUp="PMCc8vcVLGQ">
+                  <ComboBoxItem Content="1:15" Tag="15" />
+                  <ComboBoxItem Content="1:20" Tag="20" />
+                  <ComboBoxItem Content="1:25" Tag="25" />
+                  <ComboBoxItem Content="1:30" Tag="30" />
+                  <ComboBoxItem Content="1:35" Tag="35" />
+                  <ComboBoxItem Content="1:40" Tag="40" />
+                  <ComboBoxItem Content="1:50" Tag="50" />
+                  <ComboBoxItem Content="1:75" Tag="75" />
+                  <ComboBoxItem Content="1:100" Tag="100" />
+                </ComboBox>
+                <CheckBox Name="Stair2DShowPlanCheck" Content="Mặt bằng" IsChecked="True" VerticalAlignment="Center" Margin="0,0,8,0" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                <CheckBox Name="Stair2DShowDcnCheck" Content="Dầm CN" IsChecked="True" VerticalAlignment="Center" Margin="0,0,8,0" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                <CheckBox Name="Stair2DShowBomCheck" Content="Bảng TK" IsChecked="True" VerticalAlignment="Center" Margin="0,0,6,0" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                <Button Name="Stair2DRebar3DToggleButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="0,0,6,0" ToolTip="Bật/tắt khung nhìn 3D Thép cầu thang (giống công cụ Vẽ Thép Cầu Thang) để kiểm tra vị trí và phương thép 3D" Click="YgMc8hk8I4C">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="{StaticResource SymbolDirectShape}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Name="Stair2DRebar3DToggleText" Text="3D Thép" FontSize="11" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <UniformGrid DockPanel.Dock="Right" Rows="1" Width="532">
+                  <Button Name="UndoStair2DButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Padding="4,0" IsEnabled="False" ToolTip="Quay lại thao tác chỉnh sửa Tag, Dim, Thép hoặc DCN trước đó (Ctrl+Z)" Click="i8ec5HTHDR9">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolUndo}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Text="Quay lại" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="RedoStair2DButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" Padding="4,0" IsEnabled="False" ToolTip="Đi tiếp thao tác vừa hoàn tác (Ctrl+Y)" Click="jLac5UDsKus">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolRedo}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Text="Đi tiếp" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="AddStair2DDimButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" Padding="4,0" ToolTip="Bật chế độ Thêm Dim thủ công trên Mặt bằng hoặc Mặt cắt: Click điểm P1 -&gt; Click điểm P2 -&gt; Click vị trí đặt đường Dim (Giữ Shift để đo Dim nghiêng)" Click="omfc8pU82xZ">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolAdd}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Name="AddStair2DDimButtonText" Text="Thêm Dim" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="AddStair2DTagButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" Padding="4,0" ToolTip="Bật chế độ Thêm Tag thép: Click vào thanh thép hoặc chấm thép rồi click vị trí đặt kệ Tag" Click="eKic8Ye79do">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolAdd}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Name="AddStair2DTagButtonText" Text="Thêm Tag" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="DeleteStair2DAnnotButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" Padding="4,0" ToolTip="Bật chế độ Xóa Tag thép hoặc đường Dim: Click vào bất kỳ Tag thép hoặc đường Dim nào trên bản vẽ để xóa (Phím tắt: Delete)" Click="wh2c8zpYSQD">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolDelete}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Name="DeleteStair2DAnnotButtonText" Text="Xóa" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" Padding="4,0" ToolTip="Đặt lại vị trí mặc định của toàn bộ cụm hình, Dim và Tag thép (Có thể bấm Quay lại để khôi phục)" Click="bGKc5Cd8Yxb">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolReset}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Text="Đặt lại" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" Padding="4,0" ToolTip="Thu phóng vừa khung bản vẽ 2D" Click="cLKc5iRMLc0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                      <Path Data="{StaticResource SymbolZoom}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Text="Vừa khung" FontSize="11" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </UniformGrid>
+              </DockPanel>
+            </Border>
+            <Grid Row="1">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="290" />
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                <Grid>
+                  <Canvas Name="Stair2DPreviewCanvas" ClipToBounds="True" Background="#00FFFFFF" Cursor="SizeAll" SizeChanged="EQSc5eK44Tu" MouseWheel="vaBc5lOYnE4" MouseDown="hBhc5rmWAwD" MouseMove="U0mc5XRgLlS" MouseUp="Gnyc502JxYw" />
+                  <Grid Name="Stair2DRebar3DPanel" Visibility="Collapsed" Background="#14151B">
+                    <unsorted:Model3DViewport xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" x:Name="StairRebar3DView" Margin="1" Background="#14151B" />
+                    <Border Background="#CC1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Padding="8,4">
+                      <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <CheckBox Name="Stair3DColorByBarCheck" Content="Màu từng thanh" IsChecked="False" VerticalAlignment="Center" Margin="0,0,10,0" Checked="MNEc8QyyDDJ" Unchecked="MNEc8QyyDDJ" />
+                        <CheckBox Name="Stair3DShowConcreteCheck" Content="Bê tông" IsChecked="True" VerticalAlignment="Center" Margin="0,0,10,0" Checked="MNEc8QyyDDJ" Unchecked="MNEc8QyyDDJ" />
+                        <CheckBox Name="Stair3DShowMainRebarCheck" Content="Thép dọc" IsChecked="True" VerticalAlignment="Center" Margin="0,0,10,0" Checked="MNEc8QyyDDJ" Unchecked="MNEc8QyyDDJ" />
+                        <CheckBox Name="Stair3DShowDistRebarCheck" Content="Thép chấm" IsChecked="True" VerticalAlignment="Center" Margin="0,0,10,0" Checked="MNEc8QyyDDJ" Unchecked="MNEc8QyyDDJ" />
+                        <CheckBox Name="Stair3DShowBeamRebarCheck" Content="Dầm DCN" IsChecked="True" VerticalAlignment="Center" Margin="0,0,2,0" Checked="MNEc8QyyDDJ" Unchecked="MNEc8QyyDDJ" />
+                      </WrapPanel>
+                    </Border>
+                    <UniformGrid Rows="1" Width="280" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                      <Button Content="ISO" Tag="iso" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" ToolTip="Góc nhìn trục đo" Click="SyPc86Jl3yx" />
+                      <Button Content="Bằng" Tag="top" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" ToolTip="Nhìn từ trên xuống" Click="SyPc86Jl3yx" />
+                      <Button Content="Đứng" Tag="front" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" ToolTip="Nhìn mặt đứng" Click="SyPc86Jl3yx" />
+                      <Button Content="Cạnh" Tag="side" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,3,0" ToolTip="Nhìn mặt cạnh" Click="SyPc86Jl3yx" />
+                      <Button Content="Vừa khung" Style="{DynamicResource PrimaryButtonStyle}" Height="26" Margin="2,0,0,0" ToolTip="Thu phóng vừa khung 3D thép" Click="ajdc8rWsD5Z" />
+                    </UniformGrid>
+                    <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="12,10" IsHitTestVisible="False">
+                      <TextBlock Name="StairRebar3DInfoText" Text="3D Thép cầu thang" Style="{DynamicResource CaptionTextStyle}" Margin="0,0,0,3" />
+                      <TextBlock Text="Xoay: chuột trái · Pan: chuột giữa/phải · Zoom: cuộn · Nháy đúp: vừa khung" Style="{DynamicResource CaptionTextStyle}" Opacity="0.75" />
+                    </StackPanel>
+                    <Border Background="#CC1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="12,10" Padding="8,6" IsHitTestVisible="False">
+                      <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                          <Rectangle Width="15" Height="3" Fill="#FFFF4500" VerticalAlignment="Center" Margin="0,0,6,0" />
+                          <TextBlock Text="Thép dọc lớp trên" Style="{DynamicResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                          <Rectangle Width="15" Height="3" Fill="#FF00BFFF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                          <TextBlock Text="Thép dọc lớp dưới" Style="{DynamicResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                          <Rectangle Width="15" Height="3" Fill="#FFFF00FF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                          <TextBlock Text="Thép phân bố ngang" Style="{DynamicResource CaptionTextStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                          <Rectangle Width="15" Height="3" Fill="#00E676" VerticalAlignment="Center" Margin="0,0,6,0" />
+                          <TextBlock Text="Thép Dầm chiếu nghỉ (DCN)" Style="{DynamicResource CaptionTextStyle}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Border>
+                  </Grid>
+                </Grid>
+              </Border>
+              <Grid Column="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                  <StackPanel>
+                    <GroupBox Header="1. Cốt Thép Bản Thang &amp; Chiếu Nghỉ" Margin="0,0,0,6">
+                      <StackPanel>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="68" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép chịu lực dưới" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DBotMainDiaCombo" Grid.Column="1" Height="26" SelectedIndex="0" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d10" Tag="10" />
+                            <ComboBoxItem Content="d12" Tag="12" />
+                            <ComboBoxItem Content="d14" Tag="14" />
+                            <ComboBoxItem Content="d16" Tag="16" />
+                          </ComboBox>
+                          <TextBox Name="Stair2DBotMainSpBox" Grid.Column="3" Height="26" Text="150" VerticalContentAlignment="Center" ToolTip="Khoảng cách thép chịu lực lớp dưới a (mm)" TextChanged="Stair2DConfig_TextChanged" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="68" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép gối/mũ trên" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DTopMainDiaCombo" Grid.Column="1" Height="26" SelectedIndex="0" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d10" Tag="10" />
+                            <ComboBoxItem Content="d12" Tag="12" />
+                            <ComboBoxItem Content="d14" Tag="14" />
+                            <ComboBoxItem Content="d16" Tag="16" />
+                          </ComboBox>
+                          <TextBox Name="Stair2DTopMainSpBox" Grid.Column="3" Height="26" Text="150" VerticalContentAlignment="Center" ToolTip="Khoảng cách thép lớp trên a (mm)" TextChanged="Stair2DConfig_TextChanged" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="68" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép phân bố ngang" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DDistDiaCombo" Grid.Column="1" Height="26" SelectedIndex="0" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d8" Tag="8" />
+                            <ComboBoxItem Content="d10" Tag="10" />
+                            <ComboBoxItem Content="d12" Tag="12" />
+                          </ComboBox>
+                          <TextBox Name="Stair2DDistSpBox" Grid.Column="3" Height="26" Text="200" VerticalContentAlignment="Center" ToolTip="Khoảng cách thép phân bố ngang a (mm)" TextChanged="Stair2DConfig_TextChanged" />
+                        </Grid>
+                        <controls:LabeledTextBox x:Name="Stair2DCoverBox" TextChanged="Stair2DConfig_TextChanged" Label="Lớp bê tông bảo vệ" Text="20" Unit="mm" LabelWidth="125" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        <controls:LabeledTextBox x:Name="Stair2DAnchorageFactorBox" TextChanged="Stair2DConfig_TextChanged" Label="Hệ số neo / nối (×d)" Text="35" Unit="d" LabelWidth="125" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        <controls:LabeledTextBox x:Name="Stair2DSupportRatioBox" TextChanged="Stair2DConfig_TextChanged" Label="Tỷ lệ vươn mũ gối (×L)" Text="0.25" Unit="L" LabelWidth="125" Margin="0,0,0,5" ToolTip="Tỷ lệ vươn mũ gối so với nhịp ngang vế thang (0.15..0.45, mặc định 0.25 = L/4) hoặc nhập trực tiếp bề rộng ngang L_sup (mm &gt; 350)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        <CheckBox Name="Stair2DTwoLayerRebarCheck" Content="Thép bản thang 2 lớp chạy suốt" IsChecked="False" Margin="0,2,0,3" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                        <CheckBox Name="Stair2DZigzagStepStirrupCheck" Content="Đai kín mặt + cổ bậc ZicZac" IsChecked="True" Margin="0,2,0,0" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                      </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="2. Dầm Chiếu Nghỉ (DCN) &amp; Ký Hiệu">
+                      <StackPanel>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="52" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép chủ trên DCN" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <TextBox Name="Stair2DDcnTopCountBox" Grid.Column="1" Height="26" Text="2" VerticalContentAlignment="Center" ToolTip="Số thanh thép chủ lớp trên DCN" TextChanged="Stair2DConfig_TextChanged" />
+                          <ComboBox Name="Stair2DDcnTopDiaCombo" Grid.Column="3" Height="26" SelectedIndex="0" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d16" Tag="16" />
+                            <ComboBoxItem Content="d18" Tag="18" />
+                            <ComboBoxItem Content="d20" Tag="20" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="52" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép chủ dưới DCN" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <TextBox Name="Stair2DDcnBotCountBox" Grid.Column="1" Height="26" Text="2" VerticalContentAlignment="Center" ToolTip="Số thanh thép chủ lớp dưới DCN" TextChanged="Stair2DConfig_TextChanged" />
+                          <ComboBox Name="Stair2DDcnBotDiaCombo" Grid.Column="3" Height="26" SelectedIndex="0" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d16" Tag="16" />
+                            <ComboBoxItem Content="d18" Tag="18" />
+                            <ComboBoxItem Content="d20" Tag="20" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="68" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Thép đai DCN" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DDcnStirrupDiaCombo" Grid.Column="1" Height="26" SelectedIndex="1" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d6" Tag="6" />
+                            <ComboBoxItem Content="d8" Tag="8" />
+                            <ComboBoxItem Content="d10" Tag="10" />
+                          </ComboBox>
+                          <TextBox Name="Stair2DDcnStirrupSpBox" Grid.Column="3" Height="26" Text="150" VerticalContentAlignment="Center" ToolTip="Khoảng cách đai DCN a (mm)" TextChanged="Stair2DConfig_TextChanged" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="52" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <CheckBox Name="Stair2DDcnTopAddCheck" Grid.Column="0" Content="GC gối trên" IsChecked="False" VerticalAlignment="Center" ToolTip="Bật/tắt thép gia cường lớp trên tại 2 đầu gối Dầm chiếu nghỉ" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                          <TextBox Name="Stair2DDcnTopAddCountBox" Grid.Column="1" Height="26" Text="2" VerticalContentAlignment="Center" ToolTip="Số thanh thép gia cường gối trên DCN" TextChanged="Stair2DConfig_TextChanged" />
+                          <ComboBox Name="Stair2DDcnTopAddDiaCombo" Grid.Column="3" Height="26" SelectedIndex="1" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d14" Tag="14" />
+                            <ComboBoxItem Content="d16" Tag="16" />
+                            <ComboBoxItem Content="d18" Tag="18" />
+                            <ComboBoxItem Content="d20" Tag="20" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="52" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <CheckBox Name="Stair2DDcnBotAddCheck" Grid.Column="0" Content="GC bụng dưới" IsChecked="False" VerticalAlignment="Center" ToolTip="Bật/tắt thép gia cường lớp dưới tại nhịp chính Dầm chiếu nghỉ" Checked="B5qc8KJ9eXx" Unchecked="B5qc8KJ9eXx" />
+                          <TextBox Name="Stair2DDcnBotAddCountBox" Grid.Column="1" Height="26" Text="2" VerticalContentAlignment="Center" ToolTip="Số thanh thép gia cường bụng dưới DCN" TextChanged="Stair2DConfig_TextChanged" />
+                          <ComboBox Name="Stair2DDcnBotAddDiaCombo" Grid.Column="3" Height="26" SelectedIndex="1" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="d14" Tag="14" />
+                            <ComboBoxItem Content="d16" Tag="16" />
+                            <ComboBoxItem Content="d18" Tag="18" />
+                            <ComboBoxItem Content="d20" Tag="20" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Loại gối DCN" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DDcnSupportKindCombo" Grid.Column="1" Height="26" SelectedIndex="0" ToolTip="Chọn loại gối đỡ 2 đầu Dầm chiếu nghỉ: Gối Dầm chính (gạch chéo X), Gối Cột xuyên tầng, hoặc Gối Cột dưới" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="Gối Dầm chính (X)" Tag="BEAM" />
+                            <ComboBoxItem Content="Gối Cột xuyên tầng" Tag="COLUMN_THROUGH" />
+                            <ComboBoxItem Content="Gối Cột dưới" Tag="COLUMN_BELOW" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <controls:LabeledTextBox x:Name="Stair2DDcnSupportWidthBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="0" Label="Rộng gối" Text="200" Unit="" LabelWidth="62" ToolTip="Bề rộng gối đỡ (Cột hoặc Dầm chính) tại 2 đầu DCN (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                          <controls:LabeledTextBox x:Name="Stair2DDcnSupportHeightBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="2" Label="Cao gối" Text="350" Unit="" LabelWidth="58" ToolTip="Chiều cao dầm gối chính (tính từ mặt trên xuống) hoặc đoạn vươn cột (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Mặt cắt ngang" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DDcnMcnModeCombo" Grid.Column="1" Height="26" SelectedIndex="0" ToolTip="Chọn số lượng Mặt cắt ngang DCN: Tự động (1 MC khi tắt GC, 2 MC khi bật GC), Chỉ 1 MC (1-1), hoặc 2 MC Gối + Nhịp (1-1, 2-2)" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="Tự động (1-2 MC)" Tag="AUTO" />
+                            <ComboBoxItem Content="Chỉ 1 mặt cắt (1-1)" Tag="ONE" />
+                            <ComboBoxItem Content="2 MC Gối + Nhịp (1-1, 2-2)" Tag="TWO" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="Biên dạng DCN" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DDcnProfileModeCombo" Grid.Column="1" Height="26" SelectedIndex="0" ToolTip="Chọn hình dạng Dầm chiếu nghỉ: Tự động giật theo bản thang, Dầm ngang phẳng, hoặc Theo điểm Pick mặt cắt" SelectionChanged="B5qc8KJ9eXx">
+                            <ComboBoxItem Content="Tự động giật theo thang" Tag="AUTO" />
+                            <ComboBoxItem Content="Dầm ngang phẳng" Tag="FLAT" />
+                            <ComboBoxItem Content="Theo điểm Pick mặt cắt" Tag="CUSTOM" />
+                          </ComboBox>
+                        </Grid>
+                        <Grid Margin="0,0,0,4">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="View cắt Revit" Style="{DynamicResource CaptionTextStyle}" VerticalAlignment="Center" />
+                          <ComboBox Name="Stair2DRevitSectionCombo" Grid.Column="1" Height="26" DisplayMemberPath="DisplayName" VerticalContentAlignment="Center" ToolTip="Chọn View Mặt cắt trong dự án Revit để mở hoặc Pick đường thẳng gãy khúc của Dầm chiếu nghỉ" />
+                        </Grid>
+                        <UniformGrid Rows="1" Margin="0,0,0,6">
+                          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Padding="4,0" ToolTip="Mở View Mặt cắt đã chọn trên màn hình Revit" Click="ciBc8S8EiPc">
+                            <TextBlock Text="Mở View" FontSize="11" VerticalAlignment="Center" />
+                          </Button>
+                          <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="4,0" ToolTip="Mở View Mặt cắt trong Revit và chấm các điểm tạo đường thẳng gãy khúc của Dầm chiếu nghỉ (giống tool Dầm mái/xiên/dầm thang 2D)" Click="wutc8W1mTrN">
+                            <TextBlock Text="Pick Revit" FontSize="11" VerticalAlignment="Center" />
+                          </Button>
+                          <Button Name="PickDcnOnCanvasButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Padding="4,0" ToolTip="Chấm các điểm P1 -&gt; P2 -&gt; P3... trực tiếp trên hình Mặt cắt trong Canvas 2D để tạo đường gãy khúc Dầm chiếu nghỉ" Click="iyYc853i8Rn">
+                            <TextBlock Name="PickDcnOnCanvasButtonText" Text="Vẽ trên MC" FontSize="11" VerticalAlignment="Center" />
+                          </Button>
+                        </UniformGrid>
+                        <controls:LabeledTextBox x:Name="Stair2DStairNameBox" TextChanged="Stair2DConfig_TextChanged" Label="Ký hiệu thang" Text="CT1" Unit="" LabelWidth="125" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        <controls:LabeledTextBox x:Name="Stair2DElevStartBox" TextChanged="Stair2DConfig_TextChanged" Label="Cao độ chân thang" Text="+0.000" Unit="m" LabelWidth="125" Margin="0,0,0,5" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <controls:LabeledTextBox x:Name="Stair2DAxisStartBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="0" Label="Trục đầu" Text="1" Unit="" LabelWidth="62" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                          <controls:LabeledTextBox x:Name="Stair2DAxisEndBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="2" Label="Trục cuối" Text="2" Unit="" LabelWidth="62" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <controls:LabeledTextBox x:Name="Stair2DDcnOffXBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="0" Label="Dịch DCN X" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí X của Dầm chiếu nghỉ trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                          <controls:LabeledTextBox x:Name="Stair2DDcnOffYBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="2" Label="Dịch DCN Y" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí Y của Dầm chiếu nghỉ trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <controls:LabeledTextBox x:Name="Stair2DDctOffXBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="0" Label="Dịch DCT X" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí X của Dầm chân thang DCT trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                          <controls:LabeledTextBox x:Name="Stair2DDctOffYBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="2" Label="Dịch DCT Y" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí Y của Dầm chân thang DCT trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        </Grid>
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <controls:LabeledTextBox x:Name="Stair2DDdtOffXBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="0" Label="Dịch DDT X" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí X của Dầm đỉnh thang DDT trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                          <controls:LabeledTextBox x:Name="Stair2DDdtOffYBox" TextChanged="Stair2DConfig_TextChanged" Grid.Column="2" Label="Dịch DDT Y" Text="0" Unit="" LabelWidth="65" ToolTip="Dịch vị trí Y của Dầm đỉnh thang DDT trên Mặt bằng (mm)" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                        </Grid>
+                      </StackPanel>
+                    </GroupBox>
+                  </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,6,0,0">
+                  <UniformGrid Rows="1">
+                    <Button Style="{DynamicResource PrimaryButtonStyle}" Height="26" Margin="0,0,2,0" Padding="2,0" ToolTip="Tạo/cập nhật Drafting View và dàn vào Sheet Revit theo khung tên đã chọn" Click="oi4c5YivryY">
+                      <TextBlock Text="Tạo Sheet" FontSize="10.8" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </Button>
+                    <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="2,0" ToolTip="Chỉ tạo/cập nhật Drafting View 2D thuần trong Revit (không dàn lên Sheet)" Click="dFoc5d5xrOB">
+                      <TextBlock Text="Tạo View 2D" FontSize="10.8" VerticalAlignment="Center" />
+                    </Button>
+                    <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="2,0" ToolTip="Xuất bản vẽ chi tiết cầu thang sang AutoCAD chuẩn template Iso_HT.dwg" Click="uDPcusODPKp">
+                      <TextBlock Text="Xuất CAD" FontSize="10.8" VerticalAlignment="Center" />
+                    </Button>
+                    <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0" Padding="2,0" ToolTip="Mở tab Quản Lý Thống Kê &amp; Xuất Excel cho cốt thép cầu thang 2D" Click="pXRcunChOqF">
+                      <TextBlock Text="Xuất Excel" FontSize="10.8" VerticalAlignment="Center" />
+                    </Button>
+                    <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" Padding="2,0" ToolTip="Vẽ hoặc cập nhật cốt thép 3D Revit trực tiếp lên Family cầu thang trong dự án (đồng bộ 100% thiết lập thép 2D)" Click="PEHcuH7mGn2">
+                      <TextBlock Text="Vẽ thép 3D" FontSize="10.8" VerticalAlignment="Center" />
+                    </Button>
+                  </UniformGrid>
+                </Border>
+              </Grid>
+            </Grid>
+            <TextBlock Grid.Row="2" Margin="0,6,0,0" Text="Kéo chuột trái vào Lưới trục (A, B, 1, 2), Dầm (DCN, DCT/DDT), Vết mặt cắt (1-1..4-4), Tag thép hoặc Khung cụm hình để bố cục lại • Bấm 'Pick vùng' để chọn vùng trống trong Khung tên thật" Style="{DynamicResource CaptionTextStyle}" />
+          </Grid>
+        </TabItem>
+        <TabItem Header="Quản Lý Thống Kê &amp; Xuất Excel">
+          <draftingexport:ShopRebarScheduleManagerView xmlns:draftingexport="clr-namespace:HtStructural.Addin.Features.ViewSheet.DraftingExport" x:Name="StairScheduleManagerView" />
+        </TabItem>
+      </TabControl>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox Name="PlaceAtSourceCheckBox" Content="Đặt đúng vị trí và cao độ Stair nguồn" IsChecked="True" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,0,14,0" AutomationProperties.Name="Đặt Family đúng vị trí và cao độ Stair nguồn" />
+          <CheckBox Name="AutoGenerate3DRebarCheckBox" Content="Vẽ thép 3D sau khi đặt thang" IsChecked="True" VerticalAlignment="Center" ToolTip="Tự động tạo cốt thép 3D Revit ngay sau khi đặt Family cầu thang vào dự án (đồng bộ 100% thông số thép 2D)" />
+        </StackPanel>
+        <controls:LabeledTextBox x:Name="TypeNameBox" TextChanged="Input_TextChanged" Grid.Column="1" Label="Tên Type khi Load" Text="" Unit="" LabelWidth="115" Width="260" VerticalAlignment="Center" ToolTip="Nhập tên Type của Family cầu thang khi nạp vào Dự án" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+        <UniformGrid Grid.Column="3" Rows="1">
+          <Button Name="GenerateAndLoadButton" Style="{DynamicResource PrimaryButtonStyle}" Height="26" Margin="0,0,4,0" Padding="8,0" ToolTip="Tạo Family và nạp trực tiếp vào dự án Revit" Click="rpqcSMxIbu4">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolAdd}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Name="GeneratePrimaryText" Text="Tạo &amp; đặt Dự án" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="GenerateRfaButton" Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="4,0,0,0" Padding="8,0" ToolTip="Xuất file Family (.rfa) ra đĩa cứng" Click="UyKcS9L2eeb">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Path Data="{StaticResource SymbolSave}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Xuất file (.rfa)" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </Grid>
+    </Border>
+    <ctrl:StatusFooter x:Name="StatusFooter" Grid.Row="3" StatusText="Sẵn sàng" StatusType="Info" />
+  </Grid>
+</local:BaseWindow>

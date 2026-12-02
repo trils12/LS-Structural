@@ -1,0 +1,329 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalCauThang.AnalyticalCauThangWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" xmlns:vm="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalCauThang" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.CT_Title}" Width="1200" Height="700" MinWidth="1050" MinHeight="620" WindowStartupLocation="CenterScreen" xmlns:analyticalcauthang="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalCauThang">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+      <Style x:Key="ImageRadioButton" TargetType="{x:Type RadioButton}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <Viewbox Grid.Row="0" Margin="2,2,2,2" Stretch="Uniform" Width="80" Height="80">
+                    <Image Source="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                  </Viewbox>
+                  <TextBlock Grid.Row="1" Text="{TemplateBinding ContentControl.Content}" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,2" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter Value="{DynamicResource PrimaryBrush}" Property="BorderBrush" />
+                  <Setter Property="BorderThickness" Value="2" />
+                  <Setter Value="{DynamicResource HoverBgBrush}" Property="Background" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Value="{DynamicResource RowAltBgBrush}" Property="Background" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <DockPanel>
+    <ctrl:StatusFooter DockPanel.Dock="Bottom" StatusText="{Binding StatusText}">
+      <ctrl:StatusFooter.FooterContent>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <CheckBox Content="Ghép vào mô hình đang mở" VerticalAlignment="Center" Margin="0,0,12,0" ToolTip="Khi bật: Ghép cầu thang kèm tải trọng vào mô hình ETABS/Robot đang mở. Khi tắt: Khởi tạo mô hình mới." IsChecked="{Binding IsExportAppendMode}" />
+          <Button Content="Xuất ETABS" Style="{DynamicResource SecondaryButtonStyle}" MinWidth="95" Margin="0,0,8,0" ToolTip="Dựng cầu thang kèm tải trong Revit và xuất trực tiếp sang ETABS" Command="{Binding ExportEtabsCommand}" />
+          <Button Content="Xuất Robot" Style="{DynamicResource SecondaryButtonStyle}" MinWidth="95" Margin="0,0,8,0" ToolTip="Dựng cầu thang kèm tải trong Revit và xuất trực tiếp sang Robot Structural Analysis" Command="{Binding ExportRobotCommand}" />
+          <Button Content="{x:Static loc:GeneralStrings.CT_BtnCancel}" MinWidth="70" Margin="0,0,8,0" Click="wdQjRmAK0Yv" />
+          <Button Content="{x:Static loc:GeneralStrings.CT_BtnBuild}" Style="{DynamicResource PrimaryButtonStyle}" MinWidth="115" ToolTip="Dựng Sơ đồ tính Cầu thang và tự động gán Tĩnh tải + Hoạt tải vào Revit" Command="{Binding ApplyCommand}" />
+        </StackPanel>
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+    <Grid Margin="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="580" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="4">
+        <StackPanel>
+          <GroupBox Header="{x:Static loc:GeneralStrings.CT_SelectType}">
+            <StackPanel Orientation="Horizontal" Margin="8">
+              <RadioButton Content="{x:Static loc:GeneralStrings.CT_TwoFlight}" Margin="0,0,20,0" IsChecked="{Binding IsTwoFlightMode}" />
+              <RadioButton Content="{x:Static loc:GeneralStrings.CT_ThreeFlight}" Margin="0,0,20,0" IsChecked="{Binding IsThreeFlightMode}" />
+              <RadioButton Content="Thang 4 vế (3 Chiếu nghỉ)" IsChecked="{Binding IsFourFlightMode}" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:GeneralStrings.CT_SelectLayout}" Margin="0,8,0,0">
+            <UniformGrid Columns="4" Rows="2" Margin="4">
+              <RadioButton Content="Cas 1" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_1.png" IsChecked="{Binding Cas1Selected}" />
+              <RadioButton Content="Cas 2" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_2.png" IsChecked="{Binding Cas2Selected}" />
+              <RadioButton Content="Cas 3" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_3.png" IsChecked="{Binding Cas3Selected}" />
+              <RadioButton Content="Cas 4" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_4.png" IsChecked="{Binding Cas4Selected}" />
+              <RadioButton Content="Cas 5" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_5.png" IsChecked="{Binding Cas5Selected}" />
+              <RadioButton Content="Cas 6" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_6.png" IsChecked="{Binding Cas6Selected}" />
+              <RadioButton Content="Cas 7" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_7.png" IsChecked="{Binding Cas7Selected}" />
+              <RadioButton Content="Cas 8" GroupName="StairCases" Style="{DynamicResource ImageRadioButton}" Tag="/LSTool;component/Features/Modeling/AnalyticalModel/AnalyticalCauThang/Images/stair_cas_8.png" IsChecked="{Binding Cas8Selected}" />
+            </UniformGrid>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:GeneralStrings.CT_Dimensions}" Margin="0,8,0,0">
+            <Grid Margin="6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="125" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" MinWidth="115" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Markpoint}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <Grid Row="0" Column="1" ColumnSpan="3" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox IsReadOnly="True" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding MarkpointText, Mode=OneWay}" />
+                <Button Grid.Column="1" Content="Pick Point" Margin="4,0,0,0" Padding="8,2" ToolTip="Chọn điểm bắt đầu chân Vế 1 (Điểm 1)" Command="{Binding PickMarkpointCommand}" />
+                <Button Grid.Column="2" Style="{DynamicResource PrimaryButtonStyle}" Margin="4,0,0,0" Padding="8,2" ToolTip="Pick lần lượt các điểm góc biên mép ngoài cầu thang trên Revit (1➔2➔3➔4➔5) để tự nhận diện kích thước các cạnh và hướng Cas" Content="{Binding PickBoundaryButtonText}" Command="{Binding PickBoundaryCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Length}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <Grid Row="1" Column="1" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Length, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickLengthCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Width}" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" />
+              <Grid Row="1" Column="3" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Width, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickWidthCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Height}" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <Grid Row="2" Column="1" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Height, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickHeightCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_LandingWidth}" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" />
+              <Grid Row="2" Column="3" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding LandingWidth, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickLandingWidthCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Landing1Elev}" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <Grid Row="3" Column="1" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Landing1Height, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick Z" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickZ}" Command="{Binding PickLanding1HeightCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_Landing2Elev}" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" Visibility="{Binding DistanceA2Visibility}" />
+              <Grid Row="3" Column="3" Margin="0,4,0,4" Visibility="{Binding DistanceA2Visibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Landing2Height, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick Z" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickZ}" Command="{Binding PickLanding2HeightCommand}" />
+              </Grid>
+              <TextBlock Text="Cao độ Chiếu nghỉ 3:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" Visibility="{Binding FourFlightVisibility}" />
+              <Grid Row="4" Column="1" Margin="0,4,0,4" Visibility="{Binding FourFlightVisibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Landing3Height, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick Z" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickZ}" Command="{Binding PickLanding3HeightCommand}" />
+              </Grid>
+              <TextBlock Text="Chiều dài vế 1 (Lv1):" Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" Visibility="{Binding FourFlightVisibility}" />
+              <Grid Row="4" Column="3" Margin="0,4,0,4" Visibility="{Binding FourFlightVisibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Flight1Length, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="Chọn 2 điểm trên mặt bằng để đo chiều dài hình chiếu bằng vế 1 (mm)" Command="{Binding PickFlight1LengthCommand}" />
+              </Grid>
+              <TextBlock Text="Chiều dài vế 4 (Lv4):" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" Visibility="{Binding FourFlightVisibility}" />
+              <Grid Row="5" Column="1" Margin="0,4,0,4" Visibility="{Binding FourFlightVisibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding Flight4Length, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="Chọn 2 điểm trên mặt bằng để đo chiều dài hình chiếu bằng vế 4 (mm)" Command="{Binding PickFlight4LengthCommand}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_GapA1}" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <Grid Row="6" Column="1" Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding DistanceA1, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickA1Command}" />
+              </Grid>
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_GapA2}" Grid.Row="6" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" Visibility="{Binding DistanceA2Visibility}" />
+              <Grid Row="6" Column="3" Margin="0,4,0,4" Visibility="{Binding DistanceA2Visibility}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox VerticalAlignment="Center" VerticalContentAlignment="Center" Height="26" Text="{Binding DistanceA2, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Pick" Margin="4,0,0,0" Padding="6,0" Height="26" ToolTip="{x:Static loc:GeneralStrings.CT_PickMeasure}" Command="{Binding PickA2Command}" />
+              </Grid>
+              <TextBlock Text="Bề rộng vế 1 (bw1):" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <TextBox Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding Flight1Width, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Bề rộng vế 2 (bw2):" Grid.Row="7" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" />
+              <TextBox Grid.Row="7" Grid.Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding Flight2Width, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Bề rộng vế 3 (bw3):" Grid.Row="8" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" Visibility="{Binding DistanceA2Visibility}" />
+              <TextBox Grid.Row="8" Grid.Column="1" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding Flight3Width, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding DistanceA2Visibility}" />
+              <TextBlock Text="Bề rộng vế 4 (bw4):" Grid.Row="8" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" Visibility="{Binding FourFlightVisibility}" />
+              <TextBox Grid.Row="8" Grid.Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding Flight4Width, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding FourFlightVisibility}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_FlightThickness}" Grid.Row="9" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <TextBox Grid.Row="9" Grid.Column="1" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding SlabThickness, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_LandingThickness}" Grid.Row="9" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" />
+              <TextBox Grid.Row="9" Grid.Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding LandingThickness, UpdateSourceTrigger=PropertyChanged}" />
+              <CheckBox Content="{x:Static loc:GeneralStrings.CT_DrawColumns}" Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="0,10,0,4" IsChecked="{Binding IsDrawColumns}" />
+              <CheckBox Content="{x:Static loc:GeneralStrings.CT_DrawBeams}" Grid.Row="10" Grid.Column="2" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="10,10,0,4" IsChecked="{Binding IsDrawBeams}" />
+              <CheckBox Content="{x:Static loc:GeneralStrings.CT_DrawFlightBeams}" Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="4" VerticalAlignment="Center" Margin="0,4,0,6" IsChecked="{Binding IsDrawFlightBeams}" />
+              <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,4,0,6" Grid.Row="12" Grid.ColumnSpan="4" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_MaterialLabel}" Grid.Row="13" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,4" />
+              <ComboBox Grid.Row="13" Grid.Column="1" Grid.ColumnSpan="3" Height="26" Margin="0,0,0,6" DisplayMemberPath="MaterialName" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_ColSection}" Grid.Row="14" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,4" />
+              <ComboBox Grid.Row="14" Grid.Column="1" Height="26" Margin="0,0,0,4" DisplayMemberPath="SectionName" ItemsSource="{Binding ColumnSections}" SelectedItem="{Binding SelectedColumnSection}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.CT_BeamSection}" Grid.Row="14" Grid.Column="2" VerticalAlignment="Center" Margin="10,0,6,4" />
+              <ComboBox Grid.Row="14" Grid.Column="3" Height="26" Margin="0,0,0,4" DisplayMemberPath="SectionName" ItemsSource="{Binding BeamSections}" SelectedItem="{Binding SelectedBeamSection}" />
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="Tải trọng tiêu chuẩn tính toán (kN/m² - Gán vào Revit, ETABS, Robot)" Margin="0,8,0,0">
+            <Grid Margin="6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="125" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" MinWidth="115" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Text="Loại công trình:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <ComboBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Height="26" Margin="0,4,0,4" DisplayMemberPath="Name" ItemsSource="{Binding LoadPresets}" SelectedItem="{Binding SelectedLoadPreset}" />
+              <TextBlock Text="Tĩnh tải vế (g_vế):" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" ToolTip="Tĩnh tải hoàn thiện bậc gạch/đá + vữa trát trên bản vế thang (kN/m²)" />
+              <TextBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding DeadLoadFlight, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Tĩnh tải CN (g_cn):" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" ToolTip="Tĩnh tải các lớp hoàn thiện trên bản chiếu nghỉ (kN/m²)" />
+              <TextBox Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding DeadLoadLanding, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Hoạt tải (p_tc):" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" ToolTip="Hoạt tải tiêu chuẩn trên bản thang và chiếu nghỉ theo TCVN 2737:2023 (kN/m²)" />
+              <TextBox Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding LiveLoad, UpdateSourceTrigger=PropertyChanged}" />
+              <CheckBox Content="Nhân hệ số vượt tải (γf)" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="10,4,0,4" ToolTip="Khi bật: Tự động nhân hệ số vượt tải Tĩnh tải (1.15) và Hoạt tải (1.30) trước khi gán" IsChecked="{Binding UseFactoredLoad}" />
+              <TextBlock Text="Case Tĩnh tải:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,6,4" />
+              <ComboBox Grid.Row="3" Grid.Column="1" Height="26" Margin="0,4,0,4" DisplayMemberPath="LoadCaseName" ItemsSource="{Binding LoadCases}" SelectedItem="{Binding SelectedDeadLoadCase}" />
+              <TextBlock Text="Case Hoạt tải:" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Margin="10,4,6,4" />
+              <ComboBox Grid.Row="3" Grid.Column="3" Height="26" Margin="0,4,0,4" DisplayMemberPath="LoadCaseName" ItemsSource="{Binding LoadCases}" SelectedItem="{Binding SelectedLiveLoadCase}" />
+              <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Foreground="{DynamicResource PrimaryBrush}" FontWeight="SemiBold" FontSize="11.5" Margin="0,6,0,2" Text="{Binding LoadSummaryText}" />
+            </Grid>
+          </GroupBox>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Column="1" Margin="6,4,4,4" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="{DynamicResource HoverBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,6" CornerRadius="6,6,0,0">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox Name="ChkShowDimBox" Content="Hộp Dim 3D" IsChecked="True" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" ToolTip="Hiển thị hộp bao 3D và các đường Kích thước trực quan" Click="HayjRP6lOk9" />
+                <Button Padding="10,4" Style="{DynamicResource DefaultButtonStyle}" ToolTip="Đặt lại góc nhìn 3D mặc định (Pitch: 30°, Yaw: 45°)" Click="oiVjRjf4kZ7">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{DynamicResource SymbolReset}" Stretch="Uniform" Width="13" Height="13" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Reset View" Margin="6,0,0,0" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{DynamicResource SymbolStair}" Stretch="Uniform" Width="16" Height="16" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" />
+                <TextBlock Text="Xem Trước Mô Hình 3D (Real-time)" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="8,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Canvas Name="Canvas3D" Grid.Row="1" Background="{DynamicResource InputBgBrush}" ClipToBounds="True" MouseDown="lSSjRvvHXGD" MouseMove="GZDjRBTrhrC" MouseUp="LlrjRGmQjoK" MouseWheel="IpRjRhTg8dV" SizeChanged="xE6jRNpLGX3" />
+          <Border Grid.Row="2" Background="{DynamicResource HoverBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="8,5" CornerRadius="0,0,6,6">
+            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                <Rectangle Width="10" Height="10" Fill="#504A9FE5" Stroke="#4A9FE5" StrokeThickness="1.5" RadiusX="2" RadiusY="2" VerticalAlignment="Center" />
+                <TextBlock Text="Vế Thang" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                <Rectangle Width="10" Height="10" Fill="#5027AE60" Stroke="#27AE60" StrokeThickness="1.5" RadiusX="2" RadiusY="2" VerticalAlignment="Center" />
+                <TextBlock Text="Chiếu Nghỉ" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                <Line X1="0" Y1="5" X2="12" Y2="5" Stroke="#F39C12" StrokeThickness="2.5" VerticalAlignment="Center" />
+                <TextBlock Text="Dầm" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                <Line X1="0" Y1="5" X2="12" Y2="5" Stroke="#2980B9" StrokeThickness="2.5" VerticalAlignment="Center" />
+                <TextBlock Text="Cột" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Line X1="0" Y1="5" X2="12" Y2="5" Stroke="#8E44AD" StrokeThickness="2.5" VerticalAlignment="Center" />
+                <TextBlock Text="Dầm Xiên" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+            </WrapPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </DockPanel>
+</local:BaseWindow>

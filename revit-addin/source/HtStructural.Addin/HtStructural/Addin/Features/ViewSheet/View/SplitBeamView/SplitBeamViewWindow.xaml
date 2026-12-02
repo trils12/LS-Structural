@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.ViewSheet.View.SplitBeamView.SplitBeamViewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Features.ViewSheet.View" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="Chia View Dầm/Cột" MinWidth="450" SizeToContent="WidthAndHeight" ResizeMode="NoResize" xmlns:splitbeamview="clr-namespace:HtStructural.Addin.Features.ViewSheet.View.SplitBeamView">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="Chia View Dầm/Cột" Subtitle="Tự động chia view dầm/cột dài ra nhiều phần" />
+    <Grid Row="1" Margin="10">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <CheckBox Grid.Row="0" Content="Chia view Cột" Margin="5,0,0,10" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" VerticalContentAlignment="Center" IsChecked="{Binding IsSplitColumn}" />
+      <GroupBox Grid.Row="1" Header="Cấu hình chia (Split Config)" Margin="0,0,0,10" Padding="10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="180" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Độ rộng khung bản vẽ (mm):" VerticalAlignment="Center" />
+          <Grid Row="0" Column="1" Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Margin="0,0,5,0" Text="{Binding SheetWidth, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" FontStyle="Italic" Foreground="#FF808080" Text="{Binding ViewScale, StringFormat=(Tỉ lệ 1:{0})}" />
+          </Grid>
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều dài phân đoạn (Model):" VerticalAlignment="Center" />
+          <TextBox Grid.Row="1" Grid.Column="1" Background="{StaticResource PanelBgBrush}" Margin="0,0,0,5" Text="{Binding MaxSegmentLength, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="Offset từ Lưới/Cột (mm):" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,5" Text="{Binding SplitOffset, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="3" Grid.Column="0" Text="Độ dài nét ngắt (mm):" VerticalAlignment="Center" />
+          <TextBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,0" Text="{Binding BreakLineExtension, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Row="2" Header="Đặt tên &amp; Hiển thị (Naming &amp; Symbols)" Margin="0,0,0,10" Padding="10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="180" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Family Nét Ngắt:" VerticalAlignment="Center" />
+          <ComboBox Grid.Row="0" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,0,5" ItemsSource="{Binding BreakLineFamilies}" SelectedItem="{Binding SelectedBreakLine}" />
+          <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="Tự động đặt tên theo Mark (CHI TIẾT DẦM/CỘT ...)" Margin="0,5,0,5" FontWeight="SemiBold" IsChecked="{Binding UseMarkNaming}" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="Định dạng tên View:" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,2" Text="{Binding NamingFormat, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Row="3" Grid.Column="1" Text="Gợi ý: {OriginalName}, {Index}, {Total}, {PartName}, {Mark}" FontSize="{StaticResource FontSizeSmall}" Foreground="#FF808080" FontStyle="Italic" Margin="0,0,0,0" />
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Row="3" Header="Bố trí trên Sheet (Sheet Placement)" Margin="0,0,0,10" Padding="10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="180" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Chọn Sheet đặt view:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheet}" />
+        </Grid>
+      </GroupBox>
+      <Button Grid.Row="4" Content="Xem hình minh họa" Margin="0,0,0,10" Height="25" HorizontalAlignment="Left" Padding="10,0" ToolTip="Mở hình ảnh hướng dẫn các thông số (Offset, Extension...)" Command="{Binding OpenGuideImageCommand}" />
+      <Grid Row="5" VerticalAlignment="Bottom">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Button Content="THỰC HIỆN (SPLIT)" Height="35" Margin="0,0,5,0" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding SplitCommand}" />
+        <Button Content="HỦY BỎ (CANCEL)" Grid.Column="1" Height="35" Margin="5,0,0,0" Command="{Binding CloseCommand}" />
+      </Grid>
+    </Grid>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="Sẵn sàng" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

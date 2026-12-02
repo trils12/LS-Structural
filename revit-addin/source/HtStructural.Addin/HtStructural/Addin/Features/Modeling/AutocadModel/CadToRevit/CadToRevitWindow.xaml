@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AutocadModel.CadToRevit.CadToRevitWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Title="Smart CAD Tracer" Width="700" Height="Auto" SizeToContent="Height" Topmost="True" WindowStartupLocation="CenterScreen" xmlns:cadtorevit="clr-namespace:HtStructural.Addin.Features.Modeling.AutocadModel.CadToRevit">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="1" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0">
+        <GroupBox Header="Thiết lập Tầng (Level)" Padding="8" Margin="0,0,0,10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="5" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Tầng Đáy (Base Level)" Grid.Row="0" Grid.Column="0" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedBaseLevel}" />
+            <TextBlock Text="Tầng Đỉnh (Top Level - Cột/Vách)" Grid.Row="0" Grid.Column="2" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" Grid.Row="1" Grid.Column="2" ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedTopLevel}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Cài đặt Nhãn dán &amp; Hiện thị CAD" Padding="8" Margin="0,0,0,10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="10" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Bề dày Khung vẽ CAD (mm)" Grid.Row="0" Grid.Column="0" Margin="0,0,0,4" />
+            <controls2:NumericUpDown xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Minimum="1" Maximum="200" Increment="5" Grid.Row="1" Grid.Column="0" Value="{Binding FeedbackLineWidth, Mode=TwoWay}" />
+            <TextBlock Text="Chiều cao Chữ MText (mm)" Grid.Row="0" Grid.Column="2" Margin="0,0,0,4" />
+            <controls2:NumericUpDown Minimum="50" Maximum="1000" Increment="50" Grid.Row="1" Grid.Column="2" Value="{Binding TagTextHeight, Mode=TwoWay}" IsEnabled="{Binding EnableAutoTagging}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            <CheckBox Content="Đóng dấu Nét &amp; Metadata CAD" Grid.Row="2" Grid.ColumnSpan="3" Margin="0,10,0,0" Foreground="{StaticResource TextSecondaryBrush}" IsChecked="{Binding EnableAutoTagging, Mode=TwoWay}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Thiết lập Loại Cấu kiện (Family Types)" Padding="8">
+          <StackPanel>
+            <TextBlock Text="Loại Cột (Column Type)" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" Margin="0,0,0,10" ItemsSource="{Binding ColumnTypes}" SelectedItem="{Binding SelectedColumnType}" />
+            <TextBlock Text="Loại Cọc (Pile Type)" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" Margin="0,0,0,10" ItemsSource="{Binding PileTypes}" SelectedItem="{Binding SelectedPileType}" />
+            <TextBlock Text="Loại Dầm (Beam Type)" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ComboBox DisplayMemberPath="Name" Grid.Column="0" Margin="0,0,5,0" Height="24" ItemsSource="{Binding BeamTypes}" SelectedItem="{Binding SelectedBeamType}" />
+              <TextBox Width="70" Grid.Column="1" Margin="0,0,5,0" Height="24" VerticalContentAlignment="Center" ToolTip="Nhập tiết diện nhanh (bxh)" Text="{Binding NewBeamSize, Mode=TwoWay}" />
+              <Button Content="+ Tạo" Grid.Column="2" Width="45" Height="32" Style="{StaticResource SuccessButtonStyle}" Click="t8jcw13ox7Q" />
+            </Grid>
+            <TextBlock Text="Loại Vách (Wall Type)" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" Margin="0,0,0,10" ItemsSource="{Binding WallTypes}" SelectedItem="{Binding SelectedWallType}" />
+            <TextBlock Text="Loại Sàn (Floor Type)" Margin="0,0,0,4" />
+            <ComboBox DisplayMemberPath="Name" ItemsSource="{Binding FloorTypes}" SelectedItem="{Binding SelectedFloorType}" />
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <GroupBox Header="Đồng bộ Tọa độ Revit - CAD" Padding="8" Margin="0,0,0,10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="5" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="Pick Gốc Revit" Grid.Row="0" Grid.Column="0" Height="32" Style="{StaticResource AccentButtonStyle}" Margin="0,0,0,5" Click="FWWcwfc46Eq" />
+            <TextBlock Grid.Row="1" Grid.Column="0" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" HorizontalAlignment="Center" Text="{Binding RevitBasePointStr}" />
+            <Button Content="Pick Gốc CAD" Grid.Row="0" Grid.Column="2" Height="32" Style="{StaticResource AccentButtonStyle}" Margin="0,0,0,5" Click="DFgcwIT5QNu" />
+            <TextBlock Grid.Row="1" Grid.Column="2" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" HorizontalAlignment="Center" Text="{Binding CadBasePointStr}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Công cụ Dựng Hình Tự Động (Tracing)" Padding="8">
+          <StackPanel>
+            <TextBlock Text="Vẽ Cột:" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+            <UniformGrid Rows="1" Columns="4" Margin="0,0,0,8">
+              <Button Content="2 Góc" Tag="PickCorners" Height="30" Margin="0,0,2,0" FontSize="11" ToolTip="Pick 2 điểm góc đối chéo" Click="g9Kcwyo7JqA" />
+              <Button Content="Block" Tag="PickBlock" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn Block cột" Click="g9Kcwyo7JqA" />
+              <Button Content="Hatch" Tag="PickHatch" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn Hatch mặt cắt cột" Click="g9Kcwyo7JqA" />
+              <Button Content="Polyline" Tag="PickPolyline" Height="30" Margin="2,0,0,0" FontSize="11" ToolTip="Quét chọn Polyline kín" Click="g9Kcwyo7JqA" />
+            </UniformGrid>
+            <TextBlock Text="Vẽ Cọc:" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+            <UniformGrid Rows="1" Columns="4" Margin="0,0,0,8">
+              <Button Content="Block" Tag="PickBlock" Height="30" Margin="0,0,2,0" FontSize="11" ToolTip="Quét chọn Block cọc vuông/tròn" Click="HB7cwSyWh2y" />
+              <Button Content="Đường tròn" Tag="PickCircle" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn vòng tròn cọc ly tâm" Click="HB7cwSyWh2y" />
+              <Button Content="Hatch" Tag="PickHatch" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn Hatch mặt cắt cọc vuông" Click="HB7cwSyWh2y" />
+              <Button Content="Polyline" Tag="PickPolyline" Height="30" Margin="2,0,0,0" FontSize="11" ToolTip="Quét chọn Polyline cọc vuông" Click="HB7cwSyWh2y" />
+            </UniformGrid>
+            <TextBlock Text="Vẽ Sàn:" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+            <UniformGrid Rows="1" Columns="5" Margin="0,0,0,8">
+              <Button Content="Đa giác" Tag="PickPolygonPoints" Height="30" Margin="0,0,2,0" FontSize="11" ToolTip="Pick từng điểm đa giác" Click="Aaccw5DRMgj" />
+              <Button Content="2 Góc" Tag="PickBoxCorners" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Pick 2 điểm góc đối chéo" Click="Aaccw5DRMgj" />
+              <Button Content="Block" Tag="PickBlock" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn Block Sàn" Click="Aaccw5DRMgj" />
+              <Button Content="Hatch" Tag="PickHatch" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Quét chọn Hatch Sàn" Click="Aaccw5DRMgj" />
+              <Button Content="Polyline" Tag="PickClosedPolyline" Height="30" Margin="2,0,0,0" FontSize="11" ToolTip="Quét chọn Polyline khép kín" Click="Aaccw5DRMgj" />
+            </UniformGrid>
+            <TextBlock Text="Vẽ Dầm (Line):" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+            <UniformGrid Rows="1" Columns="3" Margin="0,0,0,8">
+              <Button Content="Trái" Tag="Left" Height="30" Margin="0,0,2,0" FontSize="11" ToolTip="Vẽ Dầm canh Lép (Left)" Click="YBGcwWHCCqi" />
+              <Button Content="Giữa" Tag="Center" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Vẽ Dầm canh Giữa (Center)" Click="YBGcwWHCCqi" />
+              <Button Content="Phải" Tag="Right" Height="30" Margin="2,0,0,0" FontSize="11" ToolTip="Vẽ Dầm canh Phải (Right)" Click="YBGcwWHCCqi" />
+            </UniformGrid>
+            <TextBlock Text="Vẽ Vách (Line):" FontSize="10" Margin="0,0,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+            <UniformGrid Rows="1" Columns="3" Margin="0,0,0,8">
+              <Button Content="Trái" Tag="Left" Height="30" Margin="0,0,2,0" FontSize="11" ToolTip="Vẽ Vách canh Lép (Left)" Click="nxTcw8iT8R8" />
+              <Button Content="Giữa" Tag="Center" Height="30" Margin="2,0,2,0" FontSize="11" ToolTip="Vẽ Vách canh Giữa (Center)" Click="nxTcw8iT8R8" />
+              <Button Content="Phải" Tag="Right" Height="30" Margin="2,0,0,0" FontSize="11" ToolTip="Vẽ Vách canh Phải (Right)" Click="nxTcw8iT8R8" />
+            </UniformGrid>
+            <Button Content="Nhập Hệ Lưới (Quét Chọn)" Height="32" Click="gn5cwuBNyk7" />
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+    </Grid>
+    <TextBlock Name="StatusText" Text="Sẵn sàng." Grid.Row="2" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" FontStyle="Italic" />
+  </Grid>
+</uicore:BaseWindow>

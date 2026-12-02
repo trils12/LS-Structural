@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TagAlignment_DngNhn" xml:space="preserve"><value>Dùng nhãn</value></data>
+  <data name="DimSection_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="FindAndReplaceText_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="DimOffset_CiTOffset" xml:space="preserve"><value>Cài Đặt Offset</value></data>
+  <data name="AutoDimRebar_KcchTag" xml:space="preserve"><value>K.cách Tag: </value></data>
+  <data name="AutoDimRebar_KcchXMm" xml:space="preserve"><value>K.cách X (mm): </value></data>
+  <data name="AutoDimRebar_KcchYMm" xml:space="preserve"><value>K.cách Y (mm): </value></data>
+  <data name="AutoDimRebar_KcchAiX" xml:space="preserve"><value>K.cách Đai X: </value></data>
+  <data name="AutoDimRebarMcd_GiaCngDiY" xml:space="preserve"><value>Gia Cường (Dưới) Y:</value></data>
+  <data name="DimSection_LoiDim" xml:space="preserve"><value>Loại Dim:</value></data>
+  <data name="FoundationGridDim_ChnMng" xml:space="preserve"><value>Chọn Móng</value></data>
+  <data name="FoundationGridDim_ChnTtC" xml:space="preserve"><value>Chọn Tất Cả</value></data>
+  <data name="DimSection_AngM" xml:space="preserve"><value>Đang mở</value></data>
+  <data name="ColumnGridDimension_HngTDim" xml:space="preserve"><value>Hướng Đặt Dim</value></data>
+  <data name="DimSection_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="DimSection_Chy" xml:space="preserve"><value>Chạy</value></data>
+  <data name="DimSection_Chn" xml:space="preserve"><value>Đã chọn</value></data>
+  <data name="AutoDimRebarMcd_NGiaoDinChnLiCcDmKhc" xml:space="preserve"><value>Ẩn giao diện để chọn lại các dầm khác</value></data>
+  <data name="DimensionGridsSetting_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="DimensionGridsSetting_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="AutoDimRebarMcd_TMtCtTheoKhongCchTMpGiThayVTL" xml:space="preserve"><value>Đặt mặt cắt theo khoảng cách từ mép gối thay vì tỉ lệ</value></data>
+  <data name="LongitudinalBeamSection_OffsetDiMm" xml:space="preserve"><value>Offset Dưới (mm):</value></data>
+  <data name="AutoDimRebar_ToNtCt" xml:space="preserve"><value>Tạo Nét cắt</value></data>
+  <data name="AutoDimRebar_TagAiP" xml:space="preserve"><value>Tag Đai (P): </value></data>
+  <data name="AutoDimRebar_TagAiT" xml:space="preserve"><value>Tag Đai (T): </value></data>
+  <data name="AutoDimRebar_TagChm" xml:space="preserve"><value>Tag Chùm: </value></data>
+  <data name="AutoDimRebarMcd_BnVDcMcd" xml:space="preserve"><value>Bản vẽ Dọc (MCD)</value></data>
+  <data name="AutoDimRebarMcd_BnVMcdDm" xml:space="preserve"><value>Bản vẽ Mcd Dầm</value></data>
+  <data name="AutoDimRebar_ThitLp" xml:space="preserve"><value>Thiết lập</value></data>
+  <data name="AutoDimRebar_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="FoundationGridDim_DanhSachTrong" xml:space="preserve"><value>Chưa có family nào. Ở tab còn lại, bấm nút chuyển ở cuối dòng để đưa family về đây.</value></data>
+  <data name="AutoDimRebarMcd_ThpChMainY" xml:space="preserve"><value>Thép Chủ (Main) Y:</value></data>
+  <data name="DimOffset_TNgOffsetKhiToDimensionMi" xml:space="preserve"><value>Tự động offset khi tạo dimension mới</value></data>
+  <data name="AutoDimRebar_TLView" xml:space="preserve"><value>Tỉ lệ View: </value></data>
+  <data name="FindAndReplaceText_ViewHinHnh" xml:space="preserve"><value>View hiện hành</value></data>
+  <data name="FindAndReplaceText_GiTrC" xml:space="preserve"><value>Giá trị cũ</value></data>
+  <data name="TextLineSync_1NpDLiuTViewChn" xml:space="preserve"><value>1. Nạp dữ liệu từ View đã chọn</value></data>
+  <data name="DeleteZeroDimension_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="FindAndReplaceText_HngDn" xml:space="preserve"><value>Hướng dẫn</value></data>
+  <data name="DimSection_LcAmpTmKim" xml:space="preserve"><value>Lọc &amp;amp; Tìm kiếm</value></data>
+  <data name="FindAndReplaceText_PhmVi" xml:space="preserve"><value>Phạm vi</value></data>
+  <data name="TagAlignment_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="DeleteZeroDimension_ChiTitSegment" xml:space="preserve"><value>Chi tiết Segment</value></data>
+  <data name="FindAndReplaceText_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="AutoDimRebarMcd_KHiuAnnotations" xml:space="preserve"><value>Ký hiệu (Annotations)</value></data>
+  <data name="TagAlignment_LoiNhn" xml:space="preserve"><value>Loại nhãn</value></data>
+  <data name="AssignRebarInfo_MX" xml:space="preserve"><value>Mũ X</value></data>
+  <data name="AssignRebarInfo_MY" xml:space="preserve"><value>Mũ Y</value></data>
+  <data name="AssignRebarInfo_Ng" xml:space="preserve"><value>Đồng ý</value></data>
+  <data name="AssignRebarInfo_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="AutoDimRebarMcd_HighlightVChnCcGiCnLoiBTrcKhiT" xml:space="preserve"><value>Highlight và chọn các gối cần loại bỏ trước khi thực hiện</value></data>
+  <data name="AssignRebarInfo_TMuTheoNgKnh" xml:space="preserve"><value>Tô màu theo đường kính</value></data>
+  <data name="AssignRebarInfo_CuHnhThngTinGnChoThp_1" xml:space="preserve"><value>Cấu hình thông tin gán cho thép</value></data>
+  <data name="DimBeam_Text_" xml:space="preserve"><value>✕</value></data>
+  <data name="AutoDimRebar_ImportTFileJson" xml:space="preserve"><value>Import từ file .json</value></data>
+  <data name="DimensionGridsSetting_KhongCch" xml:space="preserve"><value>Khoảng Cách</value></data>
+  <data name="DimCocMong_Tri" xml:space="preserve"><value>Trái</value></data>
+  <data name="DimCocMong_Trn" xml:space="preserve"><value>Trên</value></data>
+  <data name="DimCocMong_Phi" xml:space="preserve"><value>Phải</value></data>
+  <data name="DimCocMong_CiT" xml:space="preserve"><value>Cài Đặt</value></data>
+  <data name="FoundationGridDim_LcKhiTrongFamily" xml:space="preserve"><value>Lọc Khối Trong Family (Subcategory)</value></data>
+  <data name="FindAndReplaceText_ChnHocNhpTnParameter" xml:space="preserve"><value>Chọn hoặc nhập tên Parameter</value></data>
+  <data name="DimOffset_HSOffset" xml:space="preserve"><value>Hệ số offset:</value></data>
+  <data name="DimensionGridsSetting_DimChiTit" xml:space="preserve"><value>Dim Chi Tiết:</value></data>
+  <data name="ColumnGridDimension_NuCNhiuHng" xml:space="preserve"><value>(nếu có nhiều hàng)</value></data>
+  <data name="AutoDimRebar_CiTDim" xml:space="preserve"><value>Cài đặt Dim</value></data>
+  <data name="AutoDimRebar_CiTTag" xml:space="preserve"><value>Cài đặt Tag</value></data>
+  <data name="ColumnGridDimension_Hng" xml:space="preserve"><value>Hướng:</value></data>
+  <data name="AssignRebarInfo_CiTThngTinCtThp_1" xml:space="preserve"><value>Cài đặt thông tin cốt thép</value></data>
+  <data name="AssignRebarInfo_MuSc_1" xml:space="preserve"><value>Màu sắc</value></data>
+  <data name="TagAlignment_LcLoiMngChTagLoiChn" xml:space="preserve"><value>Lọc loại móng (chỉ tag loại đã chọn)</value></data>
+  <data name="AutoDimRebarMcd_ThpGiaCngExtraBars" xml:space="preserve"><value>Thép Gia cường (Extra Bars)</value></data>
+  <data name="DeleteZeroDimension_ChnPhngThcVNhnBtUTipTc" xml:space="preserve"><value>Chọn phương thức và nhấn 'Bắt đầu' để tiếp tục.</value></data>
+  <data name="ColumnGridDimension_HSOffset" xml:space="preserve"><value>Hệ số offset:</value></data>
+  <data name="TagAlignment_CiTVTrTagDm" xml:space="preserve"><value>Cài Đặt Vị Trí Tag Dầm:</value></data>
+  <data name="FoundationGridDim_StatusFormat" xml:space="preserve"><value>Sẽ dim: {0} loại móng đơn, {1} loại móng cọc</value></data>
+  <data name="AssignRebarInfo_TMuTheoNgKnh_1" xml:space="preserve"><value>Tô màu theo đường kính</value></data>
+  <data name="AutoDimRebarMcd_CiTSettings" xml:space="preserve"><value>Cài đặt (Settings)</value></data>
+  <data name="FoundationGridDim_TtCMng" xml:space="preserve"><value>Tất Cả Móng</value></data>
+  <data name="AutoDimRebarMcd_LunTo3MtCtForceAll" xml:space="preserve"><value>Luôn tạo đủ 3 mặt cắt (Force All)</value></data>
+  <data name="AutoDimRebarMcd_TnTemplate" xml:space="preserve"><value>Tên template</value></data>
+  <data name="FoundationGridDim_TagTuDong" xml:space="preserve"><value>Tự động</value></data>
+  <data name="AutoDimRebarMcd_KhongCchTYKhungVinNUMcDngXungD" xml:space="preserve"><value>Khoảng cách từ đáy khung viền đến đầu mục (dương = xuống dưới)</value></data>
+  <data name="AutoDimRebarMcd_OffsetXRightGiPhi" xml:space="preserve"><value>Offset X Right (Gối Phải)</value></data>
+  <data name="FoundationGridDim_NutSangMongDon" xml:space="preserve"><value>Móng Đơn</value></data>
+  <data name="FoundationGridDim_NutSangMongCoc" xml:space="preserve"><value>Móng Cọc</value></data>
+  <data name="TagAlignment_ChnMuCnChnh" xml:space="preserve"><value>Chọn Mẫu Căn Chỉnh:</value></data>
+  <data name="FoundationGridDim_HuongDanSubcategoryNoiDung" xml:space="preserve"><value>Family móng thường lồng nhiều khối: đài móng, cổ móng, bê tông lót, cọc... Nếu để tick tất cả, dim sẽ bắt vào mép của mọi khối và bị băm thành nhiều đoạn nhỏ.
+
+CÁCH DÙNG: chỉ tick subcategory của khối cần định vị (thường là đài móng), bỏ tick các khối còn lại.
+
+LƯU Ý:
+• Danh sách này lấy từ subcategory được gán cho khối bên trong family. Nếu family không gán subcategory riêng cho từng khối, tất cả sẽ gộp vào một dòng và không tách được — cần mở family gán subcategory rồi load lại.
+• Không tick dòng nào = không lọc, lấy tất cả các khối.
+• Móng bè (Foundation Slab) không chịu ảnh hưởng của bộ lọc này.
+• Lựa chọn được ghi nhớ cho lần mở sau.</value></data>
+  <data name="AutoDimRebarMcd_BQuaAiVngGiaDim" xml:space="preserve"><value>Bỏ qua đai vùng giữa (Dim)</value></data>
+  <data name="AutoDimRebarMcd_GcCngLpTrnY" xml:space="preserve"><value>GC Cùng Lớp (Trên) Y:</value></data>
+  <data name="AutoDimRebar_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="AssignRebarInfo_ChnHocNhpTnParameterCaRebarGnT" xml:space="preserve"><value>Chọn hoặc nhập tên parameter của Rebar để gán tên tầng</value></data>
+  <data name="TagAlignment_ChnTtC_1" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="TagAlignment_XaTagCTrcKhiToMi" xml:space="preserve"><value>Xóa Tag Cũ Trước Khi Tạo Mới</value></data>
+  <data name="DeleteZeroDimension_ChnPhngThc" xml:space="preserve"><value>Chọn phương thức</value></data>
+  <data name="AutoDimRebar_KiuDim" xml:space="preserve"><value>Kiểu Dim: </value></data>
+  <data name="AutoDimRebar_KiuCao" xml:space="preserve"><value>Kiểu Cao độ: </value></data>
+  <data name="AssignRebarInfo_LpTrnY" xml:space="preserve"><value>Lớp trên Y:</value></data>
+  <data name="AssignRebarInfo_LpTrnX" xml:space="preserve"><value>Lớp trên X:</value></data>
+  <data name="AutoDimRebar_KcchMm" xml:space="preserve"><value>K.cách (mm): </value></data>
+  <data name="AssignRebarInfo_CuHnhThngTinGnChoThp" xml:space="preserve"><value>Cấu hình thông tin gán cho thép</value></data>
+  <data name="DeleteZeroDimension_QutDimCnLoiB0" xml:space="preserve"><value>Quét dim cần loại bỏ 0</value></data>
+  <data name="TextLineSync_PDngCho" xml:space="preserve"><value>Áp dụng cho</value></data>
+  <data name="TagAlignment_NhnTrntri" xml:space="preserve"><value>↖ Nhãn ở trên-trái</value></data>
+  <data name="TagAlignment_NhnTrnphi" xml:space="preserve"><value>↗ Nhãn ở trên-phải</value></data>
+  <data name="AssignRebarInfo_ChnHocNhpTnParameterCaRebarGnT_1" xml:space="preserve"><value>Chọn hoặc nhập tên parameter của Rebar để gán tên tầng</value></data>
+  <data name="DimBeam_CcLaChn" xml:space="preserve"><value>Các lựa chọn</value></data>
+  <data name="AutoDimRebarMcd_TitDinDmGeometryBxh" xml:space="preserve"><value>Tiết diện Dầm (Geometry BxH)</value></data>
+  <data name="DeleteZeroDimension_XutBoCo" xml:space="preserve"><value>Xuất báo cáo</value></data>
+  <data name="FoundationGridDim_VTrDim" xml:space="preserve"><value>Vị Trí Dim</value></data>
+  <data name="DimCocMong_KhongCchMm" xml:space="preserve"><value>Khoảng cách (mm):</value></data>
+  <data name="AutoDimRebar_NtCtSn" xml:space="preserve"><value>Nét cắt sàn:</value></data>
+  <data name="AutoDimRebarMcd_TagZonePhi" xml:space="preserve"><value>Tag (Zone Phải):</value></data>
+  <data name="AutoDimRebarMcd_ThpLpDi" xml:space="preserve"><value>Thép Lớp Dưới</value></data>
+  <data name="TagAlignment_CuHnhTagVch" xml:space="preserve"><value>Cấu Hình Tag Vách</value></data>
+  <data name="TagAlignment_CuHnhTagMng" xml:space="preserve"><value>Cấu Hình Tag Móng</value></data>
+  <data name="AutoDimRebar_OffYAiNgang" xml:space="preserve"><value>Off Y Đai Ngang: </value></data>
+  <data name="AutoDimRebarMcd_LoiDmDetail" xml:space="preserve"><value>Loại Dầm Detail</value></data>
+  <data name="TextLineSync_ChuynIHngLot_1" xml:space="preserve"><value>Chuyển đổi hàng loạt:</value></data>
+  <data name="AutoDimRebarMcd_GcCngLpDiY" xml:space="preserve"><value>GC Cùng Lớp (Dưới) Y:</value></data>
+  <data name="DimensionGridsSetting_CiTKchThc" xml:space="preserve"><value>Cài Đặt Kích Thước</value></data>
+  <data name="LongitudinalBeamSection_OffsetTrnMm" xml:space="preserve"><value>Offset Trên (mm):</value></data>
+  <data name="TextLineSync_ChuynI" xml:space="preserve"><value>CHUYỂN ĐỔI</value></data>
+  <data name="AutoDimRebarMcd_ThpChMainRebarCountdia" xml:space="preserve"><value>Thép Chủ (Main Rebar Count/Dia)</value></data>
+  <data name="DimOffset_TNgOffsetKhiChnhSaDimension" xml:space="preserve"><value>Tự động offset khi chỉnh sửa dimension</value></data>
+  <data name="DimOffset_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="TagAlignment_ChnDanhMcVNhn_4" xml:space="preserve"><value>Chọn Danh Mục và Nhãn</value></data>
+  <data name="TagAlignment_ChnDanhMcVNhn_2" xml:space="preserve"><value>Chọn Danh Mục và Nhãn</value></data>
+  <data name="TagAlignment_ChnDanhMcVNhn_3" xml:space="preserve"><value>Chọn Danh Mục và Nhãn</value></data>
+  <data name="TagAlignment_ChnDanhMcVNhn_1" xml:space="preserve"><value>Chọn Danh Mục và Nhãn</value></data>
+  <data name="DimSection_NhpTnViewTmKim" xml:space="preserve"><value>Nhập tên View để tìm kiếm...</value></data>
+  <data name="FoundationGridDim_TooltipTagTuDong" xml:space="preserve"><value>Tool tự nhận loại móng theo tên family</value></data>
+  <data name="TagAlignment_ArrowTi" xml:space="preserve"><value>Arrow tại:</value></data>
+  <data name="LongitudinalBeamSection_ToMtCtDcLongitudinal" xml:space="preserve"><value>Tạo Mặt Cắt Dọc (Longitudinal)</value></data>
+  <data name="DimOffset_LuTNgOffsetKhngHotNgTrongDetac" xml:space="preserve"><value>Lưu ý: Tự động offset không hoạt động trong detached window</value></data>
+  <data name="DimSection_QutSheet" xml:space="preserve"><value>Quét Sheet</value></data>
+  <data name="AutoDimRebarMcd_KchThcDim" xml:space="preserve"><value>Kích thước (Dim)</value></data>
+  <data name="TagAlignment_CiTLeaderLineTnhTCnhVch" xml:space="preserve"><value>Cài Đặt Leader Line (Tính từ cạnh vách):</value></data>
+  <data name="TagAlignment_CiTLeaderLineTnhTCnhMng" xml:space="preserve"><value>Cài Đặt Leader Line (Tính từ cạnh móng):</value></data>
+  <data name="AutoDimRebarMcd_CiTTemplate" xml:space="preserve"><value>Cài đặt template</value></data>
+  <data name="FindAndReplaceText_NhpVnBnCnTm" xml:space="preserve"><value>Nhập văn bản cần tìm</value></data>
+  <data name="AutoDimRebarMcd_ChToMtCtMiNuCSKhcBitTheoTiuChC" xml:space="preserve"><value>- Chỉ tạo mặt cắt mới nếu có sự khác biệt theo tiêu chí đã chọn.</value></data>
+  <data name="AutoDimRebarMcd_TNgTheoViewDcAutodetect" xml:space="preserve"><value>Tự động theo View Dọc (Auto-detect)</value></data>
+  <data name="ColumnGridDimension_LoiDim" xml:space="preserve"><value>Loại Dim:</value></data>
+  <data name="TagAlignment_GcXin090" xml:space="preserve"><value>Góc xiên (0-90°)</value></data>
+  <data name="ColumnGridDimension_LoiKchThc" xml:space="preserve"><value>Loại Kích Thước</value></data>
+  <data name="AutoDimRebarMcd_OffsetXMidNhp" xml:space="preserve"><value>Offset X Mid (Nhịp)</value></data>
+  <data name="FoundationGridDim_HuongDan" xml:space="preserve"><value>Hướng dẫn</value></data>
+  <data name="AutoDimRebarMcd_TLVTrMtCt0010" xml:space="preserve"><value>Tỷ lệ vị trí mặt cắt (0.0 - 1.0):</value></data>
+  <data name="TagAlignment_Tri_1" xml:space="preserve"><value>Trái</value></data>
+  <data name="TagAlignment_Trn_1" xml:space="preserve"><value>TRÊN</value></data>
+  <data name="TagAlignment_Trn_2" xml:space="preserve"><value>Trên</value></data>
+  <data name="TagAlignment_TNg_1" xml:space="preserve"><value>Tự Động</value></data>
+  <data name="FoundationGridDim_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="FoundationGridDim_Di" xml:space="preserve"><value>Dưới</value></data>
+  <data name="TagAlignment_Phi_1" xml:space="preserve"><value>Phải</value></data>
+  <data name="TagAlignment_Diphi" xml:space="preserve"><value>DƯỚI-PHẢI</value></data>
+  <data name="TagAlignment_Ditri" xml:space="preserve"><value>DƯỚI-TRÁI</value></data>
+  <data name="DeleteZeroDimension_TmTtCDim0TrongView" xml:space="preserve"><value>Tìm tất cả dim 0 trong view</value></data>
+  <data name="DeleteZeroDimension_GiTr" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="TagAlignment_Nhn_1" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="TagAlignment_Nhn_2" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="TagAlignment_Nhn_3" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="TagAlignment_Nhn_4" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="AutoDimRebar_HinnPanelCiTChiTitBnPhi" xml:space="preserve"><value>Hiện/ẩn panel cài đặt chi tiết bên phải</value></data>
+  <data name="TagAlignment_CuHnhTagDm" xml:space="preserve"><value>Cấu Hình Tag Dầm</value></data>
+  <data name="TagAlignment_CuHnhTagCt" xml:space="preserve"><value>Cấu Hình Tag Cột</value></data>
+  <data name="TagAlignment_CuHnhTagCc" xml:space="preserve"><value>Cấu Hình Tag Cọc</value></data>
+  <data name="FindAndReplaceText_TrngThi" xml:space="preserve"><value>Trạng thái: </value></data>
+  <data name="LongitudinalBeamSection_ToView" xml:space="preserve"><value>Tạo View</value></data>
+  <data name="AutoDimRebarMcd_TiuChSoSnhZone" xml:space="preserve"><value>Tiêu Chí So Sánh Zone</value></data>
+  <data name="AutoDimRebarMcd_DmPhGiDm" xml:space="preserve"><value>Dầm phụ (Gối Dầm)</value></data>
+  <data name="AutoDimRebar_DiVaiTag" xml:space="preserve"><value>Độ dài vai Tag: </value></data>
+  <data name="AutoDimRebarMcd_CaoSpotElev" xml:space="preserve"><value>Cao độ (Spot Elev):</value></data>
+  <data name="AutoDimRebarMcd_OffsetTriXMm" xml:space="preserve"><value>Offset Trái (X mm):</value></data>
+  <data name="TextLineSync_TnNgun" xml:space="preserve"><value>TÊN NGUỒN</value></data>
+  <data name="AutoDimRebarMcd_KhongCchTMpPhiCaGiBnTri" xml:space="preserve"><value>Khoảng cách từ mép phải của gối bên trái</value></data>
+  <data name="AutoDimRebarMcd_LoiViewportTitleBlock" xml:space="preserve"><value>Loại Viewport (Title Block):</value></data>
+  <data name="AutoDimRebarMcd_DngKhongCchCNhMm" xml:space="preserve"><value>Dùng khoảng cách cố định (mm)</value></data>
+  <data name="AutoDimRebar_CiTSettings" xml:space="preserve"><value>Cài đặt (Settings)</value></data>
+  <data name="TagAlignment_LoiNhn_2" xml:space="preserve"><value>Loại nhãn</value></data>
+  <data name="TagAlignment_LoiNhn_3" xml:space="preserve"><value>Loại nhãn</value></data>
+  <data name="TagAlignment_LoiNhn_1" xml:space="preserve"><value>Loại nhãn</value></data>
+  <data name="TagAlignment_LoiNhn_4" xml:space="preserve"><value>Loại nhãn</value></data>
+  <data name="LongitudinalBeamSection_ThitLpVngCtCropView" xml:space="preserve"><value>Thiết Lập Vùng Cắt (Crop View)</value></data>
+  <data name="TagAlignment_BChnTtC_1" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="FoundationGridDim_AlgoMongCoc" xml:space="preserve"><value>Thuật toán Móng Cọc: dim tất cả cạnh vuông góc hướng dim (đài đa giác, giật cấp).</value></data>
+  <data name="FoundationGridDim_AlgoMongDon" xml:space="preserve"><value>Thuật toán Móng Đơn: chỉ dim mép bao ngoài của móng (Lưới | mép trái | mép phải), bỏ qua cạnh vát và cổ móng.</value></data>
+  <data name="DimBeam_HSOffset" xml:space="preserve"><value>Hệ số offset:</value></data>
+  <data name="AutoDimRebar_TyChnThcHin" xml:space="preserve"><value>Tùy chọn thực hiện:</value></data>
+  <data name="AutoDimRebarMcd_CiTChiTit" xml:space="preserve"><value>⚙ Cài đặt chi tiết</value></data>
+  <data name="DimSection_PhiRight" xml:space="preserve"><value>Phải (Right)</value></data>
+  <data name="AutoDimRebarMcd_OffsetDiMm" xml:space="preserve"><value>Offset Dưới (mm):</value></data>
+  <data name="FoundationGridDim_HuongDanSubcategoryTieuDe" xml:space="preserve"><value>Chọn khối để lấy kích thước</value></data>
+  <data name="TagAlignment_Tm" xml:space="preserve"><value>Tâm</value></data>
+  <data name="TagAlignment_Di" xml:space="preserve"><value>Dưới</value></data>
+  <data name="TagAlignment_Dm" xml:space="preserve"><value>Dầm</value></data>
+  <data name="TagAlignment_Ct" xml:space="preserve"><value>Cột</value></data>
+  <data name="TagAlignment_Cc" xml:space="preserve"><value>Cọc</value></data>
+  <data name="TagAlignment_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AssignRebarInfo_ThngTinLevel_1" xml:space="preserve"><value>Thông tin Level</value></data>
+  <data name="DimOffset_LnTrn" xml:space="preserve"><value>Lên trên</value></data>
+  <data name="AutoDimRebar_CiTMtCtDm" xml:space="preserve"><value>Cài đặt mặt cắt dầm</value></data>
+  <data name="TagAlignment_KcNgangElbowTag" xml:space="preserve"><value>KC Ngang Elbow → Tag</value></data>
+  <data name="AutoDimRebarMcd_LoiMtCtViewFamilyType" xml:space="preserve"><value>Loại Mặt Cắt (View Family Type):</value></data>
+  <data name="ColumnGridDimension_KhongCch" xml:space="preserve"><value>Khoảng Cách</value></data>
+  <data name="ColumnGridDimension_CiTDimCtLi" xml:space="preserve"><value>Cài Đặt Dim Cột - Lưới</value></data>
+  <data name="FoundationGridDim_TooltipTagChinhTay" xml:space="preserve"><value>Bạn đã tự phân loại, được lưu cho lần sau</value></data>
+  <data name="AutoDimRebarMcd_PickLnLtGiNhpGi" xml:space="preserve"><value>Pick lần lượt: Gối -&gt; Nhịp -&gt; Gối...</value></data>
+  <data name="LongitudinalBeamSection_ToMtCtDm" xml:space="preserve"><value>Tạo Mặt Cắt Dầm</value></data>
+  <data name="DimensionGridsSetting_Gia2HngDim" xml:space="preserve"><value>(giữa 2 hàng dim)</value></data>
+  <data name="TagAlignment_ChiuDiOnXin_1" xml:space="preserve"><value>Chiều dài đoạn xiên</value></data>
+  <data name="TagAlignment_ChiuDiOnXin_2" xml:space="preserve"><value>Chiều dài đoạn xiên</value></data>
+  <data name="TagAlignment_ChiuDiOnXin_3" xml:space="preserve"><value>Chiều dài đoạn xiên</value></data>
+  <data name="AutoDimRebarMcd_DuCtBreakLine" xml:space="preserve"><value>Dấu cắt (Break Line):</value></data>
+  <data name="AutoDimRebarMcd_SheetDPhngFallback" xml:space="preserve"><value>Sheet dự phòng (Fallback):</value></data>
+  <data name="LongitudinalBeamSection_GpDmNgTrcGroupCoaxial" xml:space="preserve"><value>Gộp Dầm Đồng Trục (Group Coaxial)</value></data>
+  <data name="LongitudinalBeamSection_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="TagAlignment_ChiuDiOnXin" xml:space="preserve"><value>Chiều dài đoạn xiên</value></data>
+  <data name="ColumnGridDimension_DimTngHngDimTh2KhiC3Reference" xml:space="preserve"><value>Dim tổng ở hàng dim thứ 2 (khi có &gt;= 3 Reference)</value></data>
+  <data name="TagAlignment_NLeaderLineSauKhiTo" xml:space="preserve"><value>Ẩn Leader Line Sau Khi Tạo</value></data>
+  <data name="AssignRebarInfo_GnTnTngVoParameterCaThp" xml:space="preserve"><value>Gán tên tầng vào Parameter của Thép:</value></data>
+  <data name="AutoDimRebarMcd_TMpPhiGiTriMm" xml:space="preserve"><value>Từ mép phải gối Trái (mm):</value></data>
+  <data name="DimensionGridsSetting_DimTng" xml:space="preserve"><value>Dim Tổng:</value></data>
+  <data name="DeleteZeroDimension_SReference" xml:space="preserve"><value>Số Reference</value></data>
+  <data name="AutoDimRebarMcd_ToolSKimTra3VTr141234TrongKhon" xml:space="preserve"><value>- Tool sẽ kiểm tra 3 vị trí (1/4, 1/2, 3/4) trong khoảng thông thủy mỗi nhịp.</value></data>
+  <data name="DimBeam_DimTimDm" xml:space="preserve"><value>Dim tim dầm</value></data>
+  <data name="AutoDimRebarMcd_KiuTagAi" xml:space="preserve"><value>Kiểu Tag Đai:</value></data>
+  <data name="FoundationGridDim_TooltipChonNhieu" xml:space="preserve"><value>Click để chọn dòng, giữ Ctrl để chọn nhiều dòng</value></data>
+  <data name="AutoDimRebarMcd_OffsetDuCtMm" xml:space="preserve"><value>Offset Dấu cắt (mm):</value></data>
+  <data name="TextLineSync_TnNgun_1" xml:space="preserve"><value>TÊN NGUỒN</value></data>
+  <data name="AutoDimRebarMcd_DiVaiTag" xml:space="preserve"><value>Độ dài vai Tag:</value></data>
+  <data name="TagAlignment_ToTagAmpCnChnhVTr" xml:space="preserve"><value>Tạo Tag &amp; Căn Chỉnh Vị Trí</value></data>
+  <data name="AutoDimRebarMcd_KhongCchTMpTriCaGiBnPhi" xml:space="preserve"><value>Khoảng cách từ mép trái của gối bên phải</value></data>
+  <data name="DimCocMong_PhmVi" xml:space="preserve"><value>Phạm Vi</value></data>
+  <data name="AutoDimRebarMcd_OffsetYThpGi" xml:space="preserve"><value>Offset Y Thép Giá:</value></data>
+  <data name="FindAndReplaceText_Loi" xml:space="preserve"><value>Loại</value></data>
+  <data name="FindAndReplaceText_TmG" xml:space="preserve"><value>Tìm gì:</value></data>
+  <data name="AutoDimRebarMcd_GiaCngTrnY" xml:space="preserve"><value>Gia Cường (Trên) Y:</value></data>
+  <data name="DimBeam_DimVTrGiao2SnChnhCt" xml:space="preserve"><value>Dim vị trí giao 2 sàn chênh cốt</value></data>
+  <data name="FindAndReplaceText_PhnBitHoathng" xml:space="preserve"><value>Phân biệt hoa/thường</value></data>
+  <data name="AutoDimRebarMcd_DiLineThpMm" xml:space="preserve"><value>Độ dài Line thép (mm):</value></data>
+  <data name="AutoDimRebarMcd_CuHnhMtCtSettings" xml:space="preserve"><value>Cấu hình Mặt Cắt (Settings)</value></data>
+  <data name="TagAlignment_GiLaChnSauKhiSDng_4" xml:space="preserve"><value>Giữ Lựa Chọn Sau Khi Sử Dụng</value></data>
+  <data name="TagAlignment_GiLaChnSauKhiSDng_1" xml:space="preserve"><value>Giữ Lựa Chọn Sau Khi Sử Dụng</value></data>
+  <data name="TagAlignment_GiLaChnSauKhiSDng_3" xml:space="preserve"><value>Giữ Lựa Chọn Sau Khi Sử Dụng</value></data>
+  <data name="TagAlignment_GiLaChnSauKhiSDng_2" xml:space="preserve"><value>Giữ Lựa Chọn Sau Khi Sử Dụng</value></data>
+  <data name="AssignRebarInfo_LpTrnX_1" xml:space="preserve"><value>Lớp trên X</value></data>
+  <data name="AssignRebarInfo_LpTrnX_2" xml:space="preserve"><value>Lớp trên X:</value></data>
+  <data name="AssignRebarInfo_LpTrnX_3" xml:space="preserve"><value>Lớp trên X</value></data>
+  <data name="AssignRebarInfo_LpTrnY_1" xml:space="preserve"><value>Lớp trên Y</value></data>
+  <data name="AssignRebarInfo_LpTrnY_3" xml:space="preserve"><value>Lớp trên Y</value></data>
+  <data name="AssignRebarInfo_LpTrnY_2" xml:space="preserve"><value>Lớp trên Y:</value></data>
+  <data name="AutoDimRebarMcd_ChThCng" xml:space="preserve"><value>Chế độ Thủ công</value></data>
+  <data name="AutoDimRebar_LuCiTHinTi" xml:space="preserve"><value>Lưu cài đặt hiện tại</value></data>
+  <data name="TagAlignment_ChnPhaTag" xml:space="preserve"><value>Chọn Phía Tag:</value></data>
+  <data name="AutoDimRebarMcd_ChnLiDm" xml:space="preserve"><value>Chọn lại Dầm</value></data>
+  <data name="AutoDimRebarMcd_SDngKchThcPick" xml:space="preserve"><value>Sử dụng kích thước Pick</value></data>
+  <data name="LongitudinalBeamSection_PhngXNgang" xml:space="preserve"><value>Phương X (Ngang)</value></data>
+  <data name="AutoDimRebar_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="AutoDimRebar_Xut" xml:space="preserve"><value>Xuất</value></data>
+  <data name="LongitudinalBeamSection_PhngYDc" xml:space="preserve"><value>Phương Y (Dọc)</value></data>
+  <data name="FindAndReplaceText_NhpVnBnThayTh" xml:space="preserve"><value>Nhập văn bản thay thế</value></data>
+  <data name="TagAlignment_NLeaderLineSauKhiTo_4" xml:space="preserve"><value>Ẩn Leader Line Sau Khi Tạo</value></data>
+  <data name="TagAlignment_NLeaderLineSauKhiTo_1" xml:space="preserve"><value>Ẩn Leader Line Sau Khi Tạo</value></data>
+  <data name="TagAlignment_NLeaderLineSauKhiTo_3" xml:space="preserve"><value>Ẩn Leader Line Sau Khi Tạo</value></data>
+  <data name="TagAlignment_NLeaderLineSauKhiTo_2" xml:space="preserve"><value>Ẩn Leader Line Sau Khi Tạo</value></data>
+  <data name="FindAndReplaceText_ThayBng" xml:space="preserve"><value>Thay bằng:</value></data>
+  <data name="AutoDimRebarMcd_SHiuThpRebarNumber" xml:space="preserve"><value>Số hiệu Thép (Rebar Number)</value></data>
+  <data name="AutoDimRebarMcd_MtCtSection" xml:space="preserve"><value>Mặt Cắt (Section)</value></data>
+  <data name="AutoDimRebar_OffsetYTagAi" xml:space="preserve"><value>Offset Y Tag Đai: </value></data>
+  <data name="FoundationGridDim_CiTKchThc" xml:space="preserve"><value>Cài Đặt Kích Thước</value></data>
+  <data name="FindAndReplaceText_ChnCategoryTiDanhSchParameter" xml:space="preserve"><value>* Chọn Category để tải danh sách Parameter.</value></data>
+  <data name="AutoDimRebar_CiTChiTit" xml:space="preserve"><value>⚙ Cài đặt chi tiết</value></data>
+  <data name="AutoDimRebar_CaoMtCt" xml:space="preserve"><value>Cao độ mặt cắt:</value></data>
+  <data name="FindAndReplaceText_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AutoDimRebar_TagGcCngY" xml:space="preserve"><value>Tag GC Cùng Y: </value></data>
+  <data name="FindAndReplaceText_TnParam" xml:space="preserve"><value>Tên Param:</value></data>
+  <data name="FoundationGridDim_OffsetNMngMm" xml:space="preserve"><value>Offset đến móng (mm):</value></data>
+  <data name="TextLineSync_DanhSchView" xml:space="preserve"><value>DANH SÁCH VIEW</value></data>
+  <data name="AutoDimRebarMcd_ToMcnKmTag" xml:space="preserve"><value>Tạo MCN kèm Tag</value></data>
+  <data name="AutoDimRebar_TagL" xml:space="preserve"><value>Tag Lẻ: </value></data>
+  <data name="AutoDimRebar_TiVo" xml:space="preserve"><value>Tải vào</value></data>
+  <data name="AutoDimRebar_ThMc" xml:space="preserve"><value>Thư mục: </value></data>
+  <data name="DimSection_TriLeft" xml:space="preserve"><value>Trái (Left)</value></data>
+  <data name="AutoDimRebarMcd_OffsetXLeftGiTri" xml:space="preserve"><value>Offset X Left (Gối Trái)</value></data>
+  <data name="TextLineSync_ChuynI_1" xml:space="preserve"><value>CHUYỂN ĐỔI</value></data>
+  <data name="DimCocMong_DimMngCc" xml:space="preserve"><value>Dim Định Vị Cọc</value></data>
+  <data name="FoundationGridDim_TagChinhTay" xml:space="preserve"><value>Chỉnh tay</value></data>
+  <data name="TagAlignment_DanhMc_4" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="TagAlignment_DanhMc_1" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="TagAlignment_DanhMc_3" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="TagAlignment_DanhMc_2" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="AssignRebarInfo_GnTnTngVoParameterCaThp_1" xml:space="preserve"><value>Gán tên tầng vào Parameter của Thép:</value></data>
+  <data name="ColumnGridDimension_TNgMoveTextDimNh" xml:space="preserve"><value>Tự động move text dim nhỏ</value></data>
+  <data name="AutoDimRebarMcd_Xo2dC" xml:space="preserve"><value>Xoá 2D cũ</value></data>
+  <data name="AutoDimRebarMcd_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="AutoDimRebarMcd_ThpAi" xml:space="preserve"><value>Thép Đai</value></data>
+  <data name="AutoDimRebarMcd_McdDm" xml:space="preserve"><value>MCD Dầm</value></data>
+  <data name="AutoDimRebarMcd_LoimT" xml:space="preserve"><value>Loại/Mô tả</value></data>
+  <data name="AutoDimRebarMcd_CpNht" xml:space="preserve"><value>Cập Nhật</value></data>
+  <data name="AutoDimRebarMcd_GhiCh" xml:space="preserve"><value>*Ghi chú:</value></data>
+  <data name="DimBeam_NgngMoveTextdim" xml:space="preserve"><value>Ngưỡng move (text/dim):</value></data>
+  <data name="AutoDimRebar_CiTTemplate" xml:space="preserve"><value>Cài đặt template</value></data>
+  <data name="AutoDimRebarMcd_OffsetTrnMm" xml:space="preserve"><value>Offset Trên (mm):</value></data>
+  <data name="AutoDimRebar_TagAiBnTri" xml:space="preserve"><value>Tag Đai bên trái</value></data>
+  <data name="TagAlignment_NhpNgnDngTagLoiKhc" xml:space="preserve"><value>Nhịp ngắn dùng tag loại khác</value></data>
+  <data name="AutoDimRebarMcd_OffsetCaoMm" xml:space="preserve"><value>Offset Cao độ (mm):</value></data>
+  <data name="AutoDimRebar_TagGcCng" xml:space="preserve"><value>Tag GC Cùng: </value></data>
+  <data name="AutoDimRebar_TagThpGi" xml:space="preserve"><value>Tag Thép giá</value></data>
+  <data name="AutoDimRebar_TagThpCh" xml:space="preserve"><value>Tag Thép chủ</value></data>
+  <data name="AutoDimRebar_TagThpAi" xml:space="preserve"><value>Tag Thép đai</value></data>
+  <data name="TagAlignment_TagMtTrnDm" xml:space="preserve"><value>↑ Tag ở mặt trên dầm</value></data>
+  <data name="DimSection_DanhSchView" xml:space="preserve"><value>Danh sách View</value></data>
+  <data name="DimBeam_10" xml:space="preserve"><value>(≥ 1.0)</value></data>
+  <data name="DimBeam_Sn" xml:space="preserve"><value>Sàn</value></data>
+  <data name="DimBeam_Dm" xml:space="preserve"><value>Dầm</value></data>
+  <data name="TagAlignment_Tm_1" xml:space="preserve"><value>Tâm</value></data>
+  <data name="TagAlignment_Di_1" xml:space="preserve"><value>DƯỚI</value></data>
+  <data name="TagAlignment_Di_2" xml:space="preserve"><value>Dưới</value></data>
+  <data name="TagAlignment_NhnTrntri_3" xml:space="preserve"><value>↖ Nhãn ở trên-trái</value></data>
+  <data name="TagAlignment_NhnTrntri_2" xml:space="preserve"><value>↖ Nhãn ở trên-trái</value></data>
+  <data name="TagAlignment_NhnTrntri_1" xml:space="preserve"><value>↖ Nhãn ở trên-trái</value></data>
+  <data name="TagAlignment_NhnTrnphi_1" xml:space="preserve"><value>↗ Nhãn ở trên-phải</value></data>
+  <data name="TagAlignment_NhnTrnphi_3" xml:space="preserve"><value>↗ Nhãn ở trên-phải</value></data>
+  <data name="TagAlignment_NhnTrnphi_2" xml:space="preserve"><value>↗ Nhãn ở trên-phải</value></data>
+  <data name="TagAlignment_TagMtDiDm" xml:space="preserve"><value>↓ Tag ở mặt dưới dầm</value></data>
+  <data name="FindAndReplaceText_PDngChoITngChnTtC" xml:space="preserve"><value>Áp dụng cho đối tượng (Đã chọn: Tất cả)</value></data>
+  <data name="TagAlignment_CiTLeaderLineTnhTTmCt" xml:space="preserve"><value>Cài Đặt Leader Line (Tính từ tâm cột):</value></data>
+  <data name="LongitudinalBeamSection_KhongCchViewMm" xml:space="preserve"><value>Khoảng cách View (mm):</value></data>
+  <data name="FindAndReplaceText_ITngAngChn" xml:space="preserve"><value>Đối tượng đang chọn</value></data>
+  <data name="FoundationGridDim_BChnTtC" xml:space="preserve"><value>Bỏ Chọn Tất Cả</value></data>
+  <data name="DeleteZeroDimension_VTr" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="DeleteZeroDimension_BtU" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="TagAlignment_KcNgangElbowTag_1" xml:space="preserve"><value>KC Ngang Elbow → Tag</value></data>
+  <data name="TagAlignment_KcNgangElbowTag_2" xml:space="preserve"><value>KC Ngang Elbow → Tag</value></data>
+  <data name="TagAlignment_KcNgangElbowTag_3" xml:space="preserve"><value>KC Ngang Elbow → Tag</value></data>
+  <data name="TagAlignment_XaTagCTrcKhiToMi_1" xml:space="preserve"><value>Xóa Tag Cũ Trước Khi Tạo Mới</value></data>
+  <data name="TagAlignment_XaTagCTrcKhiToMi_2" xml:space="preserve"><value>Xóa Tag Cũ Trước Khi Tạo Mới</value></data>
+  <data name="TagAlignment_XaTagCTrcKhiToMi_3" xml:space="preserve"><value>Xóa Tag Cũ Trước Khi Tạo Mới</value></data>
+  <data name="TagAlignment_XaTagCTrcKhiToMi_4" xml:space="preserve"><value>Xóa Tag Cũ Trước Khi Tạo Mới</value></data>
+  <data name="AutoDimRebarMcd_OffsetTitleDiViewMm" xml:space="preserve"><value>Offset Title dưới View (mm):</value></data>
+  <data name="AssignRebarInfo_GnTheoTnTng_1" xml:space="preserve"><value>Gán theo Tên tầng</value></data>
+  <data name="AutoDimRebarMcd_UTinGiLMngDimDiDngMng" xml:space="preserve"><value>Ưu tiên gối là Móng (dim dưới dùng móng)</value></data>
+  <data name="FoundationGridDim_ChuyenSangMongDon" xml:space="preserve"><value>Chuyển dòng đã chọn sang Móng Đơn</value></data>
+  <data name="FoundationGridDim_ChuyenSangMongCoc" xml:space="preserve"><value>Chuyển dòng đã chọn sang Móng Cọc</value></data>
+  <data name="LongitudinalBeamSection_ChiuSuViewMm" xml:space="preserve"><value>Chiều Sâu View (mm):</value></data>
+  <data name="FindAndReplaceText_KtQuXemTrc" xml:space="preserve"><value>Kết quả xem trước</value></data>
+  <data name="DimensionGridsSetting_KhongCchMm" xml:space="preserve"><value>Khoảng cách (mm):</value></data>
+  <data name="TagAlignment_CiTLeaderLineTnhTCnhCc" xml:space="preserve"><value>Cài Đặt Leader Line (Tính từ cạnh cọc):</value></data>
+  <data name="DimOffset_HngOffset" xml:space="preserve"><value>Hướng offset:</value></data>
+  <data name="TagAlignment_ChnMuCnChnh_1" xml:space="preserve"><value>Chọn Mẫu Căn Chỉnh:</value></data>
+  <data name="TagAlignment_ChnMuCnChnh_3" xml:space="preserve"><value>Chọn Mẫu Căn Chỉnh:</value></data>
+  <data name="TagAlignment_ChnMuCnChnh_2" xml:space="preserve"><value>Chọn Mẫu Căn Chỉnh:</value></data>
+  <data name="AssignRebarInfo_GnTheoMarkCaSn_1" xml:space="preserve"><value>Gán theo Mark của sàn</value></data>
+  <data name="ColumnGridDimension_KhongCch2HngDimMm" xml:space="preserve"><value>Khoảng cách 2 hàng dim (mm):</value></data>
+  <data name="TextLineSync_ChuynILineStyle" xml:space="preserve"><value>CHUYỂN ĐỔI LINE STYLE</value></data>
+  <data name="TagAlignment_ChnDanhMcVNhn" xml:space="preserve"><value>Chọn Danh Mục và Nhãn</value></data>
+  <data name="AutoDimRebarMcd_XaHt" xml:space="preserve"><value>Xóa Hết</value></data>
+  <data name="AutoDimRebarMcd_TiVo" xml:space="preserve"><value>Tải vào</value></data>
+  <data name="AutoDimRebarMcd_ThMc" xml:space="preserve"><value>Thư mục:</value></data>
+  <data name="AutoDimRebarMcd_TunT" xml:space="preserve"><value>Tuần tự</value></data>
+  <data name="AutoDimRebarMcd_LcGi" xml:space="preserve"><value>Lọc Gối</value></data>
+  <data name="AutoDimRebarMcd_ToMtCtTiCcVTrKhcBitV" xml:space="preserve"><value>Tạo mặt cắt tại các vị trí khác biệt về:</value></data>
+  <data name="AutoDimRebarMcd_CiTBnVMcdDm" xml:space="preserve"><value>Cài đặt Bản vẽ Mcd Dầm</value></data>
+  <data name="DimCocMong_ChnMngAmpLi" xml:space="preserve"><value>Chọn Móng và Lưới</value></data>
+  <data name="AutoDimRebar_KiuFamily" xml:space="preserve"><value>Kiểu Family: </value></data>
+  <data name="LongitudinalBeamSection_PhngUTin" xml:space="preserve"><value>Phương Ưu Tiên:</value></data>
+  <data name="AssignRebarInfo_CiTThngTinCtThp" xml:space="preserve"><value>Cài đặt thông tin cốt thép</value></data>
+  <data name="TagAlignment_QutLoiMngTrongView" xml:space="preserve"><value>🔍 Quét loại móng trong View</value></data>
+  <data name="DimOffset_HSChiuRngText" xml:space="preserve"><value>Hệ số chiều rộng text:</value></data>
+  <data name="LongitudinalBeamSection_McdChuiDm" xml:space="preserve"><value>MCD Chuỗi Dầm</value></data>
+  <data name="FoundationGridDim_FamilyMong" xml:space="preserve"><value>Family Móng</value></data>
+  <data name="AutoDimRebarMcd_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AutoDimRebarMcd_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LongitudinalBeamSection_MRngTriphiMm" xml:space="preserve"><value>Mở Rộng Trái/Phải (mm):</value></data>
+  <data name="ColumnGridDimension_TyChnMoveText" xml:space="preserve"><value>Tùy chọn Move Text</value></data>
+  <data name="AutoDimRebarMcd_TVoSheetPlaceOnSheet" xml:space="preserve"><value>Đặt vào Sheet (Place on Sheet)</value></data>
+  <data name="LongitudinalBeamSection_ToMtCtNgangCrossSection" xml:space="preserve"><value>Tạo Mặt Cắt Ngang (Cross Section)</value></data>
+  <data name="AutoDimRebar_OffYAiNg" xml:space="preserve"><value>Off Y Đai Đứng: </value></data>
+  <data name="FindAndReplaceText_NiDungTmKim" xml:space="preserve"><value>Nội dung Tìm kiếm</value></data>
+  <data name="AutoDimRebarMcd_ChnThMcCuHnh" xml:space="preserve"><value>Chọn thư mục cấu hình</value></data>
+  <data name="AutoDimRebarMcd_ToNgThiMtCtNgangMcnKhiThcHinTa" xml:space="preserve"><value>Tạo đồng thời Mặt cắt ngang (MCN) khi thực hiện Tab MCD</value></data>
+  <data name="AutoDimRebar_ToTemplateMi" xml:space="preserve"><value>Tạo template mới</value></data>
+  <data name="AutoDimRebarMcd_TMpTriGiPhiMm" xml:space="preserve"><value>Từ mép trái gối Phải (mm):</value></data>
+  <data name="DimBeam_TNgMoveTextDimNh" xml:space="preserve"><value>Tự động move text dim nhỏ</value></data>
+  <data name="DeleteZeroDimension_XL" xml:space="preserve"><value>Xử lý</value></data>
+  <data name="DeleteZeroDimension_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="DimOffset_TNgOffset" xml:space="preserve"><value>Tự Động Offset</value></data>
+  <data name="TagAlignment_NhpNhHn" xml:space="preserve"><value>Nhịp nhỏ hơn</value></data>
+  <data name="AutoDimRebar_XaTemplateAngChn" xml:space="preserve"><value>Xóa template đang chọn</value></data>
+  <data name="AutoDimRebarMcd_DmChnhGiCt" xml:space="preserve"><value>Dầm chính (Gối Cột)</value></data>
+  <data name="TagAlignment_NhnDiphi_1" xml:space="preserve"><value>↘ Nhãn ở dưới-phải</value></data>
+  <data name="TagAlignment_NhnDiphi_2" xml:space="preserve"><value>↘ Nhãn ở dưới-phải</value></data>
+  <data name="TagAlignment_NhnDiphi_3" xml:space="preserve"><value>↘ Nhãn ở dưới-phải</value></data>
+  <data name="TagAlignment_NhnDitri_2" xml:space="preserve"><value>↙ Nhãn ở dưới-trái</value></data>
+  <data name="TagAlignment_NhnDitri_3" xml:space="preserve"><value>↙ Nhãn ở dưới-trái</value></data>
+  <data name="TagAlignment_NhnDitri_1" xml:space="preserve"><value>↙ Nhãn ở dưới-trái</value></data>
+  <data name="AutoDimRebar_TnTemplate" xml:space="preserve"><value>Tên template</value></data>
+  <data name="TextLineSync_PDngCho_1" xml:space="preserve"><value>Áp dụng cho</value></data>
+  <data name="AutoDimRebarMcd_TagZoneTrimid" xml:space="preserve"><value>Tag (Zone Trái/Mid):</value></data>
+  <data name="TagAlignment_GiLaChnSauKhiSDng" xml:space="preserve"><value>Giữ Lựa Chọn Sau Khi Sử Dụng</value></data>
+  <data name="DimOffset_XungDi" xml:space="preserve"><value>Xuống dưới</value></data>
+  <data name="DimSection_TrnTop" xml:space="preserve"><value>Trên (Top)</value></data>
+  <data name="TagAlignment_GnLeaderVoPhnT_1" xml:space="preserve"><value>Gắn Leader Vào Phần Tử</value></data>
+  <data name="TagAlignment_GnLeaderVoPhnT_3" xml:space="preserve"><value>Gắn Leader Vào Phần Tử</value></data>
+  <data name="TagAlignment_GnLeaderVoPhnT_2" xml:space="preserve"><value>Gắn Leader Vào Phần Tử</value></data>
+  <data name="TagAlignment_GnLeaderVoPhnT_4" xml:space="preserve"><value>Gắn Leader Vào Phần Tử</value></data>
+  <data name="TagAlignment_Tri" xml:space="preserve"><value>Trái</value></data>
+  <data name="TagAlignment_Trn" xml:space="preserve"><value>Trên</value></data>
+  <data name="TagAlignment_TNg" xml:space="preserve"><value>Tự Động</value></data>
+  <data name="TagAlignment_Vch" xml:space="preserve"><value>Vách</value></data>
+  <data name="TagAlignment_Phi" xml:space="preserve"><value>Phải</value></data>
+  <data name="TagAlignment_Mng" xml:space="preserve"><value>Móng</value></data>
+  <data name="TagAlignment_Nhn" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="AutoDimRebarMcd_DimHngTrnDngCtDimHngDiUTinMng" xml:space="preserve"><value>Dim hàng trên: dùng cột | Dim hàng dưới: ưu tiên móng</value></data>
+  <data name="AutoDimRebarMcd_ThpLpTrn" xml:space="preserve"><value>Thép Lớp Trên</value></data>
+  <data name="AssignRebarInfo_GhiChCcLpThp" xml:space="preserve"><value>Ghi chú các lớp thép</value></data>
+  <data name="AutoDimRebarMcd_VTr3VD075" xml:space="preserve"><value>Vị trí 3 (Ví dụ 0.75)</value></data>
+  <data name="AutoDimRebar_CiTChiTit_1" xml:space="preserve"><value>Cài đặt chi tiết</value></data>
+  <data name="LongitudinalBeamSection_ChnVoSheet" xml:space="preserve"><value>Chèn vào Sheet:</value></data>
+  <data name="DimBeam_DimMpDmTri" xml:space="preserve"><value>Dim mép dầm trái</value></data>
+  <data name="DimBeam_DimMpDmPhi" xml:space="preserve"><value>Dim mép dầm phải</value></data>
+  <data name="AutoDimRebarMcd_HinnPanelCiTChiTitBnPhi" xml:space="preserve"><value>Hiện/ẩn panel cài đặt chi tiết bên phải</value></data>
+  <data name="AutoDimRebar_ChnSheet" xml:space="preserve"><value>Chọn Sheet: </value></data>
+  <data name="AutoDimRebarMcd_VTr2VD050" xml:space="preserve"><value>Vị trí 2 (Ví dụ 0.50)</value></data>
+  <data name="TagAlignment_LcLoiMngChiaOn" xml:space="preserve"><value>Lọc loại móng chia đoạn</value></data>
+  <data name="ColumnGridDimension_OffsetTCt" xml:space="preserve"><value>(offset từ cột)</value></data>
+  <data name="AutoDimRebarMcd_VTr1VD025" xml:space="preserve"><value>Vị trí 1 (Ví dụ 0.25)</value></data>
+  <data name="TextLineSync_ChuynITextStyle" xml:space="preserve"><value>CHUYỂN ĐỔI TEXT STYLE</value></data>
+  <data name="AutoDimRebarMcd_Xut" xml:space="preserve"><value>Xuất</value></data>
+  <data name="AutoDimRebarMcd_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="DimOffset_UTinATextXungDiThayVSangBn" xml:space="preserve"><value>Ưu tiên đưa text xuống dưới thay vì sang bên</value></data>
+  <data name="AutoDimRebarMcd_LuCiTHinTi" xml:space="preserve"><value>Lưu cài đặt hiện tại</value></data>
+  <data name="TagAlignment_ThcHin" xml:space="preserve"><value>Thực Hiện</value></data>
+  <data name="AutoDimRebarMcd_BTrSheetSheetLayout" xml:space="preserve"><value>Bố trí Sheet (Sheet Layout)</value></data>
+  <data name="TextLineSync_2ThcHinNgB" xml:space="preserve"><value>2. Thực hiện đồng bộ</value></data>
+  <data name="TagAlignment_Trntri" xml:space="preserve"><value>TRÊN-TRÁI</value></data>
+  <data name="TagAlignment_Trnphi" xml:space="preserve"><value>TRÊN-PHẢI</value></data>
+  <data name="LongitudinalBeamSection_TypePhngY" xml:space="preserve"><value>Type (Phương Y):</value></data>
+  <data name="LongitudinalBeamSection_TypePhngX" xml:space="preserve"><value>Type (Phương X):</value></data>
+  <data name="DimCocMong_TtCMng" xml:space="preserve"><value>Tất Cả Nhóm Cọc</value></data>
+  <data name="FindAndReplaceText_ThcThiThayTh" xml:space="preserve"><value>Thực thi Thay thế</value></data>
+  <data name="LongitudinalBeamSection_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="DimensionGridsSetting_LoiKchThc" xml:space="preserve"><value>Loại Kích Thước</value></data>
+  <data name="LongitudinalBeamSection_ChToMcnNuNhpLtMm" xml:space="preserve"><value>Chỉ tạo MCN nếu Nhịp &amp;lt; (mm):</value></data>
+  <data name="TagAlignment_GcXin090_2" xml:space="preserve"><value>Góc xiên (0-90°)</value></data>
+  <data name="TagAlignment_GcXin090_3" xml:space="preserve"><value>Góc xiên (0-90°)</value></data>
+  <data name="TagAlignment_GcXin090_1" xml:space="preserve"><value>Góc xiên (0-90°)</value></data>
+  <data name="DimBeam_DimTrc" xml:space="preserve"><value>Dim trục</value></data>
+  <data name="FindAndReplaceText_GiTrMi" xml:space="preserve"><value>Giá trị mới</value></data>
+  <data name="TagAlignment_QutLoiMngTrongView_1" xml:space="preserve"><value>🔍 Quét loại móng trong View</value></data>
+  <data name="AssignRebarInfo_GnTheoMarkCaSn" xml:space="preserve"><value>Gán theo Mark của sàn</value></data>
+  <data name="FoundationGridDim_Phi" xml:space="preserve"><value>Phải</value></data>
+  <data name="FoundationGridDim_Trn" xml:space="preserve"><value>Trên</value></data>
+  <data name="FoundationGridDim_Tri" xml:space="preserve"><value>Trái</value></data>
+  <data name="TagAlignment_ArrowTi_1" xml:space="preserve"><value>Arrow tại:</value></data>
+  <data name="ColumnGridDimension_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ColumnGridDimension_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="ColumnGridDimension_10" xml:space="preserve"><value>(≥ 1.0)</value></data>
+  <data name="AssignRebarInfo_ThngTinLevel" xml:space="preserve"><value>Thông tin Level</value></data>
+  <data name="DimCocMong_VTrDim" xml:space="preserve"><value>Vị Trí Dim</value></data>
+  <data name="FoundationGridDim_TabMongDon" xml:space="preserve"><value>Móng Đơn</value></data>
+  <data name="FoundationGridDim_TabMongCoc" xml:space="preserve"><value>Móng Cọc / Đài Cọc</value></data>
+  <data name="ColumnGridDimension_NgngMoveTextdim" xml:space="preserve"><value>Ngưỡng move (text/dim):</value></data>
+  <data name="TagAlignment_GnLeaderVoPhnT" xml:space="preserve"><value>Gắn Leader Vào Phần Tử</value></data>
+  <data name="DeleteZeroDimension_SSegment" xml:space="preserve"><value>Số Segment</value></data>
+  <data name="AutoDimRebarMcd_SuVngNhnMm" xml:space="preserve"><value>Độ sâu vùng nhìn (mm)</value></data>
+  <data name="FindAndReplaceText_TmTheoParameter" xml:space="preserve"><value>Tìm theo Parameter</value></data>
+  <data name="AssignRebarInfo_CuToM_1" xml:space="preserve"><value>Cấu tạo Mũ</value></data>
+  <data name="AssignRebarInfo_CuToM_2" xml:space="preserve"><value>Cấu tạo Mũ:</value></data>
+  <data name="AssignRebarInfo_CuToM_3" xml:space="preserve"><value>Cấu tạo Mũ</value></data>
+  <data name="FindAndReplaceText_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="LongitudinalBeamSection_QuyTcTTn" xml:space="preserve"><value>Quy Tắc Đặt Tên</value></data>
+  <data name="AssignRebarInfo_GhiChCcLpThp_1" xml:space="preserve"><value>Ghi chú các lớp thép</value></data>
+  <data name="DeleteZeroDimension_DanhSchDimension" xml:space="preserve"><value>Danh sách Dimension</value></data>
+  <data name="FoundationGridDim_LoiDim" xml:space="preserve"><value>Loại Dim:</value></data>
+  <data name="AssignRebarInfo_GnTheoTnTng" xml:space="preserve"><value>Gán theo Tên tầng</value></data>
+  <data name="ColumnGridDimension_KhongCchDimTiCtMm" xml:space="preserve"><value>Khoảng cách dim tới cột (mm):</value></data>
+  <data name="DimSection_DiBottom" xml:space="preserve"><value>Dưới (Bottom)</value></data>
+  <data name="AssignRebarInfo_PhnT_1" xml:space="preserve"><value>Phân đợt</value></data>
+  <data name="FoundationGridDim_TooltipChuyen" xml:space="preserve"><value>Chuyển family này sang tab còn lại</value></data>
+  <data name="AutoDimRebarMcd_ThpAiStirrupTypespacing" xml:space="preserve"><value>Thép Đai (Stirrup Type/Spacing)</value></data>
+  <data name="AutoDimRebar_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="AssignRebarInfo_PhnT" xml:space="preserve"><value>Phân đợt</value></data>
+  <data name="AssignRebarInfo_MuSc" xml:space="preserve"><value>Màu sắc</value></data>
+  <data name="AssignRebarInfo_MX_1" xml:space="preserve"><value>Mũ X</value></data>
+  <data name="AssignRebarInfo_MY_1" xml:space="preserve"><value>Mũ Y</value></data>
+  <data name="AssignRebarInfo_Ng_1" xml:space="preserve"><value>Đồng ý</value></data>
+  <data name="AssignRebarInfo_Hy_1" xml:space="preserve"><value>Hủy</value></data>
+  <data name="DimBeam_LoiDim" xml:space="preserve"><value>Loại Dim:</value></data>
+  <data name="AutoDimRebar_ToCao" xml:space="preserve"><value>Tạo Cao độ</value></data>
+  <data name="AutoDimRebar_ToDim" xml:space="preserve"><value>Tạo DIM</value></data>
+  <data name="DimBeam_Sn_1" xml:space="preserve"><value>Sàn</value></data>
+  <data name="DimBeam_Dm_1" xml:space="preserve"><value>Dầm</value></data>
+  <data name="DimCocMong_Di" xml:space="preserve"><value>Dưới</value></data>
+  <data name="AutoDimRebar_CpNht" xml:space="preserve"><value>Cập Nhật</value></data>
+  <data name="AutoDimRebarMcd_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="AutoDimRebarMcd_ThitLp" xml:space="preserve"><value>Thiết lập</value></data>
+  <data name="AutoDimRebarMcd_ToTemplateMi" xml:space="preserve"><value>Tạo template mới</value></data>
+  <data name="AutoDimRebar_McnDm" xml:space="preserve"><value>MCN Dầm</value></data>
+  <data name="TagAlignment_NhnDiphi" xml:space="preserve"><value>↘ Nhãn ở dưới-phải</value></data>
+  <data name="TagAlignment_NhnDitri" xml:space="preserve"><value>↙ Nhãn ở dưới-trái</value></data>
+  <data name="AssignRebarInfo_LpDiX_1" xml:space="preserve"><value>Lớp dưới X</value></data>
+  <data name="AssignRebarInfo_LpDiX_3" xml:space="preserve"><value>Lớp dưới X</value></data>
+  <data name="AssignRebarInfo_LpDiX_2" xml:space="preserve"><value>Lớp dưới X:</value></data>
+  <data name="AssignRebarInfo_LpDiY_1" xml:space="preserve"><value>Lớp dưới Y</value></data>
+  <data name="AssignRebarInfo_LpDiY_2" xml:space="preserve"><value>Lớp dưới Y:</value></data>
+  <data name="AssignRebarInfo_LpDiY_3" xml:space="preserve"><value>Lớp dưới Y</value></data>
+  <data name="AutoDimRebarMcd_NuBtChDimAiVngUVCuiMiNhpNuTtDi" xml:space="preserve"><value>Nếu bật: Chỉ dim đai vùng đầu và cuối mỗi nhịp. Nếu tắt: Dim tất cả đai.</value></data>
+  <data name="FoundationGridDim_DimMngLi" xml:space="preserve"><value>Dim Móng - Lưới</value></data>
+  <data name="FindAndReplaceText_TonBDN" xml:space="preserve"><value>Toàn bộ dự án</value></data>
+  <data name="TagAlignment_Trntri_3" xml:space="preserve"><value>TRÊN-TRÁI</value></data>
+  <data name="TagAlignment_Trntri_2" xml:space="preserve"><value>TRÊN-TRÁI</value></data>
+  <data name="TagAlignment_Trntri_1" xml:space="preserve"><value>TRÊN-TRÁI</value></data>
+  <data name="TagAlignment_Trnphi_1" xml:space="preserve"><value>TRÊN-PHẢI</value></data>
+  <data name="TagAlignment_Trnphi_3" xml:space="preserve"><value>TRÊN-PHẢI</value></data>
+  <data name="TagAlignment_Trnphi_2" xml:space="preserve"><value>TRÊN-PHẢI</value></data>
+  <data name="TagAlignment_Diphi_1" xml:space="preserve"><value>DƯỚI-PHẢI</value></data>
+  <data name="TagAlignment_Diphi_2" xml:space="preserve"><value>DƯỚI-PHẢI</value></data>
+  <data name="TagAlignment_Diphi_3" xml:space="preserve"><value>DƯỚI-PHẢI</value></data>
+  <data name="TextLineSync_ChuynIHngLot" xml:space="preserve"><value>Chuyển đổi hàng loạt:</value></data>
+  <data name="AutoDimRebarMcd_XaTemplateAngChn" xml:space="preserve"><value>Xóa template đang chọn</value></data>
+  <data name="AutoDimRebarMcd_ImportTFileJson" xml:space="preserve"><value>Import từ file .json</value></data>
+  <data name="TagAlignment_Ditri_2" xml:space="preserve"><value>DƯỚI-TRÁI</value></data>
+  <data name="TagAlignment_Ditri_3" xml:space="preserve"><value>DƯỚI-TRÁI</value></data>
+  <data name="TagAlignment_Ditri_1" xml:space="preserve"><value>DƯỚI-TRÁI</value></data>
+  <data name="FoundationGridDim_LcFamilyMng" xml:space="preserve"><value>Lọc Family Móng</value></data>
+  <data name="DimSection_CiTDimension" xml:space="preserve"><value>Cài đặt Dimension</value></data>
+  <data name="AssignRebarInfo_ThpMX_1" xml:space="preserve"><value>Thép Mũ X:</value></data>
+  <data name="AssignRebarInfo_ThpMY_1" xml:space="preserve"><value>Thép Mũ Y:</value></data>
+  <data name="AssignRebarInfo_ThpMX" xml:space="preserve"><value>Thép Mũ X:</value></data>
+  <data name="AssignRebarInfo_ThpMY" xml:space="preserve"><value>Thép Mũ Y:</value></data>
+  <data name="TextLineSync_NgBTextAmpLineStyles" xml:space="preserve"><value>Đồng Bộ Text &amp;amp; Line Styles</value></data>
+  <data name="AssignRebarInfo_CuToM" xml:space="preserve"><value>Cấu tạo Mũ:</value></data>
+  <data name="DeleteZeroDimension_XaDim0" xml:space="preserve"><value>Xóa Dim 0</value></data>
+  <data name="DimBeam_DimVTrNgoiSn" xml:space="preserve"><value>Dim vị trí ngoài sàn</value></data>
+  <data name="DimCocMong_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="AutoDimRebarMcd_ThpChMainY_1" xml:space="preserve"><value>Thép Chủ (Main) Y:</value></data>
+  <data name="AssignRebarInfo_LpDiX" xml:space="preserve"><value>Lớp dưới X:</value></data>
+  <data name="AssignRebarInfo_LpDiY" xml:space="preserve"><value>Lớp dưới Y:</value></data>
+  <data name="LongitudinalBeamSection_TLScale1x" xml:space="preserve"><value>Tỷ Lệ (Scale 1:x):</value></data>
+  <data name="AutoDimRebarMcd_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="DimSection_HngDim" xml:space="preserve"><value>Hướng Dim</value></data>
+  <data name="FoundationGridDim_ToDimTngOverallDimension" xml:space="preserve"><value>Tạo dim tổng (Overall Dimension)</value></data>
+  <data name="TagAlignment_CchMpDm" xml:space="preserve"><value>Cách mép dầm</value></data>
+  <data name="AutoDimRebar_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AutoDimRebar_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AutoDimRebarMcd_KiuLineThp" xml:space="preserve"><value>Kiểu Line thép:</value></data>
+  <data name="TagAlignment_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="AutoDimRebarMcd_ChnLoiUMcViewportTitleChoMtCtN" xml:space="preserve"><value>Chọn loại đầu mục (viewport title) cho mặt cắt ngang</value></data>
+  <data name="TagAlignment_DanhMc" xml:space="preserve"><value>Danh mục</value></data>
+  </root>

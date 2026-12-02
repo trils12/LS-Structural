@@ -1,0 +1,678 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Management.Lookup.StructuralLookupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Features.Management.Lookup" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="HT Tiện Ích - Tra Cứu Kết Cấu Cho Kỹ Sư" Height="650" Width="950" WindowStartupLocation="CenterScreen" xmlns:lookup="clr-namespace:HtStructural.Addin.Features.Management.Lookup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource DefaultFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+      </Style>
+      <Style x:Key="RightAlignStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+      </Style>
+      <Style x:Key="HeaderLabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="ValueLabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+      <Style x:Key="UnitLabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="5,0,0,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="Tra Cứu Kết Cấu" Subtitle="Hỗ trợ tra cứu nhanh thép dọc, thép sàn, vật liệu bê tông, cốt thép, thép hình và quy đổi ETABS" IconText="" />
+    <TabControl Grid.Row="1" Margin="10" Style="{DynamicResource DefaultTabControlStyle}">
+      <TabItem Header="Thép Dọc Dầm">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="420" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
+            <StackPanel>
+              <GroupBox Header="THÔNG SỐ HÌNH HỌC DẦM" Margin="0,0,0,10">
+                <StackPanel Margin="5">
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="180" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Chiều rộng dầm (b):" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBox Width="120" VerticalAlignment="Center" Text="{Binding BeamWidth, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="180" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Lớp bảo vệ (c):" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBox Width="120" VerticalAlignment="Center" Text="{Binding ConcreteCover, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="180" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Đường kính đai (d_sw):" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <ComboBox Width="120" VerticalAlignment="Center" ItemsSource="{Binding StirrupOptions}" SelectedItem="{Binding SelectedStirrup}" />
+                      <TextBlock Text="mm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="180" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Lớp cốt thép bố trí:" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" Width="120" HorizontalAlignment="Left" VerticalAlignment="Center" ItemsSource="{Binding LayerOptions}" SelectedItem="{Binding SelectedLayer}" />
+                  </Grid>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="BỐ TRÍ THÉP DỌC CHI TIẾT">
+                <StackPanel Margin="5">
+                  <TextBlock Text="Hàng 1 (Hàng ngoài cùng):" FontWeight="SemiBold" Margin="0,0,0,5" />
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="120" />
+                      <ColumnDefinition Width="40" />
+                      <ColumnDefinition Width="120" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="100" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Row1Count, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="1" Text="d" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" />
+                    <ComboBox Grid.Column="2" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center" ItemsSource="{Binding DiameterOptions}" SelectedItem="{Binding Row1Diameter}" />
+                  </Grid>
+                  <TextBlock Text="Hàng 2 (Hàng bên trong):" FontWeight="SemiBold" Margin="0,5,0,5" />
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="120" />
+                      <ColumnDefinition Width="40" />
+                      <ColumnDefinition Width="120" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="100" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Row2Count, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="1" Text="d" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" />
+                    <ComboBox Grid.Column="2" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center" ItemsSource="{Binding DiameterOptions}" SelectedItem="{Binding Row2Diameter}" />
+                  </Grid>
+                </StackPanel>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+          <Grid Column="1">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <GroupBox Grid.Row="0" Header="KẾT QUẢ TÍNH TOÁN" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tổng diện tích cốt thép (As):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding TotalAs}" />
+                    <TextBlock Text=" mm²" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Bề rộng tối thiểu (b_min):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" Text="{Binding MinBeamWidth}" />
+                    <TextBlock Text=" mm" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,15">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Khoảng hở cốt thép dọc:" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" Text="{Binding ClearSpacing}" />
+                    <TextBlock Text=" mm" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Border Padding="10" CornerRadius="{DynamicResource CornerRadiusNormal}">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type Border}">
+                      <Style.Triggers>
+                        <DataTrigger Value="True" Binding="{Binding IsPass}">
+                          <Setter Property="Background" Value="{DynamicResource SuccessLightBrush}" />
+                          <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+                          <Setter Property="BorderThickness" Value="1" />
+                        </DataTrigger>
+                        <DataTrigger Value="False" Binding="{Binding IsPass}">
+                          <Setter Property="Background" Value="{DynamicResource ErrorLightBrush}" />
+                          <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
+                          <Setter Property="BorderThickness" Value="1" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                  <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource TextOnPrimaryBrush}" Text="{Binding StatusText}" />
+                </Border>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Grid.Row="1" Header="QUY ĐỊNH KHOẢNG HỞ TCVN 5574:2018">
+              <StackPanel Margin="5">
+                <TextBlock Text="• Lớp thép dưới: Khoảng hở s_clear &gt;= 25 mm và &gt;= đường kính thép dọc lớn nhất." TextWrapping="Wrap" Margin="0,0,0,6" />
+                <TextBlock Text="• Lớp thép trên: Khoảng hở s_clear &gt;= 30 mm và &gt;= đường kính thép dọc lớn nhất." TextWrapping="Wrap" Margin="0,0,0,6" />
+                <TextBlock Text="• Trường hợp cốt thép xếp thành hàng đứng: khoảng hở s_clear &gt;= 50 mm." TextWrapping="Wrap" Margin="0,0,0,6" />
+                <TextBlock Text="• Bố trí không được quá chật để đảm bảo đổ bê tông dễ dàng không bị rỗ tổ ong." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" FontStyle="Italic" />
+              </StackPanel>
+            </GroupBox>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Thép Sàn">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Grid.Column="0" Header="TRA CỨU NHANH THÉP SÀN" Margin="0,0,10,0">
+            <StackPanel Margin="5">
+              <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Đường kính (d):" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding SlabDiameterOptions}" SelectedItem="{Binding SlabDiameter}" />
+              </Grid>
+              <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Khoảng cách (a):" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding SlabSpacingOptions}" SelectedItem="{Binding SlabSpacing}" />
+              </Grid>
+              <Separator Margin="0,10,0,15" Background="{DynamicResource BorderBrush}" />
+              <TextBlock Text="KẾT QUẢ DIỆN TÍCH THÉP" FontWeight="Bold" Margin="0,0,0,10" Foreground="{DynamicResource TextPrimaryBrush}" />
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Diện tích thép As:" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding SlabArea}" />
+                  <TextBlock Text=" mm²/m" Style="{StaticResource UnitLabelStyle}" />
+                </StackPanel>
+              </Grid>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Khối lượng thép:" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <TextBlock Style="{StaticResource ValueLabelStyle}" Text="{Binding SlabWeight}" />
+                  <TextBlock Text=" kg/m²" Style="{StaticResource UnitLabelStyle}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Grid.Column="1" Header="TRA NGƯỢC PHƯƠNG ÁN THÉP SÀN">
+            <Grid Margin="5">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid Row="0" Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="250" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Nhập diện tích thép As yêu cầu (As_req):" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox Grid.Column="1" VerticalAlignment="Center" Text="{Binding RequiredSlabArea, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Column="2" Text="mm²/m" Style="{StaticResource UnitLabelStyle}" />
+              </Grid>
+              <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" ItemsSource="{Binding SuggestedArrangements}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Phương án" Width="1.5*" Binding="{Binding DisplayName}" />
+                  <DataGridTextColumn Header="Diện tích thực tế (mm²/m)" Width="2*" Binding="{Binding Area}" />
+                  <DataGridTextColumn Header="Thép thừa (mm²/m)" Width="1.5*" Binding="{Binding ExcessArea}" />
+                  <DataGridTextColumn Header="Phần trăm thừa (%)" Width="1.5*" Binding="{Binding ExcessPercent}" />
+                  <DataGridTextColumn Header="Trọng lượng (kg/m²)" Width="1.5*" Binding="{Binding Weight}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Bê Tông TCVN">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Grid.Column="0" Header="DANH SÁCH CẤP ĐỘ BỀN" Margin="0,0,10,0">
+            <ListBox DisplayMemberPath="Grade" BorderThickness="0" Background="#00FFFFFF" ItemsSource="{Binding ConcreteGrades}" SelectedItem="{Binding SelectedConcrete}" />
+          </GroupBox>
+          <GroupBox Grid.Column="1" Header="THÔNG SỐ BÊ TÔNG CHI TIẾT TCVN 5574:2018">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="5" DataContext="{Binding SelectedConcrete}">
+                <Grid Margin="0,0,0,15">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cấp độ bền:" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding Grade}" />
+                </Grid>
+                <Grid Margin="0,0,0,15">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mác tương đương:" />
+                  <TextBlock Grid.Column="1" Style="{StaticResource ValueLabelStyle}" Text="{Binding MacEquivalent}" />
+                </Grid>
+                <Separator Margin="0,5,0,15" Background="{DynamicResource BorderBrush}" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cường độ chịu nén thiết kế (R_b):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding Rb}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cường độ chịu kéo thiết kế (R_bt):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding Rbt}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mô-đun đàn hồi tĩnh (E_b):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding Eb}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cường độ chịu nén tiêu chuẩn (R_bn):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" Text="{Binding Rbn}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cường độ chịu kéo tiêu chuẩn (R_btn):" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" Text="{Binding Rbtn}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </ScrollViewer>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Cốt Thép &amp; Thép Hình">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <GroupBox Grid.Row="0" Header="BẢNG CƯỜNG ĐỘ CỐT THÉP (TCVN 1651:2018 / TCVN 5574:2018)" Margin="0,0,0,10">
+            <DataGrid AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" Height="140" Margin="5" ItemsSource="{Binding RebarGrades}" SelectedItem="{Binding SelectedRebar}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Mác thép" Width="1.5*" Binding="{Binding Grade}" />
+                <DataGridTextColumn Header="Dạng" Width="1.5*" Binding="{Binding Type}" />
+                <DataGridTextColumn Header="R_s (MPa) - Kéo" Width="1.5*" Binding="{Binding Rs}" />
+                <DataGridTextColumn Header="R_sc (MPa) - Nén" Width="1.5*" Binding="{Binding Rsc}" />
+                <DataGridTextColumn Header="R_sw (MPa) - Đai" Width="1.5*" Binding="{Binding Rsw}" />
+                <DataGridTextColumn Header="E_s (MPa)" Width="1.5*" Binding="{Binding Es}" />
+                <DataGridTextColumn Header="Hệ số xi_R" Width="1*" Binding="{Binding XiR}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </GroupBox>
+          <Grid Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Header="BẢNG TRA THÉP HÌNH TIÊU CHUẨN" Margin="0,0,10,0">
+              <Grid Margin="5">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Row="0" Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Loại hình học:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                  <ComboBox Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding ProfileTypeOptions}" SelectedItem="{Binding SelectedProfileType}" />
+                  <TextBlock Grid.Column="2" Text="Tìm kiếm:" VerticalAlignment="Center" Margin="20,0,10,0" />
+                  <TextBox Grid.Column="3" VerticalAlignment="Center" Text="{Binding ProfileSearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" ItemsSource="{Binding FilteredProfiles}" SelectedItem="{Binding SelectedProfile}">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tên thép hình" Width="1.5*" Binding="{Binding Name}" />
+                    <DataGridTextColumn Header="Loại" Width="1*" Binding="{Binding Type}" />
+                    <DataGridTextColumn Header="Chiều cao H (mm)" ElementStyle="{StaticResource RightAlignStyle}" Width="1.2*" Binding="{Binding H}" />
+                    <DataGridTextColumn Header="Bề rộng B (mm)" ElementStyle="{StaticResource RightAlignStyle}" Width="1.2*" Binding="{Binding B}" />
+                    <DataGridTextColumn Header="Trọng lượng (kg/m)" ElementStyle="{StaticResource RightAlignStyle}" Width="1.5*" Binding="{Binding Weight}" />
+                    <DataGridTextColumn Header="Diện tích (cm²)" ElementStyle="{StaticResource RightAlignStyle}" Width="1.5*" Binding="{Binding Area}" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Grid>
+            </GroupBox>
+            <GroupBox Grid.Column="1" Header="ĐẶC TRƯNG HÌNH HỌC CHI TIẾT">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="5" DataContext="{Binding SelectedProfile}">
+                  <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Ký hiệu:" />
+                    <TextBlock Grid.Column="1" Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding Name}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Độ dày bụng (d):" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding D}" />
+                      <TextBlock Text=" mm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Độ dày cánh (t):" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding T}" />
+                      <TextBlock Text=" mm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Trọng lượng:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Weight}" />
+                      <TextBlock Text=" kg/m" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Diện tích Area:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Area}" />
+                      <TextBlock Text=" cm²" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Separator Margin="0,10,0,10" Background="{DynamicResource BorderBrush}" />
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Quán tính Ix:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Ix}" />
+                      <TextBlock Text=" cm⁴" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kháng uốn Wx:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Wx}" />
+                      <TextBlock Text=" cm³" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Bán kính ix:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding IxRadius}" />
+                      <TextBlock Text=" cm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Quán tính Iy:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Iy}" />
+                      <TextBlock Text=" cm⁴" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kháng uốn Wy:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding Wy}" />
+                      <TextBlock Text=" cm³" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Bán kính iy:" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <TextBlock FontWeight="SemiBold" Text="{Binding IyRadius}" />
+                      <TextBlock Text=" cm" Style="{StaticResource UnitLabelStyle}" />
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </ScrollViewer>
+            </GroupBox>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Quy Đổi ETABS">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Grid.Column="0" Header="DANH SÁCH BÊ TÔNG TCVN" Margin="0,0,10,0">
+            <ListBox DisplayMemberPath="TcvnGrade" BorderThickness="0" Background="#00FFFFFF" ItemsSource="{Binding EtabsConversions}" SelectedItem="{Binding SelectedConversion}" />
+          </GroupBox>
+          <GroupBox Grid.Column="1" Header="QUY ĐỔI SANG TIÊU CHUẨN NƯỚC NGOÀI &amp; THÔNG SỐ ETABS">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="5" DataContext="{Binding SelectedConversion}">
+                <Grid Margin="0,0,0,15">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mác Bê tông TCVN:" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding TcvnGrade}" />
+                </Grid>
+                <Separator Margin="0,5,0,15" Background="{DynamicResource BorderBrush}" />
+                <TextBlock Text="A. THÔNG SỐ BÊ TÔNG (CONCRETE)" FontWeight="Bold" FontSize="12" Margin="0,0,0,10" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Eurocode 2 tương đương:" />
+                  <TextBlock Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding EuStandard}" />
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="EN: f'ck (Trụ đặc trưng):" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding EuFck}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Content="Copy f'ck" Style="{StaticResource OutlineButtonStyle}" Height="24" Width="85" Padding="4,2" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding EuFck}" />
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="BS 8110 tương đương:" />
+                  <TextBlock Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding BsStandard}" />
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="BS: fcu (Lập phương):" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding BsFcu}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Content="Copy fcu" Style="{StaticResource OutlineButtonStyle}" Height="24" Width="85" Padding="4,2" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding BsFcu}" />
+                </Grid>
+                <Grid Margin="0,0,0,12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mô-đun đàn hồi đề nghị (Ec):" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource ValueLabelStyle}" FontWeight="Bold" Text="{Binding RecommendEb}" />
+                    <TextBlock Text=" MPa" Style="{StaticResource UnitLabelStyle}" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Content="Copy Ec" Style="{StaticResource OutlineButtonStyle}" Height="24" Width="85" Padding="4,2" HorizontalAlignment="Left" VerticalAlignment="Center" Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding RecommendEb}" />
+                </Grid>
+                <Separator Margin="0,10,0,15" Background="{DynamicResource BorderBrush}" />
+                <TextBlock Text="B. CỐT THÉP (REBAR) QUY ĐỔI" FontWeight="Bold" FontSize="12" Margin="0,0,0,10" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="Khi thiết kế cấu kiện trong ETABS, để đồng bộ ứng lực cốt thép, đề xuất thiết kế quy đổi:" TextWrapping="Wrap" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="• CB240-T quy đổi sang:" />
+                  <TextBlock Grid.Column="1" Text="ASTM A615 Grade 40 (đổi fy = 240 MPa)" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="• CB300-V quy đổi sang:" />
+                  <TextBlock Grid.Column="1" Text="Grade 300 hoặc Grade 40 (đổi fy = 300 MPa)" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="• CB400-V quy đổi sang:" />
+                  <TextBlock Grid.Column="1" Text="ASTM A615 Grade 60 (đổi fy = 400 MPa để tính fy/1.15 = 348 MPa)" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="• CB500-V quy đổi sang:" />
+                  <TextBlock Grid.Column="1" Text="Grade 75 / Grade 500 (đổi fy = 500 MPa)" FontWeight="SemiBold" />
+                </Grid>
+                <Border Background="{DynamicResource WarningLightBrush}" BorderBrush="{DynamicResource WarningBrush}" BorderThickness="1" Padding="12" CornerRadius="{DynamicResource CornerRadiusNormal}" Margin="0,15,0,0">
+                  <StackPanel>
+                    <TextBlock Text="LƯU Ý QUAN TRỌNG KHI KHAI BÁO:" FontWeight="Bold" Foreground="{DynamicResource GoldBrush}" Margin="0,0,0,5" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" LineHeight="18" Text="{Binding Notes}" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="Sẵn sàng — Tra cứu thông số thiết kế kết cấu TCVN" StatusType="Info">
+      <ctrl:StatusFooter.FooterContent>
+        <TextBlock Text="HT Structural Add-in" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeCaption}" />
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+  </Grid>
+</uicore:BaseWindow>

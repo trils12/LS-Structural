@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Selection.SelectStructure.SelectStructureWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.SelectStructure_ChnITngKtCu}" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ShowInTaskbar="False" MinWidth="450" xmlns:selectstructure="clr-namespace:HtStructural.Addin.Features.Selection.SelectStructure">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/Resources/ModernStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="{x:Static loc:GeneralStrings.SelectStructure_ChnCcLoiITngCnQut}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,15" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+      <Button Content="{x:Static loc:GeneralStrings.SelectStructure_ChnTtC}" Margin="0,0,10,0" Padding="10,5" Click="ItC1tJp1vW" />
+      <Button Content="{x:Static loc:GeneralStrings.SelectStructure_BChnTtC}" Padding="10,5" Click="dNE1zf6Aom" />
+    </StackPanel>
+    <UniformGrid Grid.Row="2" Columns="2" Margin="0,0,0,15">
+      <CheckBox Name="ColumnsCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralColumnsCt}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="FramingCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralFramingDm}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="FloorsCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_FloorsSn}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="FoundationsCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralFoundationsMng}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="WallsCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_WallsVch}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="RebarCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralRebarThp}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="GenericCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_GenericModelsMHnhChung}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="StiffenerCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralStiffenersGn}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="TrussCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralTrussesDn}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="ConnectionCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralConnectionsLinKt}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="BeamSystemCheckBox" Content="{x:Static loc:GeneralStrings.SelectStructure_StructuralBeamSystemsHDm}" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+      <CheckBox Name="PartsCheckBox" Content="Parts (Parts)" Margin="5" IsChecked="True" VerticalContentAlignment="Center" />
+    </UniformGrid>
+    <Separator Grid.Row="3" Margin="0,0,0,15" />
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="{x:Static loc:GeneralStrings.SelectStructure_Chn}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" IsDefault="True" Width="100" Click="uV97nOtE4w" />
+      <Button Content="{x:Static loc:GeneralStrings.SelectStructure_Thot}" Width="100" Padding="10,6" IsCancel="True" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

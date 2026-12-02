@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "key": "BeamUniform",
+      "fileName": "HT_SW_Welded_IH_Beam_Uniform.rfa",
+      "familyName": "HT_SW_Welded_IH_Beam_Uniform",
+      "category": "StructuralFraming",
+      "supportsTaper": false
+    },
+    {
+      "key": "BeamTapered",
+      "fileName": "HT_SW_Welded_IH_Beam_Tapered.rfa",
+      "familyName": "HT_SW_Welded_IH_Beam_Tapered",
+      "category": "StructuralFraming",
+      "supportsTaper": true
+    },
+    {
+      "key": "ColumnUniform",
+      "fileName": "HT_SW_Welded_IH_Column_Uniform.rfa",
+      "familyName": "HT_SW_Welded_IH_Column_Uniform",
+      "category": "StructuralColumns",
+      "supportsTaper": false
+    },
+    {
+      "key": "ColumnTapered",
+      "fileName": "HT_SW_Welded_IH_Column_Tapered.rfa",
+      "familyName": "HT_SW_Welded_IH_Column_Tapered",
+      "category": "StructuralColumns",
+      "supportsTaper": true
+    }
+  ],
+  "requiredTypeParameters": [
+    "HT_hStart",
+    "HT_hEnd",
+    "HT_bfTopStart",
+    "HT_bfTopEnd",
+    "HT_bfBottomStart",
+    "HT_bfBottomEnd",
+    "HT_tw",
+    "HT_tfTop",
+    "HT_tfBottom"
+  ],
+  "optionalTypeParameters": [
+    "HT_SectionShape",
+    "HT_FabricationDescription"
+  ]
+}

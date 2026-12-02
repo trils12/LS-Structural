@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.MOHINHDaiMong.ModelEtabsFoundationWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" PreviewKeyDown="Window_PreviewKeyDown" Title="Mô hình Đài Cọc lên ETABS" SizeToContent="Manual" Width="1200" Height="700" MinWidth="900" MinHeight="650" ResizeMode="CanResize" Topmost="True" WindowStartupLocation="CenterScreen" xmlns:mohinhdaimong="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.MOHINHDaiMong">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+      <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="380" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <ScrollViewer Grid.Column="0" Margin="0,0,10,0" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <GroupBox Header="Kết nối ETABS API" Margin="0,0,0,10">
+          <StackPanel>
+            <Button Content="Kết Nối ETABS Đang Mở" Margin="0,5" Command="{Binding ConnectEtabsCommand}" />
+            <TextBlock FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,5" Text="{Binding ConnectedEtabsFile, StringFormat=Tên file: {0}}" Visibility="{Binding IsEtabsConnected, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <Grid Margin="0,5" Visibility="{Binding IsEtabsConnected, Converter={StaticResource BooleanToVisibilityConverter}}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Tải từ tầng:" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <ComboBox Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding Stories}" SelectedItem="{Binding SelectedStory}" />
+            </Grid>
+            <Button Content="Tải Mặt Bằng ETABS" Style="{StaticResource SuccessButtonStyle}" Margin="0,5" Command="{Binding LoadEtabsDataCommand}" Visibility="{Binding IsEtabsConnected, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <Grid Margin="0,5" Visibility="{Binding IsEtabsConnected, Converter={StaticResource BooleanToVisibilityConverter}}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Vật liệu:" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}" />
+            </Grid>
+            <Grid Margin="0,5" Visibility="{Binding IsEtabsConnected, Converter={StaticResource BooleanToVisibilityConverter}}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Point Spring:" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding PointSpringProperties}" SelectedItem="{Binding SelectedSpringProperty}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Thông Số Cấu Tạo" Margin="0,0,0,10">
+          <StackPanel>
+            <ComboBox Name="cbLayout" Margin="0,5" SelectedIndex="{Binding SelectedLayoutId}">
+              <ComboBoxItem Content="1. Móng 1 Cọc (Vuông)" />
+              <ComboBoxItem Content="2. Móng 2 Cọc (Chữ Nhật)" />
+              <ComboBoxItem Content="3. Móng 3 Cọc (Thẳng Hàng)" />
+              <ComboBoxItem Content="4. Móng 3 Cọc (Tam giác/Lục Giác)" />
+              <ComboBoxItem Content="5. Móng 3 Cọc (Góc)" />
+              <ComboBoxItem Content="6. Móng 4 Cọc (Vuông)" />
+              <ComboBoxItem Content="7. Móng 5 Cọc (4 góc + Tâm)" />
+              <ComboBoxItem Content="8. Móng 4 Cọc (6 Cạnh)" />
+              <ComboBoxItem Content="9. Móng 6 Cọc (Chữ Nhật)" />
+              <ComboBoxItem Content="10. Móng 5 Cọc (6 Cạnh)" />
+              <ComboBoxItem Content="11. Tùy Chọn Nhập Số Cọc (X, Y)" />
+            </ComboBox>
+            <Grid Margin="0,5" Visibility="{Binding IsCustomPileCountVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Số cọc X:" VerticalAlignment="Center" Margin="0,0,5,0" />
+              <TextBox Grid.Column="1" Margin="0,0,10,0" Text="{Binding PileCountX}" />
+              <TextBlock Grid.Column="2" Text="Số cọc Y:" VerticalAlignment="Center" Margin="0,0,5,0" />
+              <TextBox Grid.Column="3" Text="{Binding PileCountY}" />
+            </Grid>
+            <controls2:LabeledTextBox xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Label="Đường kính cọc D (mm):" LabelWidth="Auto" Margin="0,2" Text="{Binding PileDiameterStr}" />
+            <controls2:LabeledTextBox Label="Mép cọc đến mép đài B (mm):" LabelWidth="Auto" Margin="0,2" Text="{Binding MarginBStr}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            <controls2:LabeledTextBox Label="Chiều dày đài móng (mm):" LabelWidth="Auto" Margin="0,2" Text="{Binding FoundationThicknessStr}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            <controls2:LabeledTextBox Label="Khoảng cách tim cọc A (mm):" LabelWidth="Auto" Margin="0,2" Text="{Binding DistanceAStr}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            <controls2:LabeledTextBox Label="Góc xoay móng (Z, độ):" LabelWidth="Auto" Margin="0,2" Text="{Binding RotationAngleStr}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Đặt Lệch Tâm" Margin="0,0,0,10">
+          <StackPanel>
+            <CheckBox Content="Bật chế độ đặt lệch tâm" Margin="0,5" IsChecked="{Binding IsOffsetMode}" />
+            <Grid IsEnabled="{Binding IsOffsetMode}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Cạnh tựa:" VerticalAlignment="Center" Margin="0,0,5,5" />
+              <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" SelectedIndex="{Binding SelectedEdgeIndex}">
+                <ComboBoxItem Content="Cạnh Dưới (Bottom)" />
+                <ComboBoxItem Content="Cạnh Trên (Top)" />
+                <ComboBoxItem Content="Cạnh Trái (Left)" />
+                <ComboBoxItem Content="Cạnh Phải (Right)" />
+              </ComboBox>
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="Biên tựa:" VerticalAlignment="Center" Margin="0,0,5,5" />
+              <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,5" SelectedIndex="{Binding SelectedPositionIndex}">
+                <ComboBoxItem Content="Dưới/Trái" />
+                <ComboBoxItem Content="Giữa (Middle)" />
+                <ComboBoxItem Content="Trên/Phải" />
+              </ComboBox>
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Review Chi Tiết Đài Cọc" Margin="0,0,0,10">
+          <StackPanel>
+            <Border Background="#1A1D24" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="220" Margin="0,5">
+              <Canvas Name="ReviewCanvas" Background="#00FFFFFF" SizeChanged="uEumAU0ISFK" />
+            </Border>
+            <TextBlock Name="tbReviewInfo" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeSmall}" Margin="0,4,0,0" />
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Danh Sách Móng Đã Đặt" Margin="0,0,0,25">
+          <StackPanel>
+            <ListBox Name="lbFoundations" Height="120" Margin="0,5" Background="#1A1D24" Foreground="{StaticResource TextPrimaryBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" SelectionChanged="KMBmkzbepku" />
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+              <Button Content="Xóa Chọn" Width="90" Height="30" Margin="0,0,5,0" Style="{StaticResource DangerButtonStyle}" Click="xR9mAVc2jJK" />
+              <Button Content="Cập Nhật Chọn" Width="110" Height="30" Style="{StaticResource AccentButtonStyle}" ToolTip="Thay đổi loại móng/kích thước cho móng đang chọn" Click="ST7mAnAEPpF" />
+            </StackPanel>
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+        <TextBlock Text="Hiển thị:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+        <CheckBox Content="Lưới trục" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowGrid}" />
+        <CheckBox Content="Cột" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowColumns}" />
+        <CheckBox Content="Dầm" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowBeams}" />
+        <CheckBox Content="Sàn" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowSlabs}" />
+      </StackPanel>
+      <Border Grid.Row="1" Background="#1A1D24" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+        <Canvas Name="PlanCanvas" Background="#00FFFFFF" ClipToBounds="True" SizeChanged="PtNmAHKmLXS" MouseWheel="P6mmACkDnx8" MouseRightButtonDown="zRymAiTQLtF" MouseRightButtonUp="mM3mAeTnj6N" MouseMove="QV1mAlE4Wlb" />
+      </Border>
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+        <ToggleButton Content="Chế Độ Đặt / Chọn Móng" Width="160" Height="28" Margin="0,0,10,0" Style="{StaticResource ToggleButtonStyle}" ToolTip="Bật (Xanh): Click/Quét để đặt móng mới hoặc chọn móng cũ. Tắt (Xám): Chỉ cho phép click chọn móng đã đặt (không đặt thêm)." IsChecked="{Binding IsPlacingMode}" />
+        <TextBlock Text="Ctrl+Z: Undo | Delete: Xóa tất cả" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeSmall}" Margin="0,0,15,0" />
+        <Button Content="Xóa Tất Cả Móng" Width="130" Height="30" Margin="0,0,10,0" Style="{StaticResource DangerButtonStyle}" Click="KLFmkpEfQ3g" />
+        <TextBlock Text="Level đặt:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="80" Height="28" Margin="0,0,10,0" ToolTip="Chọn Level trong ETABS để đặt đài móng" ItemsSource="{Binding Stories}" SelectedItem="{Binding SelectedExportStory}" />
+        <Button Content="Đóng" Width="90" Height="30" Margin="0,0,10,0" Command="{Binding CloseCommand}" />
+        <Button Content="Đẩy Vào ETABS" Width="150" Height="30" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ExportToEtabsCommand}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

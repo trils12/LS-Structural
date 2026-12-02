@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="About_GiiThiuHtstructural" xml:space="preserve"><value>Giới thiệu HT-Structural</value></data>
+  <data name="TabManager_XutFile" xml:space="preserve"><value>Xuất File</value></data>
+  <data name="LicenseManager_QunLBnQuyn" xml:space="preserve"><value>Quản lý bản quyền</value></data>
+  <data name="Help_TnLiSCGnTheoTextTCadNuCHocTheo" xml:space="preserve"><value>• Tên lưới sẽ được gán theo text từ CAD (nếu có) hoặc theo quy tắc đánh số đã cài đặt.</value></data>
+  <data name="Help_TrcYNmNgangHinThMu" xml:space="preserve"><value>• Trục Y (nằm ngang) hiển thị màu đỏ.</value></data>
+  <data name="Help_ToolSTNgNhnDinCcLineVPolylineT" xml:space="preserve"><value>• Tool sẽ tự động nhận diện các line và polyline trên layer đã chọn.</value></data>
+  <data name="TabManager_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="LicenseWarning_LinHAdmin" xml:space="preserve"><value>Liên hệ Admin</value></data>
+  <data name="TutorialManager_MT" xml:space="preserve"><value>Mô tả</value></data>
+  <data name="LicenseManager_TiKhon" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="TutorialManager_ClickMVideoTrnYoutube" xml:space="preserve"><value>Click để mở video trên YouTube</value></data>
+  <data name="TabManager_NhpCuHnhTFileJson" xml:space="preserve"><value>Nhập cấu hình từ file JSON</value></data>
+  <data name="Help_SauKhiChnLayerTrcHTrcSTNgHinTh" xml:space="preserve"><value>• Sau khi chọn layer trục, hệ trục sẽ tự động hiển thị trên Canvas bên phải.</value></data>
+  <data name="Help_NuCadFileCLayerChaTextNhSTrcCh" xml:space="preserve"><value>• Nếu CAD file có layer chứa text đánh số trục, chọn layer đó trong ComboBox 'Layer Text'.</value></data>
+  <data name="LicenseManager_HTn" xml:space="preserve"><value>Họ tên</value></data>
+  <data name="LicenseManager_HTr" xml:space="preserve"><value>Hỗ trợ</value></data>
+  <data name="Help_ToolSTNgToCcGridTrongRevitTiNg" xml:space="preserve"><value>• Tool sẽ tự động tạo các Grid trong Revit tại đúng vị trí của CAD link.</value></data>
+  <data name="LicenseManager_HngDnxa1NhpEmailTrongPhnThngTi" xml:space="preserve"><value>📋 Hướng dẫn:
+1. Nhập Email trong phần 'Thông tin người dùng' sau đó xuất yêu cầu ra file *lic
+2. Gửi file *Lic cho Admin để cấp mã key
+3. Nhập Mã Key từ admin gửi cho bạn
+4. Nhấn 'Đăng nhập' để kiểm tra và kích hoạt
+5. Đăng nhập thất bại, hãy tắt tưởng lửa Windown rồi thử lại
+
+💡 Tool sẽ kiểm tra thông tin Sever. Nếu hợp lệ, tool sẽ được mở khóa. Mã Key sẽ được ghi nhớ.</value></data>
+  <data name="Help_MBoCadLinkCImportlinkVoDNRevit" xml:space="preserve"><value>• Đảm bảo CAD link đã được import/link vào dự án Revit trước khi sử dụng tool.</value></data>
+  <data name="Help_HngDnSDngDngLiTCad" xml:space="preserve"><value>Hướng Dẫn Sử Dụng - Dựng Lưới từ CAD</value></data>
+  <data name="Help_LayerTrcPhiChaLineHocPolylineG" xml:space="preserve"><value>• Layer trục phải chứa line hoặc polyline gần như thẳng (không phải curve phức tạp).</value></data>
+  <data name="Help_TrcYNmNgangTngTNhTrcX" xml:space="preserve"><value>• Trục Y (Nằm ngang): Tương tự như Trục X</value></data>
+  <data name="LicenseManager_NgNhp_1" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Help_ToolTNgPhnTchTtCCcLineTm2HngCh" xml:space="preserve"><value>• Tool tự động phân tích tất cả các line để tìm 2 hướng chính </value></data>
+  <data name="GoogleSheetConfig_NhpUrlCaGoogleSheetsWebAppUrlT" xml:space="preserve"><value>Nhập URL của Google Sheets (Web App URL) để tải dữ liệu hướng dẫn. URL phải là dạng JSON export từ Google Sheets.</value></data>
+  <data name="TabManager_XutCuHnhRaFileJson" xml:space="preserve"><value>Xuất cấu hình ra file JSON</value></data>
+  <data name="LicenseWarning_CnhBoBnQuyn" xml:space="preserve"><value>Cảnh báo bản quyền</value></data>
+  <data name="TabManager_QunLTabRevit" xml:space="preserve"><value>Quản lý Tab Revit</value></data>
+  <data name="Help_NhmLineCnLiGc0HocKhcTrcXNmNgan" xml:space="preserve"><value>• Nhóm line còn lại (góc ~0° hoặc khác) → Trục X (Nằm ngang).</value></data>
+  <data name="Help_ChnCadLinkTDanhSchTrongCombobo" xml:space="preserve"><value>• Chọn CAD Link từ danh sách trong ComboBox 'CAD Link'.</value></data>
+  <data name="Help_4XemTrcHTrc" xml:space="preserve"><value>4. XEM TRƯỚC HỆ TRỤC</value></data>
+  <data name="Login_VuiLngNhpEmailVNhnKimTraOnline" xml:space="preserve"><value>Vui lòng nhập email và nhấn 'Kiểm tra online' để xác thực tài khoản.</value></data>
+  <data name="Help_TrcXThngNgHinThMuXanhDng" xml:space="preserve"><value>• Trục X (thẳng đứng) hiển thị màu xanh dương.</value></data>
+  <data name="LicenseManager_MMyTNg" xml:space="preserve"><value>Mã máy (tự động)</value></data>
+  <data name="Help_SauKhiChnCadLinkDanhSchLayerST" xml:space="preserve"><value>• Sau khi chọn CAD link, danh sách layer sẽ tự động được tải.</value></data>
+  <data name="TutorialManager_HngDnSDngHtStructural" xml:space="preserve"><value>Hướng Dẫn Sử Dụng - HT Structural</value></data>
+  <data name="TutorialManager_ClickXemChiTit" xml:space="preserve"><value>👉 Click để xem chi tiết</value></data>
+  <data name="Help_HngDnSDngToolDngLiTCad" xml:space="preserve"><value>HƯỚNG DẪN SỬ DỤNG TOOL DỰNG LƯỚI TỪ CAD</value></data>
+  <data name="LicenseWarning_ThngBoBnQuyn" xml:space="preserve"><value>Thông báo bản quyền</value></data>
+  <data name="Help_ToolSTNgTiDanhSchCcCadLinkCImp" xml:space="preserve"><value>• Tool sẽ tự động tải danh sách các CAD link đã được import/link vào dự án Revit.</value></data>
+  <data name="About_TcGi" xml:space="preserve"><value>Tác giả: </value></data>
+  <data name="About_ChcV" xml:space="preserve"><value>Chức vụ: </value></data>
+  <data name="GoogleSheetConfig_CuHnhGoogleSheets" xml:space="preserve"><value>Cấu hình Google Sheets</value></data>
+  <data name="TabManager_QunLTabRevit_1" xml:space="preserve"><value>Quản lý Tab Revit</value></data>
+  <data name="LicenseWarning_Text__1" xml:space="preserve"><value>✕</value></data>
+  <data name="LicenseManager_QutMZalo" xml:space="preserve"><value>Quét mã Zalo:</value></data>
+  <data name="TabManager_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Help_TnTrcHinThGnMiLineTngNg" xml:space="preserve"><value>• Tên trục hiển thị gần mỗi line tương ứng.</value></data>
+  <data name="Help_SLngTrcXThngNg" xml:space="preserve"><value>  - Số lượng Trục X (Thẳng đứng)</value></data>
+  <data name="TutorialManager_NhpTnToolTmKim" xml:space="preserve"><value>Nhập tên tool để tìm kiếm...</value></data>
+  <data name="TabManager_Kho" xml:space="preserve"><value>KHOÁ</value></data>
+  <data name="TabManager_LuAmpNg" xml:space="preserve"><value>Lưu &amp;amp; Đóng</value></data>
+  <data name="GoogleSheetConfig_CuHnhLinKtGoogleSheets" xml:space="preserve"><value>Cấu hình liên kết Google Sheets</value></data>
+  <data name="TutorialManager_CuHnhLinKtGoogleSheets" xml:space="preserve"><value>Cấu hình liên kết Google Sheets</value></data>
+  <data name="About_HongTi" xml:space="preserve"><value>Hoàng Tới</value></data>
+  <data name="Help_MtBngNghingToolTNgPhnTchTm2Hng" xml:space="preserve"><value>• Mặt bằng nghiêng: Tool tự động phân tích để tìm 2 hướng chính, không cần chỉnh sửa thủ công.</value></data>
+  <data name="TutorialManager_KhaHcRevitRobot2024" xml:space="preserve"><value>Khóa Học Revit, Robot 2024</value></data>
+  <data name="TutorialManager_AngTiDLiu" xml:space="preserve"><value>Đang tải dữ liệu...</value></data>
+  <data name="Login_MMyTNg" xml:space="preserve"><value>Mã máy (tự động)</value></data>
+  <data name="TutorialManager_KtCuBimSpeed2024" xml:space="preserve"><value>(Kết cấu) - BIM Speed 2024</value></data>
+  <data name="About_PhinBnMiNhtV200" xml:space="preserve"><value>Phiên bản mới nhất: v2.0.0</value></data>
+  <data name="LicenseWarning_LDoLicenseBVHiuHa" xml:space="preserve"><value>Lý do: License đã bị vô hiệu hóa.</value></data>
+  <data name="Help_SauKhiKimTraPreviewVThngKNhnNt" xml:space="preserve"><value>• Sau khi kiểm tra preview và thống kê, nhấn nút 'Tạo Lưới'.</value></data>
+  <data name="GoogleSheetConfig_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="GoogleSheetConfig_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Login_KimTraOnline" xml:space="preserve"><value>Kiểm tra online</value></data>
+  <data name="Login_KchHot" xml:space="preserve"><value>Kích hoạt</value></data>
+  <data name="Login_NgNhpHtstructural" xml:space="preserve"><value>Đăng nhập HT-Structural</value></data>
+  <data name="GoogleSheetConfig_KimTraKtNi" xml:space="preserve"><value>🔗 Kiểm tra kết nối</value></data>
+  <data name="Help_SDngCcNtZoomHocResetIuChnhView" xml:space="preserve"><value>• Sử dụng các nút Zoom (+/-) hoặc Reset để điều chỉnh view.</value></data>
+  <data name="Help_1ChnFileCad" xml:space="preserve"><value>1. CHỌN FILE CAD</value></data>
+  <data name="TutorialManager_DanhSchHngDnSDngCcCngCTrongHts" xml:space="preserve"><value>Danh sách hướng dẫn sử dụng các công cụ trong HT-Structural</value></data>
+  <data name="TutorialManager_CuHnhGoogleSheets" xml:space="preserve"><value>⚙️ Cấu hình Google Sheets</value></data>
+  <data name="TutorialManager_ClickXemChiTit_1" xml:space="preserve"><value>👉 Click để xem chi tiết</value></data>
+  <data name="TabManager_TmKim" xml:space="preserve"><value>Tìm kiếm:</value></data>
+  <data name="GoogleSheetConfig_KimTraXemUrlCHotNgKhng" xml:space="preserve"><value>Kiểm tra xem URL có hoạt động không</value></data>
+  <data name="TutorialManager_TmKimTool" xml:space="preserve"><value>🔍 Tìm kiếm tool...</value></data>
+  <data name="Help_NhmLineGnVungGcHnGc90TrcYThngN" xml:space="preserve"><value>• Nhóm line gần vuông góc hơn (góc ~90°) → Trục Y (Thẳng đứng).</value></data>
+  <data name="LicenseWarning_KhngThKchHotCngC" xml:space="preserve"><value>Không thể kích hoạt công cụ.</value></data>
+  <data name="TabManager_BtttHinThCcTabTrnRibbon" xml:space="preserve"><value>Bật/tắt hiển thị các tab trên Ribbon</value></data>
+  <data name="About_NV" xml:space="preserve"><value>Đơn vị: </value></data>
+  <data name="About_Ng" xml:space="preserve"><value>ĐÓNG</value></data>
+  <data name="About_PhinBnHinTiV100" xml:space="preserve"><value>Phiên bản hiện tại: v1.0.0</value></data>
+  <data name="TutorialManager_TiLiDLiuHngDnTGoogleSheet" xml:space="preserve"><value>Tải lại dữ liệu hướng dẫn từ Google Sheet</value></data>
+  <data name="LicenseManager_TrngThi" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Help_NuKhngChnLayerTextHocKhngTmThy" xml:space="preserve"><value>• Nếu không chọn layer text hoặc không tìm thấy text, tool sẽ tự động đánh số theo quy tắc đã cài đặt.</value></data>
+  <data name="LicenseManager_CuHnhGoogleSheets" xml:space="preserve"><value>Cấu hình Google Sheets</value></data>
+  <data name="Help_SuffixHuTVDX" xml:space="preserve"><value>  - Suffix: Hậu tố (ví dụ: '-X')</value></data>
+  <data name="Help_2ChnLayerTrc" xml:space="preserve"><value>2. CHỌN LAYER TRỤC</value></data>
+  <data name="LicenseWarning_MQunLLicense" xml:space="preserve"><value>Mở quản lý License</value></data>
+  <data name="TutorialManager_TiuVideo" xml:space="preserve"><value>Tiêu đề video</value></data>
+  <data name="Help_ToolTNgSpXpTrcTheoTaNhSTunT" xml:space="preserve"><value>• Tool tự động sắp xếp trục theo tọa độ để đánh số tuần tự.</value></data>
+  <data name="Help_PreviewSHinThVDTnTrcTheoQuyTcC" xml:space="preserve"><value>• Preview sẽ hiển thị ví dụ tên trục theo quy tắc đã cài đặt.</value></data>
+  <data name="TabManager_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Help_PrefixTinTVDTruc" xml:space="preserve"><value>  - Prefix: Tiền tố (ví dụ: 'TRUC-')</value></data>
+  <data name="Help_LiSCToTrnLevelHinTiNuAngViewPl" xml:space="preserve"><value>• Lưới sẽ được tạo trên Level hiện tại (nếu đang ở View Plan) hoặc Level đầu tiên.</value></data>
+  <data name="TutorialManager_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Help_ChnLayerChaCcLinepolylineIDinC" xml:space="preserve"><value>• Chọn layer chứa các line/polyline đại diện cho hệ trục trong ComboBox 'Layer Trục'.</value></data>
+  <data name="LicenseWarning_Text_" xml:space="preserve"><value>⚠</value></data>
+  <data name="TutorialManager_LmMi" xml:space="preserve"><value>🔄 Làm mới</value></data>
+  <data name="Login_TrngThi" xml:space="preserve"><value>Trạng thái:</value></data>
+  <data name="LicenseManager_MKey" xml:space="preserve"><value>Mã Key</value></data>
+  <data name="LicenseManager_NgNhp" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="TutorialManager_CngTrnhNhXngCn" xml:space="preserve"><value>Công Trình Nhà Xưởng CN</value></data>
+  <data name="TutorialManager_DanhMcCngC" xml:space="preserve"><value>Danh Mục Công Cụ</value></data>
+  <data name="TutorialManager_ClickXemChiTitKhaHc_1" xml:space="preserve"><value>Click để xem chi tiết khóa học</value></data>
+  <data name="TutorialManager_ClickXemChiTitKhaHc" xml:space="preserve"><value>Click để xem chi tiết khóa học</value></data>
+  <data name="Help_NuKtQuPhnLoiKhngNgCThDoCcLineK" xml:space="preserve"><value>• Nếu kết quả phân loại không đúng, có thể do các line không tạo thành 2 nhóm rõ ràng. Kiểm tra lại layer trục.</value></data>
+  <data name="TabManager_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Help_NuKhngTmThyTrcNoKimTraLiLayerC" xml:space="preserve"><value>• Nếu không tìm thấy trục nào, kiểm tra lại layer đã chọn có đúng không.</value></data>
+  <data name="Help_TngCngSTrc" xml:space="preserve"><value>  - Tổng cộng số trục</value></data>
+  <data name="TutorialManager_KhaHcBimSpeed" xml:space="preserve"><value>🎓 KHÓA HỌC BIM SPEED</value></data>
+  <data name="TabManager_NhpFile" xml:space="preserve"><value>Nhập File</value></data>
+  <data name="Help_5ThitLpQuyTcNhS" xml:space="preserve"><value>5. THIẾT LẬP QUY TẮC ĐÁNH SỐ</value></data>
+  <data name="LicenseManager_ThngTinNgiDng" xml:space="preserve"><value>Thông tin người dùng</value></data>
+  <data name="LicenseManager_SInThoi" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Help_BngThngKLiBnTriHinTh" xml:space="preserve"><value>• Bảng 'Thống Kê Lưới' bên trái hiển thị:</value></data>
+  <data name="LicenseManager_XutYuCu" xml:space="preserve"><value>Xuất yêu cầu...</value></data>
+  <data name="Help_TrcXThngNg" xml:space="preserve"><value>• Trục X (Thẳng đứng):</value></data>
+  <data name="Help_SLngTrcYNmNgang" xml:space="preserve"><value>  - Số lượng Trục Y (Nằm ngang)</value></data>
+  <data name="Help_ToolSTNgMapTextViLineGnNhtGnTn" xml:space="preserve"><value>• Tool sẽ tự động map text với line gần nhất để gán tên trục.</value></data>
+  <data name="Help_ToolHTrMtBngNghingTNgNhnDin2Hn" xml:space="preserve"><value>• Tool hỗ trợ mặt bằng nghiêng: tự động nhận diện 2 hướng chính dù mặt bằng xoay góc bất kỳ.</value></data>
+  <data name="Login_NgNhpTiKhon" xml:space="preserve"><value>Đăng nhập tài khoản</value></data>
+  <data name="Login_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LicenseManager_HnSDngChaThitLp" xml:space="preserve"><value>Hạn sử dụng: chưa thiết lập.</value></data>
+  <data name="Help_7ToLiTrongRevit" xml:space="preserve"><value>7. TẠO LƯỚI TRONG REVIT</value></data>
+  <data name="Help_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Help_Lu" xml:space="preserve"><value>LƯU Ý</value></data>
+  <data name="Help_6XemThngK" xml:space="preserve"><value>6. XEM THỐNG KÊ</value></data>
+  <data name="Help_DngChNuChnSNhSBngChCiABCNuKhng" xml:space="preserve"><value>  - Dùng chữ: Nếu chọn, sẽ đánh số bằng chữ cái (A, B, C...), nếu không sẽ dùng số (1, 2, 3...)</value></data>
+  <data name="Help_3ChnLayerTextTyChn" xml:space="preserve"><value>3. CHỌN LAYER TEXT (TÙY CHỌN)</value></data>
+  <data name="Help_BtUSBtUMcNh1" xml:space="preserve"><value>  - Bắt đầu: Số bắt đầu (mặc định: 1)</value></data>
+  <data name="TutorialManager_KhaHcThcHnh" xml:space="preserve"><value>🏭 KHÓA HỌC THỰC HÀNH</value></data>
+  </root>

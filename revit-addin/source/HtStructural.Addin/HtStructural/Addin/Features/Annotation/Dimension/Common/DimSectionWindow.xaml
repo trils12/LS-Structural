@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.Common.DimSectionWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Windows" xmlns:vm="clr-namespace:HtStructural.Addin.ViewModels" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Auto Dimension Section" Width="800" Height="480" ResizeMode="CanResize" xmlns:common="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.Common">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="PrimaryButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="15,6" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" CornerRadius="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="{StaticResource PrimaryDarkBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SecondaryButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="15,6" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#F5F5F5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}">
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,3" />
+      </Style>
+      <Style x:Key="{x:Type RadioButton}" TargetType="{x:Type RadioButton}">
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="320" />
+      <ColumnDefinition Width="15" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid Column="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Header="{x:Static loc:DetailingStrings.DimSection_LcAmpTmKim}" Grid.Row="0">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <RadioButton Content="{x:Static loc:DetailingStrings.DimSection_TtC}" IsChecked="{Binding IsFilterAll}" />
+            <RadioButton Content="{x:Static loc:DetailingStrings.DimSection_AngM}" IsChecked="{Binding IsFilterOpen}" />
+            <RadioButton Content="Trong Sheet" IsChecked="{Binding IsFilterOnSheet}" />
+            <RadioButton Content="{x:Static loc:DetailingStrings.DimSection_Chn}" IsChecked="{Binding IsFilterSelected}" />
+          </StackPanel>
+          <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Height="26" ToolTip="{x:Static loc:DetailingStrings.DimSection_NhpTnViewTmKim}" Margin="0,0,5,0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Column="1" Content="{x:Static loc:DetailingStrings.DimSection_QutSheet}" Style="{StaticResource SecondaryButtonStyle}" Padding="8,2" Height="26" FontSize="{StaticResource FontSizeCaption}" Width="70" Command="{Binding SelectOnSheetCommand}" />
+          </Grid>
+        </StackPanel>
+      </GroupBox>
+      <StackPanel Grid.Row="1">
+        <GroupBox Header="{x:Static loc:DetailingStrings.DimSection_CiTDimension}">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,8">
+              <TextBlock Text="{x:Static loc:DetailingStrings.DimSection_LoiDim}" VerticalAlignment="Center" Width="60" />
+              <ComboBox DisplayMemberPath="Name" Height="26" ItemsSource="{Binding DimTypes}" SelectedItem="{Binding SelectedDimType}" />
+            </DockPanel>
+            <Grid Margin="0,0,0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Offset X:" Grid.Column="0" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Height="26" VerticalContentAlignment="Center" Text="{Binding OffsetX}" />
+              <TextBlock Text="Offset Y:" Grid.Column="3" VerticalAlignment="Center" />
+              <TextBox Grid.Column="4" Height="26" VerticalContentAlignment="Center" Text="{Binding OffsetY}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="{x:Static loc:DetailingStrings.DimSection_HngDim}">
+          <UniformGrid Columns="2">
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimSection_TrnTop}" IsChecked="{Binding IsTopChecked}" />
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimSection_DiBottom}" IsChecked="{Binding IsBottomChecked}" />
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimSection_TriLeft}" IsChecked="{Binding IsLeftChecked}" />
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimSection_PhiRight}" IsChecked="{Binding IsRightChecked}" />
+          </UniformGrid>
+        </GroupBox>
+      </StackPanel>
+      <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+        <Button Content="{x:Static loc:DetailingStrings.DimSection_Chy}" Width="80" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" Height="25" Command="{Binding RunCommand}" />
+        <Button Content="{x:Static loc:DetailingStrings.DimSection_Ng}" Width="80" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CloseCommand}" />
+      </StackPanel>
+    </Grid>
+    <GroupBox Header="{x:Static loc:DetailingStrings.DimSection_DanhSchView}" Grid.Column="2">
+      <ListBox Name="lbViews" SelectionMode="Extended" BorderThickness="0" ItemsSource="{Binding FilteredViews}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" Margin="0,2">
+              <CheckBox VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+              <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+        <ItemsControl.ItemContainerStyle>
+          <Style TargetType="{x:Type ListBoxItem}">
+            <Setter Property="ListBoxItem.IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                  <Border Background="{TemplateBinding Control.Background}" CornerRadius="2" Padding="{TemplateBinding Control.Padding}">
+                    <ContentPresenter />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="UIElement.IsMouseOver" Value="True">
+                      <Setter Property="Background" Value="#F0F7FF" />
+                    </Trigger>
+                    <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                      <Setter Property="Background" Value="#E6F2FF" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ItemsControl.ItemContainerStyle>
+      </ListBox>
+    </GroupBox>
+  </Grid>
+</uicore:BaseWindow>

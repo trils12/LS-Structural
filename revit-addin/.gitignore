@@ -1,0 +1,10 @@
+bin/
+obj/
+*_wpftmp.csproj
+
+# Nice3point build output
+output/
+.vs/
+
+# .NET Reactor protection logs and .nrmap de-obfuscation maps (never ship or commit)
+build-logs/

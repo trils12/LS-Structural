@@ -1,0 +1,701 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls.HtFemSubToolBar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/Features/Modeling/AnalyticalModel/HTAnalysis/UI/Styles/FemStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Background="#20222A" BorderBrush="#323544" BorderThickness="0,0,0,1" Padding="6,2">
+    <Grid>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule1Geometry, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Model:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox SelectedValuePath="Tag" Height="24" FontSize="11" Background="#14151B" Foreground="#FFFFFFFF" Width="165" Margin="0,0,6,0" SelectedValue="{Binding ModelMode, Mode=TwoWay}">
+          <ComboBoxItem Content="Active Revit Model" Tag="revit" />
+          <ComboBoxItem Content="Blank Model (Grids Only)" Tag="blank" />
+          <ComboBoxItem Content="Custom Generator..." Tag="custom" />
+          <ComboBoxItem Content="Template: 1 Story (2D)" Tag="1story" />
+          <ComboBoxItem Content="Template: 2 Story (2-Bay)" Tag="2story" />
+          <ComboBoxItem Content="Template: 4 Story (3D)" Tag="4story" />
+        </ComboBox>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Quick Model: Định nghĩa lưới, tầng, tiết diện để sinh mô hình kết cấu" Command="{Binding OpenQuickModelGeneratorCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolGrid}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Quick Model" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Blank Model: Tạo mô hình trống chỉ có lưới và tầng để dựng tay" Command="{Binding CreateBlankManualModelCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolAdd}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Blank Model" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Fix Base: Tự động gán ngàm chân cột (6 DOF)" Command="{Binding AutoRestrainBaseColumnsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolFixedSupport}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Fix Base" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <TextBlock Text="Slab:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="DisplayName" Height="24" FontSize="10.5" Background="#14151B" Foreground="#CBD5E1" Width="135" Margin="0,0,6,0" ToolTip="Chế độ truyền tải sàn: Shell (Phần tử vỏ MITC4) hoặc Tributary (Diện truyền tải 45° tĩnh học)" ItemsSource="{Binding AvailableDistributionModes}" SelectedItem="{Binding SelectedDistributionMode, Mode=TwoWay}" />
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Preview Mesh: Xem trước lưới Quad FEM chia nhỏ bản sàn" Command="{Binding PreviewMeshCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolAnalyticalPanel}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Preview Mesh" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Check Model: Kiểm tra hình học mô hình và liên kết gối tựa" Command="{Binding CheckModelCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSuccess}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Check Model" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Zoom All: Thu phóng vừa khung hình (Fit View)" Command="{Binding FitViewCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolZoom}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Fit View" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Chia Giao / Point: Tự động chia dầm tại giao cắt dầm khác, point/node hoặc cột (nếu không chọn dầm sẽ tự động quét chia toàn bộ dầm tầng)" Command="{Binding SplitSelectedBeamsAtIntersectionsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSplitVertical}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Chia Giao/Point" FontSize="8" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Chia d: Chia dầm đang chọn tại khoảng cách d tính từ đầu dầm" Command="{Binding SplitSelectedBeamsByDistanceCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSplitHorizontal}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Chia d" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Gộp Dầm: Gộp các đoạn dầm liên tục thẳng hàng thành 1 dầm (bảo toàn 100% vị trí tải trọng cũ)" Command="{Binding JoinSelectedBeamsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolLink}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Gộp Dầm" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule2Properties, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Beam:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="Name" Height="24" FontSize="11" Background="#14151B" Foreground="#FFFFFFFF" Width="88" Margin="0,0,8,0" ToolTip="Material grade for all beams (Concrete &amp; Steel)" ItemsSource="{Binding AllStructuralMaterials}" SelectedItem="{Binding SelectedBeamMaterial, Mode=TwoWay}" />
+        <TextBlock Text="Column:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="Name" Height="24" FontSize="11" Background="#14151B" Foreground="#FFFFFFFF" Width="88" Margin="0,0,8,0" ToolTip="Material grade for all columns (Concrete &amp; Steel)" ItemsSource="{Binding AllStructuralMaterials}" SelectedItem="{Binding SelectedColumnMaterial, Mode=TwoWay}" />
+        <TextBlock Text="Slab:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="Name" Height="24" FontSize="11" Background="#14151B" Foreground="#FFFFFFFF" Width="88" Margin="0,0,8,0" ToolTip="Material grade for all slabs" ItemsSource="{Binding AllStructuralMaterials}" SelectedItem="{Binding SelectedSlabMaterial, Mode=TwoWay}" />
+        <TextBlock Text="Rebar:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="Name" Height="24" FontSize="11" Background="#14151B" Foreground="#CBD5E1" Width="85" Margin="0,0,10,0" ToolTip="Longitudinal rebar grade according to TCVN 5574:2018" ItemsSource="{Binding RebarMaterials}" SelectedItem="{Binding SelectedRebarMaterial, Mode=TwoWay}" />
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Apply All: Áp dụng vật liệu đã chọn cho toàn bộ cấu kiện" Command="{Binding ApplyMaterialsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolApply}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Apply All" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button CommandParameter="sections" Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Quản lý Tiết diện &amp; Vật liệu chuyên sâu (Sections &amp; Materials)" Command="{Binding SelectDockTabCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSettings}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Sections" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Định nghĩa vật liệu (bê tông, cốt thép, thép kết cấu)" Command="{Binding DefineMaterialsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M2,2 L14,2 L14,14 L2,14 M2,8 L8,2 M2,14 L14,2 M8,14 L14,8" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Materials" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule3Loads, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="1. Modal &amp; Story Mass (F6): Phân tích dao động riêng &amp; khối lượng tầng" Command="{Binding RunModalCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSeismicLoad}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Modal (F6)" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="2. Calculate Wind: Tính tải trọng gió TCVN 2737:2023 (Tĩnh &amp; Động)" Command="{Binding CalculateWindCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolWindLoad}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Calc Wind" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Border Background="#14151B" BorderBrush="#323544" BorderThickness="1" CornerRadius="3" Padding="4,2" Margin="3,1" VerticalAlignment="Center">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="Phương án gán:" FontSize="7.5" Foreground="#6E7388" HorizontalAlignment="Center" Margin="0,0,0,1" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                  <RadioButton Content="Dầm biên" GroupName="SubToolbarWindAssignModeGroup" FontSize="8.5" Foreground="#CBD5E1" Margin="0,0,5,0" ToolTip="Phương án 1: Quy đổi gió tầng thành tải phân bố q (kN/m) gán trực tiếp lên dầm biên 4 phía" IsChecked="{Binding IsAssignWindToPerimeterBeams, Mode=TwoWay}" />
+                  <RadioButton Content="Vào tâm" GroupName="SubToolbarWindAssignModeGroup" FontSize="8.5" Foreground="#E0E2EC" ToolTip="Phương án 2: Gán lực gió tập trung FkX, FkY vào tâm khối lượng CM tầng" IsChecked="{Binding IsAssignWindToCenter, Mode=TwoWay}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#14151B" BorderBrush="#323544" BorderThickness="1" CornerRadius="3" Padding="4,2" Margin="1,1,3,1" VerticalAlignment="Center">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="Giảm gió (chen):" FontSize="7.5" Foreground="#6E7388" HorizontalAlignment="Center" Margin="0,0,0,1" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                  <TextBlock Text="PX:" FontSize="8" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,2,0" />
+                  <TextBox Width="32" Height="18" FontSize="8.5" TextAlignment="Center" VerticalContentAlignment="Center" Background="#1C1E26" Foreground="#CBD5E1" BorderBrush="#3A3D4C" Padding="0" ToolTip="Hệ số giảm tải gió phương X khi gán vào mô hình (Mặc định = 1.0; ví dụ nhà xây chen có thể nhập 0.8, 0.75...)" Text="{Binding WindReductionFactorX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Text="PY:" FontSize="8" Foreground="#4FD18B" VerticalAlignment="Center" Margin="4,0,2,0" />
+                  <TextBox Width="32" Height="18" FontSize="8.5" TextAlignment="Center" VerticalContentAlignment="Center" Background="#1C1E26" Foreground="#4FD18B" BorderBrush="#3A3D4C" Padding="0" ToolTip="Hệ số giảm tải gió phương Y khi gán vào mô hình (Mặc định = 1.0; ví dụ nhà xây chen có thể nhập 0.8, 0.75...)" Text="{Binding WindReductionFactorY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#14151B" BorderBrush="#323544" BorderThickness="1" CornerRadius="3" Padding="3,1" Margin="1,1,3,1" VerticalAlignment="Center">
+              <StackPanel Orientation="Vertical">
+                <TextBlock FontSize="7.5" Foreground="#CBD5E1" HorizontalAlignment="Center" Margin="0,0,0,1" Text="{Binding WindBoundaryGroupSummary}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                  <Button Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="4,0" ToolTip="Tự động nhận diện dầm biên 4 phía cố định (Biên X-, Biên X+, Biên Y-, Biên Y+) theo từng tầng" Command="{Binding AutoDetectWindBoundaryBeamsCommand}">
+                    <TextBlock Text="Auto Biên" FontSize="8" FontWeight="SemiBold" />
+                  </Button>
+                  <Button CommandParameter="X_Minus" Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="3,0" ToolTip="Gán dầm đang chọn vào nhóm Biên X- (Mép Tây Xmin: Đón X+, Hút X-)" Command="{Binding AssignSelectedBeamsToWindGroupCommand}">
+                    <TextBlock Text="Biên X-" FontSize="8" Foreground="#CBD5E1" />
+                  </Button>
+                  <Button CommandParameter="X_Plus" Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="3,0" ToolTip="Gán dầm đang chọn vào nhóm Biên X+ (Mép Đông Xmax: Hút X+, Đón X-)" Command="{Binding AssignSelectedBeamsToWindGroupCommand}">
+                    <TextBlock Text="Biên X+" FontSize="8" Foreground="#818CF8" />
+                  </Button>
+                  <Button CommandParameter="Y_Minus" Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="3,0" ToolTip="Gán dầm đang chọn vào nhóm Biên Y- (Mép Nam Ymin: Đón Y+, Hút Y-)" Command="{Binding AssignSelectedBeamsToWindGroupCommand}">
+                    <TextBlock Text="Biên Y-" FontSize="8" Foreground="#4FD18B" />
+                  </Button>
+                  <Button CommandParameter="Y_Plus" Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="3,0" ToolTip="Gán dầm đang chọn vào nhóm Biên Y+ (Mép Bắc Ymax: Hút Y+, Đón Y-)" Command="{Binding AssignSelectedBeamsToWindGroupCommand}">
+                    <TextBlock Text="Biên Y+" FontSize="8" Foreground="#2DD4BF" />
+                  </Button>
+                  <Button Style="{DynamicResource SubToolItemButtonStyle}" Height="20" Padding="3,0" ToolTip="Xóa nhóm dầm biên gió của các dầm đang chọn (hoặc tất cả)" Command="{Binding ClearWindBoundaryGroupsCommand}">
+                    <TextBlock Text="Xóa" FontSize="8" Foreground="#A0A4B8" />
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="3. Assign Wind: Gán lực gió theo phương án đã chọn (Dầm biên hoặc Vào tâm) &amp; sinh tổ hợp tải" Command="{Binding ApplyWindCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolLoadPoint}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Assign Wind" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Tạo / Đồng bộ đủ 4 Case gió (X+, X-, Y+, Y-) độc lập vào bảng Load Cases &amp; Tổ hợp" Command="{Binding CreateFourWindCasesCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolLoadPoint}" Width="16" Height="16" Stretch="Uniform" Stroke="#CBD5E1" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" />
+                <TextBlock Text="+ 4 Case" FontSize="8.5" TextAlignment="Center" Foreground="#CBD5E1" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Gán tải gió dầm biên trực tiếp vào Sơ đồ tính Revit (LineLoad trên AnalyticalMember)" Command="{Binding AssignWindLoadsToRevitCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolWindLoad}" Width="16" Height="16" Stretch="Uniform" Stroke="#4FD18B" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" />
+                <TextBlock Text="Gió Revit" FontSize="8.5" TextAlignment="Center" Foreground="#4FD18B" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Auto Combos: Tự động sinh 100% tổ hợp tiêu chuẩn TCVN 2737:2023" Command="{Binding GenerateTcvnCombosCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolLoadCombination}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Auto Combos" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Combos Manager: Mở cửa sổ Quản lý &amp; Tùy chỉnh Tổ Hợp Tải Trọng chuyên sâu" Command="{Binding OpenLoadCombosDialogCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSettings}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Combos Mgr" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Tải Cầu Thang: Mở bảng tính toán quy đổi tải trọng cầu thang lên dầm tầng theo TCVN 2737:2023" Command="{Binding ToggleStairLoadCalculatorCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolStair}" Width="16" Height="16" Stretch="Uniform" Stroke="#FFB35C" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" />
+                <TextBlock Text="Tải Thang" FontSize="8.5" TextAlignment="Center" Foreground="#FFB35C" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule4Solver, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,8,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolPrimaryItemButtonStyle}" ToolTip="RUN SOLVER (F5): Chạy phân tích kết cấu phần tử hữu hạn" Command="{Binding RunAnalysisCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,3 L21,12 L4,21" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Margin="0,0,0,2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="RUN SOLVER" FontSize="8.5" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <TextBlock Text="Slab:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox DisplayMemberPath="DisplayName" Height="24" FontSize="10.5" Background="#14151B" Foreground="#CBD5E1" Width="135" Margin="0,0,8,0" ToolTip="Chế độ truyền tải sàn: Shell (Phần tử vỏ MITC4) hoặc Tributary (Diện truyền tải 45° tĩnh học)" ItemsSource="{Binding AvailableDistributionModes}" SelectedItem="{Binding SelectedDistributionMode, Mode=TwoWay}" />
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,8,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Preview Mesh: Xem trước lưới Quad FEM chia nhỏ bản sàn" Command="{Binding PreviewMeshCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolAnalyticalPanel}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Preview Mesh" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <TextBlock FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Text="{Binding AccuracySummary}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule5Forces, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Model:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox SelectedValuePath="Tag" Height="24" FontSize="11" Background="#14151B" Foreground="#FFFFFFFF" Width="175" Margin="0,0,10,0" SelectedValue="{Binding ModelMode, Mode=TwoWay}">
+          <ComboBoxItem Content="Active Revit Model" Tag="revit" />
+          <ComboBoxItem Content="Blank Model (Grids Only)" Tag="blank" />
+          <ComboBoxItem Content="Template: 1 Story (2D)" Tag="1story" />
+          <ComboBoxItem Content="Template: 2 Story (2-Bay)" Tag="2story" />
+          <ComboBoxItem Content="Template: 4 Story (3D)" Tag="4story" />
+        </ComboBox>
+        <Border Width="1" Height="20" Background="#323544" Margin="0,0,10,0" VerticalAlignment="Center" />
+        <TextBlock Text="Force:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <ComboBox SelectedValuePath="Tag" Height="24" FontSize="11" FontWeight="Bold" Foreground="#CBD5E1" Background="#14151B" Width="175" Margin="0,0,10,0" SelectedValue="{Binding DisplayMode, Mode=TwoWay}">
+          <ComboBoxItem Content="M3 (Frame Moment - Cả Dầm &amp; Cột)" Tag="M3" />
+          <ComboBoxItem Content="V2 (Frame Shear - Cả Dầm &amp; Cột)" Tag="V2" />
+          <ComboBoxItem Content="P / N (Frame Axial - Cả Cột &amp; Dầm)" Tag="N" />
+          <ComboBoxItem Content="Col M3 (Column 3-Axis)" Tag="colM3" />
+          <ComboBoxItem Content="Col M2 (Column 2-Axis)" Tag="colM2" />
+          <ComboBoxItem Content="T (Beam Torsion)" Tag="T" />
+          <ComboBoxItem Content="Shell Mxx (Bending X)" Tag="shellMxx" />
+          <ComboBoxItem Content="Shell Myy (Bending Y)" Tag="shellMyy" />
+          <ComboBoxItem Content="Shell Mxy (Torsion)" Tag="shellMxy" />
+          <ComboBoxItem Content="Shell Uz (Deflection)" Tag="shellUz" />
+          <ComboBoxItem Content="Deformed Shape (3D)" Tag="deform" />
+        </ComboBox>
+        <Border Width="1" Height="20" Background="#323544" Margin="0,0,10,0" VerticalAlignment="Center" />
+        <TextBlock Text="Scale:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,4,0" />
+        <Slider Width="65" Minimum="0.1" Maximum="6.0" SmallChange="0.05" LargeChange="0.1" VerticalAlignment="Center" Margin="0,0,4,0" Value="{Binding DiagramScale, Mode=TwoWay}" />
+        <TextBlock FontSize="10" FontFamily="Consolas, JetBrains Mono" FontWeight="SemiBold" Foreground="#E0E2EC" VerticalAlignment="Center" Margin="0,0,10,0" Text="{Binding DiagramScaleDisplay}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule6Rebar, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Standard:" FontSize="10" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,3,0" />
+        <TextBlock Text="TCVN 5574:2018" FontSize="10" FontWeight="Bold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0" />
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,5,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Thiết lập Tổ hợp thiết kế TCVN (ULS &amp; SLS) cho Cột Vách, Dầm, Sàn, Móng" Command="{Binding OpenDesignCombosDialogCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSettings}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Combos" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Thiết lập Lớp bảo vệ bê tông (Cover) cho Cột Vách, Dầm, Sàn, Móng" Command="{Binding OpenCoverConfigDialogCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolRebarCover}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Cover" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Cấu thành Đường kính Ø &amp; Khoảng cách a cho Cột Vách, Dầm, Sàn, Móng" Command="{Binding OpenRebarSpecConfigDialogCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolRebarMesh}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Rebar Spec" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,5,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Tính toán thép Dầm TCVN 5574:2018 (Bao mômen uốn ULS, lực cắt, võng &amp; nứt SLS)" Command="{Binding CalculateBeamRebarCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolContinuousBeam}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Calc Beam" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Tính toán &amp; kiểm toán thép Cột TCVN 5574:2018 (Biểu đồ tương tác N-M 100% tổ hợp ULS)" Command="{Binding CalculateColumnRebarCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolColumn}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Calc Col" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Tính toán cốt thép Sàn theo dải Design Strip (TCVN 5574:2018)" Command="{Binding CalculateSlabRebarCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSlab}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Calc Slab" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolPrimaryItemButtonStyle}" ToolTip="TÍNH TOÀN BỘ CỐT THÉP (Dầm, Cột, Sàn) theo TCVN 5574:2018" Command="{Binding CalculateAllRebarCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,3 L21,12 L4,21" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Margin="0,0,0,2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Calc All" FontSize="8.5" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,5,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đẩy kết quả thép Dầm vào Revit để Tool Vẽ Thép Dầm tự động nạp" Command="{Binding PushBeamRebarToRevitCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolExport}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Push Beam" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đẩy kết quả thép Cột vào Revit để Tool Vẽ Thép Cột tự động nạp" Command="{Binding PushColumnRebarToRevitCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolExport}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Push Col" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đẩy toàn bộ kết quả thép Dầm và Cột vào mô hình Revit (1-Click)" Command="{Binding PushAllRebarToRevitCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolRevit}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Push All" FontSize="8.5" FontWeight="SemiBold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <CheckBox Content="Group Cột" FontSize="10" Foreground="#D0D4E4" VerticalAlignment="Center" Cursor="Hand" ToolTip="Tự động gom các đoạn cột cùng tiết diện trên cùng trục thành 1 nhóm thiết kế" IsChecked="{Binding IsGroupColumnsByElevation, Mode=TwoWay}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule7Report, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Export ETABS: Đẩy trực tiếp mô hình sang ETABS đang mở qua OAPI" Command="{Binding ExportEtabsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolEtabs}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Exp ETABS" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Push Wind to ETABS: Đẩy kết quả tính tải gió TCVN 2737:2023 sang ETABS" Command="{Binding ExportWindToEtabsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolWindLoad}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Push Wind" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Export Robot: Đẩy trực tiếp sang Autodesk Robot Structural Analysis" Command="{Binding ExportRobotCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolRobot}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Exp Robot" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="HTML Report: Xuất thuyết minh tính toán chi tiết HTML in ấn chuẩn A4" Command="{Binding ExportHtmlReportCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolPDF}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="HTML Calc" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Excel Table: Xuất bảng tổ hợp nội lực và thép ra Excel" Command="{Binding ExportExcelCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolExcel}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Excel Rpt" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Copy AI Prompt: Copy Prompt mẫu kết nối MCP FEM Server (ws://127.0.0.1:7777)" Command="{Binding CopyAiSeedPromptCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSparkles}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="AI Prompt" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule8Foundation, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đọc phản lực khung: Trích xuất toàn bộ phản lực chân cột từ kết quả giải khung thân (Z=0)" Command="{Binding ImportBaseReactionsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M12,2 L12,17 M5,10 L12,17 L19,10 M2,22 L22,22" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Reactions" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="3,0,3,0" VerticalAlignment="Center" Cursor="Hand" ToolTip="Cập nhật lại phản lực chân cột mới nhất từ kết quả giải khung thân mà không làm mất phương án móng cọc" Command="{Binding RefreshFoundationReactionsCommand}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{StaticResource SymbolRefresh}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Cập nhật Nội lực" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Thiết lập móng: Mở bảng thiết lập thông số đài cọc, dầm móng, cọc và địa chất" Command="{Binding OpenFoundationSettingsDialogCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSettings}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Settings" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Sinh đài cọc: Tự động bố trí đài móng và cọc (1, 2, 3, 4, 5, 6 cọc) theo tải trọng N" Command="{Binding AutoLayoutPileCapsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolPileCap}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Auto Caps" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Nối giằng tự động: Tự động nối các dầm giằng móng liên kết các đài cọc theo lưới trục" Command="{Binding AutoLayoutTieBeamsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolContinuousBeam}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Auto Beams" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Vẽ dầm móng: Click đài thứ nhất rồi click đài thứ hai trên Canvas để nối dầm móng thủ công" Command="{Binding StartDrawTieBeamCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolEdit}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Draw Beam" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Chia lưới móng: Xem trước lưới FEM chia nhỏ đài cọc và dầm giằng (~0.25m)" Command="{Binding PreviewFoundationMeshCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolAnalyticalPanel}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Preview Mesh" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolPrimaryItemButtonStyle}" ToolTip="RUN FOUNDATION FEM (F6): Chạy phân tích phần tử hữu hạn độc lập cho mặt bằng móng" Command="{Binding RunFoundationFemCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,3 L21,12 L4,21" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Margin="0,0,0,2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Run FEM" FontSize="8.5" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đồng bộ lò xo 3D (SSI): Đồng bộ độ cứng lò xo cọc Kz và dầm giằng vào khung 3D" Command="{Binding SyncFoundationSpringsTo3DModelCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSpringSupport}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Sync SSI" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Xuất sang SAFE (API): Đẩy trực tiếp mô hình móng sang CSI SAFE đang mở qua API" Command="{Binding ExportFoundationToSafeCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSAFE}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Exp SAFE" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Mở khóa (Reset): Mở khóa và xóa sạch mặt bằng móng để bố trí lại" Command="{Binding UnlockModelCommand}">
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+            <Path Data="{StaticResource SymbolUnlock}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Unlock" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule9StripFooting, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đọc phản lực khung: Trích xuất toàn bộ phản lực chân cột từ kết quả giải khung thân (Z=0)" Command="{Binding ImportBaseReactionsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M12,2 L12,17 M5,10 L12,17 L19,10 M2,22 L22,22" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Reactions" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="3,0,3,0" VerticalAlignment="Center" Cursor="Hand" ToolTip="Cập nhật lại phản lực chân cột mới nhất từ kết quả giải khung thân cho phương án móng băng" Command="{Binding RefreshFoundationReactionsCommand}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{StaticResource SymbolRefresh}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Cập nhật Nội lực" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Sinh Móng Băng (Auto): Tự động sinh các dải dầm móng băng và bản cánh theo lưới trục" Command="{Binding AutoLayoutStripFootingsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolGrid}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Auto Strips" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button ToolTip="Vẽ móng băng thủ công: Click 2 điểm hoặc 2 cột để tạo dải móng băng bất kỳ (kể cả phương xiên)" Command="{Binding StartDrawStripFootingCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsDrawingStripFooting}">
+                      <Setter Property="Background" Value="#3A3D4C" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M3,21 L21,3 M14,3 L21,3 L21,10 M3,14 L3,21 L10,21" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Draw Strip" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button CommandParameter="both" ToolTip="Phương móng: Giao thoa 2 phương X &amp; Y" Command="{Binding SetStripDirectionModeCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripDirBothActive}">
+                      <Setter Property="Background" Value="#282C37" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M3,12 L21,12 M12,3 L12,21" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="XY Dir" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button CommandParameter="Y" ToolTip="Phương móng: Dọc phương Y" Command="{Binding SetStripDirectionModeCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripDirYActive}">
+                      <Setter Property="Background" Value="#282C37" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M12,3 L12,21 M9,6 L12,3 L15,6" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Y Dir" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button CommandParameter="X" ToolTip="Phương móng: Ngang phương X" Command="{Binding SetStripDirectionModeCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripDirXActive}">
+                      <Setter Property="Background" Value="#282C37" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M3,12 L21,12 M6,9 L3,12 L6,15" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="X Dir" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button CommandParameter="True" ToolTip="Biên ngoài: Vươn cánh đều đúng tâm (Chữ T)" Command="{Binding SetStripBoundaryModeCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripOuterWingActive}">
+                      <Setter Property="Background" Value="#282C37" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,6 L20,6 M12,6 L12,20" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="T-Wing" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button CommandParameter="False" ToolTip="Biên ngoài: Sát ranh đất phẳng đứng lệch tâm (Chữ L)" Command="{Binding SetStripBoundaryModeCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SubToolItemButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripBoundaryFlushActive}">
+                      <Setter Property="Background" Value="#282C37" />
+                      <Setter Property="BorderBrush" Value="#CBD5E1" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M6,4 L6,20 L20,20" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="L-Edge" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Chia lưới sàn móng: Xem trước lưới phần tử hữu hạn bản sàn móng và dầm móng (~0.25m)" Command="{Binding PreviewFoundationMeshCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolAnalyticalPanel}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Preview Mesh" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolPrimaryItemButtonStyle}" ToolTip="RUN STRIP FEM (F6): Giải phần tử hữu hạn dầm móng băng trên nền đàn hồi Winkler" Command="{Binding RunStripFootingFemCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,3 L21,12 L4,21" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Margin="0,0,0,2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Run Strip" FontSize="8.5" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Xuất sang SAFE (API): Đẩy trực tiếp mô hình móng băng sang CSI SAFE qua API" Command="{Binding ExportFoundationToSafeCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolSAFE}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Exp SAFE" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Mở khóa (Reset): Mở khóa và xóa sạch mặt bằng móng để bố trí lại" Command="{Binding UnlockModelCommand}">
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+            <Path Data="{StaticResource SymbolUnlock}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Unlock" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsModule10SingleFooting, Converter={StaticResource BoolToVis}}">
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Đọc phản lực khung: Trích xuất toàn bộ phản lực chân cột từ kết quả giải khung thân (Z=0)" Command="{Binding ImportBaseReactionsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M12,2 L12,17 M5,10 L12,17 L19,10 M2,22 L22,22" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Reactions" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="3,0,3,0" VerticalAlignment="Center" Cursor="Hand" ToolTip="Cập nhật lại phản lực chân cột mới nhất từ kết quả giải khung thân cho phương án móng đơn" Command="{Binding RefreshFoundationReactionsCommand}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{StaticResource SymbolRefresh}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Cập nhật Nội lực" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Sơ bộ kích thước (Auto-Size): Tự động tính toán diện tích đáy móng Lx, Ly theo Rtc và N" Command="{Binding AutoLayoutSingleFootingsCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="{StaticResource SymbolGrid}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Auto Size" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="2,1" Margin="0,0,6,0">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource SubToolPrimaryItemButtonStyle}" ToolTip="RUN DESIGN (F6): Kiểm toán toàn diện móng đơn (Áp lực đất, Chọc thủng, Trượt, Lật, Lún, Thép uốn)" Command="{Binding RunSingleFootingDesignCommand}">
+              <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <Path Data="M4,3 L21,12 L4,21" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round" Margin="0,0,0,2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Run Footing (F6)" FontSize="8.5" FontWeight="Bold" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Button Style="{DynamicResource SubToolItemButtonStyle}" ToolTip="Reset Móng Đơn: Xóa kết quả tính và danh sách móng đơn" Command="{Binding ClearSingleFootingsCommand}">
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+            <Path Data="{StaticResource SymbolUnlock}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,0,2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Reset" FontSize="8.5" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Wall.ChiaVach.ChiaVachWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" Title="Chia Vách Kết Cấu" Width="420" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" xmlns:chiavach="clr-namespace:HtStructural.Addin.Features.Modeling.Wall.ChiaVach">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="Tùy chọn chia vách" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,10" />
+    <GroupBox Grid.Row="1" Header="Vị trí chia vách" Padding="10">
+      <StackPanel>
+        <TextBlock Text="Chia theo phương dọc (Mặt bằng):" FontWeight="Bold" Margin="0,5,0,5" />
+        <CheckBox Content="Chia tại Grid (Lưới trục)" Margin="15,2,0,5" ToolTip="Cắt vách tại các vị trí lưới trục giao cắt vuông góc/chéo với vách" IsChecked="{Binding SplitAtGrid}" />
+        <CheckBox Content="Chia tại mép Cột" Margin="15,2,0,5" ToolTip="Cắt vách tại mép (bên ngoài) cột bê tông cốt thép" IsChecked="{Binding SplitAtColumnEdge}" IsEnabled="{Binding IsColumnEdgeEnabled}" />
+        <CheckBox Content="Chia tại tim Cột" Margin="15,2,0,10" ToolTip="Cắt vách tại tâm (tim) cột bê tông cốt thép" IsChecked="{Binding SplitAtColumnCenter}" IsEnabled="{Binding IsColumnCenterEnabled}" />
+        <Separator Margin="0,5" Background="{StaticResource BorderBrush}" />
+        <TextBlock Text="Chia theo phương ngang (Cao độ):" FontWeight="Bold" Margin="0,5,0,5" />
+        <TextBlock Margin="15,2,0,8" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Text="Chia tại Level: dùng tool &quot;Chia Cột/Vách Theo Tầng&quot; (tab Vách) — giữ nguyên thép, tag và cửa/lỗ mở." />
+        <CheckBox Content="Chia tại đáy Dầm" Margin="15,2,0,5" ToolTip="Cắt vách tại vị trí đáy dầm kết cấu chạy qua hoặc giao vách" IsChecked="{Binding SplitAtBeamBottom}" />
+        <CheckBox Content="Chia tại đỉnh Dầm" Margin="15,2,0,5" ToolTip="Cắt vách tại vị trí đỉnh dầm kết cấu chạy qua hoặc giao vách" IsChecked="{Binding SplitAtBeamTop}" />
+      </StackPanel>
+    </GroupBox>
+    <TextBlock Grid.Row="2" FontStyle="Italic" Foreground="#FFFF0000" Margin="0,10,0,5" TextWrapping="Wrap" Text="{Binding StatusMessage}" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Thực hiện" Style="{StaticResource PrimaryButtonStyle}" Width="100" Margin="0,0,10,0" Padding="5" Click="NEplho0op07" />
+      <Button Content="Đóng" Width="80" Padding="5" Click="XWplhki4GHs" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

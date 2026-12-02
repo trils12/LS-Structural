@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Cost.RoughStructureEstimationSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Cấu Hình Quét Khối Lượng Dự Toán" Height="460" Width="1200" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="{StaticResource FontSizeNormal}" xmlns:cost="clr-namespace:HtStructural.Addin.Features.Estimation.Cost">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="CustomColumnHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="6,6" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+              <Grid>
+                <Border Name="headerBorder" Background="{TemplateBinding Control.Background}" BorderThickness="0,0,1,1" Padding="{TemplateBinding Control.Padding}" BorderBrush="{StaticResource BorderBrush}">
+                  <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Border>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="headerBorder" Property="Border.Background" Value="{StaticResource HoverBgBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+      <TextBlock Text="DANH SÁCH FAMILY TRONG DỰ ÁN &amp; THIẾT LẬP PHÂN LOẠI CẤU KIỆN" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,5" />
+      <TextBlock Text="Tích chọn phân loại mục tiêu cho từng Family/Kiểu sàn trong mô hình để tính toán khối lượng chính xác (Móng, Cột, Dầm, Sàn, Thép hình hoặc Bỏ qua)." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" />
+    </StackPanel>
+    <DataGrid Name="dgFamilySettings" Grid.Row="1" Margin="0,0,0,15" AutoGenerateColumns="False" CanUserAddRows="False" GridLinesVisibility="All" AlternatingRowBackground="{StaticResource RowAltBgBrush}" ColumnHeaderStyle="{StaticResource CustomColumnHeaderStyle}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Phân Loại Gốc" IsReadOnly="True" Width="180" Binding="{Binding OriginalCategory}" />
+        <DataGridTextColumn Header="Tên Family / Kiểu Sàn" IsReadOnly="True" Width="*" Binding="{Binding FamilyName}" />
+        <DataGridTemplateColumn Header="Phân Loại Quét" Width="140">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox SelectedValuePath="Category" DisplayMemberPath="DisplayName" VerticalAlignment="Center" ItemsSource="{Binding DataContext.CategoriesList, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding TargetCategory, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Mã Bê Tông" Width="90" Binding="{Binding ConcreteCode, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="Mã Ván Khuôn" Width="90" Binding="{Binding FormworkCode, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="Mã Thép" Width="90" Binding="{Binding RebarCode, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTemplateColumn Header="Cách Tính Số CK" Width="150">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox SelectedValuePath="Tag" VerticalAlignment="Center" SelectedValue="{Binding RebarMemberCountMethod, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBoxItem Content="Mặc định (=1)" Tag="Default" />
+                <ComboBoxItem Content="Theo Parameter Rebar" Tag="RebarParameter" />
+                <ComboBoxItem Content="Theo Parameter Host" Tag="HostParameter" />
+                <ComboBoxItem Content="Nhập thủ công" Tag="Manual" />
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Giá Trị / Tên Parameter" Width="180">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox IsEditable="True" VerticalAlignment="Center" Text="{Binding RebarMemberCountValue, UpdateSourceTrigger=PropertyChanged}">
+                <FrameworkElement.Style>
+                  <Style BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="{x:Type ComboBox}">
+                    <Setter Property="ItemsSource" Value="{Binding DataContext.DefaultValuesList, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Style.Triggers>
+                      <DataTrigger Value="RebarParameter" Binding="{Binding RebarMemberCountMethod}">
+                        <Setter Property="ItemsSource" Value="{Binding DataContext.RebarParameterNames, RelativeSource={RelativeSource AncestorType=Window}}" />
+                      </DataTrigger>
+                      <DataTrigger Value="HostParameter" Binding="{Binding RebarMemberCountMethod}">
+                        <Setter Property="ItemsSource" Value="{Binding DataContext.HostParameterNames, RelativeSource={RelativeSource AncestorType=Window}}" />
+                      </DataTrigger>
+                      <DataTrigger Value="Manual" Binding="{Binding RebarMemberCountMethod}">
+                        <Setter Property="ItemsSource" Value="{Binding DataContext.DefaultValuesList, RelativeSource={RelativeSource AncestorType=Window}}" />
+                      </DataTrigger>
+                      <DataTrigger Value="Default" Binding="{Binding RebarMemberCountMethod}">
+                        <Setter Property="ItemsSource" Value="{Binding DataContext.DefaultValuesList, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Setter Property="IsEnabled" Value="False" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Lưu Cấu Hình" Style="{StaticResource PrimaryButtonStyle}" Padding="15,6" Margin="0,0,10,0" FontWeight="Bold" Click="yhiFaQghM1" />
+      <Button Content="Hủy" Padding="15,6" Click="wtBFKfgA4u" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

@@ -1,0 +1,10 @@
+{
+  "name": "LSTool",
+  "project": "source/HtStructural.Addin/HtStructural.Addin.csproj",
+  "configuration": "Debug.R{yy}",
+  "bin": "source/HtStructural.Addin/bin/Debug.R{yy}",
+  "assembly": "LSTool.dll",
+  "appClass": "HtStructural.Addin.ExternalApp",
+  "years": [2025, 2026, 2027],
+  "addInId": "7907fa04-e64e-47f0-a734-656769f6b6ed"
+}

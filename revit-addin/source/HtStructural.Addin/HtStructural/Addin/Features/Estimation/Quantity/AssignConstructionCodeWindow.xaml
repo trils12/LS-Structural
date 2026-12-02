@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Quantity.AssignConstructionCodeWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:EstimationStrings.AssignConstructionCode_ToolGnMNhMcDTon}" Height="700" Width="1200" MinHeight="520" MinWidth="960" xmlns:quantity="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <ControlTemplate x:Key="GroupHeaderTemplate" TargetType="{x:Type GroupItem}">
+        <Border BorderThickness="1" CornerRadius="3" Margin="2" Padding="4" BorderBrush="{StaticResource BorderBrush}" Background="{StaticResource SidebarBgBrush}">
+          <Expander IsExpanded="True" Background="#00FFFFFF" BorderThickness="0">
+            <HeaderedContentControl.Header>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                <TextBlock FontWeight="Bold" Margin="2,0" Text="{Binding Name}" />
+                <TextBlock Text="(" FontWeight="Bold" />
+                <TextBlock FontWeight="Bold" Margin="2,0" Text="{Binding ItemCount}" />
+                <TextBlock Text=")" FontWeight="Bold" />
+              </StackPanel>
+            </HeaderedContentControl.Header>
+            <ItemsPresenter />
+          </Expander>
+        </Border>
+      </ControlTemplate>
+      <Style x:Key="GroupHeaderStyle" TargetType="{x:Type GroupItem}">
+        <Setter Property="Template" Value="{StaticResource GroupHeaderTemplate}" />
+      </Style>
+      <Style x:Key="{x:Type DataGridRow}" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource {x:Type DataGridRow}}">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Style.Triggers>
+          <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+            <Setter Property="Background" Value="#FFF6F6F6" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="7*" MinWidth="450" />
+      <ColumnDefinition Width="3*" MinWidth="320" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <GroupBox Header="{x:Static loc:EstimationStrings.AssignConstructionCode_1QunLCSDLiu}" Grid.Row="0" Grid.Column="0" Margin="0,0,8,5">
+      <Grid Margin="4">
+        <Button Name="AdminButton" Padding="12,6" Content="{x:Static loc:EstimationStrings.AssignConstructionCode_Admin}" HorizontalAlignment="Left" ToolTip="{x:Static loc:EstimationStrings.AssignConstructionCode_MCaSQunTrCSDLiuNhMcYuCuMtKhu}">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#FF6C757D" />
+              <Setter Property="BorderBrush" Value="#FF495057" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#FF5A6268" />
+                  <Setter Property="BorderBrush" Value="#FF343A40" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="#FF495057" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <Button Name="HelpButton" Padding="12,6" Content="{x:Static loc:EstimationStrings.AssignConstructionCode_HngDn}" HorizontalAlignment="Left" Margin="90,0,0,0" ToolTip="{x:Static loc:EstimationStrings.AssignConstructionCode_XemHngDnSDngChiTit}" Click="yYtncawkV2r">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#FF17A2B8" />
+              <Setter Property="BorderBrush" Value="#FF138496" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#FF138496" />
+                  <Setter Property="BorderBrush" Value="#FF117A8B" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="#FF117A8B" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <TextBlock Name="CsvStatusTextBlock" Margin="200,0,0,0" VerticalAlignment="Center" Text="{x:Static loc:EstimationStrings.AssignConstructionCode_ChaTi}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeCaption}" />
+      </Grid>
+    </GroupBox>
+    <GroupBox Header="{x:Static loc:EstimationStrings.AssignConstructionCode_BParameterGnThngTin}" Grid.Row="1" Grid.Column="0" Margin="0,0,8,5">
+      <Grid Margin="4">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Row="0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Margin="4">
+            <TextBlock Text="{x:Static loc:EstimationStrings.AssignConstructionCode_ParameterMHiu}" />
+            <ComboBox Name="ParamMaComboBox" Margin="0,4,0,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Margin="4">
+            <TextBlock Text="{x:Static loc:EstimationStrings.AssignConstructionCode_ParameterTnCngTc}" />
+            <ComboBox Name="ParamTenComboBox" Margin="0,4,0,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Margin="4">
+            <TextBlock Text="{x:Static loc:EstimationStrings.AssignConstructionCode_ParameterNV}" />
+            <ComboBox Name="ParamDonViComboBox" Margin="0,4,0,0" />
+          </StackPanel>
+        </Grid>
+        <Button Name="LoadSharedParamsButton" Grid.Row="1" Content="{x:Static loc:EstimationStrings.AssignConstructionCode_LoadSharedParameters}" Margin="4,8,4,0" Padding="12,0" Height="36" FontSize="{StaticResource FontSizeNormal}" HorizontalAlignment="Left" ToolTip="{x:Static loc:EstimationStrings.AssignConstructionCode_LoadFileSharedParameterVoProje}">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#FFFFF4E6" />
+              <Setter Property="BorderBrush" Value="#FFFFA726" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Setter Property="Foreground" Value="#FF333333" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#FFFFE0B2" />
+                  <Setter Property="BorderBrush" Value="#FFFF9800" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="#FFFFCC80" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </Grid>
+    </GroupBox>
+    <Grid Row="2" Column="0" Margin="0,5,8,5">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="260" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <GroupBox Header="{x:Static loc:EstimationStrings.AssignConstructionCode_ALcCategory}" Margin="0,0,8,0">
+        <Grid Margin="4">
+          <ListBox Name="CategoryListBox" Margin="0" SelectionMode="Extended" DisplayMemberPath="Name" />
+          <Button Name="LoadElementsButton" Visibility="Collapsed" Content="{x:Static loc:EstimationStrings.AssignConstructionCode_2TiITngRevit}" />
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Column="1" Header="{x:Static loc:EstimationStrings.AssignConstructionCode_DanhSchITng}" Margin="0">
+        <Grid Margin="4">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,4,0">
+              <TextBlock Text="{x:Static loc:EstimationStrings.AssignConstructionCode_NhmCp1}" />
+              <ComboBox Name="GroupParam1ComboBox" Margin="0,4,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="4,0,0,0">
+              <TextBlock Text="{x:Static loc:EstimationStrings.AssignConstructionCode_NhmCp2}" />
+              <ComboBox Name="GroupParam2ComboBox" Margin="0,4,0,0" />
+            </StackPanel>
+          </Grid>
+          <DataGrid Name="ElementsDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" AlternationCount="2" SelectionMode="Extended" IsReadOnly="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Width="Auto" MinWidth="80" IsReadOnly="True" Binding="{Binding IdText}" />
+              <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_MarkMCuKin}" Width="Auto" MinWidth="90" IsReadOnly="True" Binding="{Binding Mark}">
+                <DataGridColumn.CellStyle>
+                  <Style TargetType="{x:Type DataGridCell}">
+                    <Setter Property="Background" Value="#FFF0F0F0" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                  </Style>
+                </DataGridColumn.CellStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Type Name" Width="Auto" MinWidth="120" IsReadOnly="True" Binding="{Binding TypeName}">
+                <DataGridColumn.CellStyle>
+                  <Style TargetType="{x:Type DataGridCell}">
+                    <Setter Property="Background" Value="#FFF0F0F0" />
+                  </Style>
+                </DataGridColumn.CellStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_MHiu}" Width="*" MinWidth="120" Binding="{Binding MaHieu, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_TnCngTc}" Width="2.5*" MinWidth="220" Binding="{Binding TenCongTac, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_NV}" Width="Auto" MinWidth="70" Binding="{Binding DonVi, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Category" Width="Auto" MinWidth="120" IsReadOnly="True" Binding="{Binding Category}">
+                <DataGridColumn.CellStyle>
+                  <Style TargetType="{x:Type DataGridCell}">
+                    <Setter Property="Background" Value="#FFF0F0F0" />
+                  </Style>
+                </DataGridColumn.CellStyle>
+              </DataGridTextColumn>
+            </DataGrid.Columns>
+            <ItemsControl.GroupStyle>
+              <GroupStyle>
+                <GroupStyle.ContainerStyle>
+                  <Style TargetType="{x:Type GroupItem}">
+                    <Setter Property="Template" Value="{StaticResource GroupHeaderTemplate}" />
+                  </Style>
+                </GroupStyle.ContainerStyle>
+              </GroupStyle>
+            </ItemsControl.GroupStyle>
+          </DataGrid>
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <Button Name="ApplyChangesButton" Grid.Row="3" Grid.Column="0" Margin="0,8,8,0" Padding="12,0" Height="36" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Content="{x:Static loc:EstimationStrings.AssignConstructionCode_3PDngThayIVoRevit}" Background="{StaticResource AccentVeryLightBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1">
+      <FrameworkElement.Style>
+        <Style TargetType="{x:Type Button}">
+          <Setter Property="Background" Value="#FFD4E9FF" />
+          <Setter Property="BorderBrush" Value="#FF0078D7" />
+          <Setter Property="BorderThickness" Value="1" />
+          <Setter Property="Foreground" Value="#FF005A9E" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type Button}">
+                <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Style.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="Background" Value="#FFA8D5FF" />
+              <Setter Property="BorderBrush" Value="#FF005A9E" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="Background" Value="#FF7CC3FF" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </FrameworkElement.Style>
+    </Button>
+    <GroupBox Grid.Row="0" Grid.RowSpan="4" Grid.Column="1" Margin="8,0,0,0" Header="{x:Static loc:EstimationStrings.AssignConstructionCode_TraCuMNhMcNhpPGn}">
+      <Grid Margin="4">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBox Name="SearchTextBox" Grid.Row="0" Margin="0,0,0,4" Padding="6" VerticalContentAlignment="Center" Text="{x:Static loc:EstimationStrings.AssignConstructionCode_GTraCu}" />
+        <DataGrid Name="SearchResultsDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" AlternationCount="2" SelectionMode="Single" ClipboardCopyMode="None" SelectionUnit="FullRow" MouseDoubleClick="bFtncW2NCV5" PreviewKeyDown="Vrrnc8WNAMW" PreviewMouseRightButtonDown="x1Nnc5bMu2r" ContextMenuOpening="JIvncu98xnP">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_MHiu}" Width="*" MinWidth="90" Binding="{Binding MaHieu}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="FontWeight" Value="Bold" />
+                  <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+              <DataGridColumn.CellStyle>
+                <Style TargetType="{x:Type DataGridCell}">
+                  <Setter Property="DataGridCell.IsEditing" Value="False" />
+                </Style>
+              </DataGridColumn.CellStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_TnCngTc}" Width="2*" MinWidth="180" Binding="{Binding TenCongTac}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="TextWrapping" Value="Wrap" />
+                  <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+              <DataGridColumn.CellStyle>
+                <Style TargetType="{x:Type DataGridCell}">
+                  <Setter Property="DataGridCell.IsEditing" Value="False" />
+                </Style>
+              </DataGridColumn.CellStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AssignConstructionCode_NV}" Width="Auto" MinWidth="60" Binding="{Binding DonVi}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+              <DataGridColumn.CellStyle>
+                <Style TargetType="{x:Type DataGridCell}">
+                  <Setter Property="DataGridCell.IsEditing" Value="False" />
+                </Style>
+              </DataGridColumn.CellStyle>
+            </DataGridTextColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </GroupBox>
+  </Grid>
+</uicore:BaseWindow>

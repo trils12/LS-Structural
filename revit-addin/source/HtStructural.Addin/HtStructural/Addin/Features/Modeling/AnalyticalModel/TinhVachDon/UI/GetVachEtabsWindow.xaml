@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhVachDon.UI.GetVachEtabsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Lấy vách từ ETABS" Height="750" Width="960" MinHeight="600" MinWidth="850" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhVachDon.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="TransferButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,3,0,3" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="13" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Background="{DynamicResource WindowBgBrush}" Padding="15">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Grid.Row="0" Header="① Mở ETABS, mở mô hình đã phân tích và Kết nối" Margin="0,0,0,10">
+        <Grid Margin="5">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Button Content="Kết nối ETABS" Width="120" Height="28" Style="{StaticResource PrimaryButtonStyle}" Click="eXWNsFZ3oPt" />
+          <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap">
+            <Run Text="Trạng thái: " Foreground="{DynamicResource TextSecondaryBrush}" /> <Run Name="StatusConnectionRun" Text="chưa kết nối" Foreground="#FF808080" FontWeight="Bold" /></TextBlock>
+        </Grid>
+      </GroupBox>
+      <Grid Row="1" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="15" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <GroupBox Grid.Column="0" Header="② CHỌN VÁCH (chuyển danh sách được chọn)">
+          <Grid Margin="5">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Row="0" Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Vị trí xuất:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextPrimaryBrush}" />
+              <ComboBox Name="LocFilterCb" Grid.Column="1" SelectedIndex="0" Height="24">
+                <ComboBoxItem Content="(tất cả)" />
+                <ComboBoxItem Content="Top" />
+                <ComboBoxItem Content="Bottom" />
+              </ComboBox>
+            </Grid>
+            <Grid Row="1">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="46" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid Column="0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Vách khả dụng" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <ListBox Name="AvailablePiersListBox" Grid.Row="1" SelectionMode="Extended" Background="{DynamicResource PanelBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" ItemsSource="{Binding AvailablePiers}" MouseDoubleClick="CKENHnP1cSB">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,2" Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+              </Grid>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Button Content="&gt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Chuyển các vách được bôi chọn sang danh sách chọn" Click="pfuNsppVJol" />
+                <Button Content="&lt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Trả các vách được bôi chọn về danh sách khả dụng" Click="ICYNstNckCD" />
+                <Button Content="&gt;&gt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Chuyển tất cả vách sang danh sách chọn" Click="I0GNsz1Rfbj" />
+                <Button Content="&lt;&lt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Trả tất cả vách về danh sách khả dụng" Click="UqONHVaQCvW" />
+              </StackPanel>
+              <Grid Column="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Vách được chọn" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <ListBox Name="SelectedPiersListBox" Grid.Row="1" SelectionMode="Extended" Background="{DynamicResource PanelBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" ItemsSource="{Binding SelectedPiers}" MouseDoubleClick="S1ONHsObv2A">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,2" Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Grid>
+            <TextBlock Grid.Row="2" Text="* Giữ Ctrl/Shift hoặc kéo chuột để bôi chọn nhiều dòng, nhấp đôi để chuyển nhanh." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="0,6,0,0" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Grid.Column="2" Header="③ CHỌN TỔ HỢP / TRƯỜNG HỢP TẢI">
+          <Grid Margin="5">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Row="0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="46" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid Column="0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Tổ hợp khả dụng" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <ListBox Name="AvailableCombosListBox" Grid.Row="1" SelectionMode="Extended" Background="{DynamicResource PanelBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" ItemsSource="{Binding AvailableCombos}" MouseDoubleClick="DKQNHiaN97F">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,2" Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+              </Grid>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Button Content="&gt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Chuyển các tổ hợp được bôi chọn sang danh sách chọn" Click="pQlNHHpw0Rq" />
+                <Button Content="&lt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Trả các tổ hợp được bôi chọn về danh sách khả dụng" Click="EC5NHUDJoMS" />
+                <Button Content="&gt;&gt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Chuyển tất cả tổ hợp sang danh sách chọn" Click="tjeNHLk4dJL" />
+                <Button Content="&lt;&lt;" Style="{StaticResource TransferButtonStyle}" ToolTip="Trả tất cả tổ hợp về danh sách khả dụng" Click="TrdNHCNqP8s" />
+              </StackPanel>
+              <Grid Column="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Tổ hợp được chọn" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <ListBox Name="SelectedCombosListBox" Grid.Row="1" SelectionMode="Extended" Background="{DynamicResource PanelBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" ItemsSource="{Binding SelectedCombos}" MouseDoubleClick="CwWNHeyJDXE">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,2" Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Grid>
+            <TextBlock Grid.Row="1" Text="* Giữ Ctrl/Shift hoặc kéo chuột để bôi chọn nhiều dòng, nhấp đôi để chuyển nhanh." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" Margin="0,6,0,0" />
+          </Grid>
+        </GroupBox>
+      </Grid>
+      <Grid Row="2" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="15" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <GroupBox Grid.Column="0" Header="④ Ánh xạ trục — TỰ ĐỘNG XÁC ĐỊNH">
+          <StackPanel Margin="8">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+              <Path Data="{StaticResource SymbolNodeConnected}" Stretch="Uniform" Width="14" Height="14" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.75" Margin="0,0,8,0" />
+              <TextBlock Text="M3 → Mx (trong mặt phẳng), M2 → My, lực dọc giữ nguyên" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            </StackPanel>
+            <TextBlock Text="• Tải ngang: dùng xác định momen uốn mặt phẳng vách M3 → Mx." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,2" />
+            <TextBlock Text="• Tải đứng: dùng tự xác định quy ước dấu lực dọc nén âm." Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,6" />
+            <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource BorderBrush}" Padding="0,6,0,0">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+                  <CheckBox Name="ManualMappingChk" Content="Chỉnh tay" VerticalAlignment="Center" Margin="0,0,15,0" Foreground="{DynamicResource TextPrimaryBrush}" Checked="iHINHlSxcOv" Unchecked="iHINHlSxcOv" />
+                  <Button Content="Tự dò lại" Width="80" Height="22" Style="{StaticResource DefaultButtonStyle}" Click="mqdNHMnMBLY" />
+                </StackPanel>
+                <Grid Name="ManualPanel" Row="1" IsEnabled="False">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="Mx lấy từ:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextPrimaryBrush}" />
+                  <ComboBox Name="MxFromCb" Grid.Row="0" Grid.Column="1" SelectedIndex="0" Height="24" Width="100" HorizontalAlignment="Left" Margin="0,0,0,4">
+                    <ComboBoxItem Content="M3" />
+                    <ComboBoxItem Content="M2" />
+                  </ComboBox>
+                  <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,2,0,0">
+                    <CheckBox Name="InvertMxChk" Content="đổi dấu Mx" Margin="0,0,12,0" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <CheckBox Name="InvertMyChk" Content="đổi dấu My" Margin="0,0,12,0" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <CheckBox Name="InvertNChk" Content="đổi dấu N" Foreground="{DynamicResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Grid>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Column="2" Header="⑤ TÙY CHỌN NHẬP MÔ HÌNH">
+          <StackPanel Margin="10" VerticalAlignment="Center">
+            <CheckBox Name="AutoGetSectionChk" Content="Lấy kích thước tiết diện tự động từ ETABS" IsChecked="True" Margin="0,0,0,8" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <CheckBox Name="ReplaceExistingChk" Content="Thay thế toàn bộ danh sách vách hiện có" IsChecked="True" Margin="0,0,0,8" Foreground="{DynamicResource TextPrimaryBrush}" />
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+      <Grid Row="3" Margin="0,5,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Name="SummaryTxt" Text="0 pier, 0 tổ hợp được chọn." VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button Content="Nạp vào ứng dụng" Width="140" Height="30" Margin="0,0,10,0" Style="{StaticResource PrimaryButtonStyle}" Click="U3QNHcXLCmZ" />
+          <Button Content="Đóng" Width="90" Height="30" Style="{StaticResource DefaultButtonStyle}" Click="PyINHTjs7Di" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</local_core:BaseWindow>

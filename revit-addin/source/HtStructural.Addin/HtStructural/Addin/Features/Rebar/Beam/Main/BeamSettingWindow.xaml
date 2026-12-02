@@ -1,0 +1,326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Beam.Main.BeamSettingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:BeamRebarStrings.BeamSetting_CiTThpDm}" Width="1020" Height="750" MinWidth="980" MinHeight="700" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Topmost="True" xmlns:main2="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="GroupBoxStyle" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource {x:Type GroupBox}}">
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+      </Style>
+      <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+      </Style>
+      <Style x:Key="TextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="5,3" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+      </Style>
+      <Style x:Key="ButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="20,5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Control.Background>
+    <SolidColorBrush Color="{DynamicResource BodyBgColor}" />
+  </Control.Background>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TabControl Grid.Row="0" Margin="0,0,0,10">
+      <TabItem Header="Cài đặt cấu tạo">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="5">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="15" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamSetting_ThngSChung}" Style="{StaticResource GroupBoxStyle}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="80" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_KhongCchLpThpMm}" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding LayerSpacing}" />
+                  <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="Group Rebar khi tạo xong thép" Margin="0,8,0,3" ToolTip="Tự động gom nhóm (Model Group) toàn bộ cốt thép của từng dầm sau khi hoàn tất tạo thép" IsChecked="{Binding GroupRebar}" />
+                  <Grid Row="2" ColumnSpan="2" Margin="0,4,0,2">
+                    <FrameworkElement.Style>
+                      <Style TargetType="{x:Type Grid}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Value="True" Binding="{Binding GroupRebar}">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </FrameworkElement.Style>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="150" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Tiền tố Group:" Grid.Row="0" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,3" ToolTip="Tiền tố thay thế cho thẻ {Prefix}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,2" Text="{Binding GroupRebarPrefix, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Mẫu tên Group:" Grid.Row="1" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,3" ToolTip="Quy tắc đặt tên với các thẻ: {Prefix}, {Level}, {Mark}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,2" Text="{Binding GroupRebarPattern, UpdateSourceTrigger=PropertyChanged}" />
+                    <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,3,0,0">
+                      <TextBlock Text="Ví dụ: " FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" FontStyle="Italic" />
+                      <TextBlock FontSize="11" Foreground="{DynamicResource PrimaryLightBrush}" FontWeight="SemiBold" Text="{Binding GroupRebarPreview}" />
+                    </StackPanel>
+                  </Grid>
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamSetting_DmPh}" Style="{StaticResource GroupBoxStyle}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Grid.Row="0" Grid.Column="0" Content="{x:Static loc:BeamRebarStrings.BeamSetting_AiTreo}" Margin="0,5" FontSize="{StaticResource FontSizeNormal}" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_ToAiTreoTiVTrDmPh5Ai50mmMiBn}" IsChecked="{Binding EnableHangerStirrups}" />
+                  <CheckBox Grid.Row="0" Grid.Column="1" Content="{x:Static loc:BeamRebarStrings.BeamSetting_ThpVaiB}" Margin="0,5" FontSize="{StaticResource FontSizeNormal}" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_ToThpVaiBTiVTrDmPhGc45ChiuDi30}" IsChecked="{Binding EnableDiagonalBars}" />
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamSetting_KHiuHng}" Style="{StaticResource GroupBoxStyle}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="150" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HngX}" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding DirectionXText}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HngY}" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding DirectionYText}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HngKhc}" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding DirectionOtherText}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_GhiVoBin}" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                  <ComboBox Grid.Row="3" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" ItemsSource="{Binding RebarParameterList}" SelectedItem="{Binding SelectedDirectionParameter}" />
+                </Grid>
+              </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamSetting_ThpGiaCng}" Style="{StaticResource GroupBoxStyle}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="80" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HSGiaCngGiL}" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_ChiuDiThpGiaCngGiLnVd5L5}" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding SupportReinforcementDivisor, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HSGiaCngNhpL}" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_ChiuDiThpGiaCngNhpLnVd5L5}" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" Text="{Binding MidspanReinforcementDivisor, UpdateSourceTrigger=PropertyChanged}" />
+                  <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Content="Kéo dài gia cường trên khi đầu là Consol" Margin="0,8,0,3" ToolTip="Kéo dài liên tục cây thép gia cường trên ra sát mép đầu dầm consol" IsChecked="{Binding ExtendTopAddAtConsol}" />
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamSetting_ThitLpAi}" Style="{StaticResource GroupBoxStyle}">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="150" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_OffsetUDmMm}" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_KhongLiTMpCtVoTrong}" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" HorizontalAlignment="Right" Width="80" Text="{Binding StirrupOffset, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_HSChiaVngGiL}" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_HSChiaNhpVngGiVd4L4}" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" HorizontalAlignment="Right" Width="80" Text="{Binding SupportZoneDivisor, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamSetting_LmTrnVngGiMm}" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="{x:Static loc:BeamRebarStrings.BeamSetting_LmTrnChiuDiVngGi}" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" HorizontalAlignment="Right" Width="80" Text="{Binding SupportRounding, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="Hook đai kín:" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="Áp dụng cho Đai chính và Đai đứng dạng kín" />
+                  <ComboBox DisplayMemberPath="Name" Grid.Row="3" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" ItemsSource="{Binding AllHookTypes}" SelectedItem="{Binding SelectedClosedStirrupHook}" />
+                  <TextBlock Text="Hook đai móc:" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" ToolTip="Áp dụng cho Đai đứng C-link, Đai ngang, và Đai thép dọc hông" />
+                  <ComboBox DisplayMemberPath="Name" Grid.Row="4" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" ItemsSource="{Binding AllHookTypes}" SelectedItem="{Binding SelectedOpenStirrupHook}" />
+                </Grid>
+              </GroupBox>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Cài đặt neo">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="15" />
+            <ColumnDefinition Width="380" />
+          </Grid.ColumnDefinitions>
+          <Grid Column="0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <GroupBox Header="Thông số" Grid.Row="0" Style="{StaticResource GroupBoxStyle}" Margin="0,0,0,8">
+              <Grid Margin="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                  <TextBlock Text="Bảo vệ BT (mm)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding ConcreteCover, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2">
+                  <TextBlock Text="Neo trên (d)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding TopAnchorMultiplier, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="4">
+                  <TextBlock Text="Neo dưới (d)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding BottomAnchorMultiplier, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,8,0,0">
+                  <TextBlock Text="Ke tối thiểu (mm)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" ToolTip="Chiều dài tối thiểu của đoạn bẻ ke neo (mặc định 150mm)" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding MinBendLength, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,8,0,0">
+                  <TextBlock Text="Ke dưới (mm)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" ToolTip="Chiều dài đoạn bẻ ke ngửa lên tại gối biên của thép lớp dưới" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding BottomBendLength, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="4" Margin="0,8,0,0">
+                  <TextBlock Text="Cách mép (mm)" Style="{StaticResource LabelStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3" ToolTip="Khoảng cách lùi từ mép bê tông đến thép gia cường gối" />
+                  <TextBox Style="{StaticResource TextBoxStyle}" TextAlignment="Center" Text="{Binding TopAddEdgeOffset, UpdateSourceTrigger=PropertyChanged}" TextChanged="bPPsGPDV3MI" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="5" Orientation="Horizontal" Margin="0,10,0,0">
+                  <CheckBox Content="Neo theo cao dầm" Margin="0,0,24,0" ToolTip="Neo đến biên cột trừ lớp bảo vệ sau đó bẻ ke xuống" IsChecked="{Binding AnchorAtBeamHeight}" />
+                  <CheckBox Content="Ép ke dưới" ToolTip="Luôn bẻ ke ngửa lên cho thép dưới tại gối biên" IsChecked="{Binding ForceBottomBendHook}" />
+                </StackPanel>
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Kiểu neo tại gối" Grid.Row="1" Style="{StaticResource GroupBoxStyle}" Margin="0,0,0,8">
+              <Grid Margin="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="55" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Trên" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,6" />
+                <TextBlock Text="Dưới" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,6" />
+                <TextBlock Text="G.cường" Grid.Row="0" Grid.Column="3" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,6" />
+                <TextBlock Text="Cột" Grid.Row="1" Grid.Column="0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <main:AnchorModeSelector xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" Activated="OnAnchorCellActivated" Grid.Row="1" Grid.Column="1" Margin="3" Position="Top" GroupIndex="0" SupportIndex="1" IsExtend="{Binding TopColExtend, Mode=TwoWay}" IsHook="{Binding TopColHook, Mode=TwoWay}" IsStraight="{Binding TopColStraight, Mode=TwoWay}" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="1" Grid.Column="2" Margin="3" Position="Bot" GroupIndex="1" SupportIndex="1" IsExtend="{Binding BotColExtend, Mode=TwoWay}" IsHook="{Binding BotColHook, Mode=TwoWay}" IsStraight="{Binding BotColStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="1" Grid.Column="3" Margin="3" Position="Add" GroupIndex="2" SupportIndex="1" IsExtend="{Binding AddColExtend, Mode=TwoWay}" IsHook="{Binding AddColHook, Mode=TwoWay}" IsStraight="{Binding AddColStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <TextBlock Text="Vách" Grid.Row="2" Grid.Column="0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="2" Grid.Column="1" Margin="3" Position="Top" GroupIndex="0" SupportIndex="0" IsExtend="{Binding TopWallExtend, Mode=TwoWay}" IsHook="{Binding TopWallHook, Mode=TwoWay}" IsStraight="{Binding TopWallStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="2" Grid.Column="2" Margin="3" Position="Bot" GroupIndex="1" SupportIndex="0" IsExtend="{Binding BotWallExtend, Mode=TwoWay}" IsHook="{Binding BotWallHook, Mode=TwoWay}" IsStraight="{Binding BotWallStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="2" Grid.Column="3" Margin="3" Position="Add" GroupIndex="2" SupportIndex="0" IsExtend="{Binding AddWallExtend, Mode=TwoWay}" IsHook="{Binding AddWallHook, Mode=TwoWay}" IsStraight="{Binding AddWallStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <TextBlock Text="Dầm" Grid.Row="3" Grid.Column="0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="3" Grid.Column="1" Margin="3" Position="Top" GroupIndex="0" SupportIndex="2" IsExtend="{Binding TopBeamExtend, Mode=TwoWay}" IsHook="{Binding TopBeamHook, Mode=TwoWay}" IsStraight="{Binding TopBeamStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="3" Grid.Column="2" Margin="3" Position="Bot" GroupIndex="1" SupportIndex="2" IsExtend="{Binding BotBeamExtend, Mode=TwoWay}" IsHook="{Binding BotBeamHook, Mode=TwoWay}" IsStraight="{Binding BotBeamStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="3" Grid.Column="3" Margin="3" Position="Add" GroupIndex="2" SupportIndex="2" IsExtend="{Binding AddBeamExtend, Mode=TwoWay}" IsHook="{Binding AddBeamHook, Mode=TwoWay}" IsStraight="{Binding AddBeamStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <TextBlock Text="Móng" Grid.Row="4" Grid.Column="0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="4" Grid.Column="1" Margin="3" Position="Top" GroupIndex="0" SupportIndex="3" IsExtend="{Binding TopFoundExtend, Mode=TwoWay}" IsHook="{Binding TopFoundHook, Mode=TwoWay}" IsStraight="{Binding TopFoundStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="4" Grid.Column="2" Margin="3" Position="Bot" GroupIndex="1" SupportIndex="3" IsExtend="{Binding BotFoundExtend, Mode=TwoWay}" IsHook="{Binding BotFoundHook, Mode=TwoWay}" IsStraight="{Binding BotFoundStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+                <main:AnchorModeSelector Activated="OnAnchorCellActivated" Grid.Row="4" Grid.Column="3" Margin="3" Position="Add" GroupIndex="2" SupportIndex="3" IsExtend="{Binding AddFoundExtend, Mode=TwoWay}" IsHook="{Binding AddFoundHook, Mode=TwoWay}" IsStraight="{Binding AddFoundStraight, Mode=TwoWay}" xmlns:main="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Main" />
+              </Grid>
+            </GroupBox>
+            <Border Grid.Row="2" VerticalAlignment="Top" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Mẫu nhanh:" Style="{StaticResource LabelStyle}" Margin="0,0,8,0" />
+                <Button Content="TCVN Kháng chấn" Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="135" Padding="12,4" Margin="0,0,8,0" Click="JoksGR4C4qp" />
+                <Button Content="Vách neo thẳng 40d" Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="135" Padding="12,4" Click="LdAsGJSilHJ" />
+              </StackPanel>
+            </Border>
+          </Grid>
+          <Border Grid.Column="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="200" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Text="Xem trước" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+              <Border Grid.Row="1" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                <Canvas Name="BeamPreviewCanvas" Width="360" Height="200" />
+              </Border>
+              <Border Grid.Row="2" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10,0,0" VerticalAlignment="Top">
+                <StackPanel>
+                  <TextBlock Name="TxtPreviewTitle" Text="Thép trên / Vách" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" Margin="0,0,0,8" />
+                  <Grid Margin="0,3">
+                    <TextBlock Text="Chôn thẳng (L1)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Name="TxtPreviewL1" Text="0 mm" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="12" />
+                  </Grid>
+                  <Grid Margin="0,3">
+                    <TextBlock Text="Ke (L2)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Name="TxtPreviewL2" Text="0 mm" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="12" />
+                  </Grid>
+                  <Separator Background="{DynamicResource BorderBrush}" Margin="0,6" />
+                  <Grid Margin="0,2">
+                    <TextBlock Text="Tổng neo" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" />
+                    <TextBlock Name="TxtPreviewTotal" Text="0 mm" HorizontalAlignment="Right" Foreground="{DynamicResource PrimaryLightBrush}" FontWeight="Bold" FontSize="13" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <Border Grid.Row="1" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="-15,0,-15,-15" Padding="15">
+      <Grid>
+        <Button Content="{x:Static loc:BeamRebarStrings.BeamSetting_McNh}" Style="{StaticResource DefaultButtonStyle}" Height="32" MinWidth="110" Padding="12,5" HorizontalAlignment="Left" Click="YY0sGZ5LNJC" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Lưu &amp; Áp dụng dầm hiện tại" Style="{StaticResource DefaultButtonStyle}" Height="32" MinWidth="190" Padding="16,5" Margin="0,0,10,0" Click="ceJsGTUVLaA" />
+          <Button Content="Áp dụng TOÀN BỘ dầm" Style="{StaticResource PrimaryButtonStyle}" Height="32" MinWidth="190" Padding="16,5" Click="C5OsG3JPjY4" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

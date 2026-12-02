@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Numbering.DetailNumber.DetailNumberWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Detail Number Manager" Height="700" Width="520" ResizeMode="CanResizeWithGrip" xmlns:detailnumber="clr-namespace:HtStructural.Addin.Features.Numbering.DetailNumber">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="20,16">
+      <TextBlock Text="Detail Number Manager" FontSize="{StaticResource FontSizeTitle}" FontWeight="Bold" Foreground="#FFFFFFFF" />
+    </Border>
+    <Grid Row="1" Margin="20,16,20,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="{StaticResource AccentVeryLightBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,12">
+        <TextBlock Text="Kéo thả để sắp xếp lại thứ tự. Nhấn giữ Ctrl hoặc Shift để chọn nhiều dòng trước khi đánh số lại." Foreground="{StaticResource PrimaryBrush}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeNormal}" />
+      </Border>
+      <Grid Row="1" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="180" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="Tìm kiếm View:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox Name="SearchTextBox" Grid.Column="2" VerticalContentAlignment="Center" Height="26" Padding="5,0" TextChanged="ceGAh5pfAS" />
+      </Grid>
+      <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+        <DataGrid Name="ViewportDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" SelectionMode="Extended" BorderThickness="0" Background="#00FFFFFF" AllowDrop="True" SelectionChanged="i65ADb4yRx" PreviewMouseLeftButtonDown="y0SAcMIT6A" PreviewMouseMove="eCOATln9Tm" Drop="Jt9A3dMkLl">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Old No." Width="80" IsReadOnly="True" Binding="{Binding OldDetailNumber}" />
+            <DataGridTextColumn Header="View Name" Width="*" IsReadOnly="True" Binding="{Binding ViewName}" />
+            <DataGridTemplateColumn Header="New No." Width="120">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBox Text="{Binding NewDetailNumber, UpdateSourceTrigger=PropertyChanged}">
+                    <FrameworkElement.Style>
+                      <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                        <Setter Property="Background" Value="#00FFFFFF" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Padding" Value="2,1" />
+                        <Style.Triggers>
+                          <Trigger Property="UIElement.IsFocused" Value="True">
+                            <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                          </Trigger>
+                          <DataTrigger Value="True" Binding="{Binding HasConflict}">
+                            <Setter Property="Background" Value="{StaticResource ErrorLightBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </FrameworkElement.Style>
+                  </TextBox>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+      <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="4,6,0,0">
+        <TextBlock Name="SelectionStatusLabel" Text="Selected: 0 item(s)" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextSecondaryBrush}" />
+        <TextBlock Name="ConflictSeparator" Text="  |  " FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextSecondaryBrush}" Visibility="Collapsed" />
+        <TextBlock Name="ConflictStatusLabel" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource ErrorBrush}" Visibility="Collapsed" />
+      </StackPanel>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,16">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Prefix:" VerticalAlignment="Center" Margin="0,0,8,8" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox Name="PrefixTextBox" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" />
+        <TextBlock Grid.Row="0" Grid.Column="3" Text="Suffix:" VerticalAlignment="Center" Margin="0,0,8,8" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox Name="SuffixTextBox" Grid.Row="0" Grid.Column="4" Margin="0,0,0,8" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Start:" VerticalAlignment="Center" Margin="0,0,8,8" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBox Name="StartNumberTextBox" Text="1" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" />
+        <TextBlock Grid.Row="1" Grid.Column="3" Text="Format:" VerticalAlignment="Center" Margin="0,0,8,8" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" />
+        <ComboBox Name="NumberingTypeComboBox" Grid.Row="1" Grid.Column="4" SelectedIndex="0" Margin="0,0,0,8">
+          <ComboBoxItem Content="Numbers (1, 2, 3)" />
+          <ComboBoxItem Content="Letters (A, B, C)" />
+        </ComboBox>
+        <Button Name="RenumberButton" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" Content="Renumber Selection" Height="34" Margin="0,4,0,0" Style="{StaticResource AccentButtonStyle}" Click="tA4ABUc0vm" />
+      </Grid>
+    </Border>
+    <Border Grid.Row="3" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="OkButton" Content="Apply" MinWidth="100" Height="34" Margin="0,0,12,0" IsDefault="True" Style="{StaticResource PrimaryButtonStyle}" Click="cGaAGm90nt" />
+        <Button Name="CancelButton" Content="Cancel" MinWidth="100" Height="34" IsCancel="True" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

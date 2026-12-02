@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.GridLevel.GridLevelUtilsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Tiện ích Lưới &amp; Level" Height="550" Width="450" xmlns:gridlevel="clr-namespace:HtStructural.Addin.Features.Annotation.GridLevel">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <TabControl>
+      <TabItem Header="Hiển thị Đầu">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <GroupBox Header="Đối tượng áp dụng" Grid.Row="0" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal">
+              <CheckBox Name="ChkBubbleGrid" Content="Lưới (Grid)" IsChecked="True" Margin="0,0,20,0" />
+              <CheckBox Name="ChkBubbleLevel" Content="Cao độ (Level)" IsChecked="True" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Vị trí và Hành động (Check = Hiện, Bỏ = Ẩn)" Grid.Row="1" Grid.RowSpan="2" Margin="0,0,0,10" Padding="5">
+            <Grid HorizontalAlignment="Center" Margin="0,5">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Name="ChkBubbleTop" Content="Trên (Top)" IsChecked="True" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" HorizontalAlignment="Center" />
+              <CheckBox Name="ChkBubbleLeft" Content="Trái (Left)" IsChecked="True" Grid.Row="1" Grid.Column="0" Margin="0,0,15,5" HorizontalAlignment="Right" />
+              <CheckBox Name="ChkBubbleRight" Content="Phải (Right)" IsChecked="True" Grid.Row="1" Grid.Column="2" Margin="15,0,0,5" HorizontalAlignment="Left" />
+              <CheckBox Name="ChkBubbleBottom" Content="Dưới (Bottom)" IsChecked="True" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" />
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="Phạm vi tác động" Grid.Row="3" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Vertical">
+              <RadioButton Name="RadBubbleAllInView" Content="Tất cả trong View hiện tại" IsChecked="True" Margin="0,0,0,5" />
+              <RadioButton Name="RadBubbleAllInProject" Content="Toàn bộ dự án (Tất cả Views)" Margin="0,0,0,5" />
+              <RadioButton Name="RadBubblePick" Content="Chọn thủ công (Pick)" />
+            </StackPanel>
+          </GroupBox>
+          <Button Name="BtnApplyBubble" Grid.Row="4" Content="Thực hiện" Padding="10,8" Style="{StaticResource PrimaryButtonStyle}" Click="W6nU2xZQymR" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Chuyển đổi 2D/3D">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <GroupBox Header="Đối tượng áp dụng" Grid.Row="0" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal">
+              <CheckBox Name="ChkExtentGrid" Content="Lưới (Grid)" IsChecked="True" Margin="0,0,20,0" />
+              <CheckBox Name="ChkExtentLevel" Content="Cao độ (Level)" IsChecked="True" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Chế độ (Extent Type)" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton Name="RadExtent2D" Content="2D (View-specific)" IsChecked="True" Margin="0,0,20,0" />
+              <RadioButton Name="RadExtent3D" Content="3D (Model)" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Phạm vi tác động" Grid.Row="2" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Vertical">
+              <RadioButton Name="RadExtentAllInView" Content="Tất cả trong View hiện tại" IsChecked="True" Margin="0,0,0,5" />
+              <RadioButton Name="RadExtentAllInProject" Content="Toàn bộ dự án (Tất cả Views)" Margin="0,0,0,5" />
+              <RadioButton Name="RadExtentPick" Content="Chọn thủ công (Pick)" />
+            </StackPanel>
+          </GroupBox>
+          <Button Name="BtnApplyExtent" Grid.Row="3" Content="Thực hiện chuyển đổi" Padding="10,8" Style="{StaticResource PrimaryButtonStyle}" Click="IGYU2mfIG9p" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Đồng bộ / Trim">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Căn chỉnh (Align/Trim) biên độ Lưới hoặc Level. Có thể Trim theo 2D hoặc 3D." TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,10" />
+          <GroupBox Header="Kiểu Extent" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton Name="RadTrim2D" Content="Trim 2D (View-specific)" IsChecked="True" Margin="0,0,20,0" />
+              <RadioButton Name="RadTrim3D" Content="Trim 3D (Model)" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Phương thức Căn chỉnh" Grid.Row="2" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Vertical">
+              <RadioButton Name="RadTrimByLine" Content="Cắt theo đường tham chiếu (Line/Ref)" IsChecked="True" Margin="0,0,0,5" />
+              <RadioButton Name="RadTrimByGrid" Content="Căn đều theo chiều dài 1 Lưới mẫu (Match Grid)" />
+            </StackPanel>
+          </GroupBox>
+          <Button Name="BtnPickAndTrim" Grid.Row="3" Content="Thực hiện Căn chỉnh" Padding="10,12" Style="{StaticResource PrimaryButtonStyle}" FontWeight="Bold" Click="X3GU2Nhv2y9" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Đánh số trục">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <GroupBox Header="Phương thức đánh số" Grid.Row="0" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Vertical">
+              <RadioButton Name="RadNumAutoAll" Content="1. Quét tự động (Tất cả Lưới trong View) - Phân loại X/Y" IsChecked="True" Margin="0,0,0,5" />
+              <RadioButton Name="RadNumPick" Content="2. Đánh số theo thứ tự Pick chuột thủ công" Margin="0,0,0,5" />
+              <RadioButton Name="RadNumLine" Content="3. Đánh số theo đường tham chiếu (Line/Grid/Level)" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Quy tắc đánh số" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Trục X / Lưới Pick" FontWeight="Bold" Margin="0,0,0,5" />
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tiền tố:" VerticalAlignment="Center" />
+                  <TextBox Name="TxtNumXPrefix" Grid.Column="1" />
+                </Grid>
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Số/Chữ bắt đầu:" VerticalAlignment="Center" ToolTip="Nhập 1 để đếm 1,2,3... hoặc A để đếm A,B,C..." />
+                  <TextBox Name="TxtNumXStart" Grid.Column="1" Text="1" />
+                </Grid>
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Hậu tố:" VerticalAlignment="Center" />
+                  <TextBox Name="TxtNumXSuffix" Grid.Column="1" />
+                </Grid>
+                <CheckBox Name="ChkNumXReverse" Content="Đảo chiều sắp xếp" Margin="0,5,0,0" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Trục Y (Chỉ dùng quét tự động)" FontWeight="Bold" Margin="0,0,0,5" />
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tiền tố:" VerticalAlignment="Center" />
+                  <TextBox Name="TxtNumYPrefix" Grid.Column="1" />
+                </Grid>
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Số/Chữ bắt đầu:" VerticalAlignment="Center" />
+                  <TextBox Name="TxtNumYStart" Grid.Column="1" Text="A" />
+                </Grid>
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Hậu tố:" VerticalAlignment="Center" />
+                  <TextBox Name="TxtNumYSuffix" Grid.Column="1" />
+                </Grid>
+                <CheckBox Name="ChkNumYReverse" Content="Đảo chiều sắp xếp" Margin="0,5,0,0" />
+              </StackPanel>
+            </Grid>
+          </GroupBox>
+          <Button Name="BtnApplyNumbering" Grid.Row="3" Content="Thực hiện Đánh số" Padding="10,8" Style="{StaticResource PrimaryButtonStyle}" Click="GmSU2ZF7edU" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Copy từ Link">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Sao chép toàn bộ hệ Lưới và Cao độ từ một file Revit Link sang file hiện hành. Tool sẽ tự động xử lý đổi tên các Grid/Level bị trùng lặp trong file gốc để giữ nguyên tên Grid/Level từ Link." TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,10" Foreground="{DynamicResource TextSecondaryBrush}" />
+          <GroupBox Header="Chọn file Revit Link" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <ComboBox Name="CmbRevitLinks" DisplayMemberPath="Name" Margin="0,5" SelectionChanged="eovU2lPM0yF" />
+          </GroupBox>
+          <GroupBox Header="Đối tượng cần Copy" Grid.Row="2" Margin="0,0,0,10" Padding="5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <CheckBox Name="ChkCopyLinkGrid" Content="Lưới (Grid)" IsChecked="True" Margin="0,0,30,0" FontWeight="Bold" Click="fIGU2MNgDnn" />
+              <CheckBox Name="ChkCopyLinkLevel" Content="Cao độ (Level)" IsChecked="True" FontWeight="Bold" Click="fIGU2MNgDnn" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Danh sách đối tượng (Xem trước)" Grid.Row="3" Margin="0,0,0,10" Padding="5">
+            <DataGrid Name="DgLinkElementsPreview" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" HeadersVisibility="Column">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Loại đối tượng" Width="120" Binding="{Binding ElementType}" />
+                <DataGridTextColumn Header="Tên (Name)" Width="*" Binding="{Binding Name}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </GroupBox>
+          <Button Name="BtnCopyFromLink" Grid.Row="4" Content="Copy sang file hiện hành" Padding="10,12" Style="{StaticResource PrimaryButtonStyle}" FontWeight="Bold" Click="achU2JLxG6o" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Đồng bộ Vị trí 2D">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Đồng bộ vị trí 2D (chiều dài, đầu bọt, và khuỷu lưới) của hệ Lưới từ View mẫu sang các View được chọn." TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,10" Foreground="{DynamicResource TextSecondaryBrush}" />
+          <GroupBox Header="1. Chọn View gốc (View mẫu chuẩn)" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <ComboBox Name="CmbSourceView" DisplayMemberPath="Name" Margin="0,5" SelectionChanged="sDpU2b6oe16" />
+          </GroupBox>
+          <GroupBox Header="2. Chọn các View đích cần đồng bộ" Grid.Row="2" Margin="0,0,0,10" Padding="5">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid Row="0" Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Name="TxtSearchTargetViews" Text="Tìm kiếm view..." Foreground="#FF808080" Margin="0,0,5,0" TextChanged="Lc7U2QTan9e" GotFocus="M3xU2hfIH4b" LostFocus="GcxU2wfoQWQ" />
+                <Button Content="Chọn tất cả" Grid.Column="1" Margin="0,0,5,0" Padding="5,2" Click="qe2U26drUh8" />
+                <Button Content="Bỏ chọn" Grid.Column="2" Padding="5,2" Click="oypU2rjCf3g" />
+              </Grid>
+              <DataGrid Name="DgTargetViews" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" VerticalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                  <DataGridCheckBoxColumn Width="40" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Tên View (Name)" Width="*" IsReadOnly="True" Binding="{Binding ViewName}" />
+                  <DataGridTextColumn Header="Loại View" Width="100" IsReadOnly="True" Binding="{Binding ViewTypeName}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </GroupBox>
+          <Button Name="BtnSyncGrid2D" Grid.Row="3" Content="Đồng bộ Vị trí Lưới 2D" Padding="10,12" Style="{StaticResource PrimaryButtonStyle}" FontWeight="Bold" Click="kRRU20pPZlq" />
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</uicore:BaseWindow>

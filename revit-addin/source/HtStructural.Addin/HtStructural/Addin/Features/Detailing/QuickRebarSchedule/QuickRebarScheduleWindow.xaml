@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Detailing.QuickRebarSchedule.QuickRebarScheduleWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Tạo Bảng Thống Kê Thép (Quick Schedule)" SizeToContent="WidthAndHeight" MinWidth="460" WindowStartupLocation="CenterScreen" xmlns:quickrebarschedule="clr-namespace:HtStructural.Addin.Features.Detailing.QuickRebarSchedule">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15,10,15,10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="CẤU HÌNH THỐNG KÊ THÉP" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" Foreground="{StaticResource PrimaryBrush}" />
+    <GroupBox Grid.Row="1" Header="Đọc và Chỉnh Kích Thước Bảng Cũ" Margin="0,0,0,8">
+      <Grid Margin="0,5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ComboBox DisplayMemberPath="Name" Margin="0,0,10,0" ItemsSource="{Binding ExistingSchedules}" SelectedItem="{Binding SelectedSchedule}" />
+        <Button Grid.Column="1" Content="Cập Nhật Bảng Này" Width="140" Command="{Binding UpdateScheduleSizeCommand}" />
+      </Grid>
+    </GroupBox>
+    <GroupBox Grid.Row="2" Header="Thông số chung" Margin="0,0,0,8">
+      <StackPanel Margin="0,5">
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Cấu kiện thống kê:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+          <StackPanel Grid.Column="3" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="Lọc Thép:" VerticalAlignment="Center" />
+            <TextBox Width="80" Margin="4,0,8,0" VerticalContentAlignment="Center" ToolTip="Lọc thép theo tiền tố Mark của cấu kiện chủ (VD: D2 = dầm có Mark bắt đầu bằng D2)" Text="{Binding ElementPrefix, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Hậu tố tên bảng:" VerticalAlignment="Center" />
+            <TextBox Width="80" Margin="4,0,0,0" ToolTip="Để trống sẽ tự lấy Mark. Nhập vào: HT.THỐNG KÊ THÉP {CẤU KIỆN} - {Hậu tố}" VerticalContentAlignment="Center" Text="{Binding ScheduleNameSuffix, UpdateSourceTrigger=PropertyChanged}" />
+          </StackPanel>
+        </Grid>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Hệ số nối (d):" VerticalAlignment="Center" ToolTip="Chiều dài nối thép = Hệ số nối * Đường kính thép. Áp dụng cho thanh &gt;= 11.7m." />
+          <TextBox Grid.Column="1" Text="{Binding LapSpliceRatio, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Column="3" Text="Làm tròn chiều dài:" VerticalAlignment="Center" ToolTip="Giá trị làm tròn kết quả (ví dụ: chẵn 5mm, 10mm)." />
+          <TextBox Grid.Column="4" Text="{Binding RoundingLengthStr, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <Grid Margin="0,0,0,4">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Tên bảng chi tiết:" VerticalAlignment="Center" ToolTip="Tên đầy đủ bảng thống kê chi tiết. Tự sinh theo loại cấu kiện và hậu tố, bạn có thể sửa tay." />
+          <TextBox Grid.Column="1" VerticalContentAlignment="Center" Text="{Binding DetailScheduleName, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Column="3" Text="Tên bảng tổng hợp:" VerticalAlignment="Center" ToolTip="Tên bảng tổng hợp thép theo đường kính (cross-tab). Tự sinh, bạn có thể sửa tay." />
+          <TextBox Grid.Column="4" VerticalContentAlignment="Center" Text="{Binding SummaryScheduleName, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <Grid Margin="0,4,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Tính chiều dài:" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <RadioButton Content="Mặc định Revit (Bar Length)" ToolTip="Dùng Bar Length có sẵn của Revit (đã trừ đoạn uốn)." Margin="0,0,16,0" IsChecked="{Binding UseBuiltInLength}" />
+            <RadioButton Content="Tổng đoạn A+B+C+D… (bỏ qua uốn)" ToolTip="Cộng tổng các giá trị kích thước A, B, C, D, E, F, G, H, J, K, O, R — không trừ đoạn uốn." IsChecked="{Binding UseSegmentSumLength}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </GroupBox>
+    <GroupBox Grid.Row="3" Header="Hiển thị Bảng &amp; Format" Margin="0,0,0,8">
+      <StackPanel Margin="0,5">
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Trường Hình Dạng:" VerticalAlignment="Center" ToolTip="Trường dùng cho cột HÌNH DẠNG." />
+          <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding BendingDetailFields}" SelectedItem="{Binding SelectedBendingDetailField}" />
+          <TextBlock Grid.Column="3" Text="Cao dòng (mm):" VerticalAlignment="Center" ToolTip="Chiều cao của dòng chứa hình ảnh (Revit 2023+)." />
+          <TextBox Grid.Column="4" Text="{Binding ImageRowHeightMm, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Độ dày nét (Line):" VerticalAlignment="Center" ToolTip="Line Style áp lên AnnotationSymbolType của Bending Detail." />
+          <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding AvailableBendingLineStyles}" SelectedItem="{Binding SelectedBendingLineStyle}" />
+          <TextBlock Grid.Column="3" Text="Kiểu chữ (Dim):" VerticalAlignment="Center" ToolTip="DimensionType áp lên AnnotationSymbolType của Bending Detail (kích thước chiều dài, góc...)." />
+          <ComboBox Grid.Column="4" DisplayMemberPath="DisplayName" ItemsSource="{Binding AvailableBendingDimStyles}" SelectedItem="{Binding SelectedBendingDimStyle}" />
+        </Grid>
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Style Tiêu đề:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding AvailableTextStyles}" SelectedItem="{Binding SelectedHeaderTextStyle}" />
+          <TextBlock Grid.Column="3" Text="Style Nội dung:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="4" DisplayMemberPath="DisplayName" ItemsSource="{Binding AvailableTextStyles}" SelectedItem="{Binding SelectedBodyTextStyle}" />
+        </Grid>
+        <Grid Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="28" />
+            <ColumnDefinition Width="65" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="75" />
+            <ColumnDefinition Width="28" />
+            <ColumnDefinition Width="65" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="80" />
+            <ColumnDefinition Width="28" />
+            <ColumnDefinition Width="65" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Nền tiêu đề:" VerticalAlignment="Center" />
+          <Border Grid.Column="1" Margin="0,0,4,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{Binding HeaderBgColor.WpfBrush}" />
+          <Button Name="BtnHeaderBgColor" Grid.Column="2" Content="Chọn..." Click="PrNCTLUhH48" />
+          <TextBlock Grid.Column="4" Text="Chữ tiêu đề:" VerticalAlignment="Center" />
+          <Border Grid.Column="5" Margin="0,0,4,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{Binding HeaderTextColor.WpfBrush}" />
+          <Button Name="BtnHeaderTextColor" Grid.Column="6" Content="Chọn..." Click="aqtCTC6dhAl" />
+          <TextBlock Grid.Column="8" Text="Chữ nội dung:" VerticalAlignment="Center" />
+          <Border Grid.Column="9" Margin="0,0,4,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{Binding BodyTextColor.WpfBrush}" />
+          <Button Name="BtnBodyTextColor" Grid.Column="10" Content="Chọn..." Click="zjcCTiGhll6" />
+        </Grid>
+        <Separator Margin="0,2,0,6" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" MaxWidth="800">
+          <ItemsControl ItemsSource="{Binding ColumnsConfig}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="2,0" Background="{StaticResource PanelBgBrush}">
+                  <Grid Width="70">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="30" />
+                      <RowDefinition Height="28" />
+                    </Grid.RowDefinitions>
+                    <Border Background="{StaticResource PrimaryBrush}" Grid.Row="0">
+                      <TextBlock Foreground="#FFFFFFFF" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="2,0" TextWrapping="Wrap" TextAlignment="Center" FontSize="10" Text="{Binding HeaderName}" />
+                    </Border>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <TextBox Width="30" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="11" Padding="0,2" Text="{Binding WidthMm, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" VerticalAlignment="Center" Margin="2,0,0,0" FontSize="9" Foreground="#FF808080" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </StackPanel>
+    </GroupBox>
+    <GroupBox Grid.Row="4" Header="Tuỳ Chọn Khi Tạo Bảng" Margin="0,0,0,10">
+      <StackPanel Margin="0,4">
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="130" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Chèn vào Sheet:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheet}" />
+          <CheckBox Grid.Column="3" Content="Tạo View Template:" VerticalAlignment="Center" IsChecked="{Binding CreateViewTemplate}" />
+          <TextBox Grid.Column="4" Text="{Binding TemplateName, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CreateViewTemplate}" />
+        </Grid>
+        <CheckBox Content="Tự động cập nhật Khối Lượng và Chiều Dài (DMU) liên tục" ToolTip="Nếu bật, Revit sẽ tự tính lại bảng thống kê ngầm khi kích thước thép thay đổi." IsChecked="{Binding IsAutoUpdate}" />
+        <CheckBox Content="Tạo thêm bảng Tổng Hợp Thép theo Ø (cross-tab)" ToolTip="Tạo bảng tổng hợp khối lượng thép nhóm theo đường kính Ø6→Ø32." Margin="0,4,0,0" IsChecked="{Binding IsCreateSummaryTable}" />
+        <CheckBox Content="  ↳ Ẩn cột Ø không có dữ liệu" ToolTip="Tự động ẩn các cột đường kính không xuất hiện trong bảng chi tiết." Margin="16,2,0,0" IsChecked="{Binding IsHideEmptyDiameterColumns}" IsEnabled="{Binding IsCreateSummaryTable}" />
+      </StackPanel>
+    </GroupBox>
+    <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Lưu Cấu Hình" Width="100" Margin="0,0,8,0" ToolTip="Lưu lại cấu hình hiện tại để sử dụng lần sau." Command="{Binding SaveConfigCommand}" />
+      <Button Content="Hủy bỏ" Width="80" Margin="0,0,8,0" Command="{Binding CancelCommand}" />
+      <Button Content="Chỉ Gán Thông Số" Width="120" Margin="0,0,8,0" Command="{Binding UpdateParametersCommand}" />
+      <Button Content="Tạo Bảng Mới" Width="120" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding CreateCommand}" />
+    </StackPanel>
+  </Grid>
+</local_core:BaseWindow>

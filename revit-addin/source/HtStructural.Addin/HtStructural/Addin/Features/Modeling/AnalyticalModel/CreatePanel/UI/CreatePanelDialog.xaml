@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.CreatePanel.UI.CreatePanelDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Tạo Analytical Panel" SizeToContent="Height" Width="400" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.CreatePanel.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <StackPanel Margin="20">
+    <TextBlock Text="Cấu hình thông số tạo Panel" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,15" />
+    <TextBlock Text="Phương thức tạo:" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5" />
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+      <RadioButton Content="Từ các điểm (Nodes)" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,15,0" IsChecked="{Binding IsNodesMode, UpdateSourceTrigger=PropertyChanged}" />
+      <RadioButton Content="Từ mặt phẳng (Faces)" Foreground="{DynamicResource TextPrimaryBrush}" IsChecked="{Binding IsFacesMode, UpdateSourceTrigger=PropertyChanged}" />
+    </StackPanel>
+    <TextBlock Text="Chiều dày (mm):" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5" />
+    <TextBox Height="28" Padding="5,0" Margin="0,0,0,15" Text="{Binding ThicknessMm, UpdateSourceTrigger=PropertyChanged}" />
+    <TextBlock Text="Vật liệu:" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5" />
+    <ComboBox DisplayMemberPath="Name" Height="28" Margin="0,0,0,15" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial, UpdateSourceTrigger=PropertyChanged}" />
+    <TextBlock Text="Vai trò kết cấu:" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,5" />
+    <ComboBox Height="28" Margin="0,0,0,25" SelectedIndex="{Binding SelectedRoleIndex, UpdateSourceTrigger=PropertyChanged}">
+      <ComboBoxItem Content="Floor (Sàn)" />
+      <ComboBoxItem Content="Wall (Vách)" />
+      <ComboBoxItem Content="Panel (Tấm)" />
+    </ComboBox>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Hủy" Width="80" Height="30" Margin="0,0,10,0" Style="{DynamicResource SecondaryButtonStyle}" Click="kf7jdkw4PqA" />
+      <Button Content="Bắt đầu chọn mô hình" Width="150" Height="30" Style="{DynamicResource PrimaryButtonStyle}" Click="bPmjdoHXgAQ" />
+    </StackPanel>
+  </StackPanel>
+</local_core:BaseWindow>

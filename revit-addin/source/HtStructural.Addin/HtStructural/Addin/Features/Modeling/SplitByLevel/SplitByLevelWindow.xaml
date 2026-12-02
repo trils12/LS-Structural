@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SplitByLevel.SplitByLevelWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ModelingStrings.SplitColumnByLevel_Title}" Width="1080" Height="700" MinWidth="900" MinHeight="580" FontSize="{StaticResource FontSizeNormal}" WindowStartupLocation="CenterScreen" xmlns:splitbylevel="clr-namespace:HtStructural.Addin.Features.Modeling.SplitByLevel">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="PlanRowStyle" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource {x:Type DataGridRow}}">
+        <Style.Triggers>
+          <DataTrigger Value="True" Binding="{Binding IsSkipped}">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="FontStyle" Value="Italic" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="LevelRowStyle" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource {x:Type DataGridRow}}">
+        <Style.Triggers>
+          <DataTrigger Value="True" Binding="{Binding IsDuplicateElevation}">
+            <Setter Property="Background" Value="{StaticResource AccentVeryLightBrush}" />
+            <Setter Property="FrameworkElement.ToolTip" Value="{x:Static loc:ModelingStrings.SplitColumnByLevel_TipDuplicateElev}" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <TabControl Name="MainTabs" Margin="10">
+    <ItemsControl.ItemTemplate>
+      <DataTemplate>
+        <TextBlock Text="{Binding TabHeader}" />
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+    <TabControl.ContentTemplate>
+      <DataTemplate>
+        <Grid Margin="8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Style="{StaticResource PrimaryButtonStyle}" Padding="14,7" Margin="0,0,8,4" FontWeight="Bold" Content="{Binding PickButtonText}" Command="{Binding PickCommand}" />
+            <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnUseSelection}" Style="{StaticResource SecondaryButtonStyle}" Padding="14,7" Margin="0,0,8,4" Command="{Binding UseSelectionCommand}" />
+            <Button Style="{StaticResource SecondaryButtonStyle}" Padding="14,7" Margin="0,0,16,4" Content="{Binding AllInViewButtonText}" Command="{Binding AllInViewCommand}" />
+            <TextBlock VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,16,4" Text="{Binding SelectedCountLabel}" />
+            <TextBlock Text="{x:Static loc:ModelingStrings.SplitColumnByLevel_LblCutOffset}" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,4,4" />
+            <TextBox Foreground="{StaticResource TextPrimaryBrush}" Width="58" VerticalAlignment="Center" Margin="0,0,16,4" ToolTip="{x:Static loc:ModelingStrings.SplitColumnByLevel_TipCutOffset}" Text="{Binding CutOffsetText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsIdle}" />
+            <CheckBox Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_ChkCountDependents}" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,4" IsChecked="{Binding CountDependents}" IsEnabled="{Binding IsIdle}" />
+            <CheckBox Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_ChkCountDimensions}" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,0,4" IsChecked="{Binding CountDimensions}" IsEnabled="{Binding IsIdle}" />
+          </WrapPanel>
+          <Grid Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="280" MinWidth="200" />
+              <ColumnDefinition Width="6" />
+              <ColumnDefinition Width="*" MinWidth="380" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_GrpLevels}" Padding="8">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                  <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnSelectAllLevels}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Margin="0,0,6,0" Command="{Binding SelectAllLevelsCommand}" />
+                  <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnClearLevels}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Command="{Binding ClearLevelsCommand}" />
+                </StackPanel>
+                <DataGrid Grid.Row="1" RowStyle="{StaticResource LevelRowStyle}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="All" SelectionMode="Single" AlternatingRowBackground="{StaticResource RowAltBgBrush}" ItemsSource="{Binding Levels}" IsEnabled="{Binding IsIdle}">
+                  <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Width="34" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                    <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColLevel}" Width="*" IsReadOnly="True" Binding="{Binding LevelName}" />
+                    <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColElevation}" Width="90" IsReadOnly="True" Binding="{Binding ElevationMm, StringFormat=N0}">
+                      <DataGridBoundColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                          <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                      </DataGridBoundColumn.ElementStyle>
+                    </DataGridTextColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="2" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,0" Text="{Binding SelectedLevelsLabel}" />
+              </Grid>
+            </GroupBox>
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" ResizeBehavior="PreviousAndNext" />
+            <GroupBox Grid.Column="2" Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_GrpPreview}" Padding="8">
+              <DataGrid RowStyle="{StaticResource PlanRowStyle}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="All" IsReadOnly="True" AlternatingRowBackground="{StaticResource RowAltBgBrush}" ItemsSource="{Binding PlanRows}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="ID" Width="90" Binding="{Binding ElementIdValue}" />
+                  <DataGridTextColumn Header="Mark" Width="62" Binding="{Binding Mark}" />
+                  <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColType}" Width="*" MinWidth="110" Binding="{Binding TypeName}" />
+                  <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColCurrentRange}" Width="*" MinWidth="190" Binding="{Binding CurrentRange}" />
+                  <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColSegments}" Width="72" Binding="{Binding SegmentCountText}">
+                    <DataGridBoundColumn.ElementStyle>
+                      <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                      </Style>
+                    </DataGridBoundColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColDependents}" Width="118" Binding="{Binding DependentSummary}" />
+                  <DataGridTextColumn Header="{x:Static loc:ModelingStrings.SplitColumnByLevel_ColStatus}" Width="*" MinWidth="180" Binding="{Binding StatusText}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </GroupBox>
+          </Grid>
+          <Grid Row="2" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+              <ProgressBar Height="6" Minimum="0" Margin="0,0,0,6" Maximum="{Binding ProgressTotal, Mode=OneWay}" Value="{Binding ProgressCurrent, Mode=OneWay}" Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+              <TextBlock Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Text="{Binding StatusMessage}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Style="{StaticResource WarningButtonStyle}" Padding="12,8" Margin="0,0,8,0" Content="{Binding AttachedLabel}" Command="{Binding SelectAttachedCommand}" Visibility="{Binding HasAttached, Converter={StaticResource BoolToVis}}" />
+              <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnExecute}" Style="{StaticResource SuccessButtonStyle}" Padding="18,8" Margin="0,0,8,0" FontWeight="Bold" Command="{Binding ExecuteCommand}" />
+              <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnCancel}" Style="{StaticResource DangerButtonStyle}" Padding="14,8" Margin="0,0,8,0" Command="{Binding CancelCommand}" />
+              <Button Content="{x:Static loc:ModelingStrings.SplitColumnByLevel_BtnClose}" Style="{StaticResource SecondaryButtonStyle}" Padding="14,8" Command="{Binding CloseCommand}" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </DataTemplate>
+    </TabControl.ContentTemplate>
+  </TabControl>
+</uicore:BaseWindow>

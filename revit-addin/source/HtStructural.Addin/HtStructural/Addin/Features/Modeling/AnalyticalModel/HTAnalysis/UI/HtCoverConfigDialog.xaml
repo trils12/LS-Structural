@@ -1,0 +1,352 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtCoverConfigDialog" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Lớp bê tông bảo vệ" StandardText="TCVN 5574:2018" OkText="Lưu &amp; áp dụng" ShowList="False" ShowApply="False" Width="760" Height="540" MinWidth="680" MinHeight="480" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+      <Style x:Key="CoverNavButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#20222A" />
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CoverCardStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#181920" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="8" />
+        <Setter Property="Border.Padding" Value="14,12" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="CardHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="FieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="200" />
+      </Style>
+      <Style x:Key="InputBoxStyle" TargetType="{x:Type TextBox}">
+        <Setter Property="Width" Value="75" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Background" Value="#14151B" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#3A3D4C" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontFamily" Value="Consolas, Segoe UI" />
+        <Setter Property="TextBox.TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui:HtDialogShell.FooterLeftContent>
+    <Button Content="Mặc định TCVN" Style="{StaticResource Cad.Button}" Click="gH0N41ewtVm" />
+  </ui:HtDialogShell.FooterLeftContent>
+  <ui:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Visibility="Collapsed" Margin="0,0,0,10" Padding="2,0">
+        <DockPanel LastChildFill="False">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolRebarCover}" Width="16" Height="16" Stretch="Uniform" Stroke="#CBD5E1" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock Text="THIẾT LẬP LỚP BẢO VỆ BÊ TÔNG (CONCRETE COVER)" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center" />
+            <TextBlock Text="TCVN 5574:2018" FontSize="11" Foreground="#CBD5E1" Margin="8,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Right" Text="HtStructural FEM" FontSize="11" Foreground="#6E7388" VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="165" />
+          <ColumnDefinition Width="8" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="6,8">
+          <StackPanel>
+            <TextBlock Text="LOẠI CẤU KIỆN" FontSize="10" FontWeight="Bold" Foreground="#6E7388" Margin="6,0,0,6" />
+            <Button CommandParameter="COLUMN_WALL" Content="1. Cột &amp; Vách" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="COLUMN_WALL" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="BEAM" Content="2. Dầm Khung" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="BEAM" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="SLAB" Content="3. Bản Sàn" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="SLAB" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="FOUNDATION_BEAM" Content="4. Dầm Móng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="FOUNDATION_BEAM" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="STRIP_SLAB" Content="5. Bản Móng Băng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="STRIP_SLAB" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="PILE_CAP" Content="6. Đài Móng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource CoverNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="PILE_CAP" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="14,12">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <StackPanel Visibility="{Binding IsColumnWallVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ CỘT &amp; VÁCH" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Cột (c_col):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding ColumnCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Vách (c_wall):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding WallCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Khuyến nghị TCVN 5574:2018: Cột trong nhà ≥ 20mm (kết cấu chịu lực thường chọn 25 - 30mm); Vách ≥ 20 - 25mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsBeamVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ DẦM KHUNG" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Lớp trên (c_top):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding BeamTopCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Lớp dưới (c_bot):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding BeamBotCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Mặt bên (c_side):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding BeamSideCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Lớp bảo vệ dầm tính đến mép ngoài cốt thép dọc hoặc thép đai. Khuyến nghị TCVN: Dầm h ≥ 250mm chọn 25 - 30mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsSlabVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ BẢN SÀN" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Lớp dưới (c_bot):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding SlabBotCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Lớp trên / Mũ (c_top):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding SlabTopCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Khuyến nghị TCVN 5574:2018: Bản sàn h ≤ 100mm chọn c ≥ 10 - 15mm; h &gt; 100mm chọn c = 15 - 20mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsFoundationBeamVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ DẦM MÓNG" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Đáy dầm móng (c_bot):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding FoundationBeamBotCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Đỉnh dầm móng (c_top):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding FoundationBeamTopCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Hai bên hông (c_side):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding FoundationBeamSideCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Khi có lớp bê tông lót (lớp lót ≥ 100mm): c_bot ≥ 35 - 50mm; Khi không có lớp lót: c_bot ≥ 70mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsStripSlabVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ BẢN MÓNG BĂNG" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Đáy bản móng (c_bot):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding StripSlabBotCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Mặt trên bản móng (c_top):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding StripSlabTopCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Khuyến nghị: Đáy bản móng c_bot = 50mm (có bê tông lót 100mm), Mặt trên c_top = 35mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsPileCapVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource CoverCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU HÌNH LỚP BẢO VỆ ĐÀI MÓNG" Style="{StaticResource CardHeaderStyle}" />
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Đáy đài cọc (c_bot):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding PileCapBotCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Mặt trên đài (c_top):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding PileCapTopCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lớp bảo vệ Mặt bên đài (c_side):" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding PileCapSideCover, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="mm" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="* Đài cọc: Thép đáy nằm trên đầu cọc ngàm 100mm, khuyến nghị lớp bảo vệ đáy đài c = 70 - 100mm; Mặt trên c = 40mm." FontSize="10" Foreground="#6E7388" TextWrapping="Wrap" Margin="0,6,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" Visibility="Collapsed" Margin="0,10,0,0" Padding="0,4,0,0" BorderBrush="#282A34" BorderThickness="0,1,0,0">
+        <DockPanel LastChildFill="False">
+          <Button Style="{DynamicResource DefaultButtonStyle}" Content="Mặc định TCVN" Padding="14,6" Height="28" Click="gH0N41ewtVm" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Style="{DynamicResource DefaultButtonStyle}" Content="Hủy bỏ" Padding="16,6" Height="28" Margin="0,0,8,0" Click="ws5N4unThxH" />
+            <Button Style="{DynamicResource PrimaryButtonStyle}" Content="Lưu &amp; Áp Dụng" Padding="18,6" Height="28" Click="jZ9N45E5V06" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ui:HtDialogShell.FormContent>
+</ui:HtDialogShell>

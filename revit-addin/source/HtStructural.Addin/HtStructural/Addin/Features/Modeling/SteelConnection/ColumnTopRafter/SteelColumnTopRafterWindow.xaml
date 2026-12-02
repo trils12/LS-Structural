@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SteelConnection.ColumnTopRafter.SteelColumnTopRafterWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="HT-Structural | Thiết Kế Nút Đỉnh Cột - Kèo Mái 3D" Width="1180" Height="750" ResizeMode="CanResize" xmlns:columntoprafter="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.ColumnTopRafter">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="FlatTransButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#252535" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource DefaultFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True" CornerRadius="{StaticResource CornerRadiusNormal}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#35354A" />
+                  <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#1E1E2A" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.4" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="420" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource SidebarBgBrush}" CornerRadius="8" Padding="12" Margin="0,0,15,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+          <TextBlock Text="NÚT ĐỈNH CỘT - KÈO MÁI" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+          <Border BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="0,0,0,2" Margin="0,4,0,8" />
+          <TextBlock Text="Dạng Liên Kết:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+          <ComboBox Name="JointTypeComboBox" Height="28" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="Gq8niyHDoXv">
+            <ComboBoxItem Content="Kèo 01: Nách Khung Xiên Vát Đỉnh Cột (Eave Haunch Sloped)" Tag="1" IsSelected="True" />
+            <ComboBoxItem Content="Kèo 01a: Mặt Bích Đỉnh Cột Phẳng (Eave Cap Flat)" Tag="2" />
+            <ComboBoxItem Content="Kèo 01b: Nút Đỉnh Nóc / Cột Giữa 2 Kèo (Apex Ridge Joint)" Tag="3" />
+            <ComboBoxItem Content="Kèo 01c: Bản Kẹp Ngang - Kèo Hàn Chụp" Tag="4" />
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+          <TextBlock Text="Mẫu Thiết Lập (Preset):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+          <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox Name="PresetComboBox" Grid.Column="0" Height="26" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="CNSni2FToa0" />
+            <Button Name="DeletePresetBtn" Grid.Column="1" Content="Xóa" Style="{StaticResource FlatTransButtonStyle}" Height="26" Padding="10,2" Margin="5,0,0,0" FontSize="11" Click="PU8niIcxrsb" />
+          </Grid>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Name="NewPresetNameTextBox" Grid.Column="0" Height="26" VerticalContentAlignment="Center" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" Padding="5,0" />
+            <Button Name="SavePresetBtn" Grid.Column="1" Content="Lưu Mẫu" Style="{StaticResource FlatTransButtonStyle}" Height="26" Padding="8,2" Margin="5,0,0,0" FontSize="11" Click="K5MnifuNk3P" />
+          </Grid>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="0,8,0,0" />
+        </StackPanel>
+        <TabControl Grid.Row="2" Background="#00FFFFFF" BorderBrush="{StaticResource BorderBrush}">
+          <TabItem Header="Bản Mã" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+              <StackPanel>
+                <TextBlock Name="PlateSectionTitle" Text="MẶT BÍCH ĐẦU KÈO (END PLATE)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Name="PlateThicknessLabel" Grid.Column="0" Text="Bề Dày Bản Mã (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="PlateThicknessTextBox" Grid.Column="1" Text="20" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bề Rộng Bản Mã (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="PlateWidthTextBox" Grid.Column="1" Text="220" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Nhô Cánh Trên (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="ProjectionTopTextBox" Grid.Column="1" Text="50" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Nhô Cánh Dưới (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="ProjectionBottomTextBox" Grid.Column="1" Text="50" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Khe Hở Lắp (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="ClearanceTextBox" Grid.Column="1" Text="0" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <TextBlock Name="CapPlateSectionTitle" Text="BẢN NẮP ĐỈNH CỘT (CAP PLATE)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,6,0,6" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Name="CapPlateThicknessLabel" Grid.Column="0" Text="Bề Dày Nắp (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="CapPlateThicknessTextBox" Grid.Column="1" Text="20" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bề Rộng Nắp (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="CapPlateWidthTextBox" Grid.Column="1" Text="250" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều Dài Nắp (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="CapPlateLengthTextBox" Grid.Column="1" Text="450" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <StackPanel Name="FlangeStopPanel" Visibility="Collapsed">
+                  <TextBlock Text="BẢN CHẶN ĐỨNG TẠI HAI CÁNH CỘT" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,8,0,6" />
+                  <CheckBox Name="HasFlangeStopPlatesCheckBox" Content="Tạo hai bản chặn màu xanh" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6" Checked="e7bniSbUnAV" Unchecked="e7bniSbUnAV" />
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="130" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Bề Dày Bản Chặn (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Name="StopPlateThicknessTextBox" Grid.Column="1" Text="12" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="130" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Cao Trên Bản Kẹp (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Name="StopPlateHeightTextBox" Grid.Column="1" Text="200" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="130" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Hạ Dưới Đỉnh Cột (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Name="StopPlateProjectionBelowTextBox" Grid.Column="1" Text="80" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="130" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Hở Mép Bản Chặn (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Name="StopPlateClearanceTextBox" Grid.Column="1" Text="5" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                  </Grid>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Bu Lông" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+              <StackPanel>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Đường Kính:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <ComboBox Name="BoltDiameterComboBox" Grid.Column="1" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="e7bniSbUnAV">
+                    <ComboBoxItem Content="M16" />
+                    <ComboBoxItem Content="M20" IsSelected="True" />
+                    <ComboBoxItem Content="M22" />
+                    <ComboBoxItem Content="M24" />
+                    <ComboBoxItem Content="M27" />
+                    <ComboBoxItem Content="M30" />
+                  </ComboBox>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Cấp Bền:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <ComboBox Name="BoltGradeComboBox" Grid.Column="1" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="e7bniSbUnAV">
+                    <ComboBoxItem Content="8.8" IsSelected="True" />
+                    <ComboBoxItem Content="10.9" />
+                    <ComboBoxItem Content="A325" />
+                    <ComboBoxItem Content="A490" />
+                  </ComboBox>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Khoảng Tim Ngang (Gauge):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="BoltGaugeTextBox" Grid.Column="1" Text="110" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <TextBlock Text="PHÂN BỐ 4 VÙNG (KÈO 01)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,6,0,6" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Ngoài Cánh Trên (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="SpacingsYTopOutTextBox" Grid.Column="1" Text="60" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Trong Bụng Trên (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="SpacingsYTopInTextBox" Grid.Column="1" Text="70 80" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Trong Bụng Dưới (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="SpacingsYBotInTextBox" Grid.Column="1" Text="70" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Ngoài Cánh Dưới (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="SpacingsYBotOutTextBox" Grid.Column="1" Text="60" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <TextBlock Text="BƯỚC DỌC X (KÈO 01a / 01b)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,6,0,6" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bước Bu Lông X (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="SpacingsXTextBox" Grid.Column="1" Text="100 150 100" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Sườn &amp; Nách" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+              <StackPanel>
+                <TextBlock Text="SƯỜN TAM GIÁC (KÈO 01a)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                <CheckBox Name="HasTriangularStiffenersCheckBox" Content="Tạo 3 sườn tam giác (trên &amp; dưới)" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6" Checked="e7bniSbUnAV" Unchecked="e7bniSbUnAV" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bề Dày Sườn (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="TriangularStiffenerThicknessTextBox" Grid.Column="1" Text="12" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều Dài Sườn (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="TriangularStiffenerLengthTextBox" Grid.Column="1" Text="150" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều Cao Sườn (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="TriangularStiffenerHeightTextBox" Grid.Column="1" Text="150" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <TextBlock Text="SƯỜN BỤNG CỘT &amp; NÁCH KÈO (KÈO 01)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,4,0,6" />
+                <CheckBox Name="HasColumnTransverseCheckBox" Content="Sườn Ngang Bụng Cột" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6" Checked="e7bniSbUnAV" Unchecked="e7bniSbUnAV" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bề Dày Sườn Ngang (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="ColumnTransverseThicknessTextBox" Grid.Column="1" Text="12" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <CheckBox Name="HasColumnDiagonalCheckBox" Content="Sườn Chéo Bụng Cột" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,6,0,6" Checked="e7bniSbUnAV" Unchecked="e7bniSbUnAV" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bề Dày Sườn Chéo (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="ColumnDiagonalThicknessTextBox" Grid.Column="1" Text="12" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <CheckBox Name="HasHaunchCheckBox" Content="Gia Cường Nách Kèo (Haunch)" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,6,0,6" Checked="e7bniSbUnAV" Unchecked="e7bniSbUnAV" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều Dài Nách (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="HaunchLengthTextBox" Grid.Column="1" Text="600" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Hàn" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+              <StackPanel>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Đường Hàn Cánh (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="WeldThicknessFlangeTextBox" Grid.Column="1" Text="8" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Đường Hàn Bụng (mm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="WeldThicknessWebTextBox" Grid.Column="1" Text="6" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="e7bniSbUnAV" />
+                </Grid>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Kiểm Toán" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+              <StackPanel>
+                <TextBlock Text="NỘI LỰC TÍNH TOÁN (LOADS)" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Lực Dọc N (kN):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="DesignNTextBox" Grid.Column="1" Text="0" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="IQFniWOg8JI" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Lực Cắt V (kN):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="DesignVTextBox" Grid.Column="1" Text="50" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="IQFniWOg8JI" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Mô-men M (kNm):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBox Name="DesignMTextBox" Grid.Column="1" Text="80" Height="24" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" TextChanged="IQFniWOg8JI" />
+                </Grid>
+                <Border Background="#181824" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+                  <StackPanel>
+                    <TextBlock Text="KẾT QUẢ KIỂM TOÁN (RATIO):" FontWeight="Bold" FontSize="11" Foreground="#FFFFFFFF" Margin="0,0,0,4" />
+                    <TextBlock Name="CalcBoltTensionText" Text="• Kéo Bu Lông: 0.45 [ĐẠT]" Foreground="#4CAF50" FontSize="11" />
+                    <TextBlock Name="CalcBoltShearText" Text="• Cắt Bu Lông: 0.22 [ĐẠT]" Foreground="#4CAF50" FontSize="11" />
+                    <TextBlock Name="CalcPlateBendingText" Text="• Uốn Bản Mã: 0.68 [ĐẠT]" Foreground="#4CAF50" FontSize="11" />
+                    <TextBlock Name="CalcColumnWebText" Text="• Bụng Cột: 0.52 [ĐẠT]" Foreground="#4CAF50" FontSize="11" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+        <Grid Row="3" Margin="0,12,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button Name="PickElementsBtn" Grid.Column="0" Content="Chọn Cột &amp; Kèo" Style="{StaticResource FlatTransButtonStyle}" Height="34" Margin="0,0,8,0" FontWeight="Bold" Click="UhXneToF17n" />
+          <Button Name="ApplyBtn" Grid.Column="1" Content="Áp Dụng Liên Kết" Style="{DynamicResource PrimaryButtonStyle}" Height="34" Padding="15,0" FontWeight="Bold" Click="AVNne3U9ZBN" />
+        </Grid>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#1E1E2A" CornerRadius="8" Padding="12">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="CanvasTitleText" Grid.Column="0" Text="PHỐI CẢNH 3D NÚT ĐỈNH CỘT - KÈO MÁI" FontWeight="Bold" FontSize="12" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <CheckBox Name="ShowDimensionsCheckBox" Content="Kích Thước 3D" IsChecked="True" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0" Click="u1Kne9lpMqy" />
+            <TextBlock Name="TransparencyText" Text="Trong suốt: 0%" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <Slider Name="TransparencySlider" Minimum="0" Maximum="80" Value="0" Width="60" VerticalAlignment="Center" Margin="0,0,10,0" ValueChanged="uW7nexF941Y" />
+            <Button Content="3D" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Phối cảnh 3D ISO" Click="CAlneCHbM0m" />
+            <Button Content="Trước" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn chính diện (Front)" Click="ySHnei3NOjT" />
+            <Button Content="Cạnh" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn cạnh bên (Side)" Click="jTXneemsADE" />
+            <Button Content="Trên" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn từ trên (Top)" Click="FJxnelXy98q" />
+            <Button Name="ResetViewBtn" Content="Mặc Định" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="8,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" ToolTip="Đặt lại góc nhìn mặc định" Click="dwvneM78Rvb" />
+          </StackPanel>
+        </Grid>
+        <Border Name="ViewportContainer" Grid.Row="1" Background="#12121A" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True" ToolTip="Chuột trái: xoay | Ctrl + chuột trái, chuột giữa hoặc chuột phải: pan | Con lăn: zoom" MouseWheel="i9SnipdRuCV" PreviewMouseDown="Ay4nesdpm13" PreviewMouseUp="sHcneHmj070" MouseLeftButtonDown="uwhnitGOCu0" MouseLeftButtonUp="tbXnizsoFf5" MouseRightButtonDown="v7xneVNLlRf" MouseRightButtonUp="LohnenA4Dg0" LostMouseCapture="PZuneU9fVLS" MouseMove="i6kneLc8kYY">
+          <Grid>
+            <Viewport3D Name="PreviewViewport" ClipToBounds="True" IsHitTestVisible="False" Visibility="Visible">
+              <Viewport3D.Camera>
+                <OrthographicCamera x:Name="PreviewCamera" Position="1000,-1000,1000" LookDirection="-1,1,-1" UpDirection="0,0,1" Width="1000" />
+              </Viewport3D.Camera>
+              <ModelVisual3D x:Name="WEVne4jfmW0" />
+            </Viewport3D>
+            <Canvas Name="PreviewCanvas" Background="#00FFFFFF" ClipToBounds="True" SizeChanged="CLTnemGad33" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Column.Main.ModelColumnWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="HT-3D | Dựng Cột Trên Mặt Bằng" Width="1100" Height="700" ResizeMode="CanResize" xmlns:main="clr-namespace:HtStructural.Addin.Features.Modeling.Column.Main">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="JustifyRadioButtonStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="border" BorderThickness="1" CornerRadius="3" Width="46" Height="46" Margin="1.5" BorderBrush="{StaticResource BorderBrush}" Background="{StaticResource InputBgBrush}">
+                <Grid>
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="{StaticResource HoverBgBrush}" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="{StaticResource ModeActiveBrush}" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                  <Setter TargetName="border" Property="Border.BorderThickness" Value="1.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SidebarButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#DCDCE6" />
+        <Setter Property="BorderBrush" Value="#5A5A72" />
+        <Setter Property="BorderThickness" Value="0.8" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#2E2E3E" />
+                  <Setter TargetName="border" Property="Border.BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                  <Setter Property="Foreground" Value="#FFFFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#1E1E2A" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="border" Property="UIElement.Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SidebarPrimaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource SidebarButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" CornerRadius="6">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="{StaticResource HoverBgBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#007A7A" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="border" Property="UIElement.Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{StaticResource SidebarBgBrush}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="380" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="8,10,8,8">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,0,2,0">
+            <TextBlock Text="CÀI ĐẶT TIẾT DIỆN CỘT" Style="{StaticResource SubHeaderTextStyle}" Foreground="{StaticResource PrimaryLightBrush}" Margin="0,0,0,5" />
+            <Grid Margin="0,0,0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Family Cột:" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Name="FamilyComboBox" FontSize="{StaticResource FontSizeNormal}" Height="25" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Tiết diện (Type):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Name="TypeComboBox" FontSize="{StaticResource FontSizeNormal}" Height="25" DisplayMemberPath="Name" />
+              </StackPanel>
+            </Grid>
+            <Grid Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Tầng chân (Base):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Name="BaseLevelComboBox" FontSize="{StaticResource FontSizeNormal}" Height="25" DisplayMemberPath="Name" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Tầng đỉnh (Top):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Name="TopLevelComboBox" FontSize="{StaticResource FontSizeNormal}" Height="25" DisplayMemberPath="Name" />
+              </StackPanel>
+            </Grid>
+            <Separator Margin="0,4,0,6" />
+            <Border Background="{StaticResource InputBgBrush}" CornerRadius="3" Padding="6,3" Margin="0,0,0,6" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0.5">
+              <TextBlock Name="SelectionInfoText" Text="Chưa chọn cột nào" FontWeight="Bold" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center" />
+            </Border>
+            <StackPanel Name="SelectionPropertiesPanel" IsEnabled="False" Margin="0,2,0,6">
+              <TextBlock Text="ĐIỀU CHỈNH CỘT ĐANG CHỌN" Style="{StaticResource SubHeaderTextStyle}" Foreground="{StaticResource PrimaryLightBrush}" Margin="0,0,0,5" />
+              <TextBlock Text="Căn chỉnh nhanh vị trí cột:" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+              <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="4" Margin="0,0,0,6" Background="{StaticResource InputBgBrush}" HorizontalAlignment="Center">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <RadioButton Name="TopLeftRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="0" Grid.Column="0" GroupName="JustificationGroup" ToolTip="Trái - Trên">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="14" Canvas.Top="14" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="TopCenterRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="0" Grid.Column="1" GroupName="JustificationGroup" ToolTip="Giữa - Trên">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="7" Canvas.Top="14" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="TopRightRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="0" Grid.Column="2" GroupName="JustificationGroup" ToolTip="Phải - Trên">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="0" Canvas.Top="14" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="CenterLeftRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="1" Grid.Column="0" GroupName="JustificationGroup" ToolTip="Trái - Giữa">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="14" Canvas.Top="7" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="CenterRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="1" Grid.Column="1" GroupName="JustificationGroup" ToolTip="Tâm (Giữa - Giữa)">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="7" Canvas.Top="7" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="CenterRightRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="1" Grid.Column="2" GroupName="JustificationGroup" ToolTip="Phải - Giữa">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="0" Canvas.Top="7" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="BottomLeftRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="2" Grid.Column="0" GroupName="JustificationGroup" ToolTip="Trái - Dưới">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="14" Canvas.Top="0" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="BottomCenterRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="2" Grid.Column="1" GroupName="JustificationGroup" ToolTip="Giữa - Dưới">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="7" Canvas.Top="0" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                  <RadioButton Name="BottomRightRadio" Style="{StaticResource JustifyRadioButtonStyle}" Grid.Row="2" Grid.Column="2" GroupName="JustificationGroup" ToolTip="Phải - Dưới">
+                    <Canvas Width="28" Height="28">
+                      <Line X1="14" Y1="0" X2="14" Y2="28" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Line X1="0" Y1="14" X2="28" Y2="14" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.8" />
+                      <Rectangle Width="14" Height="14" Fill="{StaticResource TextSecondaryBrush}" Canvas.Left="0" Canvas.Top="0" Opacity="0.4" Stroke="{StaticResource BorderBrush}" StrokeThickness="0.8" />
+                      <Ellipse Width="6" Height="6" Fill="{StaticResource GoldBrush}" Canvas.Left="11" Canvas.Top="11" />
+                    </Canvas>
+                  </RadioButton>
+                </Grid>
+              </Border>
+              <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="Lệch dX (mm):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <TextBox Name="OffsetXTextBox" FontSize="{StaticResource FontSizeNormal}" Padding="3" Height="25" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Lệch dY (mm):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <TextBox Name="OffsetYTextBox" FontSize="{StaticResource FontSizeNormal}" Padding="3" Height="25" />
+                </StackPanel>
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="1.2*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="Góc xoay (độ):" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <TextBox Name="RotationTextBox" FontSize="{StaticResource FontSizeNormal}" Padding="3" Height="25" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Đối xứng:" FontSize="{StaticResource FontSizeNormal}" Margin="0,0,0,2" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <StackPanel Orientation="Vertical">
+                    <CheckBox Name="MirrorXCheckBox" Content="Lật X" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,1,0,2" VerticalAlignment="Center" />
+                    <CheckBox Name="MirrorYCheckBox" Content="Lật Y" FontSize="{StaticResource FontSizeNormal}" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+            <Separator Margin="0,2,0,4" />
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Margin="0,6,0,2">
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="SelectAllButton" Content="Chọn tất cả" Grid.Column="0" Height="30" Style="{StaticResource SidebarButtonStyle}" />
+            <Button Name="ClearSelectionButton" Content="Bỏ chọn" Grid.Column="2" Height="30" Style="{StaticResource SidebarButtonStyle}" />
+          </Grid>
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="PlaceButton" Content="Dựng cột" Grid.Column="0" Height="30" Style="{StaticResource SidebarPrimaryButtonStyle}" />
+            <Button Name="CancelWindowButton" Content="Đóng" Grid.Column="2" Height="30" Style="{StaticResource SidebarButtonStyle}" />
+          </Grid>
+          <TextBlock Text="• Lăn chuột: Zoom | • Giữ chuột phải/giữa: Pan | • Click trái: Chọn" FontSize="9" FontStyle="Italic" Foreground="{StaticResource TextDisabledBrush}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="10" CornerRadius="4" Background="{StaticResource BodyBgBrush}" ClipToBounds="True" MouseWheel="Xh6nxeW3BP0" MouseLeftButtonDown="uv9nxlRGnRK" MouseLeftButtonUp="DhhnxMevFvj" MouseMove="c9Rnx9kXGge" MouseRightButtonDown="bwWnxxXaD5b" MouseRightButtonUp="WZZnxm5OlJJ" SizeChanged="xmOnxje90DH">
+      <Canvas Name="DrawingCanvas" Background="#00FFFFFF">
+        <UIElement.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform x:Name="CanvasScaleTransform" />
+            <TranslateTransform x:Name="N7Ynx4mK28Q" />
+          </TransformGroup>
+        </UIElement.RenderTransform>
+        <Rectangle Name="SelectionBox" Stroke="#FF008080" StrokeThickness="1" StrokeDashArray="3,3" Fill="#20008080" Visibility="Collapsed" />
+      </Canvas>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

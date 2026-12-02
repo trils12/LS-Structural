@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Beam.SimpleDamMong.SimpleDamMongWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="HT Structural - Bố Trí Thép Dầm Móng Đơn Giản (Chống Giao Trừ)" Width="1080" Height="700" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:simpledammong="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.SimpleDamMong">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="CardHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource CoralAccentBrush}" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+      </Style>
+      <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="11" />
+      </Style>
+      <Style x:Key="CardBorderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource CardBgBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Border.CornerRadius" Value="8" />
+        <Setter Property="Border.Padding" Value="10,8" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{StaticResource BodyBgBrush}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="480" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="60" />
+    </Grid.RowDefinitions>
+    <Border Grid.Column="0" Grid.Row="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="12,10,6,10">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
+        <StackPanel>
+          <Border Style="{StaticResource CardBorderStyle}" Background="{StaticResource CardBgBrush}">
+            <StackPanel>
+              <TextBlock Text="HÌNH HỌC DẦM MÓNG THỰC TẾ" FontWeight="Bold" FontSize="11" Foreground="{StaticResource CoralAccentBrush}" Margin="0,0,0,6" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="Rộng b" Style="{StaticResource LabelStyle}" />
+                  <TextBlock FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding BeamWidthMm, StringFormat='{}{0:F0} mm'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Cao h" Style="{StaticResource LabelStyle}" />
+                  <TextBlock FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding BeamHeightMm, StringFormat='{}{0:F0} mm'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Dài L" Style="{StaticResource LabelStyle}" />
+                  <TextBlock FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding BeamLengthMm, StringFormat='{}{0:F0} mm'}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="CỐT THÉP CHỦ DỌC" Style="{StaticResource CardHeaderStyle}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Lớp trên:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="0" Grid.Column="1" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableBarTypes}" SelectedItem="{Binding SelectedTopBarType}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Số lượng:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding TopBarQty, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Lớp dưới:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableBarTypes}" SelectedItem="{Binding SelectedBottomBarType}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="Số lượng:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding BottomBarQty, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="CỐT THÉP ĐAI" Style="{StaticResource CardHeaderStyle}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Phương thức:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" ItemsSource="{Binding StirrupMethods}" SelectedItem="{Binding SelectedStirrupMethod}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Kính đai:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="0" Grid.Column="3" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableBarTypes}" SelectedItem="{Binding SelectedStirrupBarType}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Đai đầu a1:" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="2" Grid.Column="1" ToolTip="Khoảng rải đai dày ở 2 đầu nhịp (L/4)" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding StirrupSpacingDense, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsZoneMethod}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="Đai giữa a2:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="2" Grid.Column="3" ToolTip="Khoảng rải đai thưa ở giữa nhịp" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding StirrupSpacingSparse, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+              <Grid Margin="0,0,0,6">
+                <CheckBox Name="ChkUseSideBars" Content="Bố trí thép dọc hông &amp; đai móc hông" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding UseSideBars}" />
+              </Grid>
+              <Grid IsEnabled="{Binding ElementName=ChkUseSideBars, Path=IsChecked}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Thép hông:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="0" Grid.Column="1" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableBarTypes}" SelectedItem="{Binding SelectedSideBarType}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Số lớp hông:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="0" Grid.Column="3" ToolTip="Số lớp thép hông cấu tạo" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding SideBarLayers, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Đai móc:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableBarTypes}" SelectedItem="{Binding SelectedCrossTieBarType}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="Khoảng rải:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding CrossTieSpacing, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+              <TextBlock Text="CẤU HÌNH NEO &amp; BẢO VỆ" Style="{StaticResource CardHeaderStyle}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="75" />
+                  <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="4" />
+                  <RowDefinition Height="28" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Bảo vệ Cover:" Style="{StaticResource LabelStyle}" />
+                <TextBox Grid.Row="0" Grid.Column="1" ToolTip="Lớp bê tông bảo vệ (mm)" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding CoverMm, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Móc đai hông:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" />
+                <ComboBox Grid.Row="0" Grid.Column="3" DisplayMemberPath="Name" VerticalAlignment="Center" ItemsSource="{Binding AvailableHookTypes}" SelectedItem="{Binding SelectedStirrupHookType}" />
+                <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Bẻ ke thép trên" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding UseTopHooks}" />
+                <ComboBox Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" VerticalAlignment="Center" ToolTip="Phương pháp tính chiều dài ke thép trên" IsEnabled="{Binding UseTopHooks}" ItemsSource="{Binding TopHookMethods}" SelectedItem="{Binding SelectedTopHookMethod}" />
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="L thép trên:" Style="{StaticResource LabelStyle}" IsEnabled="{Binding IsTopHookFixed}" />
+                <TextBox Grid.Row="4" Grid.Column="1" ToolTip="Chiều dài ke bẻ móc thép trên khi chọn cố định" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding TopHookLengthMm, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsTopHookFixed}" />
+                <CheckBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="Bẻ ke thép dưới" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding UseBottomHooks}" />
+                <TextBlock Grid.Row="6" Grid.Column="2" Text="L thép dưới:" HorizontalAlignment="Right" Margin="0,0,6,0" Style="{StaticResource LabelStyle}" IsEnabled="{Binding UseBottomHooks}" />
+                <TextBox Grid.Row="6" Grid.Column="3" ToolTip="Chiều dài ke bẻ móc thép dưới" VerticalAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding BottomHookLengthMm, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UseBottomHooks}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Grid Column="1" Row="0" Margin="10">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="0" Text="HÌNH VẼ XEM TRƯỚC MẶT CẮT DẦM (LIVE PREVIEW)" FontWeight="Bold" FontSize="11" Foreground="{StaticResource CoralAccentBrush}" Margin="10,8,10,6" HorizontalAlignment="Center" />
+      <Border Grid.Row="1" Background="#141424" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Margin="10">
+        <Canvas Name="PreviewCanvas" Background="#00FFFFFF" ClipToBounds="True" SizeChanged="lKUecYS1Mm7" />
+      </Border>
+    </Grid>
+    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="15,0,20,0">
+      <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+          <TextBlock Text="Mép bắt đầu: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" />
+          <TextBlock FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="11" Margin="0,0,20,0" Text="{Binding StartSupportName}" />
+          <TextBlock Text="Mép kết thúc: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" />
+          <TextBlock FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="11" Margin="0,0,20,0" Text="{Binding EndSupportName}" />
+          <TextBlock Text="Số nhịp dầm: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" />
+          <TextBlock FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" FontSize="11" Text="{Binding SpanCount}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Content="Hủy bỏ" Margin="0,0,12,0" Style="{StaticResource GhostButtonStyle}" Command="{Binding CancelCommand}" />
+          <Button Content="BỐ TRÍ THÉP DẦM MÓNG" Style="{StaticResource HeroPrimaryButtonStyle}" Command="{Binding CreateRebarCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

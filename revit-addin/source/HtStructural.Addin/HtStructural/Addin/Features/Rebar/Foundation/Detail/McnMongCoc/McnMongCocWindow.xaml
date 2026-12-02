@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Foundation.Detail.McnMongCoc.McnMongCocWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:SlabFoundStrings.McnMongCoc_McnMngCcAutoDimtag}" Width="720" Height="620" ResizeMode="CanResizeWithGrip" Topmost="True" xmlns:mcnmongcoc="clr-namespace:HtStructural.Addin.Features.Rebar.Foundation.Detail.McnMongCoc">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="{x:Static loc:SlabFoundStrings.McnMongCoc_McnMngCc}" Subtitle="Auto Dim &amp; Tag mặt cắt ngang móng cọc" />
+    <Grid Row="1" Margin="6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="200" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_ConfigTemplate}" Grid.Column="0">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+            <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TnTemplate}" />
+            <TextBox Text="{Binding SelectedConfigName, UpdateSourceTrigger=PropertyChanged}" />
+          </StackPanel>
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Thm}" Margin="2" Padding="4,2" Command="{Binding AddConfigCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Lu}" CommandParameter="show" Margin="2" Padding="4,2" Command="{Binding SaveSettingsCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Xa}" Margin="2" Padding="4,2" Command="{Binding DeleteConfigCommand}" />
+          </WrapPanel>
+          <ListBox DockPanel.Dock="Top" Margin="0,0,0,4" MinHeight="80" ItemsSource="{Binding SavedConfigs}" SelectedItem="{Binding SelectedConfigItem}" />
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Text_}" Margin="2" Padding="4,2" Command="{Binding MoveUpCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Text__1}" Margin="2" Padding="4,2" Command="{Binding MoveDownCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Import}" Margin="2" Padding="4,2" Command="{Binding ImportConfigCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Export}" Margin="2" Padding="4,2" Command="{Binding ExportConfigCommand}" />
+          </WrapPanel>
+          <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_ThcHin}" Height="35" Margin="2,8,2,2" Style="{DynamicResource SuccessButtonStyle}" Command="{Binding ExecuteCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Ng}" Height="28" Margin="2" Command="{Binding CloseCommand}" />
+          </StackPanel>
+          <Border />
+        </DockPanel>
+      </GroupBox>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Grid.IsSharedSizeScope="True">
+          <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_ChnMng}">
+            <StackPanel>
+              <Button Content="{x:Static loc:SlabFoundStrings.McnMongCoc_ScanView}" Margin="2" Padding="6,3" HorizontalAlignment="Left" Command="{Binding ScanViewCommand}" />
+              <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TypeMng}" />
+              <ComboBox ItemsSource="{Binding FoundationTypeNames}" SelectedItem="{Binding SelectedFoundationTypeName}" />
+              <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label Content="Kiểu View MC (View Type):" Grid.Row="0" Grid.Column="0" />
+                <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,2" DisplayMemberPath="DisplayName" ItemsSource="{Binding SectionViewFamilyTypes}" SelectedItem="{Binding SelectedSectionViewFamilyType}" />
+                <Label Content="View Template Mặt Cắt:" Grid.Row="1" Grid.Column="0" />
+                <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,2" ItemsSource="{Binding SectionViewTemplateNames}" SelectedItem="{Binding SelectedSectionViewTemplateName}" />
+              </Grid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_Dimension}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+              </Grid.RowDefinitions>
+              <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_KiuDim}" Grid.Row="0" />
+              <ComboBox Grid.Row="0" Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding DimensionTypes}" SelectedItem="{Binding SelectedDimensionType}" />
+              <CheckBox Grid.Row="1" Grid.ColumnSpan="2" Content="{x:Static loc:SlabFoundStrings.McnMongCoc_DimChiuCaoBnTri}" IsChecked="{Binding IsCreateDimHeight}" />
+              <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Content="{x:Static loc:SlabFoundStrings.McnMongCoc_DimCnhDi}" IsChecked="{Binding IsCreateDimBottom}" />
+              <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_OffsetChiuCaoMm}" Grid.Row="3" />
+              <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding DimOffsetHeight}" />
+              <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_OffsetCnhDiMm}" Grid.Row="4" />
+              <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding DimOffsetBottom}" />
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_CaoSpotelevation}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+              </Grid.RowDefinitions>
+              <CheckBox Grid.Row="0" Grid.ColumnSpan="2" Content="{x:Static loc:SlabFoundStrings.McnMongCoc_ToCaoMtTrnMtDiMng}" IsChecked="{Binding IsCreateSpotElevation}" />
+              <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_KiuSpotelevation}" Grid.Row="1" />
+              <ComboBox Grid.Row="1" Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding SpotElevationTypes}" SelectedItem="{Binding SelectedSpotElevationType}" />
+              <Label Content="Offset X (mm):" Grid.Row="2" />
+              <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ElevationOffsetX}" />
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_TagThp}">
+            <StackPanel>
+              <UniformGrid Columns="2" Margin="0,0,0,8">
+                <RadioButton Content="PA 1: Dồn sang phải" GroupName="TagOptionModeGroup" Style="{StaticResource SegmentedButtonStyle}" ToolTip="Tag dồn toàn bộ sang cạnh phải của móng (Mặc định)" IsChecked="{Binding IsTagOption1, Mode=TwoWay}" />
+                <RadioButton Content="PA 2: Trên &amp; Dưới" GroupName="TagOptionModeGroup" Style="{StaticResource SegmentedButtonStyle}" ToolTip="Tag trực tiếp phía Trên &amp; Dưới móng với 2 chân leader cho thép chấm (Kiểu MC Sàn)" IsChecked="{Binding IsTagOption2, Mode=TwoWay}" />
+              </UniformGrid>
+              <WrapPanel Margin="0,0,0,6">
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TagLpTrn}" Margin="0,0,12,2" IsChecked="{Binding IsTagTopRebar}" />
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TagLpDi}" Margin="0,0,12,2" IsChecked="{Binding IsTagBottomRebar}" />
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TagHng}" Margin="0,0,12,2" IsChecked="{Binding IsTagSideRebar}" />
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_TagThpNg}" Margin="0,0,0,2" IsChecked="{Binding IsTagVerticalRebar}" />
+              </WrapPanel>
+              <StackPanel Visibility="{Binding IsTagOption1, Converter={StaticResource BoolToVisibility}}">
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_KiuTagChnh}" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedMainTagType}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Thép Hông:" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedSideTagType}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Thép Đứng/Chống:" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedVerticalTagType}" />
+                </Grid>
+                <Grid Margin="0,4,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="75" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="75" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Label Content="Offset X:" Grid.Row="0" Grid.Column="0" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TagOffsetX}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Trn}" Grid.Row="1" Grid.Column="0" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_LpTrnThpSongSong}" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding TagTopParallelOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Trn_1}" Grid.Row="1" Grid.Column="2" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_LpTrnThpChm}" />
+                  <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding TagTopDotOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Di}" Grid.Row="2" Grid.Column="0" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_LpDiThpSongSong}" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TagBotParallelOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Di_1}" Grid.Row="2" Grid.Column="2" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_LpDiThpChm}" />
+                  <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding TagBotDotOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_Hng}" Grid.Row="3" Grid.Column="0" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_ThpBnHng}" />
+                  <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding TagSideOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_NgY}" Grid.Row="3" Grid.Column="2" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_ThpNgChngOffsetY}" />
+                  <TextBox Grid.Row="3" Grid.Column="3" Text="{Binding TagVerticalOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_NgX}" Grid.Row="4" Grid.Column="0" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_ThpNgChngOffsetXMmTMpPhi}" />
+                  <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding TagVerticalOffsetX, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsTagOption2, Converter={StaticResource BoolToVisibility}}">
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Trái (Thép Chấm):" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedLeftTagType}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Phải (Thép Dọc):" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedRightTagType}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Thép Hông:" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedSideTagType}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Label Content="Tag Thép Đứng/Chống:" Grid.Column="0" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedVerticalTagType}" />
+                </Grid>
+                <Grid Margin="0,4,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="135" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Label Content="Tag Lớp Trên (mm):" Grid.Row="0" Grid.Column="0" ToolTip="Khoảng cách đặt Tag phía trên mặt móng" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TopTagOffsetMM, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="Tag Lớp Dưới (mm):" Grid.Row="0" Grid.Column="3" ToolTip="Khoảng cách đặt Tag phía dưới đáy móng" />
+                  <TextBox Grid.Row="0" Grid.Column="4" Text="{Binding BottomTagOffsetMM, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="Vai dẫn (Shoulder mm):" Grid.Row="1" Grid.Column="0" ToolTip="Chiều dài nét bẻ ngang của đường dẫn Tag" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ShoulderLengthMM, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="Dịch ngang thép dọc (mm):" Grid.Row="1" Grid.Column="3" ToolTip="Khoảng cách tịnh tiến ngang của Tag thép dọc từ tim móng" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding LongitudinalTagShiftMM, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="Offset Hông Y (mm):" Grid.Row="2" Grid.Column="0" ToolTip="Dịch tag thép hông theo phương đứng" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TagSideOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                  <Label Content="Offset Đứng Y (mm):" Grid.Row="2" Grid.Column="3" ToolTip="Dịch tag thép đứng theo phương đứng" />
+                  <TextBox Grid.Row="2" Grid.Column="4" Text="{Binding TagVerticalOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+              </StackPanel>
+            </StackPanel>
+          </GroupBox>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_NtNgt}" Grid.Column="0">
+              <StackPanel>
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_ToNtNgtDmct}" IsChecked="{Binding IsCreateBreakLine}" />
+                <Label Content="Family:" />
+                <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding DetailFamilies}" SelectedItem="{Binding SelectedBreakLineFamily}" />
+                <Grid Margin="0,4,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_OffsetCtMm}" Grid.Row="0" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_KhongCchTNhMngLnVTrNtNgtCt}" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding BreakLineColumnOffset}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_OffsetDmMm}" Grid.Row="1" ToolTip="{x:Static loc:SlabFoundStrings.McnMongCoc_KhongCchTMpMngRaNgoiChoNtNgtDm}" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding BreakLineBeamOffset}" />
+                  <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_OffsetSnMm}" Grid.Row="2" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding BreakLineSlabOffset}" />
+                </Grid>
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_NtNgtSn}" Margin="0,4,0,0" IsChecked="{Binding IsCreateBreakLineSlab}" />
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_2dUCc}" Grid.Column="1">
+              <StackPanel>
+                <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_T2dFamilyUCc}" IsChecked="{Binding IsPlace2DPile}" />
+                <Label Content="Family:" />
+                <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding DetailFamilies}" SelectedItem="{Binding SelectedPileFamily}" />
+                <Label Content="{x:Static loc:SlabFoundStrings.McnMongCoc_BRngCcToaMm}" />
+                <TextBox Text="{Binding PileMaxWidth}" />
+              </StackPanel>
+            </GroupBox>
+          </Grid>
+          <GroupBox Header="{x:Static loc:SlabFoundStrings.McnMongCoc_CleanupXaCTrcKhiChy}">
+            <WrapPanel>
+              <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_XaTag}" IsChecked="{Binding CleanupTags}" />
+              <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_XaDim}" IsChecked="{Binding CleanupDimensions}" />
+              <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_XaDetailLines}" IsChecked="{Binding CleanupDetailLines}" />
+              <CheckBox Content="{x:Static loc:SlabFoundStrings.McnMongCoc_XaDetailComponents}" IsChecked="{Binding CleanupDetailComponents}" />
+            </WrapPanel>
+          </GroupBox>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="{x:Static loc:SlabFoundStrings.McnMongCoc_SnSng}" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

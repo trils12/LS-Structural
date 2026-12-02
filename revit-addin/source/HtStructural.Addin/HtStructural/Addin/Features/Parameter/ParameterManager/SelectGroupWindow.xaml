@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Parameter.ParameterManager.SelectGroupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Chọn Nhóm Display Palette" Height="360" Width="380" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:parametermanager="clr-namespace:HtStructural.Addin.Features.Parameter.ParameterManager">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="Chọn Nhóm Palette hiển thị trên bảng Properties:" FontWeight="Bold" Margin="0,0,0,10" />
+    <Border Grid.Row="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10" Background="{StaticResource SidebarBgBrush}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Name="sp_groups">
+          <RadioButton Name="rad_identity" Content="Identity Data (Định danh)" IsChecked="True" Margin="0,5" />
+          <RadioButton Name="rad_data" Content="Data (Dữ liệu)" Margin="0,5" />
+          <RadioButton Name="rad_text" Content="Text (Văn bản)" Margin="0,5" />
+          <RadioButton Name="rad_construction" Content="Construction (Thi công)" Margin="0,5" />
+          <RadioButton Name="rad_graphics" Content="Graphics (Hiển thị)" Margin="0,5" />
+          <RadioButton Name="rad_dimensions" Content="Dimensions (Kích thước)" Margin="0,5" />
+          <RadioButton Name="rad_structural" Content="Structural (Kết cấu)" Margin="0,5" />
+          <RadioButton Name="rad_rebar" Content="Rebar (Cốt thép)" Margin="0,5" />
+          <RadioButton Name="rad_phasing" Content="Phasing (Giai đoạn)" Margin="0,5" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Content="Hủy" Width="90" Margin="0,0,10,0" Click="ebeUBqTWEFA" />
+      <Button Content="Áp Dụng" Width="110" Style="{StaticResource PrimaryButtonStyle}" Click="WXvUBOhhHA8" />
+    </StackPanel>
+  </Grid>
+</local_core:BaseWindow>

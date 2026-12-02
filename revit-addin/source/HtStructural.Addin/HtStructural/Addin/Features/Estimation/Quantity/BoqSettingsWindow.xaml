@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Quantity.BoqSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:EstimationStrings.BoqSettings_CiTBoCoKhiLng}" Height="500" Width="600" MinHeight="450" MinWidth="550" WindowStartupLocation="CenterOwner" FontSize="{StaticResource FontSizeNormal}" ResizeMode="CanResize" xmlns:quantity="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,15">
+      <TextBlock Text="{x:Static loc:EstimationStrings.BoqSettings_CuHnhTnParameter}" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" />
+      <TextBlock Text="{x:Static loc:EstimationStrings.BoqSettings_ThitLpTnCcParameterSDngTrongBo}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <GroupBox Header="{x:Static loc:EstimationStrings.BoqSettings_ThngTinCngTc}" Margin="0,0,0,15" Padding="10">
+          <StackPanel>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{x:Static loc:EstimationStrings.BoqSettings_MCngTc}" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="maCongTacTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaMCngTcVdAf31111}" />
+            </Grid>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{x:Static loc:EstimationStrings.BoqSettings_TnCngTc}" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="tenCongTacTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaTnCngTc}" />
+            </Grid>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{x:Static loc:EstimationStrings.BoqSettings_HngMc}" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="hangMucTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaHngMcVdPhnThHngM}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="{x:Static loc:EstimationStrings.BoqSettings_ThngTinPhnT}" Margin="0,0,0,15" Padding="10">
+          <StackPanel>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Mark:" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="markTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaMarkkHiu}" />
+            </Grid>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{x:Static loc:EstimationStrings.BoqSettings_ChiuRngB}" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="widthTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaChiuRngThngDngCh}" />
+            </Grid>
+            <Grid Margin="0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="{x:Static loc:EstimationStrings.BoqSettings_ChiuCaoH}" Style="{StaticResource LabelStyle}" />
+              <TextBox Name="heightTextBox" Grid.Column="1" ToolTip="{x:Static loc:EstimationStrings.BoqSettings_TnParameterChaChiuCaoThngDngCh}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <Border Background="{StaticResource WarningLightBrush}" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1" Padding="10" Margin="0,10,0,0">
+          <StackPanel>
+            <TextBlock FontWeight="Bold" Foreground="{StaticResource WarningBrush}">
+              <Run Text="{x:Static loc:EstimationStrings.BoqSettings_Lu}" />
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">• Tên parameter phải khớp chính xác với tên trong Revit (phân biệt chữ hoa/thường).</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,3,0,0">• Mark là built-in parameter, thường dùng "Mark" hoặc "ALL_MODEL_MARK".</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,3,0,0">• Settings sẽ được lưu tự động và áp dụng cho các lần sau.</TextBlock>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Row="2" Margin="0,15,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Button Name="resetButton" Grid.Column="0" Content="{x:Static loc:EstimationStrings.BoqSettings_KhiPhcMcNh}" Padding="10,5" Margin="0,0,10,0" Click="PVahHUCUmI" />
+      <Button Name="okButton" Grid.Column="2" Content="OK" IsDefault="True" Padding="20,5" Margin="0,0,10,0" Style="{StaticResource SuccessButtonStyle}" FontWeight="Bold" Click="RAJhn4YHhx" />
+      <Button Name="cancelButton" Grid.Column="3" Content="{x:Static loc:EstimationStrings.BoqSettings_Hy}" IsCancel="True" Padding="20,5" Click="alchswOiTr" />
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

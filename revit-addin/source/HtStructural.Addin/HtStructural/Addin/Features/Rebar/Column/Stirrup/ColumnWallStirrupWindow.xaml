@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Column.Stirrup.ColumnWallStirrupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Views" xmlns:models="clr-namespace:HtStructural.Addin.Models" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_HtStructuralBTrAiCtvch}" Height="500" Width="850" ResizeMode="CanResize" xmlns:stirrup="clr-namespace:HtStructural.Addin.Features.Rebar.Column.Stirrup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_CuHnhBTrThpAiCtVch}" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Margin="0,0,0,10" />
+    <Border Grid.Row="1" Background="{StaticResource WindowBgBrush}" Padding="10" Margin="0,0,0,10" CornerRadius="4">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_ITngChnhSa}" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0" />
+          <ComboBox Width="150" Margin="0,0,20,0" ItemsSource="{Binding StirrupGroups}" SelectedItem="{Binding ActiveConfigGroup}" />
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_ChnLoiAiThitLpKhongCchRing}" FontStyle="Italic" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_HSChiaVngLx}" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBox Width="40" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0,0,20,0" Text="{Binding ZoneDivisor}" />
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_OffsetUcuiMm}" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBox Width="40" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0,0,20,0" Text="{Binding EndOffset}" />
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_LmTrnChiuDiGiMm}" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBox Width="40" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding SupportRounding}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <DataGrid Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="All" VerticalScrollBarVisibility="Auto" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" RowBackground="{StaticResource PanelBgBrush}" AlternatingRowBackground="{StaticResource PanelBgBrush}" ColumnWidth="*" ItemsSource="{Binding Spans}">
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <Style x:Key="{x:Type DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource PanelBgBrush}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+          </Style>
+          <Style x:Key="{x:Type DataGridCell}" TargetType="{x:Type DataGridCell}">
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextBlock.TextAlignment" Value="Center" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridCell}">
+                  <Border Padding="{TemplateBinding Control.Padding}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                    <ContentPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                  </Border>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+          </Style>
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+      <DataGrid.RowStyle>
+        <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="{x:Type DataGridRow}">
+          <Setter Property="DataGridRow.IsSelected" Value="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+        </Style>
+      </DataGrid.RowStyle>
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_TnCuKin}" IsReadOnly="True" Width="Auto" MinWidth="80" Binding="{Binding ElementName}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_PhnOn}" IsReadOnly="True" Width="Auto" MinWidth="80" Binding="{Binding SpanName}" />
+        <DataGridComboBoxColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_KiuPhnB}" xmlns:stirrup2="clr-namespace:HtStructural.Addin.Features.Rebar.Column.Stirrup" ItemsSource="{x:Static stirrup2:ColumnWallStirrupSpan.AvailableDistributionModes}" Width="1.5*" SelectedValueBinding="{Binding DistributionMode, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_LOn}" IsReadOnly="True" Binding="{Binding Length, StringFormat=N0}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_LChn}" IsReadOnly="True" Binding="{Binding BottomZoneLength}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_LGia}" IsReadOnly="True" Binding="{Binding CenterZoneLength}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_LNh}" IsReadOnly="True" Binding="{Binding TopZoneLength}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_Chn}" Binding="{Binding SpacingBottomDisplay}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="TextBlock.TextAlignment" Value="Center" />
+              <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                  <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_GiaU}" Binding="{Binding SpacingCenterDisplay}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_Nh}" Binding="{Binding SpacingTopDisplay}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="TextBlock.TextAlignment" Value="Center" />
+              <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                  <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_PickLiReset}" Width="100" Height="30" Margin="0,0,10,0" Command="{Binding RePickCommand}" />
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_Hy}" Width="80" Height="30" Margin="0,0,10,0" IsCancel="True" />
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.ColumnWallStirrup_ThcHin}" Width="100" Height="30" IsDefault="True" Command="{Binding CreateCommand}" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

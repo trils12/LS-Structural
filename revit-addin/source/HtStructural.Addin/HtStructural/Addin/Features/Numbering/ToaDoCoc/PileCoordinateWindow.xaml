@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Numbering.ToaDoCoc.PileCoordinateWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Gán Tọa Độ Cọc" Height="600" Width="950" WindowStartupLocation="CenterScreen" xmlns:toadococ="clr-namespace:HtStructural.Addin.Features.Numbering.ToaDoCoc">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="380" />
+      <ColumnDefinition Width="10" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Column="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Grid.Row="0" Header="1. Phân loại cấu kiện quét chọn" Margin="0,0,0,10">
+        <Grid>
+          <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" Background="#00FFFFFF" RowHeaderWidth="0" ItemsSource="{Binding TypeItems}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Tên Type / Family" Width="*" IsReadOnly="True" Binding="{Binding TypeName}" />
+              <DataGridTemplateColumn Header="Cọc" Width="45">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsPile, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Đài" Width="45">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsCap, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Bỏ qua" Width="55">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsIgnored, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Row="1" Header="2. Cấu hình Hệ Tọa Độ &amp; Hiển Thị" Margin="0,0,0,10">
+        <StackPanel Margin="5">
+          <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="105" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Gốc tọa độ:" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding CoordinateOrigins}" SelectedItem="{Binding SelectedCoordinateOrigin, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+          <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="105" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Đơn vị hiển thị:" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding DisplayUnits}" SelectedItem="{Binding SelectedDisplayUnit, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+          <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="105" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Số thập phân:" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding DecimalPlacesOptions}" SelectedItem="{Binding SelectedDecimalPlaces, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+          <Separator Margin="0,8" Background="{StaticResource BorderBrush}" />
+          <CheckBox Margin="0,3" Content="Tự động cập nhật khi di chuyển" ToolTip="Tự động cập nhật lại tọa độ và cao độ đỉnh/mũi cọc khi cọc bị di chuyển hoặc copy mới trong bản vẽ." IsChecked="{Binding AutoUpdate, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+      </GroupBox>
+      <TextBlock Grid.Row="2" Text="* Hệ thống tự động khởi tạo các Shared Parameters nếu chưa có trong dự án:&#xA;- HT_Pile_X, HT_Pile_Y, HT_Pile_Z, HT_Pile_Z_Top, HT_Pile_Z_Bottom" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" Margin="5,0,5,5" LineHeight="15" />
+    </Grid>
+    <GroupBox Grid.Column="2" Header="Danh sách xem trước tọa độ gán (Preview)" Margin="0,0,0,10">
+      <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding Previews}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Tên Cấu Kiện Cọc" Width="140" Binding="{Binding PileName}" />
+          <DataGridTextColumn Header="Mark / Comments" Width="110" Binding="{Binding PileMark}" />
+          <DataGridTextColumn Header="HT_Pile_X" Width="110" Binding="{Binding ValX}" />
+          <DataGridTextColumn Header="HT_Pile_Y" Width="110" Binding="{Binding ValY}" />
+          <DataGridTextColumn Header="HT_Pile_Z" Width="110" Binding="{Binding ValZ}" />
+          <DataGridTextColumn Header="HT_Pile_Z_Top" Width="110" Binding="{Binding ValTopZ}" />
+          <DataGridTextColumn Header="HT_Pile_Z_Bottom" Width="*" Binding="{Binding ValBottomZ}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </GroupBox>
+    <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+      <Button Content="Hủy" Style="{StaticResource OutlineButtonStyle}" Width="100" Margin="0,0,10,0" Command="{Binding CancelCommand}" />
+      <Button Content="Thực thi" Style="{StaticResource PrimaryButtonStyle}" Width="120" Command="{Binding ApplyCommand}" />
+    </StackPanel>
+  </Grid>
+</local_core:BaseWindow>

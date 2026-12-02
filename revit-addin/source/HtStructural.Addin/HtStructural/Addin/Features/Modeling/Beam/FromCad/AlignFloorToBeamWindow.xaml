@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Beam.FromCad.AlignFloorToBeamWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ModelingStrings.AlignFloorToBeam_CnChnhSndm}" Width="400" SizeToContent="Height" ResizeMode="NoResize" xmlns:fromcad="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.FromCad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="{x:Static loc:ModelingStrings.AlignFloorToBeam_ChnPhngNCnChnh}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,15" />
+    <StackPanel Grid.Row="1">
+      <RadioButton Name="RadioAuto" Content="{x:Static loc:ModelingStrings.AlignFloorToBeam_TNgChnSnTTmDm}" IsChecked="True" Margin="0,0,0,10" FontSize="{StaticResource FontSizeMedium}" />
+      <TextBlock Text="{x:Static loc:ModelingStrings.AlignFloorToBeam_TNgTmCnhHVCnChnhTiDmGnNht}" Margin="25,0,0,15" Foreground="#FF808080" TextWrapping="Wrap" />
+      <RadioButton Name="RadioManual" Content="{x:Static loc:ModelingStrings.AlignFloorToBeam_ThCngChnCnhSnChnMtDm}" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+      <TextBlock Text="{x:Static loc:ModelingStrings.AlignFloorToBeam_ChnChnhXcCnhSnVMtDmCnChnh}" Margin="25,0,0,15" Foreground="#FF808080" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+        <TextBlock Text="{x:Static loc:ModelingStrings.AlignFloorToBeam_DungSaiTmDmMm}" VerticalAlignment="Center" Margin="0,0,10,0" />
+        <TextBox Name="TxtTolerance" Text="500" Width="60" VerticalAlignment="Center" Padding="2" />
+      </StackPanel>
+    </StackPanel>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Name="BtnCancel" Content="{x:Static loc:ModelingStrings.AlignFloorToBeam_Hy}" Width="80" Height="30" Margin="0,0,10,0" Click="ErRFbQivwS" />
+      <Button Name="BtnOk" Content="{x:Static loc:ModelingStrings.AlignFloorToBeam_ThcHin}" Width="100" Height="30" IsDefault="True" Click="OGiFDePsMO" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

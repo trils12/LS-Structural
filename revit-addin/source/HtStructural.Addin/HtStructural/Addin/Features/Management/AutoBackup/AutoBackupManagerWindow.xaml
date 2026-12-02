@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Management.AutoBackup.AutoBackupManagerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="HT - Tự Động Sao Lưu" Width="740" Height="415" MinWidth="680" MinHeight="380" WindowStartupLocation="CenterScreen" xmlns:autobackup="clr-namespace:HtStructural.Addin.Features.Management.AutoBackup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="260" />
+        <ColumnDefinition Width="8" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0">
+        <GroupBox Header="PHIÊN HIỆN TẠI" Margin="0,0,0,8">
+          <UniformGrid Rows="1" Columns="3">
+            <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="4,5" Margin="0,0,3,0">
+              <StackPanel HorizontalAlignment="Center">
+                <TextBlock FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Text="{Binding ElapsedText}" />
+                <TextBlock Text="Chưa lưu" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,1,0,0" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="4,5" Margin="1.5,0,1.5,0">
+              <StackPanel HorizontalAlignment="Center">
+                <TextBlock FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" Text="{Binding ChangesCountText}" />
+                <TextBlock Text="Thay đổi" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,1,0,0" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="4,5" Margin="3,0,0,0">
+              <StackPanel HorizontalAlignment="Center">
+                <TextBlock FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryLightBrush}" HorizontalAlignment="Center" Text="{Binding CountdownText}" />
+                <TextBlock Text="Đếm ngược" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,1,0,0" />
+              </StackPanel>
+            </Border>
+          </UniformGrid>
+        </GroupBox>
+        <GroupBox Header="CẤU HÌNH" Margin="0">
+          <StackPanel>
+            <CheckBox Content="Tự động bảo vệ" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,8" IsChecked="{Binding IsAutoBackupEnabled, Mode=TwoWay}" />
+            <UniformGrid Rows="1" Columns="3" Margin="0,0,0,8">
+              <RadioButton Content="Hỏi trước" GroupName="BackupModeGroup" Style="{StaticResource SegmentedButtonStyle}" Margin="0,0,2,0" IsChecked="{Binding IsPromptMode, Mode=TwoWay}" />
+              <RadioButton Content="Lưu ngầm" GroupName="BackupModeGroup" Style="{StaticResource SegmentedButtonStyle}" Margin="2,0,2,0" IsChecked="{Binding IsSilentMode, Mode=TwoWay}" />
+              <RadioButton Content="Chỉ nhắc" GroupName="BackupModeGroup" Style="{StaticResource SegmentedButtonStyle}" Margin="2,0,0,0" IsChecked="{Binding IsRemindMode, Mode=TwoWay}" />
+            </UniformGrid>
+            <Grid Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="72" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Chu kỳ:" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Height="26" Margin="0" MaxLength="4" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="{Binding IntervalMinutesText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="PLALxXB9gRB" />
+              <TextBlock Grid.Column="3" Text="phút" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="72" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Giữ tối đa:" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" DisplayMemberPath="Label" Height="26" Margin="0" ItemsSource="{Binding MaxCountOptions}" SelectedItem="{Binding SelectedMaxCountOption, Mode=TwoWay}" />
+            </Grid>
+            <Grid Margin="0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="72" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="4" />
+                <ColumnDefinition Width="28" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Thư mục:" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" IsReadOnly="True" Height="26" Margin="0" Text="{Binding ShortFolderDisplay, Mode=OneWay}" />
+              <Button Grid.Column="3" Content="..." Style="{StaticResource IconButtonStyle}" Width="28" Height="26" Margin="0" ToolTip="Chọn thư mục sao lưu" Click="CSgLxypkayQ" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+      <GroupBox Grid.Column="2" Margin="0">
+        <HeaderedContentControl.Header>
+          <Grid Width="425">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontWeight="SemiBold" Text="{Binding HistoryHeaderText}" />
+            <TextBlock Grid.Column="1" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" Text="{Binding TotalSizeText}" />
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DataGrid Grid.Row="0" IsReadOnly="True" RowHeight="26" ItemsSource="{Binding BackupItems}" SelectedItem="{Binding SelectedBackupItem, Mode=TwoWay}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="#" Width="34" Binding="{Binding Index}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="HorizontalAlignment" Value="Center" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Tên file" Width="*" Binding="{Binding FileName}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="MB" Width="65" Binding="{Binding SizeMbText}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Lúc lưu" Width="85" Binding="{Binding TimeText}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="HorizontalAlignment" Value="Center" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+          <UniformGrid Grid.Row="2" Rows="1" Columns="4">
+            <Button Content="Sao lưu" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,3,0" Click="TLILx0VscQA" />
+            <Button Content="Mở folder" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" Click="jWRLx2y8F1q" />
+            <Button Content="Dọn .0001" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" Click="JihLxfaaHbn" />
+            <Button Content="Xóa" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="nR7LxIMcGK8" />
+          </UniformGrid>
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <ctrl:StatusFooter Grid.Row="1" StatusType="Info" StatusText="{Binding StatusText}">
+      <ctrl:StatusFooter.FooterContent>
+        <UniformGrid Rows="1" Columns="2" Width="158">
+          <Button Content="Lưu" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,3,0" Click="c79LxSpM45q" />
+          <Button Content="Đóng" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="BmHLxWLldRw" />
+        </UniformGrid>
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+  </Grid>
+</uicore:BaseWindow>

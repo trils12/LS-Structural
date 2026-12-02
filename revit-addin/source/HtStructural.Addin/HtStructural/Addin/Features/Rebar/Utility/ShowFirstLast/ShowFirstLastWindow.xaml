@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.ShowFirstLast.ShowFirstLastWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.ShowFirstLast_IuChnhHinThAi}" SizeToContent="WidthAndHeight" ResizeMode="NoResize" ShowInTaskbar="False" MinWidth="380" xmlns:showfirstlast="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.ShowFirstLast">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="{x:Static loc:GeneralStrings.ShowFirstLast_ChnDmPDngChHinThChoThpAiD6d8}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,15" />
+    <Grid Row="1" Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="Đường kính đai:" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+      <ComboBox Name="CboDiameterFilter" Grid.Column="1" SelectedIndex="0" Height="28" VerticalContentAlignment="Center">
+        <ComboBoxItem Content="Tất cả đường kính (D6, D8, D10, D12...)" />
+        <ComboBoxItem Content="Chỉ đai nhỏ (≤ D8)" />
+        <ComboBoxItem Content="Chỉ đai lớn (≥ D10)" />
+      </ComboBox>
+    </Grid>
+    <CheckBox Name="ExcludeNumberWithSpacingCheckBox" Grid.Row="2" Content="{x:Static loc:GeneralStrings.ShowFirstLast_LoiTrAiCNumberwithspacing}" IsChecked="True" Margin="0,0,0,20" VerticalContentAlignment="Center" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+      <Button Name="BtnFirstLast" Content="First &amp; Last" Style="{DynamicResource PrimaryButtonStyle}" Width="130" Margin="0,0,15,0" ToolTip="{x:Static loc:GeneralStrings.ShowFirstLast_HinThChThanhUVCuiCaAi}" Click="Q3OeUrB5Rb8" />
+      <Button Name="BtnShowAll" Content="{x:Static loc:GeneralStrings.ShowFirstLast_KhiPhcAll}" Width="130" Padding="10,8" ToolTip="{x:Static loc:GeneralStrings.ShowFirstLast_KhiPhcHinThTtCCcThanhAi}" Click="YFdeUXZedPN" />
+    </StackPanel>
+    <Separator Grid.Row="4" Margin="0,5,0,15" />
+    <Button Grid.Row="5" Content="{x:Static loc:GeneralStrings.ShowFirstLast_Ng}" HorizontalAlignment="Right" Width="80" Padding="10,6" Click="KgyeUI4njKj" />
+  </Grid>
+</uicore:BaseWindow>

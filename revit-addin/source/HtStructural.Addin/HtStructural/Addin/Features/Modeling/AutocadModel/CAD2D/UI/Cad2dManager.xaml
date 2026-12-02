@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AutocadModel.CAD2D.UI.Cad2dManager" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:HtStructural.Addin.UI.Core" Title="CAD 2D Manager" Width="1140" Height="760" MinWidth="920" MinHeight="580" WindowStartupLocation="CenterOwner" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AutocadModel.CAD2D.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="FieldLabel" TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="0,10,8,4" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,10">
+      <TextBlock Text="DWG Sheet Sync" FontSize="21" FontWeight="SemiBold" DockPanel.Dock="Left" />
+      <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding ProjectName}" />
+    </DockPanel>
+    <Grid Row="1" Margin="0,0,0,10" IsEnabled="{Binding IsIdle}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <ComboBox DisplayMemberPath="FilePath" MinHeight="32" ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" />
+      <Button Grid.Column="1" Content="Thêm DWG" Margin="8,0,0,0" Padding="12,5" Command="{Binding AddCommand}" />
+      <Button Grid.Column="2" Content="Đổi đường dẫn" Margin="8,0,0,0" Padding="12,5" ToolTip="Giữ SourceId và mapping khi chuyển DWG sang đường dẫn khác" Command="{Binding RelinkCommand}" />
+    </Grid>
+    <TabControl Grid.Row="2" IsEnabled="{Binding IsIdle}">
+      <TabItem Header="Bản vẽ">
+        <Grid Margin="8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <WrapPanel Margin="0,0,0,10">
+            <Button Content="Scan / Xem trước" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Command="{Binding ScanCommand}" />
+            <Button Content="Chọn tất cả" Margin="0,0,8,0" Command="{Binding SelectAllCommand}" />
+            <Button Content="Sync Changed" Margin="0,0,8,0" ToolTip="Đồng bộ các dòng đã chọn có trạng thái NEW / CHANGED" Command="{Binding SyncChangedCommand}" />
+            <Button Content="Sync All đã chọn" Margin="0,0,8,0" ToolTip="Xuất lại và reload mọi dòng đã chọn, kể cả UNCHANGED" Command="{Binding SyncAllCommand}" />
+            <Button Content="Đặt lên Sheet..." ToolTip="Chọn một dòng đã sync, rồi chọn tâm Viewport trên Sheet" Command="{Binding PlaceCommand}" />
+          </WrapPanel>
+          <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" EnableRowVirtualization="True" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Chọn" Width="48">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanSync}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="VIEW_ID" Width="150" IsReadOnly="True" Binding="{Binding ViewId}" />
+              <DataGridTextColumn Header="Bản vẽ" Width="210" IsReadOnly="True" Binding="{Binding ViewName}" />
+              <DataGridTextColumn Header="Tỷ lệ" Width="65" IsReadOnly="True" Binding="{Binding Scale}" />
+              <DataGridTextColumn Header="Sheet" Width="90" IsReadOnly="True" Binding="{Binding Sheet}" />
+              <DataGridTextColumn Header="Trạng thái" Width="115" IsReadOnly="True" Binding="{Binding Status}" />
+              <DataGridTextColumn Header="Chi tiết" Width="*" MinWidth="180" IsReadOnly="True" Binding="{Binding Message}" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <TextBlock Grid.Row="2" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Text="Scan chỉ xem trước. Sync giữ View / Viewport / vị trí và overrides. MISSING không xóa bản vẽ Revit. Lưu DWG trước khi Scan." />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Settings">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="14">
+            <TextBlock Text="Backend AutoCAD" Style="{StaticResource FieldLabel}" />
+            <TextBox ToolTip="accoreconsole.exe tương thích backend net48, mặc định AutoCAD 2024" Text="{Binding Settings.CoreConsolePath, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Plugin HtStructural.Acad.dll (để trống: thư mục add-in)" Style="{StaticResource FieldLabel}" />
+            <TextBox Text="{Binding Settings.BackendPath, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Cache Folder (để trống: thư mục cạnh RVT; RVT cloud/chưa lưu phải chọn)" Style="{StaticResource FieldLabel}" />
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Chọn..." Margin="8,0,0,0" Command="{Binding CacheFolderCommand}" />
+              <TextBox Text="{Binding Settings.CacheFolder, UpdateSourceTrigger=PropertyChanged}" />
+            </DockPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="Tên block khung" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.FrameBlock, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="mm / CAD unit khi DWG unitless" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.UnitlessToMillimeters, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+                <TextBlock Text="Tỷ lệ mặc định nếu thiếu VIEW_SCALE" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.DefaultScale, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Layer đường biên rectangle" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.FrameLayer, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="ContentScale của nội dung ngoài block khung" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.ContentScale, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+                <TextBlock Text="Thời gian chờ backend (giây)" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.TimeoutSeconds, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+              </StackPanel>
+            </Grid>
+            <CheckBox Margin="0,12,0,4" Content="Block khung chứa toàn bộ nội dung (container): đưa về tỷ lệ block definition 1:1" IsChecked="{Binding Settings.ContainerMode}" />
+            <CheckBox Margin="0,4,0,4" Content="Quét thêm rectangle trên layer khung (ID theo handle; vẽ lại sẽ đổi ID)" IsChecked="{Binding Settings.DetectRectangles}" />
+            <TextBlock Text="Sheet đích" Style="{StaticResource FieldLabel}" />
+            <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" ItemsSource="{Binding Sheets}" SelectedValue="{Binding Settings.TargetSheetUniqueId}" />
+            <TextBlock Text="Title Block khi tạo Sheet mới" Style="{StaticResource FieldLabel}" />
+            <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" ItemsSource="{Binding TitleBlocks}" SelectedValue="{Binding Settings.TitleBlockUniqueId}" />
+            <TextBlock Text="Drafting View Type" Style="{StaticResource FieldLabel}" />
+            <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" ItemsSource="{Binding DraftingTypes}" SelectedValue="{Binding Settings.DraftingTypeUniqueId}" />
+            <WrapPanel Margin="0,12,0,8">
+              <CheckBox Content="Tự tạo Sheet thiếu" Margin="0,0,20,0" IsChecked="{Binding Settings.AutoCreateSheet}" />
+              <CheckBox Content="Đổi tên View theo CAD" Margin="0,0,20,0" IsChecked="{Binding Settings.AutoRename}" />
+              <CheckBox Content="Áp dụng khi VIEW_SCALE thay đổi" IsChecked="{Binding Settings.ApplyChangedScale}" />
+            </WrapPanel>
+            <CheckBox Content="Auto Fit khi tạo View (theo vùng giấy bên dưới)" IsChecked="{Binding Settings.AutoFit}" />
+            <Grid Margin="0,8,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="140" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Allowed scales" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.AllowedScales, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                <TextBlock Text="Rộng giấy (mm)" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.SlotWidthMm, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Cao giấy (mm)" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Settings.SlotHeightMm, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True, NotifyOnValidationError=True}" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Margin="0,14,0,4" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Text="MVP: khung tĩnh, 2D Z=0, scale đều dương. Entity cắt biên, Xref, XCLIP, dynamic block và proxy được báo lỗi để xử lý nguồn. Đổi Settings cần Scan lại." />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <TextBox Grid.Row="3" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="90" Margin="0,10,0,10" BorderThickness="0" Text="{Binding StatusText, Mode=OneWay}" />
+    <DockPanel Grid.Row="4">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+        <Button Content="Lưu nguồn / Settings" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+        <Button Content="Đọc lại RVT" Margin="0,0,8,0" ToolTip="Bỏ cấu hình chưa lưu và đọc lại mapping trong RVT" Command="{Binding RefreshCommand}" />
+        <Button Content="Mở log" Command="{Binding LogCommand}" />
+      </StackPanel>
+      <Button Content="Hủy tác vụ CAD" HorizontalAlignment="Right" ToolTip="Hủy scan/export; không ngắt transaction Revit đang commit" Command="{Binding CancelCommand}" />
+    </DockPanel>
+  </Grid>
+</core:BaseWindow>

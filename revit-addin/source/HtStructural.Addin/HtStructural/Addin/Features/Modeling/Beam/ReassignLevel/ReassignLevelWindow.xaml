@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Beam.ReassignLevel.ReassignLevelWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.ReassignLevel" Title="Gán Lại Level" Height="450" Width="400" ResizeMode="CanResizeWithGrip" xmlns:reassignlevel="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.ReassignLevel">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <GroupBox Grid.Row="0" Header="Cấu kiện đã chọn" Margin="0,0,0,8">
+      <StackPanel Margin="8">
+        <TextBlock Name="txtSummary" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" />
+      </StackPanel>
+    </GroupBox>
+    <TextBlock Grid.Row="1" Text="Chọn Level mới:" Style="{StaticResource SubHeaderTextStyle}" Margin="0,4,0,6" />
+    <ListBox Name="lstLevels" Grid.Row="2" Margin="0,0,0,12" SelectionMode="Single" MouseDoubleClick="EMIl6TwXB7I">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Grid Margin="4,3">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" FontWeight="SemiBold" Text="{Binding Name}" />
+            <TextBlock Grid.Column="1" Foreground="{StaticResource TextSecondaryBrush}" Margin="12,0,0,0" Text="{Binding ElevationDisplay}" />
+          </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ListBox>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Name="btnApply" Content="Áp dụng" Style="{StaticResource PrimaryButtonStyle}" Width="100" Margin="0,0,8,0" Click="b4Ql6NXo1UW" />
+      <Button Content="Hủy" Width="80" Click="nTKl6c8MFSM" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

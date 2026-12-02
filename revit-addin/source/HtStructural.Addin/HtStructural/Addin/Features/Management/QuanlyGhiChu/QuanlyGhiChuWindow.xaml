@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Management.QuanlyGhiChu.QuanlyGhiChuWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:notes="clr-namespace:HtStructural.Addin.Features.Management.QuanlyGhiChu" Title="Quản lý ghi chú phối hợp" Height="780" Width="1280" MinHeight="640" MinWidth="980" WindowStartupLocation="CenterScreen" ShowInTaskbar="False" xmlns:quanlyghichu="clr-namespace:HtStructural.Addin.Features.Management.QuanlyGhiChu">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Symbols.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="NoteTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Margin" Value="0,3,0,8" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      </Style>
+      <Style x:Key="NoteComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Margin" Value="0,3,0,8" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      </Style>
+      <Style x:Key="ToolIconButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,0,3,0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Frame" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Frame" Value="{DynamicResource AccentBrush}" Property="Border.BorderBrush" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Frame" Value="{DynamicResource PanelBgBrush}" Property="Border.Background" />
+                </Trigger>
+                <Trigger Property="FrameworkElement.Tag" Value="Active">
+                  <Setter TargetName="Frame" Value="{DynamicResource PrimaryBrush}" Property="Border.Background" />
+                  <Setter TargetName="Frame" Value="{DynamicResource AccentBrush}" Property="Border.BorderBrush" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ToolSmallButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12" TextElement.Foreground="{DynamicResource TextPrimaryBrush}" TextElement.FontFamily="{DynamicResource DefaultFontFamily}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" Padding="10,8,12,8" CornerRadius="6" Margin="0,0,0,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="4,0,16,0">
+          <TextBlock Text="QUẢN LÝ GHI CHÚ PHỐI HỢP" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+          <TextBlock Text="Chụp ảnh, đánh dấu bản vẽ, tạo biên bản và chia sẻ báo cáo" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+        </StackPanel>
+        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Width="300" Margin="0,0,10,0">
+          <Grid>
+            <TextBox Name="TopSearchBox" Height="28" MinHeight="28" Padding="6,0,24,0" ToolTip="Tìm kiếm theo tiêu đề, nội dung, người phụ trách, số Sheet..." Style="{StaticResource NoteTextBoxStyle}" Margin="0" Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}" />
+            <Path Data="{StaticResource SymbolZoom}" Width="13" Height="13" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" IsHitTestVisible="False" />
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="Chụp màn hình" Style="{DynamicResource AccentButtonStyle}" Height="30" MinHeight="30" Padding="12,0" Margin="6,0,0,0" Click="c2dLZ0IwoC3">
+            <FrameworkElement.ToolTip>
+              <ToolTip Content="Quét chọn vùng màn hình để tạo ghi chú mới (Phím tắt: F2)" />
+            </FrameworkElement.ToolTip>
+          </Button>
+          <Button Content="Dán ảnh Clipboard" Style="{DynamicResource DefaultButtonStyle}" Height="30" MinHeight="30" Padding="10,0" Margin="6,0,0,0" Click="oagLZfiFgfb">
+            <FrameworkElement.ToolTip>
+              <ToolTip Content="Tạo ghi chú từ ảnh trong Clipboard (Phím tắt: Ctrl+V)" />
+            </FrameworkElement.ToolTip>
+          </Button>
+          <Button Content="Xuất HTML" Style="{DynamicResource DefaultButtonStyle}" Height="30" MinHeight="30" Padding="10,0" Margin="6,0,0,0" Click="c0LLZ1SYiiN">
+            <FrameworkElement.ToolTip>
+              <ToolTip Content="Xuất toàn bộ ghi chú của đợt này ra tệp HTML độc lập" />
+            </FrameworkElement.ToolTip>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="290" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="290" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,10,0">
+        <DockPanel>
+          <TabControl Name="LeftTabControl" SelectionChanged="wSyLZY9VqhV">
+            <TabItem Header="Danh sách ghi chú">
+              <Grid Margin="0,6,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Row="0" Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ComboBox Name="StatusFilterCombo" SelectedIndex="0" Height="26" MinHeight="26" Style="{StaticResource NoteComboBoxStyle}" Margin="0" SelectionChanged="cZ4L3gdobx7">
+                    <ComboBoxItem Content="-- Tất cả trạng thái --" Tag="ALL" />
+                    <ComboBoxItem Content="Chưa xử lý (Open)" Tag="Open" />
+                    <ComboBoxItem Content="Đang xử lý (In progress)" Tag="In progress" />
+                    <ComboBoxItem Content="Đã xử lý (Resolved)" Tag="Resolved" />
+                    <ComboBoxItem Content="Bị chặn (Blocked)" Tag="Blocked" />
+                  </ComboBox>
+                </Grid>
+                <Grid Row="1" Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Button Grid.Column="0" Content="+ Báo cáo" Style="{StaticResource ToolSmallButtonStyle}" ToolTip="Tạo đợt báo cáo mới" Margin="0,0,2,0" Click="CRhLZ8thFgL" />
+                  <Button Grid.Column="1" Content="+ Ghi chú" Style="{StaticResource ToolSmallButtonStyle}" ToolTip="Tạo ghi chú rỗng mới" Margin="2,0,2,0" Click="ylZLZWIHUlX" />
+                  <Button Grid.Column="2" Content="Xóa" Style="{StaticResource ToolSmallButtonStyle}" ToolTip="Xóa ghi chú đang chọn" Margin="2,0,0,0" Click="nppLZ5URQlK" />
+                </Grid>
+                <ListBox Name="NotesListBox" Grid.Row="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding FilteredNotes}" SelectedItem="{Binding SelectedNote, Mode=TwoWay}" SelectionChanged="eswL3a19FmU">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="4,6">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="54" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <Border Grid.Column="0" Width="48" Height="36" Background="#16202c" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Margin="0,0,6,0">
+                            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="LowQuality" Source="{Binding ImageFile}" />
+                          </Border>
+                          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" />
+                            <TextBlock FontSize="10" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" Text="{Binding SheetDisplay}" />
+                            <Grid Margin="0,3,0,0">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                              </Grid.ColumnDefinitions>
+                              <Border Grid.Column="0" CornerRadius="3" Padding="4,1" Margin="0,0,4,0" Background="{Binding StatusColor}">
+                                <TextBlock FontSize="9" FontWeight="Bold" Foreground="#FFFFFFFF" Text="{Binding StatusDisplayName}" />
+                              </Border>
+                              <TextBlock Grid.Column="1" FontSize="9" Foreground="{DynamicResource TextDisabledBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" Text="{Binding UpdatedAt}" />
+                            </Grid>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </TabItem>
+            <TabItem Header="Bản vẽ (Sheet)">
+              <Grid Margin="0,6,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="REVIEW BẢN VẼ TRỰC TIẾP" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,4" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
+                  <Button Content="Làm mới" Style="{StaticResource ToolSmallButtonStyle}" ToolTip="Đọc lại danh sách Sheet từ Revit" Click="LVxLZoNtMDx" />
+                  <Button Content="Nạp vào Canvas" Style="{DynamicResource AccentButtonStyle}" Height="26" MinHeight="26" Padding="8,0" ToolTip="Xuất Sheet độ phân giải cao vào Canvas để vẽ chú thích" Click="sKULZAdIgEE" />
+                </StackPanel>
+                <ListBox Name="ReviewSheetsList" Grid.Row="2" ItemsSource="{Binding ReviewSheets}" SelectionChanged="BBLLZk8enEu">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Margin="3,4">
+                        <TextBlock FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding SheetNumber}" />
+                        <TextBlock FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding SheetName}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ListBox>
+                <Border Grid.Row="3" Background="{DynamicResource PanelBgBrush}" CornerRadius="4" Padding="6" Margin="0,6,0,0">
+                  <TextBlock Text="Mẹo: Chọn Sheet trong danh sách và bấm “Nạp vào Canvas” để zoom/pan và vẽ ghi chú trực tiếp." TextWrapping="Wrap" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Border>
+              </Grid>
+            </TabItem>
+          </TabControl>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="1" Background="#101820" CornerRadius="6" Padding="0" Margin="0,0,10,0">
+        <TabControl Name="CenterTabControl" Background="#00FFFFFF" BorderThickness="0" SelectionChanged="CfuLZ7Fg0lu">
+          <TabItem Header="Chỉnh sửa &amp; Chú thích">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Border Grid.Row="0" Background="#1c2530" BorderBrush="#2a3848" BorderThickness="0,0,0,1" Padding="8,5">
+                <WrapPanel VerticalAlignment="Center">
+                  <Button Name="BtnToolSelect" ToolTip="Chọn &amp; Di chuyển đối tượng (Phím tắt: V)" Tag="Select" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolSelectPointer}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolPan" ToolTip="Di chuyển vùng làm việc (Phím tắt: H hoặc Giữ chuột giữa)" Tag="Pan" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolPanHand}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Rectangle Width="1" Height="20" Fill="#2a3848" Margin="4,0" VerticalAlignment="Center" />
+                  <Button Name="BtnToolPen" ToolTip="Bút vẽ tự do (Phím tắt: P)" Tag="Pen" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolEdit}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolLine" ToolTip="Đường thẳng (Phím tắt: L)" Tag="Line" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolBreakline}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolArrow" ToolTip="Mũi tên chỉ dẫn (Phím tắt: A)" Tag="Arrow" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolArrow}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolRect" ToolTip="Khung chữ nhật (Phím tắt: R)" Tag="Rectangle" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolScopeBox}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolEllipse" ToolTip="Hình elip / tròn (Phím tắt: E)" Tag="Ellipse" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolNodes}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolText" ToolTip="Gõ chữ ghi chú (Phím tắt: T)" Tag="Text" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolTextNote}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolCallout" ToolTip="Leader và nhãn chú thích (Phím tắt: C)" Tag="Callout" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolLeader}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolBubble" ToolTip="Con dấu đánh số thứ tự 1, 2, 3... (Phím tắt: N)" Tag="Bubble" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolDetailCallout}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolStamp" ToolTip="Tem trạng thái: CẦN SỬA, ĐÃ DUYỆT, XUNG ĐỘT... (Phím tắt: S)" Tag="Stamp" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolRebarTag}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolBlur" ToolTip="Che mờ vùng nhạy cảm (Phím tắt: B)" Tag="Blur" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolHide}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Name="BtnToolEraser" ToolTip="Xóa một đối tượng (Click vào đối tượng để xóa)" Tag="Eraser" Style="{StaticResource ToolIconButtonStyle}" Click="CmUL3ATQ4Ky">
+                    <Path Data="{StaticResource SymbolDelete}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Rectangle Width="1" Height="20" Fill="#2a3848" Margin="4,0" VerticalAlignment="Center" />
+                  <ComboBox Name="StrokeColorCombo" ToolTip="Màu nét vẽ" Width="68" Height="28" Margin="0,0,3,0" SelectionChanged="DxCLZhBXjb1">
+                    <ComboBoxItem Content="Cam" Tag="#FFFF6634" IsSelected="True" />
+                    <ComboBoxItem Content="Đỏ" Tag="#FFFF3030" />
+                    <ComboBoxItem Content="Vàng" Tag="#FFFFCA28" />
+                    <ComboBoxItem Content="Xanh lam" Tag="#FF40A9FF" />
+                    <ComboBoxItem Content="Xanh lá" Tag="#FF4CAF50" />
+                    <ComboBoxItem Content="Tím" Tag="#FFAB47BC" />
+                    <ComboBoxItem Content="Trắng" Tag="#FFFFFFFF" />
+                  </ComboBox>
+                  <ComboBox Name="StrokeWidthCombo" ToolTip="Độ dày nét" Width="56" Height="28" Margin="0,0,3,0" SelectionChanged="DxCLZhBXjb1">
+                    <ComboBoxItem Content="1 px" Tag="1" />
+                    <ComboBoxItem Content="2 px" Tag="2" />
+                    <ComboBoxItem Content="3 px" Tag="3" IsSelected="True" />
+                    <ComboBoxItem Content="5 px" Tag="5" />
+                    <ComboBoxItem Content="8 px" Tag="8" />
+                  </ComboBox>
+                  <ComboBox Name="LeaderTypeCombo" ToolTip="Kiểu leader" Width="92" Height="28" Margin="0,0,3,0" SelectionChanged="OKnLZwQt1M4">
+                    <ComboBoxItem Content="Thẳng" Tag="Straight" IsSelected="True" />
+                    <ComboBoxItem Content="Gấp khúc" Tag="Elbow" />
+                    <ComboBoxItem Content="Mũi tên" Tag="Arrow" />
+                  </ComboBox>
+                  <ComboBox Name="StampTypeCombo" ToolTip="Kiểu tem trạng thái" Width="100" Height="28" Margin="0,0,3,0">
+                    <ComboBoxItem Content="CẦN SỬA" Tag="CAN_SUA" IsSelected="True" />
+                    <ComboBoxItem Content="KIỂM TRA" Tag="KIEM_TRA" />
+                    <ComboBoxItem Content="ĐÃ DUYỆT" Tag="DA_DUYET" />
+                    <ComboBoxItem Content="XUNG ĐỘT" Tag="XUNG_DOT" />
+                    <ComboBoxItem Content="LÀM RÕ" Tag="LAM_RO" />
+                  </ComboBox>
+                  <Rectangle Width="1" Height="20" Fill="#2a3848" Margin="4,0" VerticalAlignment="Center" />
+                  <Button ToolTip="Hoàn tác (Ctrl+Z)" Style="{StaticResource ToolIconButtonStyle}" Click="rLZLZ6RITLQ">
+                    <Path Data="{StaticResource SymbolUndo}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button ToolTip="Làm lại (Ctrl+Y)" Style="{StaticResource ToolIconButtonStyle}" Click="i6xLZrnWMUC">
+                    <Path Data="{StaticResource SymbolRedo}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button ToolTip="Sao chép ảnh vào Clipboard (Ctrl+C)" Style="{StaticResource ToolIconButtonStyle}" Click="xTsLZIwReqg">
+                    <Path Data="{StaticResource SymbolCopy}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Rectangle Width="1" Height="20" Fill="#2a3848" Margin="4,0" VerticalAlignment="Center" />
+                  <Button Content="−" ToolTip="Thu nhỏ" Tag="ZoomOut" Style="{StaticResource ToolSmallButtonStyle}" Width="26" Click="LfQLZG8R877" />
+                  <Button Content="Fit" ToolTip="Vừa khung nhìn (100%)" Tag="ZoomFit" Style="{StaticResource ToolSmallButtonStyle}" Click="LfQLZG8R877" />
+                  <Button Content="+" ToolTip="Phóng to" Tag="ZoomIn" Style="{StaticResource ToolSmallButtonStyle}" Width="26" Click="LfQLZG8R877" />
+                  <Button Content="Xóa nét" ToolTip="Xóa tất cả nét vẽ trên ảnh" Style="{StaticResource ToolSmallButtonStyle}" Click="yr7LZXGZUSX" />
+                </WrapPanel>
+              </Border>
+              <Grid Name="PreviewHost" Row="1" Background="#101820" ClipToBounds="True" Focusable="True" PreviewKeyDown="XoPLZpaxSbq" PreviewMouseWheel="HVOLZJpBiNF" PreviewMouseDown="iBrLZb0RIt0" PreviewMouseMove="m75LZvMa2XM" PreviewMouseUp="yxILZB42IaS">
+                <ScrollViewer Name="PreviewScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#101820">
+                  <Viewbox Name="ImageViewbox" Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Canvas Name="WorkspaceCanvas" Width="1240" Height="940" ClipToBounds="False" Background="#242830">
+                      <FrameworkElement.LayoutTransform>
+                        <ScaleTransform x:Name="fGxLP5LM7qH" ScaleX="1" ScaleY="1" />
+                      </FrameworkElement.LayoutTransform>
+                      <Grid Name="ImageAnnotationSurface" Width="1000" Height="700" ClipToBounds="True" Canvas.Left="120" Canvas.Top="120">
+                        <Image Name="PreviewImage" Stretch="Fill" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality" />
+                      </Grid>
+                      <Canvas Name="AnnotationCanvas" Width="1240" Height="940" Background="#00FFFFFF" ClipToBounds="True" Focusable="True" MouseLeftButtonDown="VOiL3dgkXkB" MouseMove="AM1L3p7hs8r" MouseLeftButtonUp="KTyL3tOM2A7" PreviewKeyDown="XoPLZpaxSbq" />
+                    </Canvas>
+                  </Viewbox>
+                </ScrollViewer>
+                <StackPanel Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                  <Path Data="{StaticResource SymbolView}" Width="36" Height="36" Stretch="Uniform" Stroke="{DynamicResource TextDisabledBrush}" StrokeThickness="1.5" HorizontalAlignment="Center" Margin="0,0,0,10" />
+                  <TextBlock Text="Chưa có hình ảnh ghi chú" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <TextBlock Text="Bấm “Chụp màn hình (F2)” hoặc dán ảnh từ Clipboard (Ctrl+V) để bắt đầu" Foreground="{DynamicResource TextDisabledBrush}" Margin="0,4,0,0" HorizontalAlignment="Center" FontSize="12" />
+                </StackPanel>
+              </Grid>
+            </Grid>
+          </TabItem>
+          <TabItem Header="Xem trước Báo cáo HTML">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Border Grid.Row="0" Background="#1c2530" BorderBrush="#2a3848" BorderThickness="0,0,0,1" Padding="8,6">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Làm mới báo cáo" Style="{StaticResource ToolSmallButtonStyle}" Click="thbLZOvD3sf">
+                      <FrameworkElement.ToolTip>
+                        <ToolTip Content="Tổng hợp lại toàn bộ ghi chú mới nhất và làm mới giao diện báo cáo" />
+                      </FrameworkElement.ToolTip>
+                    </Button>
+                    <Button Content="In / Lưu PDF" Style="{StaticResource ToolSmallButtonStyle}" Click="x1lLZg6rqHT">
+                      <FrameworkElement.ToolTip>
+                        <ToolTip Content="Mở hộp thoại in ấn / lưu tệp PDF báo cáo" />
+                      </FrameworkElement.ToolTip>
+                    </Button>
+                    <Button Content="Mở bằng Trình duyệt" Style="{StaticResource ToolSmallButtonStyle}" Click="dewLZacG6ho">
+                      <FrameworkElement.ToolTip>
+                        <ToolTip Content="Mở trang báo cáo HTML này bằng trình duyệt mặc định (Chrome/Edge)" />
+                      </FrameworkElement.ToolTip>
+                    </Button>
+                    <Button Content="Mở Thư mục lưu" Style="{StaticResource ToolSmallButtonStyle}" Click="RuyLZKlWvXK">
+                      <FrameworkElement.ToolTip>
+                        <ToolTip Content="Mở thư mục chứa file HTML đã xuất" />
+                      </FrameworkElement.ToolTip>
+                    </Button>
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Text="Bản xem trước trực tiếp" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                </Grid>
+              </Border>
+              <Border Grid.Row="1" Background="#0f141c">
+                <WebBrowser Name="HtmlReportBrowser" />
+              </Border>
+            </Grid>
+          </TabItem>
+        </TabControl>
+      </Border>
+      <Border Grid.Column="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="THÔNG TIN GHI CHÚ" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,10" />
+            <TextBlock Text="Dự án" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBox Style="{StaticResource NoteTextBoxStyle}" Text="{Binding SelectedNote.ProjectName, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Đợt / Tên báo cáo" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBox Style="{StaticResource NoteTextBoxStyle}" Text="{Binding SelectedNote.ReportName, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Tiêu đề ghi chú" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBox FontWeight="SemiBold" Style="{StaticResource NoteTextBoxStyle}" Text="{Binding SelectedNote.Title, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Mô tả / Yêu cầu chi tiết" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBox AcceptsReturn="True" TextWrapping="Wrap" Height="80" Margin="0,3,0,8" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedNote.Description, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Người phụ trách" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBox Style="{StaticResource NoteTextBoxStyle}" Text="{Binding SelectedNote.Owner, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Trạng thái" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <ComboBox SelectedValuePath="Tag" Style="{StaticResource NoteComboBoxStyle}" SelectedValue="{Binding SelectedNote.Status, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+              <ComboBoxItem Content="Chưa xử lý (Open)" Tag="Open" />
+              <ComboBoxItem Content="Đang xử lý (In progress)" Tag="In progress" />
+              <ComboBoxItem Content="Đã xử lý (Resolved)" Tag="Resolved" />
+              <ComboBoxItem Content="Bị chặn (Blocked)" Tag="Blocked" />
+            </ComboBox>
+            <TextBlock Text="Mức độ ưu tiên" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <ComboBox SelectedValuePath="Tag" Style="{StaticResource NoteComboBoxStyle}" SelectedValue="{Binding SelectedNote.Priority, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+              <ComboBoxItem Content="Thấp (Low)" Tag="Low" />
+              <ComboBoxItem Content="Bình thường (Normal)" Tag="Normal" />
+              <ComboBoxItem Content="Cao (High)" Tag="High" />
+              <ComboBoxItem Content="Khẩn cấp (Urgent)" Tag="Urgent" />
+            </ComboBox>
+            <TextBlock Text="Bản vẽ Revit liên kết" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <Border Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,3,0,8">
+              <StackPanel>
+                <TextBlock FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding SelectedNote.SheetDisplay}" />
+                <Button Content="Mở Sheet trong Revit" Style="{StaticResource ToolSmallButtonStyle}" Margin="0,5,0,0" HorizontalAlignment="Left" IsEnabled="{Binding SelectedNote.HasReviewSheet}" Click="eimLZF80A9k" />
+              </StackPanel>
+            </Border>
+            <Separator Height="1" Background="{DynamicResource BorderBrush}" Margin="0,4,0,10" />
+            <Button Content="Lưu ghi chú" Style="{DynamicResource PrimaryButtonStyle}" MinHeight="32" Padding="14,6" Margin="0,0,0,6" Click="xvELZy1t6qQ">
+              <FrameworkElement.ToolTip>
+                <ToolTip Content="Lưu ghi chú và xuất ảnh chú thích chất lượng cao" />
+              </FrameworkElement.ToolTip>
+            </Button>
+            <Button Content="Sao chép ảnh (Ctrl+C)" Style="{DynamicResource DefaultButtonStyle}" MinHeight="30" Padding="12,5" Margin="0,0,0,6" Click="xTsLZIwReqg">
+              <FrameworkElement.ToolTip>
+                <ToolTip Content="Sao chép ảnh đã kèm chú thích vào Clipboard để dán nhanh vào Zalo, Teams..." />
+              </FrameworkElement.ToolTip>
+            </Button>
+            <Button Content="Xóa ghi chú này" Style="{DynamicResource DangerButtonStyle}" MinHeight="30" Padding="12,5" Click="nppLZ5URQlK">
+              <FrameworkElement.ToolTip>
+                <ToolTip Content="Xóa hoàn toàn ghi chú này khỏi hệ thống" />
+              </FrameworkElement.ToolTip>
+            </Button>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Margin="0,6,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Name="StatusText" Grid.Column="0" Text="Sẵn sàng. Mẹo: F2 để Chụp ảnh, Ctrl+V để Dán ảnh, Ctrl+C để Copy ảnh, V để Chọn, Spacebar để Pan." Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="11" />
+        <TextBlock Name="ZoomStatusText" Grid.Column="1" Text="Zoom: 100%" Foreground="{DynamicResource TextDisabledBrush}" VerticalAlignment="Center" FontSize="11" Margin="8,0,0,0" />
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

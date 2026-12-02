@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.UI.ToleranceInputDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" SizeToContent="Height" Width="420" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.UI" Title="{Binding WindowTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <StackPanel Margin="20">
+    <TextBlock TextWrapping="Wrap" Margin="0,0,0,20" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" Text="{Binding Description}" />
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,25" HorizontalAlignment="Left">
+      <TextBlock Text="Khoảng cách bắt điểm (Tolerance):" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0" />
+      <TextBox VerticalAlignment="Center" Height="28" Width="80" Padding="5,0" Text="{Binding ToleranceMm, UpdateSourceTrigger=PropertyChanged}" />
+      <TextBlock Text="mm" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="10,0,0,0" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Hủy" Width="80" Height="30" Margin="0,0,10,0" Style="{DynamicResource SecondaryButtonStyle}" Click="UvxjdjNegpd" />
+      <Button Content="Thực hiện" Width="90" Height="30" Style="{DynamicResource PrimaryButtonStyle}" Click="gxMjdmMGlUM" />
+    </StackPanel>
+  </StackPanel>
+</local_core:BaseWindow>

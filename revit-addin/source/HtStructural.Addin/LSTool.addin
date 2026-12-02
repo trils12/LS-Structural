@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>LSTool</Name>
+        <Assembly>LSTool\LSTool.dll</Assembly>
+        <AddInId>7907fa04-e64e-47f0-a734-656769f6b6ed</AddInId>
+        <FullClassName>HtStructural.Addin.ExternalApp</FullClassName>
+        <VendorId>HTST</VendorId>
+        <VendorDescription>LSTool</VendorDescription>
+    </AddIn>
+</RevitAddIns>

@@ -1,0 +1,371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui2:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtDesignCombosDialog" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Tổ hợp thiết kế" StandardText="TCVN 5574:2018" OkText="Áp dụng" ShowList="False" ShowApply="False" Width="790" Height="620" MinWidth="720" MinHeight="500" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+      <Style x:Key="ElementNavButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#20222A" />
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="TabHeaderButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="BorderThickness" Value="0,0,0,2" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ComboDataGridStyle" TargetType="{x:Type DataGrid}">
+        <Setter Property="Background" Value="#14151B" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#E0E2EC" />
+        <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="#1C1E26" />
+        <Setter Property="DataGrid.VerticalGridLinesBrush" Value="#1C1E26" />
+        <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+        <Setter Property="DataGrid.CanUserAddRows" Value="False" />
+        <Setter Property="DataGrid.CanUserDeleteRows" Value="False" />
+        <Setter Property="DataGrid.SelectionMode" Value="Single" />
+        <Setter Property="DataGrid.GridLinesVisibility" Value="All" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="DataGrid.RowHeight" Value="26" />
+        <Setter Property="DataGrid.ColumnHeaderHeight" Value="28" />
+        <Setter Property="DataGrid.ColumnHeaderStyle">
+          <Setter.Value>
+            <Style TargetType="{x:Type DataGridColumnHeader}">
+              <Setter Property="Background" Value="#1C1E26" />
+              <Setter Property="Foreground" Value="#E0E2EC" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+              <Setter Property="FontSize" Value="11" />
+              <Setter Property="Padding" Value="8,0" />
+              <Setter Property="BorderBrush" Value="#282A34" />
+              <Setter Property="BorderThickness" Value="0,0,1,1" />
+            </Style>
+          </Setter.Value>
+        </Setter>
+        <Setter Property="DataGrid.RowStyle">
+          <Setter.Value>
+            <Style TargetType="{x:Type DataGridRow}">
+              <Setter Property="Background" Value="#00FFFFFF" />
+              <Setter Property="Foreground" Value="#E0E2EC" />
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#20222A" />
+                </Trigger>
+                <Trigger Property="DataGridRow.IsSelected" Value="True">
+                  <Setter Property="Background" Value="#282A34" />
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui2:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Visibility="Collapsed" Margin="0,0,0,10" Padding="2,0">
+        <DockPanel LastChildFill="False">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="THIẾT LẬP TỔ HỢP THIẾT KẾ KẾT CẤU (TCVN 5574:2018)" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Right" Text="HtStructural FEM" FontSize="11" Foreground="#6E7388" VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="165" />
+          <ColumnDefinition Width="8" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="6,8">
+          <StackPanel>
+            <TextBlock Text="LOẠI CẤU KIỆN" FontSize="10" FontWeight="Bold" Foreground="#6E7388" Margin="6,0,0,6" />
+            <Button CommandParameter="COLUMN_WALL" Content="1. Cột &amp; Vách" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsColumnSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="BEAM" Content="2. Dầm Khung" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsBeamSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="SLAB" Content="3. Bản Sàn" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsSlabSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="FOUNDATION_BEAM" Content="4. Dầm Móng" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsFoundationBeamSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="STRIP_SLAB" Content="5. Bản Móng Băng" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsStripSlabSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="PILE_CAP" Content="6. Đài Móng" Command="{Binding SelectDesignElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource ElementNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsPileCapSelected}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="10,8">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" BorderBrush="#282A34" BorderThickness="0,0,0,1" Margin="0,0,0,8">
+              <StackPanel Orientation="Horizontal">
+                <Button CommandParameter="ULS" Content="Cường độ (ULS)" Command="{Binding SwitchLimitStateCommand}">
+                  <FrameworkElement.Style>
+                    <Style BasedOn="{StaticResource TabHeaderButtonStyle}" TargetType="{x:Type Button}">
+                      <Style.Triggers>
+                        <DataTrigger Value="True" Binding="{Binding IsUlsSelected}">
+                          <Setter Property="Foreground" Value="#CBD5E1" />
+                          <Setter Property="BorderBrush" Value="#CBD5E1" />
+                          <Setter Property="FontWeight" Value="Bold" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </Button>
+                <Button CommandParameter="SLS" Content="Sử dụng (SLS)" Command="{Binding SwitchLimitStateCommand}">
+                  <FrameworkElement.Style>
+                    <Style BasedOn="{StaticResource TabHeaderButtonStyle}" TargetType="{x:Type Button}">
+                      <Style.Triggers>
+                        <DataTrigger Value="True" Binding="{Binding IsSlsSelected}">
+                          <Setter Property="Foreground" Value="#4FD18B" />
+                          <Setter Property="BorderBrush" Value="#4FD18B" />
+                          <Setter Property="FontWeight" Value="Bold" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </Button>
+              </StackPanel>
+            </Border>
+            <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="False">
+              <StackPanel Orientation="Horizontal">
+                <Button Content="Chọn tất cả" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="10,0" FontSize="11" Command="{Binding SelectAllCurrentCombosCommand}" />
+                <Button Content="Bỏ chọn" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="10,0" FontSize="11" Margin="6,0,0,0" Command="{Binding DeselectAllCurrentCombosCommand}" />
+                <TextBlock Foreground="#CBD5E1" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="12,0,2,0" Text="{Binding CurrentSelectedComboCount, StringFormat=Đã chọn: {0}}" />
+                <TextBlock Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Text="{Binding CurrentTotalComboCount, StringFormat=/ {0} tổ hợp}" />
+              </StackPanel>
+            </DockPanel>
+            <DataGrid Grid.Row="2" Style="{StaticResource ComboDataGridStyle}" ItemsSource="{Binding CurrentCombos}">
+              <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Chọn" Width="45" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style TargetType="{x:Type CheckBox}">
+                      <Setter Property="HorizontalAlignment" Value="Center" />
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridTextColumn Header="Tổ hợp" Width="105" FontWeight="Bold" Binding="{Binding Name}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                      <Setter Property="TextBlock.Padding" Value="4,0" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTemplateColumn Header="Phân loại" Width="80">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Border CornerRadius="3" Padding="4,1" Margin="2,3" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{Binding SlsRoleBadgeColor}">
+                        <TextBlock FontSize="9.5" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Center" Text="{Binding SlsRoleDisplay}" />
+                      </Border>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Loại" Width="55" Binding="{Binding Type}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                      <Setter Property="TextBlock.Padding" Value="4,0" />
+                      <Setter Property="Foreground" Value="#A0A4B8" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Công thức nội lực" Width="170" Binding="{Binding FormulaDisplay}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                      <Setter Property="TextBlock.Padding" Value="4,0" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Mục đích kiểm toán (TCVN 5574:2018)" Width="*" Binding="{Binding Purpose}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                      <Setter Property="TextBlock.Padding" Value="4,0" />
+                      <Setter Property="Foreground" Value="#CBD5E1" />
+                      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+            <Border Grid.Row="3" Margin="0,6,0,0" Padding="8,6" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Visibility="{Binding IsSlsSelected, Converter={StaticResource BoolToVisConverter}}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="#181920" BorderBrush="#4A5268" BorderThickness="1" CornerRadius="4" Padding="6,4">
+                  <StackPanel>
+                    <DockPanel LastChildFill="False" Margin="0,0,0,3">
+                      <TextBlock Text="Tổ hợp SLS Toàn phần (Ngắn hạn):" FontSize="11" FontWeight="Bold" Foreground="#CBD5E1" />
+                      <Border DockPanel.Dock="Right" Background="#4A5268" CornerRadius="3" Padding="4,1">
+                        <TextBlock Text="Ngắn hạn" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF" />
+                      </Border>
+                    </DockPanel>
+                    <ComboBox Height="24" FontSize="11" Background="#070B12" Foreground="#FFFFFF" Margin="0,0,0,2" ItemsSource="{Binding AvailableCurrentSlsCombos}" SelectedItem="{Binding CurrentSlsShortTermCombo, Mode=TwoWay}" />
+                    <TextBlock FontSize="9.5" Foreground="#A0A4B8" TextTrimming="CharacterEllipsis" Text="{Binding CurrentSlsShortTermPurpose}" />
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="#181920" BorderBrush="#D97706" BorderThickness="1" CornerRadius="4" Padding="6,4">
+                  <StackPanel>
+                    <DockPanel LastChildFill="False" Margin="0,0,0,3">
+                      <TextBlock Text="Tổ hợp SLS Dài hạn (Từ biến):" FontSize="11" FontWeight="Bold" Foreground="#FFB35C" />
+                      <Border DockPanel.Dock="Right" Background="#D97706" CornerRadius="3" Padding="4,1">
+                        <TextBlock Text="Dài hạn" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF" />
+                      </Border>
+                    </DockPanel>
+                    <ComboBox Height="24" FontSize="11" Background="#070B12" Foreground="#FFFFFF" Margin="0,0,0,2" ItemsSource="{Binding AvailableCurrentSlsCombos}" SelectedItem="{Binding CurrentSlsLongTermCombo, Mode=TwoWay}" />
+                    <TextBlock FontSize="9.5" Foreground="#A0A4B8" TextTrimming="CharacterEllipsis" Text="{Binding CurrentSlsLongTermPurpose}" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+            <Border Grid.Row="4" Margin="0,6,0,0" Padding="8,6" Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Visibility="{Binding IsColumnSls, Converter={StaticResource BoolToVisConverter}}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Uốn dọc Cột (φl, η):" FontSize="11" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <RadioButton Content="Tự động từ ULS" Foreground="#E0E2EC" FontSize="11" Margin="0,0,12,0" VerticalAlignment="Center" IsChecked="{Binding IsColumnLongTermAuto, Mode=TwoWay}" />
+                <RadioButton Content="Từ tổ hợp SLS tick ở trên" Foreground="#E0E2EC" FontSize="11" Margin="0,0,12,0" VerticalAlignment="Center" IsChecked="{Binding IsColumnLongTermCombo, Mode=TwoWay}" />
+                <RadioButton Content="Bỏ qua uốn dọc (η = 1.0)" Foreground="#E0E2EC" FontSize="11" VerticalAlignment="Center" IsChecked="{Binding IsColumnLongTermIgnore, Mode=TwoWay}" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" Visibility="Collapsed" BorderBrush="#282A34" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,8,0,0">
+        <DockPanel LastChildFill="False">
+          <Button Content="Đóng" Style="{DynamicResource DefaultButtonStyle}" Width="80" Height="28" Click="ec8NAyfC8a0" />
+          <Button Content="Áp Dụng" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButtonStyle}" Width="95" Height="28" Click="P7WNAI6Kk9A" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ui2:HtDialogShell.FormContent>
+</ui2:HtDialogShell>

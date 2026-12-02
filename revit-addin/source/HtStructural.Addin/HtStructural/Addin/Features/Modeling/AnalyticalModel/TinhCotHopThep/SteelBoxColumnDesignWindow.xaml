@@ -1,0 +1,699 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhCotHopThep.SteelBoxColumnDesignWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhCotHopThep" Title="Kiểm Toán Cột Thép Hộp Cấp 2 — TCVN 5575:2024" Width="1340" Height="840" MinWidth="1100" MinHeight="700" WindowStartupLocation="CenterScreen" xmlns:tinhcothopthep="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhCotHopThep">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="CompactSectionBox" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource SidebarBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="5" />
+        <Setter Property="Border.Padding" Value="10,8" />
+        <Setter Property="Margin" Value="0,0,0,7" />
+      </Style>
+      <Style x:Key="SectionHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryLightBrush}" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+      </Style>
+      <Style x:Key="InputLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="#C9D1D9" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+      </Style>
+      <Style x:Key="CompactTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Padding" Value="5,1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+        <Setter Property="FontSize" Value="11.5" />
+      </Style>
+      <Style x:Key="CenterTextElementStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="ValueTextElementStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="#4ADE80" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+      <Style x:Key="RatioTextElementStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="#FFCA28" />
+        <Setter Property="FontWeight" Value="Bold" />
+      </Style>
+      <Style x:Key="CustomColumnHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="FontFamily" Value="{StaticResource HeaderFontFamily}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#F0F6FC" />
+        <Setter Property="Background" Value="#21262D" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="8,8" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+              <Grid>
+                <Border Name="headerBorder" Background="{TemplateBinding Control.Background}" BorderBrush="#30363D" BorderThickness="0,0,1,1" Padding="{TemplateBinding Control.Padding}">
+                  <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+                </Border>
+                <Thumb Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Width="6" Cursor="SizeWE">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type Thumb}">
+                      <Setter Property="Template">
+                        <Setter.Value>
+                          <ControlTemplate TargetType="{x:Type Thumb}">
+                            <Border Background="#00FFFFFF" Width="6" />
+                          </ControlTemplate>
+                        </Setter.Value>
+                      </Setter>
+                    </Style>
+                  </FrameworkElement.Style>
+                </Thumb>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="headerBorder" Property="Border.Background" Value="#30363D" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Margin="10,10,10,6" Padding="12,10" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Path Grid.Column="0" Data="{StaticResource SymbolSteelColumn}" Width="26" Height="26" Stretch="Uniform" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,12,0" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Text="KIỂM TOÁN CỘT THÉP HỘP CẤP 2 — TCVN 5575:2024" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+          <TextBlock Text="Tiết diện hộp kín (đúc SHS/RHS &amp; hàn) • Uốn nén dẻo Cấp 2 (CT. 104), Cắt ULS, Ổn định uốn nén 2 phương (CT. 108) &amp; Cục bộ bản thành" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource PrimaryButtonStyle}" Height="30" Padding="14,0" Margin="0,0,6,0" Command="{Binding ImportFromEtabsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolRefresh}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Lấy từ ETABS" TextWrapping="NoWrap" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="30" Padding="14,0" Command="{Binding AddManualCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolAdd}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Thêm cột" TextWrapping="NoWrap" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1" Margin="10,0,10,6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="430" />
+        <ColumnDefinition Width="8" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Cột kiểm tra:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" Margin="0,0,8,0" />
+            <ComboBox Grid.Column="1" DisplayMemberPath="Input.ColumnName" Height="28" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" />
+          </Grid>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+              <Border Style="{StaticResource CompactSectionBox}">
+                <StackPanel>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="TỔ HỢP TẢI TRỌNG (ETABS)" Style="{StaticResource SectionHeaderStyle}" Margin="0" />
+                    <Button Grid.Column="1" Style="{StaticResource DefaultButtonStyle}" Padding="8,0" Height="24" FontSize="11" Command="{Binding LoadEtabsCombosCommand}">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource SymbolRefresh}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="Tải DS Combo" />
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Tất cả" Style="{StaticResource DefaultButtonStyle}" Margin="0,0,2,0" Height="24" FontSize="11" Command="{Binding SelectAllCombosCommand}" />
+                    <Button Grid.Column="1" Content="Bỏ chọn" Style="{StaticResource DefaultButtonStyle}" Margin="2,0,2,0" Height="24" FontSize="11" Command="{Binding DeselectAllCombosCommand}" />
+                    <Button Grid.Column="2" Content="Chỉ ULS" Style="{StaticResource DefaultButtonStyle}" Margin="2,0,0,0" Height="24" FontSize="11" Command="{Binding SelectOnlyUlsCombosCommand}" />
+                  </Grid>
+                  <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" MaxHeight="120">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                      <ItemsControl ItemsSource="{Binding AvailableCombosList}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <CheckBox Margin="6,3" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" Content="{Binding Name}" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </ScrollViewer>
+                  </Border>
+                  <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" Text="{Binding SelectedCombosSummary}" />
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource CompactSectionBox}">
+                <StackPanel>
+                  <TextBlock Text="HÌNH HỌC TIẾT DIỆN HỘP &amp; CHIỀU DÀI" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,6" />
+                  <Grid Height="26" Margin="0,1,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Thư viện:" Style="{StaticResource InputLabelStyle}" FontWeight="SemiBold" Foreground="{DynamicResource GoldBrush}" />
+                    <ComboBox Grid.Column="1" Height="25" FontSize="11" DisplayMemberPath="DisplayText" ItemsSource="{Binding SectionPresets}" SelectedItem="{Binding SelectedSectionPreset}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Cao H (mm):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.HeightMm, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Rộng B (mm):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.WidthMm, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Dày tw (mm):" Style="{StaticResource InputLabelStyle}" ToolTip="Chiều dày 2 bản bụng" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.WebThicknessMm, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Dày tf (mm):" Style="{StaticResource InputLabelStyle}" ToolTip="Chiều dày 2 bản cánh" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.FlangeThicknessMm, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Chiều dài L (m):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.ColumnHeightM, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Hệ số μx:" Style="{StaticResource InputLabelStyle}" ToolTip="Hệ số chiều dài tính toán phương X" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.MuX, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="L0x uốn X (m):" Style="{StaticResource InputLabelStyle}" ToolTip="Chiều dài tính toán uốn quanh trục X (m)" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.EffectiveLengthX_M, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="L0y uốn Y (m):" Style="{StaticResource InputLabelStyle}" ToolTip="Chiều dài tính toán uốn quanh trục Y (m)" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.EffectiveLengthY_M, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource CompactSectionBox}">
+                <StackPanel>
+                  <TextBlock Text="VẬT LIỆU THÉP (TCVN 5575:2024)" Style="{StaticResource SectionHeaderStyle}" />
+                  <Grid Height="26" Margin="0,1,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Mác thép:" Style="{StaticResource InputLabelStyle}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryLightBrush}" />
+                    <ComboBox Grid.Column="1" Height="25" FontSize="11" DisplayMemberPath="DisplayText" ItemsSource="{Binding MaterialPresets}" SelectedItem="{Binding SelectedMaterialPreset}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="fy (MPa):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.FyMpa, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="E (MPa):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.ElasticModulusMpa, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Hệ số γm:" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.GammaM, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Hệ số γc:" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.GammaC, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource CompactSectionBox}">
+                <StackPanel>
+                  <TextBlock Text="NỘI LỰC THIẾT KẾ (ULS)" Style="{StaticResource SectionHeaderStyle}" />
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="N (kN):" Style="{StaticResource InputLabelStyle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" FontWeight="SemiBold" Text="{Binding SelectedItem.Input.AxialForceKn, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Vx (kN):" Style="{StaticResource InputLabelStyle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" FontWeight="SemiBold" Text="{Binding SelectedItem.Input.ShearForceXKn, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Vy (kN):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.ShearForceYKn, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Mx (kNm):" Style="{StaticResource InputLabelStyle}" FontWeight="SemiBold" Foreground="{DynamicResource GoldBrush}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" FontWeight="SemiBold" Text="{Binding SelectedItem.Input.MajorMomentKnm, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Height="26" Margin="0,1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="My (kNm):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="1" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.MinorMomentKnm, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Vị trí (m):" Style="{StaticResource InputLabelStyle}" />
+                    <TextBox Grid.Column="4" Style="{StaticResource CompactTextBoxStyle}" Text="{Binding SelectedItem.Input.StationM, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource CompactSectionBox}" Margin="0">
+                <StackPanel>
+                  <TextBlock Text="ĐẶC TRƯNG ĐỘ LỆCH TÂM &amp; HỆ SỐ ỔN ĐỊNH" Style="{StaticResource SectionHeaderStyle}" />
+                  <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <TextBlock Text="mx (lệch tâm X):" FontSize="11" Foreground="#8B949E" />
+                      <TextBlock FontWeight="Bold" Foreground="#E6EDF3" Text="{Binding SelectedItem.Result.MxRelative, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                      <TextBlock Text="mef,x = ηx·mx:" FontSize="11" Foreground="#8B949E" Margin="0,4,0,0" />
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" Text="{Binding SelectedItem.Result.MefX, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                      <TextBlock Text="φex (Bảng D.3):" FontSize="11" Foreground="#8B949E" Margin="0,4,0,0" />
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource GoldBrush}" Text="{Binding SelectedItem.Result.PhiEx, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Text="my (lệch tâm Y):" FontSize="11" Foreground="#8B949E" />
+                      <TextBlock FontWeight="Bold" Foreground="#E6EDF3" Text="{Binding SelectedItem.Result.MyRelative, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                      <TextBlock Text="mef,y = ηy·my:" FontSize="11" Foreground="#8B949E" Margin="0,4,0,0" />
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" Text="{Binding SelectedItem.Result.MefY, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                      <TextBlock Text="φey (Bảng D.3):" FontSize="11" Foreground="#8B949E" Margin="0,4,0,0" />
+                      <TextBlock FontWeight="Bold" Foreground="{DynamicResource GoldBrush}" Text="{Binding SelectedItem.Result.PhiEy, StringFormat='{}{0:F3}', FallbackValue=—}" />
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock Text="• Tiết diện hộp kín: Iω ≈ 0, B = 0, loại bỏ hoàn toàn các thành phần xoắn vênh dư thừa." FontSize="10.5" Foreground="#8B949E" Margin="0,6,0,0" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" CornerRadius="6" Padding="12,7" Margin="0,0,10,0" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" CornerRadius="4" Padding="10,4" Margin="0,0,12,0" VerticalAlignment="Center">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type Border}">
+                      <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+                      <Style.Triggers>
+                        <DataTrigger Value="KHONG DAT" Binding="{Binding SelectedItem.Result.OverallText}">
+                          <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Value="KHÔNG ĐẠT" Binding="{Binding SelectedItem.Result.OverallText}">
+                          <Setter Property="Background" Value="{DynamicResource ErrorBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Value="CHƯA TÍNH" Binding="{Binding SelectedItem.Result.OverallText}">
+                          <Setter Property="Background" Value="#6E7681" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                  <TextBlock FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" HorizontalAlignment="Center" Text="{Binding SelectedItem.Result.OverallText, FallbackValue=CHƯA TÍNH}" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding SelectedItem.Input.ColumnName}" />
+                  <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                    <TextBlock Text="Tỷ số ứng suất lớn nhất: " FontSize="11.5" Foreground="#C9D1D9" />
+                    <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource GoldBrush}" Text="{Binding SelectedItem.Result.MaxRatioCheckName, FallbackValue=—}" />
+                  </StackPanel>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="Kiểm toán cột" Style="{StaticResource PrimaryButtonStyle}" Height="30" Padding="14,0" Margin="0,0,6,0" Command="{Binding CalculateSelectedCommand}" />
+              <Button Content="Tính tất cả" Style="{StaticResource DefaultButtonStyle}" Height="30" Padding="14,0" Command="{Binding CalculateAllCommand}" />
+            </StackPanel>
+          </Grid>
+          <TabControl Grid.Row="1" Background="#00FFFFFF" BorderThickness="0">
+            <TabItem Header="Bảng tính hàng loạt cấu kiện">
+              <Grid Margin="0,8,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Margin="0,0,0,8" Padding="10,6" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="5">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel VerticalAlignment="Center">
+                      <TextBlock Text="THÔNG SỐ CHUẨN: " FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" />
+                      <TextBlock Text="E = 206,000 MPa; " Foreground="#C9D1D9" FontSize="11" />
+                      <TextBlock Text="fy = 240 MPa (CCT38); " Foreground="#C9D1D9" FontSize="11" />
+                      <TextBlock Text="γm = 1.05; γc = 0.90; " Foreground="#C9D1D9" FontSize="11" />
+                      <TextBlock Text="FS: Tỷ số huy động; " Foreground="#8B949E" FontSize="11" />
+                      <TextBlock Text="(1) Bền Cấp 2 • (2) Cắt ULS • (3) Ổn định uốn X • (4) Ổn định uốn Y • (5) Cục bộ bụng • (6) Cục bộ cánh" Foreground="#8B949E" FontSize="11" />
+                    </WrapPanel>
+                    <Button Grid.Column="1" Style="{StaticResource PrimaryButtonStyle}" Height="26" Padding="10,0" FontSize="11.5" Command="{Binding CalculateAllCommand}">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource SymbolRefresh}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="Tính tất cả cột" />
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" CanUserResizeColumns="True" RowHeight="32" HeadersVisibility="Column" RowHeaderWidth="0" ColumnHeaderStyle="{StaticResource CustomColumnHeaderStyle}" GridLinesVisibility="Horizontal" ScrollViewer.HorizontalScrollBarVisibility="Auto" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tên cột" Width="120" Foreground="#FFFFFF" FontWeight="SemiBold" Binding="{Binding Input.ColumnName}" />
+                    <DataGridTextColumn Header="Tầng" Width="100" Foreground="#79C0FF" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StoryText}" />
+                    <DataGridTextColumn Header="Vị trí (m)" Width="65" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StationText}" />
+                    <DataGridTextColumn Header="L0x/L0y (m)" Width="90" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding LengthText}" />
+                    <DataGridTextColumn Header="Kích thước hình học" Width="180" Foreground="#E6EDF3" Binding="{Binding SectionText}" />
+                    <DataGridTextColumn Header="Tổ hợp" Width="85" Foreground="#8B949E" Binding="{Binding ComboText}" />
+                    <DataGridTextColumn Header="N (kN)" Width="70" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding AxialText}" />
+                    <DataGridTextColumn Header="Mx (kNm)" Width="75" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding MomentXText}" />
+                    <DataGridTextColumn Header="My (kNm)" Width="75" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding MomentYText}" />
+                    <DataGridTextColumn Header="Bền Cấp 2" Width="75" Foreground="#22C55E" FontWeight="SemiBold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StrengthRatioText}" />
+                    <DataGridTextColumn Header="Bền KL" Width="65" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding BendingKL}" />
+                    <DataGridTextColumn Header="Ổn định X" Width="75" Foreground="#22C55E" FontWeight="SemiBold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StabXRatioText}" />
+                    <DataGridTextColumn Header="O.Đ X KL" Width="65" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StabXKL}" />
+                    <DataGridTextColumn Header="Ổn định Y" Width="75" Foreground="#22C55E" FontWeight="SemiBold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StabYRatioText}" />
+                    <DataGridTextColumn Header="O.Đ Y KL" Width="65" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding StabYKL}" />
+                    <DataGridTextColumn Header="Bụng FS" Width="70" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding WebRatioText}" />
+                    <DataGridTextColumn Header="Bụng KL" Width="65" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding WebKL}" />
+                    <DataGridTextColumn Header="Cánh FS" Width="70" Foreground="#C9D1D9" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding FlangeRatioText}" />
+                    <DataGridTextColumn Header="Cánh KL" Width="65" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding FlangeKL}" />
+                    <DataGridTextColumn Header="Kết luận" Width="85" Foreground="#22C55E" FontWeight="Bold" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding OverallStateText}" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Grid>
+            </TabItem>
+            <TabItem Header="Chi tiết kiểm toán cấu kiện">
+              <Grid Margin="0,8,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="*" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid Grid.Row="0" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" CanUserResizeColumns="True" MinRowHeight="46" RowHeight="48" HeadersVisibility="Column" RowHeaderWidth="0" ColumnHeaderStyle="{StaticResource CustomColumnHeaderStyle}" GridLinesVisibility="Horizontal" ScrollViewer.HorizontalScrollBarVisibility="Auto" ItemsSource="{Binding SelectedItem.Result.Checks}">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="STT" Width="45" Foreground="#8B949E" FontSize="11" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding Index}" />
+                    <DataGridTemplateColumn Header="Đại lượng &amp; Ký hiệu" Width="195">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <StackPanel VerticalAlignment="Center" Margin="6,2">
+                            <TextBlock FontWeight="SemiBold" FontSize="11.5" Foreground="#FFFFFF" Text="{Binding Name}" />
+                            <TextBlock FontSize="10.5" Foreground="#58A6FF" Margin="0,1,0,0" Text="{Binding Symbol}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Công thức tính" Width="210">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <TextBlock Foreground="#FFCA28" FontWeight="SemiBold" FontSize="11.5" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="6,2" TextWrapping="Wrap" Text="{Binding Formula}" />
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Diễn giải thế số" Width="200" Foreground="#C9D1D9" FontSize="10.5" Binding="{Binding Substitution}" />
+                    <DataGridTemplateColumn Header="Kết quả &amp; So sánh" Width="135">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <StackPanel VerticalAlignment="Center" Margin="4,2">
+                            <TextBlock FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource SuccessBrush}" HorizontalAlignment="Center" Text="{Binding Demand}" />
+                            <TextBlock FontSize="10" Foreground="#8B949E" HorizontalAlignment="Center" Margin="0,1,0,0" Text="{Binding Capacity, StringFormat=≤ {0}}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Đơn vị" Width="55" Foreground="#8B949E" FontSize="11" ElementStyle="{StaticResource CenterTextElementStyle}" Binding="{Binding Unit}" />
+                    <DataGridTemplateColumn Header="Đánh giá" Width="95">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="2">
+                            <Border CornerRadius="3" Padding="6,2" HorizontalAlignment="Center">
+                              <FrameworkElement.Style>
+                                <Style TargetType="{x:Type Border}">
+                                  <Setter Property="Background" Value="#1A22C55E" />
+                                  <Style.Triggers>
+                                    <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.Fail}" Binding="{Binding State}">
+                                      <Setter Property="Background" Value="#22EF4444" />
+                                    </DataTrigger>
+                                    <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.Review}" Binding="{Binding State}">
+                                      <Setter Property="Background" Value="#22F59E0B" />
+                                    </DataTrigger>
+                                    <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.NotRequired}" Binding="{Binding State}">
+                                      <Setter Property="Background" Value="#1A64748B" />
+                                    </DataTrigger>
+                                  </Style.Triggers>
+                                </Style>
+                              </FrameworkElement.Style>
+                              <TextBlock FontWeight="Bold" FontSize="10.5" Text="{Binding StatusText}">
+                                <FrameworkElement.Style>
+                                  <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                    <Style.Triggers>
+                                      <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.Fail}" Binding="{Binding State}">
+                                        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.Review}" Binding="{Binding State}">
+                                        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Value="{x:Static local:SteelBoxColumnCheckState.NotRequired}" Binding="{Binding State}">
+                                        <Setter Property="Foreground" Value="#94A3B8" />
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </FrameworkElement.Style>
+                              </TextBlock>
+                            </Border>
+                            <TextBlock FontSize="10" Foreground="#8B949E" HorizontalAlignment="Center" Margin="0,2,0,0" Text="{Binding RatioPercentText}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Tiêu chuẩn" Width="160" Foreground="#8B949E" FontSize="10.5" Binding="{Binding Clause}" />
+                  </DataGrid.Columns>
+                </DataGrid>
+                <Border Grid.Row="1" Margin="0,8,0,0" Padding="10,8" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="5">
+                  <StackPanel>
+                    <TextBlock Text="Cảnh báo &amp; Phạm vi áp dụng (TCVN 5575:2024)" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,0,0,4" />
+                    <ItemsControl ItemsSource="{Binding SelectedItem.Result.Warnings}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock TextWrapping="Wrap" Margin="0,1" Foreground="{DynamicResource WarningBrush}" Text="{Binding StringFormat=• {0}}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="• Với cấu kiện cột hộp kín, độ cứng xoắn tự do lớn nên biến dạng xoắn vênh Iω = 0 và Bi-mô-men B ≈ 0 theo tiêu chuẩn TCVN 5575:2024." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </TabItem>
+            <TabItem Header="Thuyết minh &amp; Diễn giải công thức">
+              <Grid Margin="0,8,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Margin="0,0,0,8" Padding="10,6" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="5">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="DIỄN GIẢI TỪNG BƯỚC TÍNH TOÁN THEO TCVN 5575:2024" FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                      <Button Style="{StaticResource AccentButtonStyle}" Height="26" Padding="10,0" FontSize="11.5" Margin="0,0,6,0" Command="{Binding CopyExplanationCommand}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolCopy}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Sao chép thuyết minh" />
+                        </StackPanel>
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="10,0" FontSize="11.5" Command="{Binding ExportHtmlCommand}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolExport}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Xuất file HTML / PDF" />
+                        </StackPanel>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                  <ItemsControl ItemsSource="{Binding SelectedItem.Result.Steps}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,8">
+                          <StackPanel>
+                            <Grid Margin="0,0,0,6">
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                              </Grid.ColumnDefinitions>
+                              <Border Grid.Column="0" Background="{DynamicResource PrimaryDarkBrush}" CornerRadius="12" Width="24" Height="24" Margin="0,0,8,0">
+                                <TextBlock FontWeight="Bold" FontSize="12" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Index}" />
+                              </Border>
+                              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" />
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Clause}" />
+                              </StackPanel>
+                              <Border Grid.Column="2" CornerRadius="3" Padding="8,2" VerticalAlignment="Center">
+                                <FrameworkElement.Style>
+                                  <Style TargetType="{x:Type Border}">
+                                    <Setter Property="Background" Value="#1A22C55E" />
+                                    <Style.Triggers>
+                                      <DataTrigger Value="False" Binding="{Binding IsPassed}">
+                                        <Setter Property="Background" Value="#22EF4444" />
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </FrameworkElement.Style>
+                                <TextBlock FontWeight="Bold" FontSize="11" Text="{Binding StateBadgeText}">
+                                  <FrameworkElement.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                      <Style.Triggers>
+                                        <DataTrigger Value="False" Binding="{Binding IsPassed}">
+                                          <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+                                        </DataTrigger>
+                                      </Style.Triggers>
+                                    </Style>
+                                  </FrameworkElement.Style>
+                                </TextBlock>
+                              </Border>
+                            </Grid>
+                            <Border Background="{DynamicResource InputBgBrush}" CornerRadius="4" Padding="8,5" Margin="0,0,0,5" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                              <Grid>
+                                <Grid.ColumnDefinitions>
+                                  <ColumnDefinition Width="Auto" />
+                                  <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Công thức:" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0" />
+                                <TextBlock Grid.Column="1" FontFamily="Consolas, Segoe UI" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource GoldBrush}" TextWrapping="Wrap" Text="{Binding Formula}" />
+                              </Grid>
+                            </Border>
+                            <Border Background="{DynamicResource PanelBgBrush}" CornerRadius="4" Padding="8,6" Margin="0,0,0,5">
+                              <TextBlock FontFamily="Consolas, Segoe UI" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Text="{Binding Substitution}" />
+                            </Border>
+                            <TextBlock FontWeight="Bold" FontSize="12" Foreground="{DynamicResource PrimaryLightBrush}" Margin="0,2,0,0" Text="{Binding Evaluation}" />
+                            <TextBlock FontSize="11" FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0" TextWrapping="Wrap" Text="{Binding Note}" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </Grid>
+            </TabItem>
+          </TabControl>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource FooterBgBrush}" Padding="12,7" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+      <Grid>
+        <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding StatusText}">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+              <Style.Triggers>
+                <DataTrigger Value="True" Binding="{Binding HasError}">
+                  <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </TextBlock>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Style="{StaticResource PrimaryButtonStyle}" Height="30" Padding="14,0" Margin="0,0,6,0" Command="{Binding ExportHtmlCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolExport}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Xuất HTML / PDF" TextWrapping="NoWrap" />
+            </StackPanel>
+          </Button>
+          <Button Content="Đóng" Style="{StaticResource DefaultButtonStyle}" Height="30" Padding="14,0" Click="q8M99EbQ0Zi" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

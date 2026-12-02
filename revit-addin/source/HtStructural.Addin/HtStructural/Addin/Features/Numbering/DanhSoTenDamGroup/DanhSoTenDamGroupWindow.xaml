@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Numbering.DanhSoTenDamGroup.DanhSoTenDamGroupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Title="Đánh số tên Dầm" Width="900" SizeToContent="Height" MaxHeight="850" WindowStartupLocation="CenterScreen" xmlns:danhsotendamgroup="clr-namespace:HtStructural.Addin.Features.Numbering.DanhSoTenDamGroup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="TransparentGrayButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#1CFFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="#35FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Control.Padding}" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#30FFFFFF" />
+            <Setter Property="BorderBrush" Value="#50FFFFFF" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#10FFFFFF" />
+            <Setter Property="BorderBrush" Value="#25FFFFFF" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="TransparentRedButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource TransparentGrayButtonStyle}">
+        <Setter Property="Background" Value="#1CFFFFFF" />
+        <Setter Property="BorderBrush" Value="#45FF4B4B" />
+        <Setter Property="Foreground" Value="#FFFF8585" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#15FF4B4B" />
+            <Setter Property="BorderBrush" Value="#65FF4B4B" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#08FF4B4B" />
+            <Setter Property="BorderBrush" Value="#30FF4B4B" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="TransparentCyanButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource TransparentGrayButtonStyle}">
+        <Setter Property="Background" Value="#1CFFFFFF" />
+        <Setter Property="BorderBrush" Value="#4500E5FF" />
+        <Setter Property="Foreground" Value="#FF85F5FF" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#1500E5FF" />
+            <Setter Property="BorderBrush" Value="#6500E5FF" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="#0800E5FF" />
+            <Setter Property="BorderBrush" Value="#3000E5FF" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="16,16,16,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="340" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,4,0">
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12" Background="{StaticResource PanelBgBrush}">
+            <StackPanel>
+              <TextBlock Text="QUẢN LÝ CẤU HÌNH" FontWeight="Bold" Margin="0,0,0,8" Foreground="{StaticResource PrimaryBrush}" />
+              <TextBlock Text="Thư mục lưu cấu hình:" Margin="0,0,0,4" Opacity="0.8" FontSize="11" />
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox IsReadOnly="True" Height="24" VerticalContentAlignment="Center" FontSize="10.5" ToolTip="Đường dẫn thư mục lưu cấu hình" Text="{Binding ConfigFolderPath, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="..." Style="{StaticResource TransparentGrayButtonStyle}" Width="30" Height="24" Padding="0" Margin="4,0,0,0" ToolTip="Chọn thư mục lưu cấu hình" Command="{Binding BrowseConfigFolderCommand}" />
+              </Grid>
+              <TextBlock Text="Bộ cấu hình:" Margin="0,0,0,4" Opacity="0.8" FontSize="11" />
+              <Grid Margin="0,0,0,10">
+                <ComboBox Height="24" VerticalContentAlignment="Center" ItemsSource="{Binding SavedConfigs}" SelectedItem="{Binding SelectedConfigItem}" />
+              </Grid>
+              <TextBlock Text="Đặt tên cấu hình để lưu:" Margin="0,0,0,4" Opacity="0.8" FontSize="11" />
+              <TextBox Height="24" VerticalContentAlignment="Center" Margin="0,0,0,10" ToolTip="Nhập tên cấu hình để lưu" Text="{Binding SelectedConfigName, UpdateSourceTrigger=PropertyChanged}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Lưu cấu hình" Style="{StaticResource TransparentCyanButtonStyle}" Height="28" Command="{Binding SaveConfigCommand}" />
+                <Button Grid.Column="2" Content="Xóa cấu hình" Style="{StaticResource TransparentRedButtonStyle}" Height="28" Command="{Binding DeleteConfigCommand}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12" Background="{StaticResource PanelBgBrush}">
+            <StackPanel>
+              <TextBlock Text="CẤU HÌNH CHUNG" FontWeight="Bold" Margin="0,0,0,8" Foreground="{StaticResource PrimaryBrush}" />
+              <CheckBox Content="Phân loại theo phương (X, Y, Xiên)" Margin="0,0,0,10" IsChecked="{Binding SeparateByDirection}" />
+              <CheckBox Content="Gom nhóm dầm liên tục qua cột" Margin="0,0,0,10" IsChecked="{Binding GroupContinuousBeams}" />
+              <CheckBox Content="Đánh số thứ tự từng dầm (-1, -2...)" Margin="0,0,0,10" ToolTip="Xóa Token {S} nếu không bật tùy chọn này." IsChecked="{Binding UniqueNamePerBeam}" />
+              <CheckBox Content="Chỉ đánh số thứ tự {S} khi dầm &gt; 1 đoạn" Margin="0,0,0,10" ToolTip="Dầm đơn (1 đoạn) chỉ lấy số nhóm dầm {N}, dầm liên tục (&gt; 1 đoạn) mới thêm số thứ tự phân đoạn {S}." IsChecked="{Binding OnlyIndexIfMultiSpan}" IsEnabled="{Binding UniqueNamePerBeam}" />
+              <CheckBox Content="Gom phân đoạn dầm theo Tên cũ" Margin="0,0,0,4" ToolTip="Các phân đoạn dầm liên tục có cùng Tên cũ sẽ chung một chỉ số {S}." IsChecked="{Binding GroupSegmentsByOldMark}" IsEnabled="{Binding UniqueNamePerBeam}" />
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12" Background="{StaticResource PanelBgBrush}">
+            <StackPanel>
+              <TextBlock Text="CẤU TRÚC ĐẶT TÊN" FontWeight="Bold" Margin="0,0,0,8" Foreground="{StaticResource PrimaryBrush}" />
+              <TextBlock Text="Mẫu tên dầm (Format):" Margin="0,0,0,4" Opacity="0.8" />
+              <TextBox FontSize="14" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Padding="8,4" Height="30" ToolTip="Nhập định dạng tên. VD: {T}-D{P}{N}-{S}" Text="{Binding NameFormat, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Ký hiệu:  {T} = Tên tầng   |   {P} = Phương   |   {N} = Số nhóm   |   {S} = Số thứ tự" FontSize="10.5" TextWrapping="Wrap" Opacity="0.6" Margin="0,8,0,0" />
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,4" Background="{StaticResource PanelBgBrush}">
+            <StackPanel>
+              <TextBlock Text="THÔNG SỐ KHỞI TẠO" FontWeight="Bold" Margin="0,0,0,8" Foreground="{StaticResource PrimaryBrush}" />
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Tham số gán tên:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox Grid.Column="1" Width="150" Height="24" VerticalContentAlignment="Center" ItemsSource="{Binding AvailableParameters}" SelectedItem="{Binding SelectedParameter}" />
+              </Grid>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Ghi đè Tên Tầng ({T}):" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox Grid.Column="1" Width="150" Height="24" ToolTip="Để trống sẽ tự ánh xạ tên Level của dầm" Text="{Binding LevelPrefix, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Bắt đầu nhóm ({N}) từ:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <controls2:NumericUpDown Grid.Column="1" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Minimum="1" Width="70" Value="{Binding StartNumber}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <DataGrid Grid.Column="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" Margin="0" MinHeight="380" ItemsSource="{Binding PreviewBeams}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Phương" Width="80" Binding="{Binding DirectionGroup}" />
+          <DataGridTextColumn Header="Nhóm" Width="80" Binding="{Binding GroupIndex}" />
+          <DataGridTextColumn Header="Tên cũ" Width="*" Binding="{Binding OldMark}" />
+          <DataGridTextColumn Header="Tên mới" Width="*" Binding="{Binding NewMark}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+    <Grid Row="1" Margin="16,8,16,16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12" Opacity="0.85" FontWeight="SemiBold" Text="{Binding StatusText}" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Hủy" Style="{StaticResource TransparentRedButtonStyle}" Width="80" Margin="0,0,8,0" Height="30" Command="{Binding CancelCommand}" />
+        <Button Content="Áp dụng" Style="{StaticResource TransparentCyanButtonStyle}" Width="100" Height="30" Command="{Binding ApplyCommand}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</local_core:BaseWindow>

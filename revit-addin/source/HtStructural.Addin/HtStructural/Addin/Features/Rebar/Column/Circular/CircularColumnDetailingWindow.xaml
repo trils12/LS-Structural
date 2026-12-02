@@ -1,0 +1,776 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Column.Circular.CircularColumnDetailingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui_ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:draft="clr-namespace:HtStructural.Addin.Services.DraftingExport" Width="1460" Height="880" MinWidth="1180" MinHeight="700" WindowStartupLocation="CenterScreen" Background="{DynamicResource BodyBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" UseLayoutRounding="True" SnapsToDevicePixels="True" xmlns:circular="clr-namespace:HtStructural.Addin.Features.Rebar.Column.Circular" Title="{Binding WindowTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Symbols.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="CompactFieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,5,0" />
+      </Style>
+      <Style x:Key="SectionHeaderBarStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource SteelNavyBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SteelNavyBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Border.Padding" Value="8,5" />
+      </Style>
+      <Style x:Key="SearchPlaceholderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#64748B" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="24,0,6,0" />
+        <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+          <DataTrigger Value="" Binding="{Binding Text, ElementName=SearchBox}">
+            <Setter Property="Visibility" Value="Visible" />
+          </DataTrigger>
+          <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="{x:Null}">
+            <Setter Property="Visibility" Value="Visible" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="QuickInputBoxStyle" TargetType="{x:Type TextBox}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="5,1" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InputBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="QuickComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Padding" Value="6,0,22,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+      </Style>
+      <Style x:Key="GridCellComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Margin" Value="1,0" />
+        <Setter Property="Padding" Value="6,0,22,0" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+      </Style>
+      <Style x:Key="CompactDataGridCellStyle" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource {x:Type DataGridCell}}">
+        <Setter Property="Padding" Value="4,1" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type DataGridCell}">
+              <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CompactCheckBoxStyle" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="ModeRadioPillStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Background" Value="#282A34" />
+        <Setter Property="BorderBrush" Value="#323544" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="3" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#646E85" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#4A5268" />
+                  <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#646E85" />
+                  <Setter Property="Foreground" Value="#FACC15" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="ToolbarToggleStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="#282A34" />
+        <Setter Property="BorderBrush" Value="#323544" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="3" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#646E85" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#4A5268" />
+                  <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#646E85" />
+                  <Setter Property="Foreground" Value="#FACC15" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CompactDataGridStyle" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource {x:Type DataGrid}}">
+        <Setter Property="Background" Value="{DynamicResource InputBgBrush}" />
+        <Setter Property="DataGrid.RowBackground" Value="{DynamicResource PanelBgBrush}" />
+        <Setter Property="DataGrid.AlternatingRowBackground" Value="{DynamicResource RowAltBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="DataGrid.GridLinesVisibility" Value="All" />
+        <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="#2C2F3B" />
+        <Setter Property="DataGrid.VerticalGridLinesBrush" Value="#2C2F3B" />
+        <Setter Property="DataGrid.HeadersVisibility" Value="Column" />
+        <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+        <Setter Property="DataGrid.CanUserAddRows" Value="False" />
+        <Setter Property="DataGrid.CanUserDeleteRows" Value="False" />
+        <Setter Property="DataGrid.RowHeight" Value="28" />
+        <Setter Property="DataGrid.ColumnHeaderHeight" Value="27" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="DataGrid.CellStyle" Value="{StaticResource CompactDataGridCellStyle}" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="36" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource SteelNavyBgBrush}" BorderBrush="{DynamicResource SteelNavyBorderBrush}" BorderThickness="0,0,0,1" Padding="8,4">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="0,0,4,0" ToolTip="Quét chọn lại các cột tròn trên mô hình Revit" Command="{Binding PickColumnsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolAdd}" Stretch="Uniform" Width="12" Height="12" StrokeThickness="1.5" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Quét Cột" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="0,0,8,0" ToolTip="Tự động quét toàn bộ cột tròn trong View Revit hiện hành" Command="{Binding ScanViewColumnsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolRefresh}" Stretch="Uniform" Width="12" Height="12" StrokeThickness="1.5" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Quét View" />
+            </StackPanel>
+          </Button>
+          <Border Width="1" Height="18" Background="#323544" Margin="2,0,8,0" />
+          <TextBlock Text="Cấu hình:" Style="{StaticResource CompactFieldLabelStyle}" />
+          <TextBox Width="175" Style="{StaticResource QuickInputBoxStyle}" IsReadOnly="True" Margin="0,0,4,0" Text="{Binding ConfigFolderPath, Mode=TwoWay}" ToolTip="{Binding ConfigStatusMessage}" />
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Width="28" Padding="0" Margin="0,0,4,0" ToolTip="Chọn thư mục lưu cấu hình SQLite" Command="{Binding BrowseConfigFolderCommand}">
+            <Path Data="{StaticResource SymbolFolderOpen}" Stretch="Uniform" Width="13" Height="13" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="7,0" Margin="0,0,4,0" ToolTip="Lưu cấu hình nhóm cột đang chọn" Command="{Binding SaveSelectedConfigCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSave}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Lưu cột" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="7,0" Margin="0,0,6,0" ToolTip="Lưu cấu hình tất cả nhóm cột" Command="{Binding SaveAllConfigCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSaveAs}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Lưu tất cả" />
+            </StackPanel>
+          </Button>
+          <CheckBox Content="Tự động nạp" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding IsAutoLoadConfig, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Khung:" Style="{StaticResource CompactFieldLabelStyle}" />
+          <ComboBox DisplayMemberPath="DisplayName" Width="205" Style="{StaticResource QuickComboBoxStyle}" Margin="0,0,8,0" ItemsSource="{Binding AvailableTitleBlocks}" SelectedItem="{Binding SelectedTitleBlock, Mode=TwoWay}" />
+          <TextBlock Text="TL MCD:" Style="{StaticResource CompactFieldLabelStyle}" />
+          <ComboBox Width="86" Style="{StaticResource QuickComboBoxStyle}" Margin="0,0,8,0" ItemsSource="{Binding ScaleOptions}" SelectedItem="{Binding SelectedScale, Mode=TwoWay}" />
+          <TextBlock Text="MCN:" Style="{StaticResource CompactFieldLabelStyle}" />
+          <ComboBox Width="78" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding McnScaleOptions}" SelectedItem="{Binding SelectedMcnScale, Mode=TwoWay}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="242" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="#14151B" BorderBrush="#2C2F3B" BorderThickness="0,0,1,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Style="{StaticResource SectionHeaderBarStyle}">
+            <DockPanel>
+              <Border DockPanel.Dock="Left" Width="3.5" Height="14" Background="#646E85" CornerRadius="1" Margin="0,0,6,0" />
+              <TextBlock DockPanel.Dock="Right" FontSize="10.5" Foreground="#9CA3AF" VerticalAlignment="Center" Text="{Binding ColumnGroupCountText}" />
+              <TextBlock Text="NHÓM CỘT TRÒN" FontWeight="SemiBold" FontSize="11.5" Foreground="#E8E8EC" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <Border Grid.Row="1" Padding="6,6,6,4" Background="#14151B">
+            <Grid>
+              <TextBox Name="SearchBox" Style="{StaticResource QuickInputBoxStyle}" Height="24" Padding="24,2,6,2" Text="{Binding SearchColumnText, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="Tìm tên cột, đường kính..." Style="{StaticResource SearchPlaceholderStyle}" />
+              <Path Data="{StaticResource SymbolSearch}" Stretch="Uniform" Width="12" Height="12" StrokeThickness="1.5" Stroke="#64748B" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0" IsHitTestVisible="False" />
+            </Grid>
+          </Border>
+          <ListBox Grid.Row="2" Background="#00FFFFFF" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Padding="4,2" ItemsSource="{Binding FilteredColumnModels}" SelectedItem="{Binding SelectedColumnModel, Mode=TwoWay}">
+            <ItemsControl.ItemContainerStyle>
+              <Style TargetType="{x:Type ListBoxItem}">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="2,2" />
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                      <Border Name="CardBd" Background="#20222A" BorderBrush="#2C2F3B" BorderThickness="1" CornerRadius="4" Padding="8,6" Cursor="Hand">
+                        <ContentPresenter />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                          <Setter TargetName="CardBd" Property="Border.BorderBrush" Value="#646E85" />
+                        </Trigger>
+                        <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                          <Setter TargetName="CardBd" Property="Border.Background" Value="#252A36" />
+                          <Setter TargetName="CardBd" Property="Border.BorderBrush" Value="#F59E0B" />
+                          <Setter TargetName="CardBd" Property="Border.BorderThickness" Value="1.5" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,2">
+                    <Border DockPanel.Dock="Right" Background="#1B3B2B" BorderBrush="#4CC97A" BorderThickness="1" CornerRadius="2" Padding="5,0" Visibility="{Binding HasStatusBadge, Converter={StaticResource BoolToVis}}">
+                      <TextBlock FontSize="9.5" FontWeight="SemiBold" Foreground="#4CC97A" Text="{Binding StatusBadgeText}" />
+                    </Border>
+                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#FACC15" TextTrimming="CharacterEllipsis" Text="{Binding GroupHeaderTitle}" />
+                  </DockPanel>
+                  <TextBlock FontSize="10.5" Foreground="#CBD5E1" TextTrimming="CharacterEllipsis" Text="{Binding SectionAndHeightSummary}" />
+                  <TextBlock FontSize="10.5" Foreground="#94A3B8" TextTrimming="CharacterEllipsis" Margin="0,1,0,0" Text="{Binding RebarBriefSummary}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+          <Border Grid.Row="3" Background="#1C1E26" BorderBrush="#2C2F3B" BorderThickness="0,1,0,0" Padding="6">
+            <UniformGrid Rows="2" Columns="2">
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding CopyTemplateCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolCopy}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Copy mẫu" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding PasteTemplateCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolPaste}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Dán mẫu" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding SelectInRevitCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolIsolate}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Chọn Revit" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding RemoveColumnCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Xóa nhóm" />
+                </StackPanel>
+              </Button>
+            </UniformGrid>
+          </Border>
+        </Grid>
+      </Border>
+      <Grid Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" MinHeight="30" />
+          <RowDefinition Height="1.30*" MinHeight="220" />
+          <RowDefinition Height="5" />
+          <RowDefinition Height="0.95*" MinHeight="195" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{DynamicResource SteelNavyBgBrush}" BorderBrush="{DynamicResource SteelNavyBorderBrush}" BorderThickness="0,0,0,1" Padding="6,3">
+          <DockPanel LastChildFill="True">
+            <WrapPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+              <ToggleButton Style="{StaticResource ToolbarToggleStyle}" Margin="0,1,4,1" ToolTip="Bật/tắt chế độ bấm 2 chấm thép trên MCN để nối Đai C hoặc Đai kín" IsChecked="{Binding IsPickStirrupMode, Mode=TwoWay}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolEdit}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" />
+                  <TextBlock Text="Pick Đai MCN" />
+                </StackPanel>
+              </ToggleButton>
+              <RadioButton GroupName="TiePickMode" Content="Đai C" Foreground="#D1D5DB" FontSize="11" VerticalAlignment="Center" Margin="2,1,4,1" IsChecked="{Binding IsOpenCTiePickMode, Mode=TwoWay}" />
+              <RadioButton GroupName="TiePickMode" Content="Đai kín" Foreground="#D1D5DB" FontSize="11" VerticalAlignment="Center" Margin="0,1,5,1" IsChecked="{Binding IsClosedTiePickMode, Mode=TwoWay}" />
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="6,0" Margin="0,1,8,1" ToolTip="Xóa toàn bộ đai cấu tạo đã pick của nhóm hiện tại" Command="{Binding ClearAllPickedStirrupsCommand}">
+                <TextBlock Text="Xóa đai" />
+              </Button>
+              <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="7,2" Margin="0,1">
+                <TextBlock FontSize="10.8" FontWeight="SemiBold" Foreground="{DynamicResource GoldBrush}" VerticalAlignment="Center" Text="{Binding TakeoffSummaryText}" />
+              </Border>
+            </WrapPanel>
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="7,0" Margin="0,1,6,1" ToolTip="Thu phóng vừa khung giấy (Double-Click Canvas)" Command="{Binding ZoomFitShopCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolZoom}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Zoom Fit" />
+                </StackPanel>
+              </Button>
+              <CheckBox Content="MC dọc" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowMcd, Mode=TwoWay}" />
+              <CheckBox Content="MC ngang" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowMcn, Mode=TwoWay}" />
+              <CheckBox Content="Tách thanh" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowExplodedBars, Mode=TwoWay}" />
+              <CheckBox Content="Bảng TKCT" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowSchedule, Mode=TwoWay}" />
+              <CheckBox Content="BT &amp; VK" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowConcreteBoq, Mode=TwoWay}" />
+              <CheckBox Content="Mũi tên LK" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowLinkArrows, Mode=TwoWay}" />
+              <CheckBox Content="Gộp MCN" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.MergeIdenticalStoryMcns, Mode=TwoWay}" />
+              <CheckBox Content="Khung giấy" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ShowTitleBlock, Mode=TwoWay}" />
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="7,0" Margin="0,1" ToolTip="Đặt lại toàn bộ vị trí khối và nhãn đã kéo" Command="{Binding Reset2DLayoutCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolReset}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Đặt lại 2D" />
+                </StackPanel>
+              </Button>
+            </WrapPanel>
+          </DockPanel>
+        </Border>
+        <Grid Row="1">
+          <Border Name="ShopCanvasHost" Background="#181B20" />
+          <Border IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,8" Background="#CC14151B" BorderBrush="#323544" BorderThickness="1" CornerRadius="3" Padding="8,3">
+            <TextBlock FontSize="10.5" Foreground="#94A3B8" Text="{Binding HoverHintText}" />
+          </Border>
+        </Grid>
+        <GridSplitter Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ShowsPreview="False" Background="#14151B" Cursor="SizeNS" />
+        <Grid Row="3">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="{DynamicResource SteelNavyBgBrush}" BorderBrush="{DynamicResource SteelNavyBorderBrush}" BorderThickness="0,1,0,1" Padding="8,2">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="Tên:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="62" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.HostMark, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="BV:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="40" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.Cover, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="Nối(xd):" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="40" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.LapLengthMultiplier, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="Cao móng:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="54" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.FoundationHeight, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="Bẻ chờ:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="48" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.DowelHorizontalBend, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="Neo đỉnh:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <TextBox Width="48" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.TopAnchorLength, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+              <TextBlock Text="BT:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <ComboBox Width="64" Style="{StaticResource QuickComboBoxStyle}" Margin="0,0,8,0" ItemsSource="{Binding ConcreteGrades}" SelectedItem="{Binding Model.ConcreteGrade, Mode=TwoWay}" />
+              <TextBlock Text="Thép chủ:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <ComboBox Width="84" Style="{StaticResource QuickComboBoxStyle}" Margin="0,0,8,0" ItemsSource="{Binding MainSteelGrades}" SelectedItem="{Binding Model.MainSteelGrade, Mode=TwoWay}" />
+              <TextBlock Text="Đai:" Style="{StaticResource CompactFieldLabelStyle}" />
+              <ComboBox Width="84" Style="{StaticResource QuickComboBoxStyle}" Margin="0,0,8,0" ItemsSource="{Binding StirrupSteelGrades}" SelectedItem="{Binding Model.StirrupSteelGrade, Mode=TwoWay}" />
+              <TextBlock Text="Tròn(mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+              <ComboBox Width="56" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding RoundingOptions}" SelectedItem="{Binding Model.RoundingStepMm, Mode=TwoWay}" />
+            </WrapPanel>
+          </Border>
+          <TabControl Grid.Row="1" Background="#181920" BorderBrush="#2C2F3B" BorderThickness="0,1,0,0" Padding="4" SelectedIndex="{Binding SelectedMainTabIndex, Mode=TwoWay}">
+            <TabItem Header="1. Hình học &amp; Cài đặt chung">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <GroupBox Grid.Column="0" Header="Thông số Thép chủ, Vùng gối &amp; Giật cấp" Background="#20222A" BorderBrush="#323544" Padding="8">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="155" />
+                        <ColumnDefinition Width="85" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="155" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="28" />
+                      </Grid.RowDefinitions>
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Lớp bảo vệ bê tông (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.Cover, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="0" Grid.Column="3" Text="Chiều dài nối cắt (×d):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="0" Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.CutRebarLapMultiplier, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Hệ số nối chồng (×d):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.LapLengthMultiplier, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="1" Grid.Column="3" Text="Bẻ ngang cắt thép (×d):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="1" Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.CutRebarBendMultiplier, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="Offset đai mép sàn (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.StirrupOffset, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="2" Grid.Column="3" Text="Ngưỡng giật cột (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="2" Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.SectionOffsetThreshold, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="3" Grid.Column="0" Text="Chia vùng gối (H / n):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.SupportZoneDivisor, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="3" Grid.Column="3" Text="Làm tròn vùng đai (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="3" Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.StirrupZoneRounding, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="4" Grid.Column="0" Text="Neo đỉnh mái (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.TopAnchorLength, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <CheckBox Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Content="Bố trí đai đi trong dầm giao" Style="{StaticResource CompactCheckBoxStyle}" ToolTip="Mặc định tắt: cốt đai dừng cách mặt sàn dưới và đáy dầm trên 50mm." IsChecked="{Binding Model.EnableBeamJointStirrups, Mode=TwoWay}" />
+                      <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,2,0,0" Command="{Binding SelectBeamCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolIsolate}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Chọn Dầm Giao Revit" />
+                        </StackPanel>
+                      </Button>
+                      <CheckBox Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="2" Content="Group thép 3D theo từng cột sau khi tạo" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.GroupRebarPerColumn, Mode=TwoWay}" />
+                    </Grid>
+                  </GroupBox>
+                  <GroupBox Grid.Column="2" Header="Chân móng, Nối so le, Nhấn cổ chai &amp; Đai xoắn" Background="#20222A" BorderBrush="#323544" Padding="8">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="135" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                      </Grid.RowDefinitions>
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều cao ngàm móng (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.FoundationHeight, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <TextBlock Grid.Row="0" Grid.Column="3" Text="Bẻ ke chờ móng (mm):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Row="0" Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.DowelHorizontalBend, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Tách riêng thép chờ chân cột" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.SeparateFoundationDowels, Mode=TwoWay}" />
+                      <CheckBox Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" Content="Đảo chiều bẻ ke ra ngoài" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.ReverseFoundationDowelBend, Mode=TwoWay}" />
+                      <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Nối so le cốt thép dọc (50%)" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.EnableSoleSplicing, Mode=TwoWay}" />
+                      <StackPanel Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <RadioButton GroupName="SpliceGapGroup" Content="10×d" ToolTip="Khoảng cách tịnh tự động giữa 2 vùng nối chồng so le = 10×d" Foreground="#D1D5DB" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" IsChecked="{Binding Model.UseSpliceGapAuto, Mode=TwoWay}" />
+                        <RadioButton GroupName="SpliceGapGroup" Content="KC:" ToolTip="Khoảng cách tịnh (mm) giữa 2 vùng nối chồng so le" Foreground="#D1D5DB" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center" IsChecked="{Binding Model.UseSpliceGapManual, Mode=TwoWay}" />
+                        <TextBox Width="56" ToolTip="Khoảng cách tịnh (mm) giữa 2 vùng nối chồng so le" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.SpliceGap, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      </StackPanel>
+                      <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Nhấn cổ chai mối nối 1:6" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.EnableSpliceCrank, Mode=TwoWay}" />
+                      <StackPanel Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Lệch (×d):" Style="{StaticResource CompactFieldLabelStyle}" />
+                        <TextBox Width="38" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" Text="{Binding Model.SpliceCrankOffsetMultiplier, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                        <TextBlock Text="Dốc 1:" Style="{StaticResource CompactFieldLabelStyle}" />
+                        <TextBox Width="38" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.SpliceCrankSlope, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      </StackPanel>
+                      <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Dùng đai xoắn ốc (bỏ chọn = đai tròn)" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding Model.UseSpiralStirrups, Mode=TwoWay}" />
+                      <StackPanel Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Vòng hoàn thiện Chân/Đỉnh:" Style="{StaticResource CompactFieldLabelStyle}" />
+                        <TextBox Width="34" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,4,0" Text="{Binding Model.SpiralBaseFinishingTurns, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                        <TextBox Width="34" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding Model.SpiralTopFinishingTurns, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="5" Grid.Column="0" Text="Shape Đai tròn (Revit):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Row="5" Grid.Column="1" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding CircularStirrupShapeOptions}" SelectedItem="{Binding Model.CircularStirrupShapeName, Mode=TwoWay}" />
+                      <TextBlock Grid.Row="5" Grid.Column="3" Text="Shape Đai xoắn:" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Row="5" Grid.Column="4" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding SpiralStirrupShapeOptions}" SelectedItem="{Binding Model.SpiralStirrupShapeName, Mode=TwoWay}" />
+                    </Grid>
+                  </GroupBox>
+                </Grid>
+              </ScrollViewer>
+            </TabItem>
+            <TabItem Header="2. Thép dọc chủ">
+              <Grid Margin="4">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="30" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,4">
+                  <Button DockPanel.Dock="Left" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="8,0" Margin="0,0,8,0" Command="{Binding CopyMainRebarToAllCommand}">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource SymbolCopy}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      <TextBlock Text="Sao chép tầng đang chọn sang tầng khác" />
+                    </StackPanel>
+                  </Button>
+                  <TextBlock Text="Lưu ý: Thay đổi đường kính / số lượng thanh sẽ tự động cập nhật hàm lượng cốt thép, Mặt cắt ngang (MCN), Tách thanh &amp; Bảng thống kê 2D." FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" />
+                </DockPanel>
+                <DataGrid Grid.Row="1" Style="{StaticResource CompactDataGridStyle}" ItemsSource="{Binding Model.MainRebarList}" SelectedItem="{Binding SelectedMainRebar, Mode=TwoWay}">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tầng" Width="120" IsReadOnly="True" Binding="{Binding StoryName}" />
+                    <DataGridTextColumn Header="Đ.Kính Cột (mm)" Width="110" IsReadOnly="True" Binding="{Binding SectionDiameter, StringFormat='{}{0:0}'}" />
+                    <DataGridTemplateColumn Header="Phi thép chủ" Width="115">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <ComboBox Style="{StaticResource GridCellComboBoxStyle}" ItemsSource="{Binding DataContext.DiameterOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Diameter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Tổng số thanh" Width="105" Binding="{Binding TotalQuantity, UpdateSourceTrigger=PropertyChanged}" />
+                    <DataGridTextColumn Header="Hàm lượng (%)" Width="100" IsReadOnly="True" Binding="{Binding ReinforcementRatioText}" />
+                    <DataGridTextColumn Header="Lớp BV (mm)" Width="95" Binding="{Binding Cover, UpdateSourceTrigger=PropertyChanged}" />
+                    <DataGridTextColumn Header="Cao dầm (mm)" Width="100" Binding="{Binding BeamDepth, UpdateSourceTrigger=PropertyChanged}" />
+                    <DataGridCheckBoxColumn Header="Chờ móng" Width="85" Binding="{Binding IsDowel, UpdateSourceTrigger=PropertyChanged}" />
+                    <DataGridCheckBoxColumn Header="Neo đỉnh" Width="85" Binding="{Binding HasTopAnchor, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Grid>
+            </TabItem>
+            <TabItem Header="3. Cốt đai &amp; Đai cấu tạo">
+              <Grid Margin="4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="1.25*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Grid Column="0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="28" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <DockPanel Grid.Row="0" Margin="0,0,0,4">
+                    <Button DockPanel.Dock="Left" Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="8,0" Margin="0,0,8,0" Command="{Binding CopyStirrupToAllCommand}">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource SymbolCopy}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <TextBlock Text="Copy đai sang tầng khác" />
+                      </StackPanel>
+                    </Button>
+                    <CheckBox DockPanel.Dock="Left" Content="Đai đi trong dầm" Style="{StaticResource CompactCheckBoxStyle}" Margin="0,0,8,0" ToolTip="Mặc định tắt: cốt đai dừng cách mặt trên sàn và đáy dầm một khoảng Offset (50mm). Bật khi cần rải đai xuyên qua nút dầm giao." IsChecked="{Binding Model.EnableBeamJointStirrups, Mode=TwoWay}" />
+                    <TextBlock DockPanel.Dock="Left" Text="Cách mép:" Style="{StaticResource CompactFieldLabelStyle}" />
+                    <TextBox DockPanel.Dock="Left" Width="42" Style="{StaticResource QuickInputBoxStyle}" Margin="0,0,8,0" ToolTip="Khoảng cách từ vòng đai đầu/cuối đến mặt sàn dưới và đáy dầm trên (mặc định 50mm)" Text="{Binding Model.StirrupOffset, UpdateSourceTrigger=LostFocus}" KeyDown="hTxswGO6YtX" />
+                    <UniformGrid DockPanel.Dock="Right" Rows="1" Columns="2" VerticalAlignment="Center" Margin="6,0,0,0">
+                      <RadioButton GroupName="Tab3StirrupKind" Content="Đai tròn (M_T3)" Style="{StaticResource ModeRadioPillStyle}" Margin="0,0,3,0" ToolTip="Cốt đai tròn từng vòng tách lớp M_T3" IsChecked="{Binding Model.IsCircularStirrupMode, Mode=TwoWay}" />
+                      <RadioButton GroupName="Tab3StirrupKind" Content="Đai xoắn (M_SP)" Style="{StaticResource ModeRadioPillStyle}" ToolTip="Cốt đai xoắn ốc liên tục M_SP" IsChecked="{Binding Model.UseSpiralStirrups, Mode=TwoWay}" />
+                    </UniformGrid>
+                    <TextBlock Text="Chọn chế độ đai:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" />
+                  </DockPanel>
+                  <DataGrid Grid.Row="1" Style="{StaticResource CompactDataGridStyle}" ItemsSource="{Binding Model.StirrupList}" SelectedItem="{Binding SelectedStirrup, Mode=TwoWay}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="Tầng" Width="88" IsReadOnly="True" Binding="{Binding StoryName}" />
+                      <DataGridTemplateColumn Header="Phi đai" Width="88">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <ComboBox Style="{StaticResource GridCellComboBoxStyle}" ItemsSource="{Binding DataContext.DiameterOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Diameter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridCheckBoxColumn Header="Đều" Width="46" Binding="{Binding IsUniform, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridCheckBoxColumn Header="2 Vùng" Width="56" Binding="{Binding IsTwoZone, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridCheckBoxColumn Header="3 Vùng" Width="56" Binding="{Binding IsThreeZone, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridTextColumn Header="a Gối" Width="58" Binding="{Binding SpacingSupport, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridTextColumn Header="a Giữa" Width="58" Binding="{Binding SpacingCenter, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridTemplateColumn Header="Móc (Hook)" Width="*" MinWidth="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <ComboBox Style="{StaticResource GridCellComboBoxStyle}" ItemsSource="{Binding DataContext.HookOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Hook, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Grid>
+                <Grid Column="2">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="28" />
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <DockPanel Grid.Row="0" Margin="0,0,0,4">
+                    <Button DockPanel.Dock="Left" Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="7,0" Margin="0,0,4,0" Command="{Binding CopyStructuralStirrupToAllCommand}">
+                      <TextBlock Text="Copy sang tầng" />
+                    </Button>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource DefaultButtonStyle}" Height="24" Padding="7,0" Margin="0,0,6,0" Command="{Binding ClearStructuralPairsCommand}">
+                      <TextBlock Text="Xóa tầng chọn" />
+                    </Button>
+                    <TextBlock Text="Dùng nút 'Pick Đai MCN' trên thanh công cụ để bấm 2 chấm thép trên bản vẽ MCN" FontSize="10.5" Foreground="#4CC97A" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                  <DataGrid Grid.Row="1" Style="{StaticResource CompactDataGridStyle}" ItemsSource="{Binding Model.StructuralStirrupList}" SelectedItem="{Binding SelectedStructuralStirrup, Mode=TwoWay}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="Tầng" Width="88" IsReadOnly="True" Binding="{Binding StoryName}" />
+                      <DataGridTemplateColumn Header="Phi đai" Width="86">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <ComboBox Style="{StaticResource GridCellComboBoxStyle}" ItemsSource="{Binding DataContext.DiameterOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Diameter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTextColumn Header="a (mm)" Width="62" Binding="{Binding Spacing, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridTextColumn Header="Các cặp Đai C / Đai kín (K)" Width="*" IsReadOnly="True" Binding="{Binding PositionDesc}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Grid>
+              </Grid>
+            </TabItem>
+            <TabItem Header="4. Gán thông tin &amp; Xuất hồ sơ">
+              <Grid Margin="4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="1.25*" />
+                </Grid.ColumnDefinitions>
+                <GroupBox Grid.Column="0" Header="Tham số Rebar Revit &amp; Quản lý Cấu hình SQLite" Background="#20222A" BorderBrush="#323544" Padding="8">
+                  <StackPanel>
+                    <Grid Margin="0,0,0,6">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="155" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                      </Grid.RowDefinitions>
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="Parameter Tầng (Level):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Row="0" Grid.Column="1" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding AvailableRebarParameters}" SelectedItem="{Binding SharedLevelParameter, Mode=TwoWay}" />
+                      <TextBlock Grid.Row="1" Grid.Column="0" Text="Parameter Layer (Loại):" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding AvailableRebarParameters}" SelectedItem="{Binding SharedLayerParameter, Mode=TwoWay}" />
+                      <TextBlock Grid.Row="2" Grid.Column="0" Text="Parameter Số lượng:" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Row="2" Grid.Column="1" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding AvailableRebarParameters}" SelectedItem="{Binding SharedQuantityParameter, Mode=TwoWay}" />
+                      <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Tự động gán Partition = Host Mark (tên cấu kiện)" Style="{StaticResource CompactCheckBoxStyle}" IsChecked="{Binding SharedAutoPartition, Mode=TwoWay}" />
+                    </Grid>
+                    <UniformGrid Rows="1" Columns="4" Margin="0,4,0,0">
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding SaveSelectedConfigCommand}">
+                        <TextBlock Text="Lưu cột" />
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding SaveAllConfigCommand}">
+                        <TextBlock Text="Lưu tất cả" />
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding DeleteSelectedConfigCommand}">
+                        <TextBlock Text="Xóa cột" />
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" Command="{Binding DeleteAllConfigCommand}">
+                        <TextBlock Text="Xóa hết" />
+                      </Button>
+                    </UniformGrid>
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Grid.Column="2" Header="Thống Kê Mọi Hình Dạng (2D / Quét 3D) &amp; Dàn Trang Hồ Sơ" Background="#20222A" BorderBrush="#323544" Padding="8">
+                  <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="95" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="0" Text="View Template Drafting:" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource QuickComboBoxStyle}" ItemsSource="{Binding AvailableDraftingViewTemplates}" SelectedItem="{Binding SelectedDraftingViewTemplate, Mode=TwoWay}" />
+                      <TextBlock Grid.Column="3" Text="Tiền tố Sheet:" Style="{StaticResource CompactFieldLabelStyle}" />
+                      <TextBox Grid.Column="4" Style="{StaticResource QuickInputBoxStyle}" Text="{Binding SheetNumberPrefix, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <UniformGrid Rows="1" Columns="5" Margin="0,0,0,6">
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" ToolTip="Quét hình dạng cốt thép 3D thực tế trong cột Revit (M_T3, M_SP, polyline 3D)" Command="{Binding Scan3DRebarScheduleCommand}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolViewFilter}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Quét Thép 3D" />
+                        </StackPanel>
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" ToolTip="Quay lại bảng thống kê tự động từ cấu hình 2D" Command="{Binding Clear3DScanOverrideCommand}" IsEnabled="{Binding HasScanned3DOverride}">
+                        <TextBlock Text="Về Công Thức 2D" />
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" ToolTip="Mở cửa sổ xem trước SVG/Vector mọi hình dạng và chỉnh sửa bảng thống kê" Command="{Binding OpenScheduleManagerCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolList}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="QL Thống Kê" />
+                        </StackPanel>
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" ToolTip="Xuất Excel (.xlsx) kèm hình vẽ mọi hình dạng sắc nét" Command="{Binding ExportExcelScheduleCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolExcel}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Xuất Excel" />
+                        </StackPanel>
+                      </Button>
+                      <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2" ToolTip="Xuất bảng thống kê cốt thép định dạng CSV UTF-8" Command="{Binding ExportCsvBbsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <StackPanel Orientation="Horizontal">
+                          <Path Data="{StaticResource SymbolCSV}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                          <TextBlock Text="Xuất CSV" />
+                        </StackPanel>
+                      </Button>
+                    </UniformGrid>
+                    <TextBlock Text="Thống kê mọi hình dạng hỗ trợ đồng nhất trên 5 đầu ra: WPF Canvas 2D, Revit Drafting View &amp; Sheet, AutoCAD (Iso_HT.dwg), Excel (.xlsx) và CSV — bao gồm đai tròn M_T3, đai xoắn M_SP, đai C, đai kín đa giác, thanh uốn L/U, nhấn cổ chai 1:6 và quét trực tiếp từ Rebar 3D." FontSize="10.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                  </StackPanel>
+                </GroupBox>
+              </Grid>
+            </TabItem>
+            <TabItem Header="5. Quản Lý Thống Kê &amp; Xuất 2D">
+              <draftingexport:ShopRebarScheduleManagerView xmlns:draftingexport="clr-namespace:HtStructural.Addin.Features.ViewSheet.DraftingExport" DataContext="{Binding ScheduleManagerVM}" />
+            </TabItem>
+          </TabControl>
+        </Grid>
+      </Grid>
+    </Grid>
+    <ui_ctrl:StatusFooter Grid.Row="2" Visibility="Collapsed" />
+    <Border Grid.Row="2" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,4">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" FontSize="11.5" Foreground="#9CA3AF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" Text="{Binding StatusText}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox Content="Chỉ vẽ 3D đại diện" Style="{StaticResource CompactCheckBoxStyle}" ToolTip="Khi bật: chỉ vẽ thép 3D và thống kê 1 cột đại diện của nhóm đang chọn" IsChecked="{Binding DrawRepresentativeOnly, Mode=TwoWay}" />
+          <CheckBox Content="Áp dụng tất cả nhóm" Style="{StaticResource CompactCheckBoxStyle}" Margin="0,0,10,0" ToolTip="Khi bật: xuất bản vẽ 2D / vẽ thép 3D hàng loạt cho toàn bộ nhóm cột tròn trong danh sách" IsChecked="{Binding ApplyToAllGroups, Mode=TwoWay}" />
+          <UniformGrid Rows="1" Columns="5">
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="10,0" Margin="3,0" Command="{Binding ExportDraftingViewCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolRevit}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Drafting View" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="10,0" Margin="3,0" Command="{Binding ExportSheetCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolSheetRenumber}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Dàn Sheet" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="10,0" Margin="3,0" Command="{Binding ExportAutoCadCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolAutoCAD}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Xuất CAD" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" Padding="12,0" Margin="3,0" Command="{Binding ApplyCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolApply}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.6" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Vẽ Thép 3D" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="10,0" Margin="3,0,0,0" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolClose}" Stretch="Uniform" Width="10" Height="10" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="Đóng" />
+              </StackPanel>
+            </Button>
+          </UniformGrid>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

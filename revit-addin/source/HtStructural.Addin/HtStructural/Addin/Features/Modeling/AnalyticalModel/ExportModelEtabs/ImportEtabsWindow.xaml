@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.ExportModelEtabs.ImportEtabsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Title="Nhập Model từ ETABS" Width="1100" Height="720" MinWidth="900" MinHeight="600" xmlns:exportmodeletabs="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.ExportModelEtabs">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <controls:HeaderPanel Grid.Row="0" Title="Nhập Model từ ETABS" Subtitle="Đọc dữ liệu mô hình kết cấu từ ETABS và dựng model tương ứng trong Revit" />
+    <Grid Row="1" Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="380" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
+        <StackPanel>
+          <GroupBox Header="Kết nối ETABS" Margin="0,0,0,6">
+            <StackPanel Margin="5">
+              <Button Name="BtnConnect" Content="Kết nối ETABS" Style="{DynamicResource PrimaryButtonStyle}" Margin="0,0,0,5" Click="qJnmzSeHks9" />
+              <TextBlock TextWrapping="Wrap" Margin="0,2" Text="{Binding ConnectionStatus}" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Dữ liệu Import" Margin="0,0,0,6" IsEnabled="{Binding IsConnected}">
+            <StackPanel Margin="5">
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportGrids}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Grid" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding GridCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportLevels}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Level" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding StoryCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportColumns}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Cột" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding ColumnCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportWalls}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Vách" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding WallCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportBeams}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Dầm" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding BeamCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+              <CheckBox Margin="0,2" IsChecked="{Binding ImportFloors}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Sàn" Width="55" />
+                  <TextBlock Foreground="{DynamicResource AccentBrush}" Text="{Binding FloorCount, StringFormat=({0})}" />
+                </StackPanel>
+              </CheckBox>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Mapping tiết diện" Margin="0,0,0,6" IsEnabled="{Binding IsConnected}">
+            <StackPanel Margin="5">
+              <Expander Header="Cột" IsExpanded="True" Margin="0,0,0,4">
+                <StackPanel Margin="0,3,0,0">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="Family:" VerticalAlignment="Center" Width="45" />
+                    <ComboBox Width="200" ItemsSource="{Binding RevitColumnFamilies}" SelectedItem="{Binding SelectedColumnFamily}" />
+                  </StackPanel>
+                  <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="110" IsReadOnly="True" ItemsSource="{Binding ColumnMappings}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="ETABS" Width="120" Binding="{Binding EtabsName}" />
+                      <DataGridTextColumn Header="Kích thước" Width="*" Binding="{Binding Dimensions}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </StackPanel>
+              </Expander>
+              <Expander Header="Dầm" IsExpanded="True" Margin="0,0,0,4">
+                <StackPanel Margin="0,3,0,0">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="Family:" VerticalAlignment="Center" Width="45" />
+                    <ComboBox Width="200" ItemsSource="{Binding RevitBeamFamilies}" SelectedItem="{Binding SelectedBeamFamily}" />
+                  </StackPanel>
+                  <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="110" IsReadOnly="True" ItemsSource="{Binding BeamMappings}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="ETABS" Width="120" Binding="{Binding EtabsName}" />
+                      <DataGridTextColumn Header="Kích thước" Width="*" Binding="{Binding Dimensions}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </StackPanel>
+              </Expander>
+              <Expander Header="Vách" IsExpanded="False" Margin="0,0,0,4">
+                <StackPanel Margin="0,3,0,0">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="Type:" VerticalAlignment="Center" Width="45" />
+                    <ComboBox Width="200" ItemsSource="{Binding RevitWallTypes}" SelectedItem="{Binding SelectedWallBaseType}" />
+                  </StackPanel>
+                  <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="100" IsReadOnly="True" ItemsSource="{Binding WallMappings}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="ETABS" Width="120" Binding="{Binding EtabsName}" />
+                      <DataGridTextColumn Header="Độ dày" Width="*" Binding="{Binding Dimensions}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </StackPanel>
+              </Expander>
+              <Expander Header="Sàn" IsExpanded="False" Margin="0,0,0,4">
+                <StackPanel Margin="0,3,0,0">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="Type:" VerticalAlignment="Center" Width="45" />
+                    <ComboBox Width="200" ItemsSource="{Binding RevitFloorTypes}" SelectedItem="{Binding SelectedFloorBaseType}" />
+                  </StackPanel>
+                  <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="100" IsReadOnly="True" ItemsSource="{Binding FloorMappings}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="ETABS" Width="120" Binding="{Binding EtabsName}" />
+                      <DataGridTextColumn Header="Độ dày" Width="*" Binding="{Binding Dimensions}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </StackPanel>
+              </Expander>
+              <Button Name="BtnPreviewSections" Content="Tạo tiết diện xem trước" Style="{DynamicResource PrimaryButtonStyle}" Margin="0,5,0,0" Click="CaJmz8uPkvm" />
+              <TextBlock TextWrapping="Wrap" Margin="0,3,0,0" Foreground="{DynamicResource SuccessBrush}" Text="{Binding PreviewSectionsStatus}" />
+            </StackPanel>
+          </GroupBox>
+          <Button Name="BtnImport" Content="Nhập Model vào Revit" Style="{DynamicResource AccentButtonStyle}" Height="36" Margin="0,5,0,0" IsEnabled="{Binding CanImport}" Click="xcemzWWQN6N" />
+        </StackPanel>
+      </ScrollViewer>
+      <Grid Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Margin="0,0,0,5" Background="{DynamicResource SidebarBgBrush}" CornerRadius="3" Padding="8,4">
+          <WrapPanel VerticalAlignment="Center">
+            <TextBlock Text="Tầng:" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <ComboBox Name="CbStory" Width="120" Margin="0,0,15,0" ItemsSource="{Binding StoryNames}" SelectedItem="{Binding SelectedStory}" SelectionChanged="e9Mmzuab43v" />
+            <CheckBox Content="Cột" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowColumns}" Checked="Qnpmz1s4ocm" Unchecked="Qnpmz1s4ocm" />
+            <CheckBox Content="Dầm" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowBeams}" Checked="Qnpmz1s4ocm" Unchecked="Qnpmz1s4ocm" />
+            <CheckBox Content="Vách" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowWalls}" Checked="Qnpmz1s4ocm" Unchecked="Qnpmz1s4ocm" />
+            <CheckBox Content="Sàn" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowFloors}" Checked="Qnpmz1s4ocm" Unchecked="Qnpmz1s4ocm" />
+          </WrapPanel>
+        </Border>
+        <Border Grid.Row="1" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True" MouseWheel="nudmz7FjHxB" MouseLeftButtonDown="FqTmzOlFL5y" MouseLeftButtonUp="cxImzqNirqA" MouseMove="B4CmzgDVnge">
+          <Canvas Name="PreviewCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <UIElement.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform x:Name="CanvasScaleTransform" ScaleX="1" ScaleY="1" />
+                <TranslateTransform x:Name="BrrmzdMr34l" X="0" Y="0" />
+              </TransformGroup>
+            </UIElement.RenderTransform>
+          </Canvas>
+        </Border>
+      </Grid>
+    </Grid>
+    <controls:StatusFooter Grid.Row="2" StatusText="{Binding StatusMessage}" />
+  </Grid>
+</local_core:BaseWindow>

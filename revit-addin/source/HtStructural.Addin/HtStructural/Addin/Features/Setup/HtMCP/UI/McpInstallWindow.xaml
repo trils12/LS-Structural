@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Setup.HtMCP.UI.McpInstallWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Loaded="Window_Loaded" Title="Khởi tạo Môi trường MCP" Height="350" Width="500" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Setup.HtMCP.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="Đang khởi tạo thư viện nền tảng..." FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimaryBrush}" />
+    <TextBlock Grid.Row="1" Text="Quá trình này chỉ diễn ra ở lần chạy đầu tiên. Vui lòng không đóng cửa sổ này." Margin="0,5,0,10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+    <Border Grid.Row="2" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+      <TextBox Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#00FFFFFF" Foreground="{StaticResource TextPrimaryBrush}" BorderThickness="0" FontFamily="Consolas" Padding="5" />
+    </Border>
+    <ProgressBar Name="ProgressIndicator" Grid.Row="3" Height="4" Margin="0,15,0,0" IsIndeterminate="True" />
+  </Grid>
+</local_core:BaseWindow>

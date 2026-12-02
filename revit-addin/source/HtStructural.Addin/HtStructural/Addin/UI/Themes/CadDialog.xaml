@@ -1,0 +1,707 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary x:Class="HtStructural.Addin.UI.Themes.CadDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes">
+  <SolidColorBrush x:Key="Cad.Bg.Title" Color="#1C1E26" />
+  <SolidColorBrush x:Key="Cad.Bg.Dialog" Color="#181920" />
+  <SolidColorBrush x:Key="Cad.Bg.Panel" Color="#20222A" />
+  <SolidColorBrush x:Key="Cad.Bg.Input" Color="#14151B" />
+  <SolidColorBrush x:Key="Cad.Bg.ReadOnly" Color="#1C1E26" />
+  <SolidColorBrush x:Key="Cad.Bg.Hover" Color="#323544" />
+  <SolidColorBrush x:Key="Cad.Bg.Selected" Color="#282C37" />
+  <SolidColorBrush x:Key="Cad.Bg.Viewport" Color="#14151B" />
+  <SolidColorBrush x:Key="Cad.Border" Color="#2C2F3B" />
+  <SolidColorBrush x:Key="Cad.Border.Input" Color="#323544" />
+  <SolidColorBrush x:Key="Cad.Border.Group" Color="#323544" />
+  <SolidColorBrush x:Key="Cad.Text" Color="#E0E2EC" />
+  <SolidColorBrush x:Key="Cad.Text.Strong" Color="#E0E2EC" />
+  <SolidColorBrush x:Key="Cad.Text.Label" Color="#D0D4E4" />
+  <SolidColorBrush x:Key="Cad.Text.Muted" Color="#A0A4B8" />
+  <SolidColorBrush x:Key="Cad.Text.Section" Color="#A0A4B8" />
+  <SolidColorBrush x:Key="Cad.Accent" Color="#646E85" />
+  <SolidColorBrush x:Key="Cad.Accent.Bg" Color="#282C37" />
+  <SolidColorBrush x:Key="Cad.Primary" Color="#4A5268" />
+  <SolidColorBrush x:Key="Cad.Primary.Hover" Color="#646E85" />
+  <SolidColorBrush x:Key="Cad.Bg.Header" Color="#1C1E26" />
+  <SolidColorBrush x:Key="Cad.Bg.Button" Color="#282A34" />
+  <SolidColorBrush x:Key="Cad.Focus" Color="#8E97AE" />
+  <SolidColorBrush x:Key="Cad.Ok" Color="#4FD18B" />
+  <SolidColorBrush x:Key="Cad.Warn" Color="#FFB35C" />
+  <SolidColorBrush x:Key="Cad.Error" Color="#FF5D73" />
+  <FontFamily x:Key="Cad.Font.UI">Segoe UI</FontFamily>
+  <FontFamily x:Key="Cad.Font.Mono">Consolas</FontFamily>
+  <BooleanToVisibilityConverter x:Key="Cad.BoolToVis" />
+  <Style x:Key="Cad.Button" TargetType="{x:Type Button}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="Background" Value="{StaticResource Cad.Bg.Button}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Cad.Border.Input}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Primary}" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.Button.Accent" TargetType="{x:Type Button}" BasedOn="{StaticResource Cad.Button}" />
+  <Style x:Key="Cad.Button.Footer" TargetType="{x:Type Button}" BasedOn="{StaticResource Cad.Button}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinWidth" Value="84" />
+  </Style>
+  <Style x:Key="Cad.Button.Primary" TargetType="{x:Type Button}" BasedOn="{StaticResource Cad.Button.Footer}">
+    <Setter Property="Background" Value="{StaticResource Cad.Primary}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Cad.Accent}" />
+    <Setter Property="Foreground" Value="#FFFFFFFF" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Primary.Hover}" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#CBD5E1" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.TitleButton" TargetType="{x:Type Button}">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Section}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="Bd" Background="#00FFFFFF" CornerRadius="3">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.Chip" TargetType="{x:Type RadioButton}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Label}" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type RadioButton}">
+          <Border Name="Bd" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Control.Padding}" Background="{StaticResource Cad.Bg.Input}" BorderBrush="{StaticResource Cad.Border.Input}">
+            <ContentPresenter VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Accent.Bg}" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Accent}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ChipCheck" TargetType="{x:Type CheckBox}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinWidth" Value="44" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontFamily" Value="{StaticResource Cad.Font.Mono}" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Muted}" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type CheckBox}">
+          <Border Name="Bd" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Control.Padding}" Background="{StaticResource Cad.Bg.Input}" BorderBrush="{StaticResource Cad.Border.Input}">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Primary}" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.Input" TargetType="{x:Type TextBox}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontFamily" Value="{StaticResource Cad.Font.Mono}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Strong}" />
+    <Setter Property="Background" Value="{StaticResource Cad.Bg.Input}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Cad.Border.Input}" />
+    <Setter Property="TextBoxBase.CaretBrush" Value="{StaticResource Cad.Text.Strong}" />
+    <Setter Property="TextBoxBase.SelectionBrush" Value="{StaticResource Cad.Primary}" />
+    <Setter Property="TextBox.TextAlignment" Value="Right" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <Grid>
+            <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="1" CornerRadius="4" />
+            <Rectangle Name="Dash" Visibility="Collapsed" RadiusX="4" RadiusY="4" StrokeThickness="1" StrokeDashArray="3 2" Stroke="{StaticResource Cad.Border.Input}" />
+            <ScrollViewer Name="PART_ContentHost" Margin="6,0" VerticalAlignment="Center" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#566075" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+            </Trigger>
+            <Trigger Property="TextBoxBase.IsReadOnly" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.ReadOnly}" />
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#00FFFFFF" />
+              <Setter TargetName="Dash" Property="Visibility" Value="Visible" />
+              <Setter Property="Foreground" Value="{StaticResource Cad.Text.Section}" />
+              <Setter Property="IsTabStop" Value="False" />
+            </Trigger>
+            <Trigger Property="Validation.HasError" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Error}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+    <Style.Triggers>
+      <Trigger Property="Validation.HasError" Value="True">
+        <Setter Property="FrameworkElement.ToolTip" Value="{Binding Path=(Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Cad.Input.Text" TargetType="{x:Type TextBox}" BasedOn="{StaticResource Cad.Input}">
+    <Setter Property="FontFamily" Value="{StaticResource Cad.Font.UI}" />
+    <Setter Property="TextBox.TextAlignment" Value="Left" />
+  </Style>
+  <Style x:Key="Cad.ComboBoxItem" TargetType="{x:Type ComboBoxItem}">
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+          <Border Name="Bd" Background="#00FFFFFF" Padding="{TemplateBinding Control.Padding}">
+            <ContentPresenter />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="ComboBoxItem.IsHighlighted" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+            </Trigger>
+            <Trigger Property="ListBoxItem.IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Selected}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ComboBox" TargetType="{x:Type ComboBox}">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Strong}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Cad.ComboBoxItem}" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBox}">
+          <Grid>
+            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                  <Border Name="Bd" BorderThickness="1" CornerRadius="4" Background="{StaticResource Cad.Bg.Input}" BorderBrush="{StaticResource Cad.Border.Input}">
+                    <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0" Data="M0,0 L4,4 L8,0" StrokeThickness="1.4" Stroke="{StaticResource Cad.Text.Muted}" />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="UIElement.IsMouseOver" Value="True">
+                      <Setter TargetName="Bd" Property="Border.BorderBrush" Value="#566075" />
+                    </Trigger>
+                    <Trigger Property="ToggleButton.IsChecked" Value="True">
+                      <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Control.Template>
+            </ToggleButton>
+            <ContentPresenter IsHitTestVisible="False" Margin="8,0,26,0" VerticalAlignment="Center" Content="{TemplateBinding ComboBox.SelectionBoxItem}" ContentTemplate="{TemplateBinding ComboBox.SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemsControl.ItemTemplateSelector}" />
+            <Popup Name="PART_Popup" IsOpen="{TemplateBinding ComboBox.IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+              <Border Margin="0,2,0,0" MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" BorderThickness="1" CornerRadius="4" Background="{StaticResource Cad.Bg.Panel}" BorderBrush="{StaticResource Cad.Border.Input}" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                <ScrollViewer>
+                  <ItemsPresenter />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.CheckBox" TargetType="{x:Type CheckBox}">
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Label}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type CheckBox}">
+          <StackPanel Orientation="Horizontal" Background="#00FFFFFF">
+            <Border Name="Box" Width="14" Height="14" CornerRadius="3" VerticalAlignment="Center" BorderBrush="#566075" BorderThickness="1" Background="{StaticResource Cad.Bg.Input}">
+              <Path Name="Mark" Data="M2.5,7 L5.5,10 L11,3.5" Stroke="#FFFFFFFF" StrokeThickness="1.7" Visibility="Collapsed" />
+            </Border>
+            <ContentPresenter Name="Text" Margin="7,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Box" Property="Border.BorderBrush" Value="{StaticResource Cad.Focus}" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Border.Background" Value="{StaticResource Cad.Primary}" />
+              <Setter TargetName="Box" Property="Border.BorderBrush" Value="{StaticResource Cad.Accent}" />
+              <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="Content" Value="{x:Null}">
+              <Setter TargetName="Text" Property="Margin" Value="0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.Group" TargetType="{x:Type GroupBox}">
+    <Setter Property="Margin" Value="0,0,0,12" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GroupBox}">
+          <Border BorderThickness="1" CornerRadius="4" Background="{StaticResource Cad.Bg.Panel}" BorderBrush="{StaticResource Cad.Border.Group}">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" CornerRadius="4,4,0,0" Padding="10,5" Background="{StaticResource Cad.Bg.Header}" BorderBrush="{StaticResource Cad.Border}">
+                <StackPanel Orientation="Horizontal">
+                  <Border Width="3.5" Height="14" CornerRadius="1.5" Margin="0,0,8,0" VerticalAlignment="Center" Background="{StaticResource Cad.Accent}" />
+                  <ContentPresenter ContentSource="Header" VerticalAlignment="Center" TextElement.FontSize="12" TextElement.FontWeight="SemiBold" TextElement.Foreground="{StaticResource Cad.Text}" />
+                </StackPanel>
+              </Border>
+              <ContentPresenter Margin="12,10,12,2" />
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{x:Type unsorted:LabeledValueField}" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" TargetType="{x:Type unsorted:LabeledValueField}">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type unsorted:LabeledValueField}">
+          <Grid MinHeight="26" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="{Binding SymbolWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+              <ColumnDefinition Width="{Binding ValueWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+              <ColumnDefinition Width="{Binding UnitWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{TemplateBinding unsorted:LabeledValueField.Label}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" Foreground="{StaticResource Cad.Text.Label}" />
+            <TextBlock Grid.Column="1" Text="{TemplateBinding unsorted:LabeledValueField.Symbol}" FontStyle="Italic" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource Cad.Text.Muted}" />
+            <ContentPresenter Grid.Column="2" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="3" Text="{TemplateBinding unsorted:LabeledValueField.Unit}" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="{StaticResource Cad.Text.Muted}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.InfoStrip" TargetType="{x:Type Border}">
+    <Setter Property="Background" Value="{StaticResource Cad.Bg.ReadOnly}" />
+    <Setter Property="Border.CornerRadius" Value="6" />
+    <Setter Property="Border.Padding" Value="12,8" />
+    <Setter Property="Margin" Value="16,0,16,12" />
+    <Setter Property="TextElement.Foreground" Value="{StaticResource Cad.Text.Section}" />
+  </Style>
+  <Style x:Key="Cad.TabItem" TargetType="{x:Type TabItem}">
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Muted}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TabItem}">
+          <Border Name="Bd" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="0,0,0,2" Padding="14,0" Height="34" Cursor="Hand">
+            <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+            </Trigger>
+            <Trigger Property="TabItem.IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Border.BorderBrush" Value="{StaticResource Cad.Accent}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.TabControl" TargetType="{x:Type TabControl}">
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Cad.TabItem}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TabControl}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Margin="0,0,0,12" BorderBrush="{StaticResource Cad.Border}">
+              <TabPanel IsItemsHost="True" />
+            </Border>
+            <ContentPresenter ContentSource="SelectedContent" />
+          </DockPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ListBoxItem" TargetType="{x:Type ListBoxItem}">
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+          <Border Name="Bd" Background="#00FFFFFF" Padding="24,0,10,0" MinHeight="26">
+            <ContentPresenter VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+            </Trigger>
+            <Trigger Property="ListBoxItem.IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Selected}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ListBox" TargetType="{x:Type ListBox}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0,4" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Cad.ListBoxItem}" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="True" />
+  </Style>
+  <DataTemplate x:Key="Cad.GroupHeaderTemplate">
+    <TextBlock FontSize="11" FontWeight="SemiBold" Margin="10,6,10,2" Foreground="{StaticResource Cad.Text.Muted}" Text="{Binding Name, StringFormat=▾  {0}}" />
+  </DataTemplate>
+  <Style x:Key="Cad.DataGrid" TargetType="{x:Type DataGrid}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Cad.Border.Group}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="DataGrid.RowBackground" Value="#20222A" />
+    <Setter Property="DataGrid.AlternatingRowBackground" Value="#1C1E26" />
+    <Setter Property="DataGrid.GridLinesVisibility" Value="Horizontal" />
+    <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="#282A34" />
+    <Setter Property="DataGrid.HeadersVisibility" Value="Column" />
+    <Setter Property="DataGrid.RowHeight" Value="28" />
+    <Setter Property="FontFamily" Value="{StaticResource Cad.Font.Mono}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+    <Setter Property="DataGrid.CanUserAddRows" Value="False" />
+    <Setter Property="DataGrid.SelectionMode" Value="Single" />
+    <Setter Property="DataGrid.ColumnHeaderStyle">
+      <Setter.Value>
+        <Style TargetType="{x:Type DataGridColumnHeader}">
+          <Setter Property="Background" Value="#282A34" />
+          <Setter Property="Foreground" Value="{StaticResource Cad.Text.Muted}" />
+          <Setter Property="FontFamily" Value="{StaticResource Cad.Font.UI}" />
+          <Setter Property="FontSize" Value="11" />
+          <Setter Property="FontWeight" Value="SemiBold" />
+          <Setter Property="Padding" Value="10,6" />
+          <Setter Property="BorderThickness" Value="0" />
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="DataGrid.CellStyle">
+      <Setter.Value>
+        <Style TargetType="{x:Type DataGridCell}">
+          <Setter Property="BorderThickness" Value="0" />
+          <Setter Property="Padding" Value="10,0" />
+          <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type DataGridCell}">
+                <Border Background="{TemplateBinding Control.Background}" Padding="{TemplateBinding Control.Padding}">
+                  <ContentPresenter VerticalAlignment="Center" />
+                </Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Style.Triggers>
+            <Trigger Property="DataGridCell.IsSelected" Value="True">
+              <Setter Property="Background" Value="{StaticResource Cad.Bg.Selected}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <ControlTemplate x:Key="Cad.DialogShellTemplate" TargetType="{x:Type ContentControl}">
+    <Grid Background="{StaticResource Cad.Bg.Dialog}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Name="ListColumn" Width="280" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Name="ListPane" BorderThickness="0,0,1,0" Background="{StaticResource Cad.Bg.Panel}" BorderBrush="{StaticResource Cad.Border}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Padding="10" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Cad.Border}">
+            <StackPanel>
+              <TextBlock FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8" Foreground="{StaticResource Cad.Text.Section}" Text="{Binding ListHeader, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <Grid>
+                <TextBox Name="PART_Search" AutomationProperties.Name="Tìm" Style="{StaticResource Cad.Input.Text}" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=Window}}" />
+                <TextBlock Text="Tìm…" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource Cad.Text.Muted}">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                      <Style.Triggers>
+                        <DataTrigger Value="" Binding="{Binding Text, ElementName=PART_Search}">
+                          <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </TextBlock>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Name="ListActions" DockPanel.Dock="Bottom" Padding="10,8" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Cad.Border}">
+            <UniformGrid Columns="2">
+              <Button Content="Thêm" Margin="0,0,3,6" Style="{StaticResource Cad.Button}" Command="{Binding AddCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <Button Content="Nhân bản" Margin="3,0,0,6" ToolTip="Ctrl+D" Style="{StaticResource Cad.Button}" Command="{Binding DuplicateCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <Button Content="Xóa" Margin="0,0,3,0" ToolTip="Del" Style="{StaticResource Cad.Button}" Command="{Binding DeleteCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <Button Name="ExtraButton" Margin="3,0,0,0" Style="{StaticResource Cad.Button}" Content="{Binding ExtraActionText, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding ExtraActionCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+            </UniformGrid>
+          </Border>
+          <ListBox Name="PART_List" Style="{StaticResource Cad.ListBox}" ItemTemplate="{Binding ItemTemplate, RelativeSource={RelativeSource AncestorType=Window}}" AutomationProperties.Name="{Binding ListHeader, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding SelectedItem, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </DockPanel>
+      </Border>
+      <DockPanel Grid.Column="1">
+        <Border Name="InfoStrip" DockPanel.Dock="Bottom" Style="{StaticResource Cad.InfoStrip}">
+          <ContentPresenter Content="{Binding InfoContent, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </Border>
+        <ContentPresenter Margin="16,14,16,4" Content="{Binding FormContent, RelativeSource={RelativeSource AncestorType=Window}}" />
+      </DockPanel>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <DataTrigger Value="False" Binding="{Binding ShowList, RelativeSource={RelativeSource AncestorType=Window}}">
+        <Setter TargetName="ListPane" Property="UIElement.Visibility" Value="Collapsed" />
+        <Setter TargetName="ListColumn" Property="ColumnDefinition.Width" Value="0" />
+      </DataTrigger>
+      <DataTrigger Value="False" Binding="{Binding ShowListActions, RelativeSource={RelativeSource AncestorType=Window}}">
+        <Setter TargetName="ListActions" Property="UIElement.Visibility" Value="Collapsed" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding InfoContent, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Null}">
+        <Setter TargetName="InfoStrip" Property="UIElement.Visibility" Value="Collapsed" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding ExtraActionText, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Null}">
+        <Setter TargetName="ExtraButton" Property="UIElement.Visibility" Value="Hidden" />
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Separator}">
+          <Border Height="1" Margin="10,4" Background="{StaticResource Cad.Border.Input}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.MenuItem" TargetType="{x:Type MenuItem}">
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="ItemContainerStyle" Value="{DynamicResource Cad.MenuItem}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type MenuItem}">
+          <Border Name="Bd" Background="#00FFFFFF" Padding="10,5" CornerRadius="3">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Name="IconCol" Width="24" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ContentPresenter Name="IconHost" ContentSource="Icon" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" />
+              <Path Name="Check" Data="M0,4 L3,7 L9,0" StrokeThickness="1.6" VerticalAlignment="Center" Visibility="Collapsed" Stroke="{StaticResource Cad.Accent}" />
+              <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+              <TextBlock Name="Gesture" Grid.Column="2" Text="{TemplateBinding MenuItem.InputGestureText}" Margin="28,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Cad.Text.Muted}" />
+              <Path Name="Arrow" Grid.Column="3" Data="M0,0 L4,4 L0,8" StrokeThickness="1.3" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" Stroke="{StaticResource Cad.Text.Muted}" />
+              <Popup Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                <Border BorderThickness="1" CornerRadius="4" Padding="4" MinWidth="230" Background="{StaticResource Cad.Bg.Panel}" BorderBrush="{StaticResource Cad.Border.Input}">
+                  <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                </Border>
+              </Popup>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="MenuItem.IsHighlighted" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+            </Trigger>
+            <Trigger Property="MenuItem.IsChecked" Value="True">
+              <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.45" />
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="SubmenuHeader">
+              <Setter TargetName="Arrow" Property="Visibility" Value="Visible" />
+              <Setter TargetName="PART_Popup" Property="Popup.Placement" Value="Right" />
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="TopLevelHeader">
+              <Setter TargetName="IconCol" Property="ColumnDefinition.Width" Value="0" />
+              <Setter TargetName="Gesture" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Bd" Property="Border.Padding" Value="9,3" />
+            </Trigger>
+            <Trigger Property="MenuItem.Role" Value="TopLevelItem">
+              <Setter TargetName="IconCol" Property="ColumnDefinition.Width" Value="0" />
+              <Setter TargetName="Gesture" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Bd" Property="Border.Padding" Value="9,3" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="MenuItem.Role" Value="TopLevelHeader" />
+                <Condition Property="MenuItem.IsSubmenuOpen" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Selected}" />
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.Menu" TargetType="{x:Type Menu}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Cad.MenuItem}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="Cad.ToolButton" TargetType="{x:Type Button}">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="MinWidth" Value="30" />
+    <Setter Property="Padding" Value="7,0" />
+    <Setter Property="Margin" Value="1,0" />
+    <Setter Property="Foreground" Value="{StaticResource Cad.Text.Label}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border Name="Bd" Background="#00FFFFFF" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Hover}" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Bd" Property="Border.Background" Value="{StaticResource Cad.Bg.Selected}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="UIElement.Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ToolSeparator" TargetType="{x:Type Border}">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Margin" Value="6,0" />
+    <Setter Property="Background" Value="{StaticResource Cad.Border.Input}" />
+  </Style>
+  <Style x:Key="Cad.ComboGroupHeader" TargetType="{x:Type ComboBoxItem}">
+    <Setter Property="IsEnabled" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+          <ContentPresenter Margin="10,8,10,2" TextElement.FontSize="11" TextElement.FontWeight="SemiBold" TextElement.Foreground="{StaticResource Cad.Text.Muted}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Cad.ComboLayoutItem" TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource Cad.ComboBoxItem}">
+    <Setter Property="Padding" Value="22,5,12,5" />
+  </Style>
+  <Style x:Key="Cad.StatusCell" TargetType="{x:Type Border}">
+    <Setter Property="BorderBrush" Value="{StaticResource Cad.Border}" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+    <Setter Property="Border.Padding" Value="12,0" />
+    <Setter Property="TextElement.Foreground" Value="{StaticResource Cad.Text.Section}" />
+    <Setter Property="TextElement.FontSize" Value="11" />
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Foundation.QuickLayout.FoundationQuickLayoutWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:viewmodels="clr-namespace:HtStructural.Addin.ViewModels" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_BTrCtThpMngNhanh}" Height="660" Width="880" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Background="{StaticResource BodyBgBrush}" xmlns:quicklayout="clr-namespace:HtStructural.Addin.Features.Rebar.Foundation.QuickLayout">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15" Background="{StaticResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="2*" />
+      <ColumnDefinition Width="1.2*" />
+    </Grid.ColumnDefinitions>
+    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+      <StackPanel>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="1. THÉP LỚP TRÊN" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplyTop}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplyTop}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_PhngX}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding TopXDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding TopXSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_PhngY}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding TopYDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding TopYSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_OnBKe}" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="2" VerticalAlignment="Center" Text="{Binding TopBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="2. THÉP LỚP DƯỚI" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplyBottom}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplyBottom}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_PhngX}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding BottomXDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding BottomXSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_PhngY}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding BottomYDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding BottomYSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_OnBKe}" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="2" VerticalAlignment="Center" Text="{Binding BottomBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="3. THÉP GIA CƯỜNG" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplyReinforce}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplyReinforce}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_NgKnh}" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding ReinforceDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding ReinforceSpacing}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="4. THÉP ĐỨNG BÊN HÔNG" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplySideV}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplySideV}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_NgKnh}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding SideVDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding SideVSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_OnBKe}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="2" VerticalAlignment="Center" Text="{Binding SideVBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="5. THÉP NGANG BÊN HÔNG" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplySideH}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplySideH}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_NgKnh}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding SideHDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_SLng}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding SideHQuantity}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_OnBKe}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="2" VerticalAlignment="Center" Text="{Binding SideHBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="6. THÉP CẤU TẠO" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplyConst}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplyConst}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_NgKnh}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding ConstDiameter}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding ConstSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_LoiAi}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" xmlns:corefoundation="clr-namespace:HtStructural.Addin.Features.Rebar.Foundation.CoreFoundation" ItemsSource="{x:Static corefoundation:FoundationBulkRebarViewModel.ShapeTypes}" Margin="2" VerticalAlignment="Center" SelectedValue="{Binding ConstShape}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_BKe}" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding ConstBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource CardGroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="7. THÉP CẤU TẠO KHÁC" Style="{StaticResource ToggleSwitchStyle}" Foreground="{StaticResource CoralAccentBrush}" FontWeight="Bold" IsChecked="{Binding ApplyOtherConst}" />
+          </HeaderedContentControl.Header>
+          <Grid Margin="0,5,0,0" IsEnabled="{Binding ApplyOtherConst}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KnhX}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding OtherConstDiameterX}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KhongCch}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="0" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding OtherConstSpacing}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_KnhY}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" Margin="2" VerticalAlignment="Center" ItemsSource="{Binding BarDiameters}" SelectedValue="{Binding OtherConstDiameterY}" />
+            <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_BKe}" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="2" VerticalAlignment="Center" Text="{Binding OtherConstBendLength, UpdateSourceTrigger=PropertyChanged}" />
+          </Grid>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Column="1" Background="{StaticResource CardBgBrush}" CornerRadius="8" Padding="12">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+          <TextBlock Text="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_ChnMngPDng}" FontWeight="Bold" FontSize="11" Foreground="{StaticResource CoralAccentBrush}" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_TtC}" Style="{StaticResource OutlineButtonStyle}" Height="28" Padding="10,0" Margin="0,0,5,0" Command="{Binding SelectAllCommand}" />
+            <Button Content="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_BChn}" Style="{StaticResource OutlineButtonStyle}" Height="28" Padding="10,0" Command="{Binding UnselectAllCommand}" />
+          </StackPanel>
+        </DockPanel>
+        <ListBox Grid.Row="1" Background="{StaticResource InputBgBrush}" BorderThickness="0" ItemsSource="{Binding FoundationGroups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <CheckBox Margin="6,4" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding IsSelected}" Content="{Binding Name}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </Border>
+    <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Content="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_HyB}" IsCancel="True" Style="{StaticResource GhostButtonStyle}" Width="100" Margin="0,0,10,0" Command="{Binding CancelCommand}" />
+      <Button Content="{x:Static loc:SlabFoundStrings.FoundationQuickLayout_PDng}" Style="{StaticResource HeroPrimaryButtonStyle}" Width="120" Command="{Binding ApplyCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

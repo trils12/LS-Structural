@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs.HtLoadComboDefinitionDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Tổ hợp tải trọng" StandardText="— TCVN 2737:2023" TitleIcon="M3,4 L13,4 M3,8 L13,8 M3,12 L9,12 M12,10 L12,15 M9.5,12.5 L14.5,12.5" ListHeader="TỔ HỢP ĐÃ ĐỊNH NGHĨA" GroupPropertyName="GroupName" ExtraActionText="Tự sinh TCVN" UnitsText="kN · m" xmlns:dialogs="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected, Mode=TwoWay}" AddCommand="{Binding AddCommand}" DuplicateCommand="{Binding DuplicateCommand}" DeleteCommand="{Binding DeleteCommand}" ExtraActionCommand="{Binding GenerateTcvnCommand}">
+  <ui:HtDialogShell.ItemTemplate>
+    <DataTemplate>
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" FontSize="11" Opacity="0.75" VerticalAlignment="Center" Text="{Binding Summary}" />
+        <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+      </DockPanel>
+    </DataTemplate>
+  </ui:HtDialogShell.ItemTemplate>
+  <ui:HtDialogShell.FormContent>
+    <Grid>
+      <TextBlock Text="Chọn hoặc thêm một tổ hợp ở danh sách bên trái." Foreground="{StaticResource Cad.Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <FrameworkElement.Style>
+          <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Value="False" Binding="{Binding HasSelection}">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </FrameworkElement.Style>
+      </TextBlock>
+      <DockPanel Name="FormRoot" Visibility="{Binding HasSelection, Converter={StaticResource Cad.BoolToVis}}">
+        <Border DockPanel.Dock="Bottom" Margin="0,4,0,8" Padding="12,9" CornerRadius="6" BorderThickness="1" Background="{StaticResource Cad.Bg.Viewport}" BorderBrush="{StaticResource Cad.Border.Group}">
+          <TextBlock FontFamily="{StaticResource Cad.Font.Mono}" Foreground="{StaticResource Cad.Text.Strong}" TextTrimming="CharacterEllipsis" Text="{Binding Selected.Formula}" ToolTip="{Binding Selected.Formula}" />
+        </Border>
+        <GroupBox DockPanel.Dock="Top" Header="THÔNG TIN TỔ HỢP" Style="{StaticResource Cad.Group}" DataContext="{Binding Selected}">
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="70" />
+              <ColumnDefinition Width="160" />
+              <ColumnDefinition Width="20" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="10" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Tên" Foreground="{StaticResource Cad.Text.Label}" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Style="{StaticResource Cad.Input.Text}" AutomationProperties.Name="Tên tổ hợp" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" />
+            <CheckBox Grid.Column="3" Grid.ColumnSpan="2" Style="{StaticResource Cad.CheckBox}" VerticalAlignment="Center" Content="Chạy tổ hợp này khi tính toán" IsChecked="{Binding IsRun, Mode=TwoWay}" />
+            <TextBlock Grid.Row="2" Text="Kiểu" Foreground="{StaticResource Cad.Text.Label}" VerticalAlignment="Center" />
+            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+              <RadioButton Style="{StaticResource Cad.Chip}" Content="Tuyến tính" IsChecked="{Binding IsLinear, Mode=TwoWay}" />
+              <RadioButton Style="{StaticResource Cad.Chip}" Content="Bao" IsChecked="{Binding IsEnvelope, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Orientation="Horizontal">
+              <TextBlock Text="TTGH" Foreground="{StaticResource Cad.Text.Label}" VerticalAlignment="Center" Margin="0,0,10,0" />
+              <RadioButton Style="{StaticResource Cad.Chip}" Content="I — Cường độ" IsChecked="{Binding IsUls, Mode=TwoWay}" />
+              <RadioButton Style="{StaticResource Cad.Chip}" Content="II — Sử dụng" IsChecked="{Binding IsSls, Mode=TwoWay}" />
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource Cad.Group}" Margin="0" Header="{Binding Selected.ComponentHeader}">
+          <DockPanel Margin="0,0,0,8">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+              <Button Style="{StaticResource Cad.Button}" Content="Chọn hết" Margin="0,0,6,0" Command="{Binding SelectAllCommand}" />
+              <Button Style="{StaticResource Cad.Button}" Content="Bỏ hết" Command="{Binding ClearAllCommand}" />
+            </StackPanel>
+            <DataGrid Style="{StaticResource Cad.DataGrid}" MinHeight="160" AutomationProperties.Name="Thành phần tổ hợp" ItemsSource="{Binding Selected.Rows}">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="" Width="40">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}" IsChecked="{Binding Include, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Ký hiệu" IsReadOnly="True" Width="*" Binding="{Binding Name}" />
+                <DataGridTextColumn Header="Loại" IsReadOnly="True" Width="150" Binding="{Binding Kind}" />
+                <DataGridTemplateColumn Header="Hệ số ψ·γf" Width="120">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBox Style="{StaticResource Cad.Input}" Height="22" AutomationProperties.Name="Hệ số" IsEnabled="{Binding DataContext.Selected.IsLinear, RelativeSource={RelativeSource AncestorType=DataGrid}}" Text="{Binding Factor, StringFormat='{}{0:0.00}', UpdateSourceTrigger=LostFocus}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </GroupBox>
+      </DockPanel>
+    </Grid>
+  </ui:HtDialogShell.FormContent>
+  <ui:HtDialogShell.InfoContent>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Trạng thái: " />
+      <TextBlock Foreground="{StaticResource Cad.Text.Strong}" Text="{Binding SelectedUsageText}" />
+      <TextBlock Text="Tổ hợp bao lấy cực trị của các tổ hợp con" Margin="24,0,0,0" />
+    </StackPanel>
+  </ui:HtDialogShell.InfoContent>
+</ui:HtDialogShell>

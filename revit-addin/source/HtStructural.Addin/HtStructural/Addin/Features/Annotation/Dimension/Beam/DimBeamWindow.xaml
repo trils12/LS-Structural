@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.Beam.DimBeamWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" x:Name="Window" Title="Beam Plan Dimension" SizeToContent="WidthAndHeight" ResizeMode="NoResize" xmlns:beam="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.Beam">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource SidebarBgBrush}" Padding="10,8" Margin="-10,-10,-10,0">
+      <Grid>
+        <TextBlock Text="Beam Plan Dimension" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" HorizontalAlignment="Center" />
+        <Button Name="CloseButton" Content="{x:Static loc:DetailingStrings.DimBeam_Text_}" HorizontalAlignment="Right" Width="25" Height="25" Background="#00FFFFFF" BorderThickness="0" FontSize="{StaticResource FontSizeNormal}" Padding="0" Margin="0,-2,0,0" Click="JWQZDRq5ff" />
+      </Grid>
+    </Border>
+    <GroupBox Grid.Row="1" Header="{x:Static loc:DetailingStrings.DimBeam_CcLaChn}" Margin="0,10,0,10" Padding="10">
+      <StackPanel>
+        <Expander Header="{x:Static loc:DetailingStrings.DimBeam_Dm}" IsExpanded="True" Margin="0,0,0,5">
+          <StackPanel Margin="20,5,0,5">
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_Dm_1}" Margin="0,2" IsChecked="{Binding DimBeam}" />
+            <StackPanel Margin="20,0,0,0" IsEnabled="{Binding DimBeam}">
+              <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimTimDm}" Margin="0,2" IsChecked="{Binding DimBeamCenter}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimMpDmTri}" Margin="0,2" IsChecked="{Binding DimBeamLeftEdge}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimMpDmPhi}" Margin="0,2" IsChecked="{Binding DimBeamRightEdge}" />
+            </StackPanel>
+          </StackPanel>
+        </Expander>
+        <Expander Header="{x:Static loc:DetailingStrings.DimBeam_Sn}" IsExpanded="True" Margin="0,0,0,5">
+          <StackPanel Margin="20,5,0,5">
+            <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_Sn_1}" Margin="0,2" IsChecked="{Binding DimFloor}" />
+            <StackPanel Margin="20,0,0,0" IsEnabled="{Binding DimFloor}">
+              <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimVTrNgoiSn}" Margin="0,2" IsChecked="{Binding DimFloorOutside}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimVTrGiao2SnChnhCt}" Margin="0,2" IsChecked="{Binding DimFloorIntersection}" />
+            </StackPanel>
+          </StackPanel>
+        </Expander>
+        <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_DimTrc}" Margin="0,5" IsChecked="{Binding DimAxis}" />
+        <StackPanel Margin="0,5">
+          <CheckBox Content="{x:Static loc:DetailingStrings.DimBeam_TNgMoveTextDimNh}" Margin="0,2" IsChecked="{Binding AutoMoveSmallDimText}" />
+          <StackPanel Margin="20,0,0,0" IsEnabled="{Binding AutoMoveSmallDimText}">
+            <StackPanel Orientation="Horizontal" Margin="0,2">
+              <TextBlock Text="{x:Static loc:DetailingStrings.DimBeam_HSOffset}" VerticalAlignment="Center" Margin="0,0,5,0" Width="132" />
+              <TextBox Width="60" Height="24" Padding="4,1" VerticalAlignment="Center" Text="{Binding TextOffsetFactor, StringFormat=N2}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,2">
+              <TextBlock Text="{x:Static loc:DetailingStrings.DimBeam_NgngMoveTextdim}" VerticalAlignment="Center" Width="132" Margin="0,0,5,0" />
+              <TextBox Name="TextMoveThresholdTextBox" Width="60" Height="24" Padding="4,1" VerticalAlignment="Center" Text="{Binding TextMoveThreshold, UpdateSourceTrigger=LostFocus, StringFormat=N2}" LostFocus="mtaZvjpUMO" />
+              <TextBlock Text="{x:Static loc:DetailingStrings.DimBeam_10}" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="{StaticResource FontSizeSmall}" Foreground="#FF808080" />
+            </StackPanel>
+            <Border Margin="0,8,0,0" Padding="8" CornerRadius="{StaticResource CornerRadiusNormal}" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+              <StackPanel>
+                <TextBlock Text="💡 Hướng dẫn kiểm soát nhảy chữ:" Style="{StaticResource CaptionTextStyle}" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,4" />
+                <TextBlock Text="• Dễ nhảy chữ hơn: Tăng 'Hệ số offset' hoặc Giảm 'Ngưỡng move'." Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" />
+                <TextBlock Text="• Ít nhảy chữ hơn (chỉ nhảy đoạn rất hẹp): Giảm 'Hệ số offset' hoặc Tăng 'Ngưỡng move'." Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" Margin="0,2,0,0" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </GroupBox>
+    <Grid Row="2" Margin="0,5,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.DimBeam_LoiDim}" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <ComboBox Grid.Column="1" Height="28" Margin="0,0,10,0" DisplayMemberPath="Name" ItemsSource="{Binding ListDimType}" SelectedItem="{Binding SelectDimType}" />
+      <Button Grid.Column="2" Content="Ok" Width="75" Height="28" Click="pqJZbfvvBe" />
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

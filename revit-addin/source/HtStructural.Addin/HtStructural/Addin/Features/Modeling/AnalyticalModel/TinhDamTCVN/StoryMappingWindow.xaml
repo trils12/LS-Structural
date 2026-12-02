@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN.StoryMappingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Ánh xạ Tầng ETABS - Level Revit" Height="420" Width="540" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:tinhdamtcvn="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{StaticResource WindowBgBrush}">
+    <Grid Margin="16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock Text="Cấu hình ánh xạ tầng ETABS sang Level tương ứng trong Revit:" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="{StaticResource TextSecondaryBrush}" />
+      <DataGrid Name="StoryMappingGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" Background="#00FFFFFF" RowHeaderWidth="0" GridLinesVisibility="Horizontal" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding StoryMappings}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Tầng ETABS" Width="95" IsReadOnly="True" FontWeight="Bold" Binding="{Binding EtabsStory}" />
+          <DataGridTextColumn Header="Cao độ ETABS" Width="100" IsReadOnly="True" Binding="{Binding EtabsElevation, StringFormat='{}{0:0.00}m'}" />
+          <DataGridTemplateColumn Header="Level Revit Tương Ứng" Width="190">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding RevitLevelName}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+            <DataGridTemplateColumn.CellEditingTemplate>
+              <DataTemplate>
+                <ComboBox IsEditable="True" Height="22" VerticalContentAlignment="Center" ItemsSource="{Binding DataContext.RevitLevelNames, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RevitLevelName, UpdateSourceTrigger=PropertyChanged}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellEditingTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Cao độ Revit" Width="*" IsReadOnly="True" Binding="{Binding RevitElevation, StringFormat='{}{0:0.00}m'}" />
+        </DataGrid.Columns>
+      </DataGrid>
+      <Grid Row="2" Margin="0,16,0,0">
+        <Button Content="Làm mới từ Revit" HorizontalAlignment="Left" Width="130" Height="28" Style="{StaticResource DefaultButtonStyle}" ToolTip="Xóa các tầng không thuộc file hiện tại và tải lại toàn bộ danh sách Level từ file Revit này" Command="{Binding RefreshLevelsFromRevitCommand}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Đồng ý" Width="90" Height="28" Margin="0,0,8,0" Style="{StaticResource PrimaryButtonStyle}" Click="XTJjgWYFRri" />
+          <Button Content="Hủy" Width="90" Height="28" Style="{StaticResource DefaultButtonStyle}" Click="sZ5jg8nXDuu" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</local_core:BaseWindow>

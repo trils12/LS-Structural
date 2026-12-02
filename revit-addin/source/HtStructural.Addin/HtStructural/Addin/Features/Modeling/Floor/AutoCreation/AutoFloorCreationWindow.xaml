@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Floor.AutoCreation.AutoFloorCreationWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ModelingStrings.AutoFloorCreation_ToSnTNg}" Width="1050" Height="700" WindowStartupLocation="CenterScreen" ResizeMode="CanResize" xmlns:autocreation="clr-namespace:HtStructural.Addin.Features.Modeling.Floor.AutoCreation">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="320" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid Column="0" Margin="0,0,10,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TabControl Name="tabControl" Grid.Row="0" Margin="0,0,0,10">
+        <TabItem Header="Structural Floor">
+          <Grid Margin="5">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{x:Static loc:ModelingStrings.AutoFloorCreation_LoiSn}" Margin="0,0,0,5" VerticalAlignment="Center" />
+            <ComboBox Name="cmbFloorTypes" Grid.Row="1" DisplayMemberPath="Name" Height="25" VerticalContentAlignment="Center" />
+          </Grid>
+        </TabItem>
+        <TabItem Header="Structural Foundation Slab">
+          <Grid Margin="5">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{x:Static loc:ModelingStrings.AutoFloorCreation_LoiMng}" Margin="0,0,0,5" VerticalAlignment="Center" />
+            <ComboBox Name="cmbFoundationTypes" Grid.Row="1" DisplayMemberPath="Name" Height="25" VerticalContentAlignment="Center" />
+          </Grid>
+        </TabItem>
+      </TabControl>
+      <StackPanel Grid.Row="1" Margin="0,0,0,10">
+        <TextBlock Text="Level:" Margin="0,0,0,5" FontWeight="SemiBold" />
+        <ComboBox Name="cmbLevels" DisplayMemberPath="Name" Height="25" VerticalContentAlignment="Center" SelectionChanged="TdE01hj2rY" />
+      </StackPanel>
+      <StackPanel Grid.Row="2" Margin="0,0,0,10">
+        <TextBlock Text="Offset (mm):" Margin="0,0,0,5" FontWeight="SemiBold" />
+        <TextBox Name="txtOffset" Text="0" Height="25" VerticalContentAlignment="Center" Padding="5,0,0,0" />
+      </StackPanel>
+      <StackPanel Grid.Row="3" Margin="0,0,0,10">
+        <TextBlock Text="Nối khoảng hở:" Margin="0,0,0,5" FontWeight="SemiBold" />
+        <TextBlock Text="Tolerance nối hở (mm):" Margin="0,0,0,5" />
+        <TextBox Name="txtTolerance" Text="300" Height="25" VerticalContentAlignment="Center" Padding="5,0,0,0" TextChanged="MMb0O128wc" />
+      </StackPanel>
+      <Border Grid.Row="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource BodyBgBrush}" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}">
+            <Run Text="HƯỚNG DẪN SỬ DỤNG:" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+            <LineBreak />
+            <Run Text="- Lăn chuột để Phóng to / Thu nhỏ mặt bằng." />
+            <LineBreak />
+            <Run Text="- Nhấn giữ chuột trái và kéo để Di chuyển bản vẽ." />
+            <LineBreak />
+            <Run Text="- Click chuột trái vào ô sàn (màu xanh) trên Canvas để chọn hoặc bỏ chọn. Ô bị bỏ chọn sẽ đổi sang màu xám mờ và không được tạo." />
+            <LineBreak />
+            <Run Text="- Thay đổi Tolerance nối hở (mm) để tự động join các khoảng hở dầm trên Canvas ngay lập tức." />
+            <LineBreak />
+            <Run Text="- Các đường nét đứt màu đỏ cam biểu thị vị trí khoảng hở được join." />
+            <LineBreak />
+            <Run Text="- Bấm 'Quét vùng' để quét chọn lại vùng Dầm trên Revit." />
+            <LineBreak />
+            <Run Text="- Bấm 'Tạo' để bắt đầu dựng hình sàn trong Revit." />
+          </TextBlock>
+        </ScrollViewer>
+      </Border>
+      <StackPanel Grid.Row="5">
+        <Button Name="btnSelectRegion" Content="{x:Static loc:ModelingStrings.AutoFloorCreation_QutVng}" Style="{StaticResource AccentButtonStyle}" Height="35" Margin="0,0,0,10" Click="Yjv0aEaos7" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button Name="btnCreate" Grid.Column="0" Content="Tạo sàn" Style="{StaticResource PrimaryButtonStyle}" Height="35" Click="NR00gdBhH5" />
+          <Button Name="btnCancel" Grid.Column="1" Content="{x:Static loc:ModelingStrings.AutoFloorCreation_Hy}" Width="80" Height="35" Margin="10,0,0,0" Click="dUi0KQlEb1" />
+        </Grid>
+      </StackPanel>
+    </Grid>
+    <Grid Column="1" Margin="10,0,0,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,5">
+        <Button Name="btnZoomFit" Content="Zoom Fit" Style="{StaticResource PrimaryButtonStyle}" Width="90" Height="30" Padding="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Click="xcT0uSEDlR" />
+      </StackPanel>
+      <Border Grid.Row="1" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True" MouseWheel="B720S7172e" MouseLeftButtonDown="Ief0WyvVeZ" MouseLeftButtonUp="unb08oYRHm" MouseMove="aqv05R5dGH">
+        <Canvas Name="WpfCanvas" Background="#00FFFFFF" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+      </Border>
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

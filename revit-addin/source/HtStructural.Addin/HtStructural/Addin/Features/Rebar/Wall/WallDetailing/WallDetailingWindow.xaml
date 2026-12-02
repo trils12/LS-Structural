@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Wall.WallDetailing.WallDetailingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="clr-namespace:HtStructural.Addin.Models" xmlns:local="clr-namespace:HtStructural.Addin.Windows.Estimation" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ColumnWallRebarStrings.WallDetailing_HtStructuralBTrThpVch}" Height="800" Width="1200" xmlns:walldetailing="clr-namespace:HtStructural.Addin.Features.Rebar.Wall.WallDetailing">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="130" />
+      <ColumnDefinition Width="*" MinWidth="480" />
+      <ColumnDefinition Width="5" />
+      <ColumnDefinition Width="*" MinWidth="500" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="5">
+      <StackPanel>
+        <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_DanhMc}" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Center" />
+        <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_CiTChung}" CommandParameter="General" Command="{Binding SelectModeCommand}">
+          <FrameworkElement.Style>
+            <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+              <Style.Triggers>
+                <DataTrigger Value="General" Binding="{Binding CurrentMode}">
+                  <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                  <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ThpCh}" CommandParameter="Main" Command="{Binding SelectModeCommand}">
+          <FrameworkElement.Style>
+            <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+              <Style.Triggers>
+                <DataTrigger Value="Main" Binding="{Binding CurrentMode}">
+                  <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                  <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ThpAi}" CommandParameter="Stirrup" Command="{Binding SelectModeCommand}">
+          <FrameworkElement.Style>
+            <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+              <Style.Triggers>
+                <DataTrigger Value="Stirrup" Binding="{Binding CurrentMode}">
+                  <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                  <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+        <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnThngTin}" CommandParameter="AssignInfo" Command="{Binding SelectModeCommand}">
+          <FrameworkElement.Style>
+            <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+              <Style.Triggers>
+                <DataTrigger Value="AssignInfo" Binding="{Binding CurrentMode}">
+                  <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                  <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </StackPanel>
+    </Border>
+    <Grid Column="1" Margin="5,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="2*" MinHeight="350" />
+        <RowDefinition Height="5" />
+        <RowDefinition Height="1*" MinHeight="150" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="5">
+        <Grid>
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="GeneralPanel" TargetType="{x:Type Grid}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsGeneralTabSelected}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+              <Style x:Key="MainPanel" TargetType="{x:Type Grid}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsMainTabSelected}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+              <Style x:Key="StirrupPanel" TargetType="{x:Type Grid}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsStirrupTabSelected}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+              <Style x:Key="AssignInfoPanel" TargetType="{x:Type Grid}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsAssignInfoTabSelected}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <Grid Style="{StaticResource GeneralPanel}">
+            <StackPanel>
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_CiTChung_1}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="70" />
+                  <ColumnDefinition Width="20" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="70" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                  <RowDefinition Height="28" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_LpBoVMm}" Grid.Row="0" Grid.Column="0" />
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Model.Cover}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NhnNiXD}" Grid.Row="0" Grid.Column="3" />
+                <TextBox Grid.Row="0" Grid.Column="4" Text="{Binding Model.LapLengthMultiplier}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_OffsetAiMm}" Grid.Row="1" Grid.Column="0" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Model.StirrupOffset}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NeoNhMm}" Grid.Row="1" Grid.Column="3" />
+                <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding Model.TopAnchorLength}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_CaoMngMm}" Grid.Row="2" Grid.Column="0" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Model.FoundationHeight}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_BKeMngMm}" Grid.Row="2" Grid.Column="3" />
+                <TextBox Grid.Row="2" Grid.Column="4" Text="{Binding Model.DowelHorizontalBend}" />
+                <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_TchThpMng}" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_TchThpChMngThnh2On1ThpChTMngNi}" IsChecked="{Binding Model.SplitDowelRebar}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_BKeNhMm}" Grid.Row="3" Grid.Column="3" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChiuDiOnBNgangNeoNhVch}" />
+                <TextBox Grid.Row="3" Grid.Column="4" Text="{Binding Model.TopAnchorHorizontal}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NgngGitMm}" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChnhLchCnh51mmThCtThp51mmThNhn}" />
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Model.SectionOffsetThreshold}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NiCtXd}" Grid.Row="4" Grid.Column="3" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChiuDiNiThpKhiCtNXD}" />
+                <TextBox Grid.Row="4" Grid.Column="4" Text="{Binding Model.CutRebarLapMultiplier}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_BKeCtX}" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChiuDiBNgangKhiCtThpNX}" />
+                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Model.CutRebarBendMultiplier}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_CaoDmMMm}" Grid.Row="5" Grid.Column="3" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChiuCaoDmMcNhKhiKhngQutThyDm}" />
+                <TextBox Grid.Row="5" Grid.Column="4" Text="{Binding Model.DefaultBeamHeight}" />
+                <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_LchThngMm}" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_KhiVchThngHngLchVTrThpNgngNyTh}" />
+                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Model.StraightBarOffsetThreshold}" />
+                <CheckBox Content="Vẽ thép nối chồng so le" Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2" VerticalAlignment="Center" ToolTip="Cho phép nối thép chồng so le thêm 1 đoạn 40d" IsChecked="{Binding Model.EnableSoleSplicing}" />
+                <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2" Margin="20,0,0,0" IsEnabled="{Binding Model.EnableSoleSplicing}">
+                  <RadioButton Content="{x:Static loc:ColumnWallRebarStrings.ColumnDetailing_10d}" VerticalAlignment="Center" GroupName="SpliceGapMode" IsChecked="{Binding Model.UseSpliceGapAuto}" />
+                  <RadioButton Content="{x:Static loc:ColumnWallRebarStrings.ColumnDetailing_NhpKcMm}" VerticalAlignment="Center" Margin="15,0,5,0" GroupName="SpliceGapMode" IsChecked="{Binding Model.UseSpliceGapManual}" />
+                  <TextBox Width="50" VerticalAlignment="Center" Text="{Binding Model.SpliceGap, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Model.UseSpliceGapManual}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Grid>
+          <Grid Style="{StaticResource MainPanel}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_DanhSchThpCh}" Grid.Row="0">
+              <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" RowHeight="32" CanUserDeleteRows="False" FontSize="{StaticResource FontSizeCaption}" ItemsSource="{Binding MainRebarList}" SelectedItem="{Binding SelectedMainRebar}">
+                <FrameworkElement.ContextMenu>
+                  <ContextMenu Style="{StaticResource {x:Type ContextMenu}}">
+                    <MenuItem Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_SaoChpLnCcTngCngTitDin}" Command="{Binding CopyMainRebarToSameSectionCommand}" />
+                  </ContextMenu>
+                </FrameworkElement.ContextMenu>
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Tng}" IsReadOnly="True" Width="60" Binding="{Binding StoryName}" />
+                  <DataGridTextColumn Header="B" IsReadOnly="True" Width="45" Binding="{Binding SectionB, StringFormat='{}{0:F0}'}" />
+                  <DataGridTextColumn Header="H" IsReadOnly="True" Width="55" Binding="{Binding SectionH, StringFormat='{}{0:F0}'}" />
+                  <DataGridCheckBoxColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_U}" Width="40" Binding="{Binding IsUniform, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Rải đều" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridCheckBoxColumn>
+                  <DataGridCheckBoxColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_2u}" Width="45" Binding="{Binding IsConcentratedEnds, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Phân bố 2 đầu" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridCheckBoxColumn>
+                  <DataGridTemplateColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_1}" Width="55">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <ComboBox BorderThickness="0" Background="#00FFFFFF" ItemsSource="{Binding DataContext.BarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding PrimaryDiameter, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="@1" Width="45" Binding="{Binding PrimarySpacing, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                  <DataGridTextColumn Header="SL" Width="35" Binding="{Binding TotalQuantity, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Số lượng thanh (Bố trí đều)" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTemplateColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_2}" Width="55">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <ComboBox BorderThickness="0" Background="#00FFFFFF" ItemsSource="{Binding DataContext.BarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding SecondaryDiameter, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_LU}" Width="50" Binding="{Binding EndZoneLength, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Chiều dài vùng 2 đầu (mm)" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_N}" Width="35" Binding="{Binding EndZoneQuantityX, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Số thanh vùng 2 đầu" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="nG" Width="35" Binding="{Binding CenterQuantityX, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Số thanh vùng giữa" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="nY" Width="35" Binding="{Binding QuantityY, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Số lớp thép" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridCheckBoxColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Ch}" Width="40" Binding="{Binding IsDowel}" />
+                  <DataGridCheckBoxColumn Header="Neo" Width="40" Binding="{Binding HasTopAnchor, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                  <DataGridCheckBoxColumn Header="nY2" Width="40" Binding="{Binding HasBoundaryY, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="Vẽ thép nY tại ranh giới vùng biên" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridCheckBoxColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </GroupBox>
+          </Grid>
+          <Grid Style="{StaticResource StirrupPanel}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="SubTabButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                  <Setter Property="Width" Value="100" />
+                  <Setter Property="Margin" Value="0,0,5,0" />
+                </Style>
+                <Geometry x:Key="ShapeCN">M10,10 H90 V60 H10 Z</Geometry>
+                <Geometry x:Key="ShapeAB">M10,35 H90 M10,25 V45 M90,25 V45</Geometry>
+                <Geometry x:Key="ShapeLAP">M10,10 V60 H60 M40,60 H90 V10</Geometry>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+              <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ThpAiChnh}" CommandParameter="MainStirrup" Command="{Binding SelectStirrupModeCommand}">
+                <FrameworkElement.Style>
+                  <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+                    <Setter Property="Width" Value="100" />
+                    <Setter Property="Margin" Value="0,0,5,0" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupMainSelected}">
+                        <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </Button>
+              <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ThpAiBin}" CommandParameter="EndZoneStirrup" Command="{Binding SelectStirrupModeCommand}">
+                <FrameworkElement.Style>
+                  <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+                    <Setter Property="Width" Value="100" />
+                    <Setter Property="Margin" Value="0,0,5,0" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupEndZoneSelected}">
+                        <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </Button>
+              <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ThpAiCuTo}" CommandParameter="HookStirrup" Command="{Binding SelectStirrupModeCommand}">
+                <FrameworkElement.Style>
+                  <Style BasedOn="{StaticResource {x:Type Button}}" TargetType="{x:Type Button}">
+                    <Setter Property="Width" Value="100" />
+                    <Setter Property="Margin" Value="0,0,5,0" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupHookSelected}">
+                        <Setter Property="Background" Value="{StaticResource ModeActiveBrush}" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </Button>
+            </StackPanel>
+            <Grid Row="1" Margin="0,0,0,5">
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_AiChnh}" Grid.Column="0" Margin="2">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type GroupBox}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupMainSelected}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid Column="0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_LoiAi}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding StirrupTypes}" SelectedItem="{Binding SelectedStirrup.OuterShape, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NgKnh}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding BarDiameters}" SelectedItem="{Binding SelectedStirrup.OuterDiameter, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Hook:" VerticalAlignment="Center" Margin="0,0,0,5" />
+                    <ComboBox Grid.Row="2" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding HookTypes}" SelectedItem="{Binding SelectedStirrup.StirrupHook, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_KhongRi}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                      <TextBox Width="50" Margin="0,0,5,0" Text="{Binding SelectedStirrup.OuterSpacing, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                      <TextBlock Text="A:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Margin="0,0,5,0" Text="{Binding SelectedStirrup.OuterA, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                      <TextBlock Text="B:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Margin="0,0,5,0" Text="{Binding SelectedStirrup.OuterB, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                      <TextBlock Text="L:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Text="{Binding SelectedStirrup.OuterLap, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                    </StackPanel>
+                  </Grid>
+                  <Border Grid.Column="1" Margin="5,0,0,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="80" VerticalAlignment="Top">
+                    <Image Stretch="Uniform" Margin="5">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Image}">
+                          <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupCN_v2.png" />
+                          <Style.Triggers>
+                            <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.OuterShape}">
+                              <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupAB_v2.png" />
+                            </DataTrigger>
+                            <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.OuterShape}">
+                              <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupLAP_v2.png" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                    </Image>
+                  </Border>
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_AiBin}" Grid.Column="0" Margin="2">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type GroupBox}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupEndZoneSelected}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid Column="0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_LoiAi}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding StirrupTypes}" SelectedItem="{Binding SelectedStirrup.EndZoneShape, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NgKnh}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding BarDiameters}" SelectedItem="{Binding SelectedStirrup.EndZoneDiameter, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_KhongRi}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                      <TextBox Width="50" Margin="0,0,5,0" Text="{Binding SelectedStirrup.EndZoneSpacing, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                      <TextBlock Text="A:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Margin="0,0,5,0" Text="{Binding SelectedStirrup.EndZoneA, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                      <TextBlock Text="B:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Text="{Binding SelectedStirrup.EndZoneB, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                      <TextBlock Text="L:" VerticalAlignment="Center" Margin="0,0,2,0">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                      <TextBox Width="40" Text="{Binding SelectedStirrup.EndZoneLap, UpdateSourceTrigger=PropertyChanged, Delay=400}">
+                        <FrameworkElement.Style>
+                          <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+                            <Style.Triggers>
+                              <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBox>
+                    </StackPanel>
+                  </Grid>
+                  <Border Grid.Column="1" Margin="5,0,0,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="80" VerticalAlignment="Top">
+                    <Image Stretch="Uniform" Margin="5">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Image}">
+                          <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupCN_v2.png" />
+                          <Style.Triggers>
+                            <DataTrigger Value="{x:Static models:WallStirrupShapeType.AB}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                              <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupAB_v2.png" />
+                            </DataTrigger>
+                            <DataTrigger Value="{x:Static models:WallStirrupShapeType.LAP}" Binding="{Binding SelectedStirrup.EndZoneShape}">
+                              <Setter Property="Source" Value="pack://application:,,,/LSTool;component/Resources/Images/StirrupLAP_v2.png" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                    </Image>
+                  </Border>
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_AiCuTo}">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type GroupBox}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsStirrupHookSelected}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NgKnh}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                  <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding BarDiameters}" SelectedItem="{Binding SelectedStirrup.CStirrupDiameter, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="Hook:" VerticalAlignment="Center" Margin="0,0,0,5" />
+                  <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,5,5" ItemsSource="{Binding HookTypes}" SelectedItem="{Binding SelectedStirrup.CStirrupHook, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                  <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_KhongRi}" VerticalAlignment="Center" Margin="0,0,0,5" />
+                  <TextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Width="60" Margin="0,0,5,5" Text="{Binding SelectedStirrup.CStirrupSpacing, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                  <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_PickImTrnMtCt}" Margin="0,5,0,0" Width="150" HorizontalAlignment="Left" ToolTip="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ClickVo2ImThpTrnMtCtBnDiTnhKho}" Command="{Binding PickHookPointsCommand}" />
+                </Grid>
+              </GroupBox>
+            </Grid>
+            <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_DanhSchAiTheoTng}" Grid.Row="2">
+              <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" RowHeight="32" FontSize="{StaticResource FontSizeCaption}" ItemsSource="{Binding StirrupList}" SelectedItem="{Binding SelectedStirrup}">
+                <FrameworkElement.ContextMenu>
+                  <ContextMenu Style="{StaticResource {x:Type ContextMenu}}">
+                    <MenuItem Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_SaoChpLnCcTngCngTitDin}" Command="{Binding CopyStirrupToSameSectionCommand}" />
+                    <MenuItem Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_XaPickImAiCuTo}" Command="{Binding ClearStirrupPickCommand}" />
+                  </ContextMenu>
+                </FrameworkElement.ContextMenu>
+                <FrameworkElement.Resources>
+                  <ResourceDictionary>
+                    <unsorted:BindingDataProxy x:Key="proxy" Data="{Binding}" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+                  </ResourceDictionary>
+                </FrameworkElement.Resources>
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Tng}" IsReadOnly="True" Width="55" Binding="{Binding StoryName}" />
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Loi}" Width="45" Binding="{Binding OuterShape}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="① Đai chính - Loại đai" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Text_}" Width="50" Binding="{Binding OuterDiameter}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="① Đai chính - Đường kính" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="@" Width="40" Binding="{Binding OuterSpacing}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="① Đai chính - Khoảng cách" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="A" Width="40" Binding="{Binding OuterA}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}" />
+                  <DataGridTextColumn Header="B" Width="40" Binding="{Binding OuterB}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}" />
+                  <DataGridTextColumn Header="L" Width="40" Binding="{Binding OuterLap}" Visibility="{Binding Data.IsStirrupMainSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="① Đai chính - Chiều dài LAP" />
+                        <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Loi}" Width="45" Binding="{Binding EndZoneShape}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="② Đai biên - Loại đai" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Text_}" Width="50" Binding="{Binding EndZoneDiameter}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="② Đai biên - Đường kính" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="@" Width="40" Binding="{Binding EndZoneSpacing}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="② Đai biên - Khoảng cách" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="A" Width="40" Binding="{Binding EndZoneA}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}" />
+                  <DataGridTextColumn Header="B" Width="40" Binding="{Binding EndZoneB}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}" />
+                  <DataGridTextColumn Header="L" Width="40" Binding="{Binding EndZoneLap}" Visibility="{Binding Data.IsStirrupEndZoneSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="② Đai biên - Chiều dài LAP" />
+                        <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Text_}" Width="50" Binding="{Binding CStirrupDiameter}" Visibility="{Binding Data.IsStirrupHookSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="③ Đai cấu tạo - Đường kính" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="@" Width="40" Binding="{Binding CStirrupSpacing}" Visibility="{Binding Data.IsStirrupHookSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}">
+                    <DataGridColumn.HeaderStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FrameworkElement.ToolTip" Value="③ Đai cấu tạo - Khoảng cách" />
+                      </Style>
+                    </DataGridColumn.HeaderStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_VTr}" Width="*" Binding="{Binding PickPosition}" Visibility="{Binding Data.IsStirrupHookSelected, Source={StaticResource proxy}, Converter={StaticResource BoolToVisibility}}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </GroupBox>
+          </Grid>
+          <Grid Style="{StaticResource AssignInfoPanel}">
+            <StackPanel>
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnThngTinChoThp}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnPartitionTheoHostMark}" Margin="0,0,0,10">
+                <StackPanel Margin="5">
+                  <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_BtGnPartitionTNgKhiToThp}" Margin="0,0,0,5" IsChecked="{Binding EnableAutoPartition}" />
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnGiTrMarkCaVchVoBinPartitionC}" FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnThngTinTng}" Margin="0,0,0,10">
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ParameterGnTng}" VerticalAlignment="Center" Margin="0,0,10,0" Grid.Row="0" Grid.Column="0" />
+                  <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" ItemsSource="{Binding AvailableRebarParameters}" SelectedItem="{Binding SelectedLevelParameter}" />
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GiTrGnTnLevelCaVchVDTng1Level2}" FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Grid.Row="1" Grid.Column="1" />
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GnTngSThanhMtCt}" Margin="0,0,0,10">
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ParameterGnSThanh}" VerticalAlignment="Center" Margin="0,0,10,0" Grid.Row="0" Grid.Column="0" />
+                  <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" ItemsSource="{Binding AvailableRebarParameters}" SelectedItem="{Binding SelectedQuantityParameter}" />
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_GiTrTngSThanhTrongMtCtTngTngCh}" FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Grid.Row="1" Grid.Column="1" />
+                </Grid>
+              </GroupBox>
+              <Border Background="{StaticResource WarningLightBrush}" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1" Padding="5" Margin="0,10,0,0">
+                <StackPanel>
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Lu_1}" FontWeight="Bold" Margin="0,0,0,5" />
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ChGnIdThamSGiTrSCInKhiToThp}" TextWrapping="Wrap" />
+                  <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.WallDetailing_NuKhngChnParameterThngTinSKhng}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+      <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="5" ResizeBehavior="PreviousAndNext" />
+      <GroupBox Grid.Row="2" Header="Mặt cắt ngang" Margin="0,5,0,0">
+        <Border Name="SectionBorder" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" BorderThickness="1" ClipToBounds="True" Margin="0" MouseLeftButtonDown="KlNsI1NxVX5" MouseRightButtonDown="kOHsI75Jdvc">
+          <Viewbox Stretch="Uniform" Margin="5">
+            <Canvas Name="SectionCanvas" Width="500" Height="300" ClipToBounds="False">
+              <ItemsControl ItemsSource="{Binding SectionShapes}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Canvas />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Polygon Points="{Binding Points}" Fill="{Binding Fill}" Stroke="{Binding Stroke}" StrokeThickness="{Binding Thickness}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl ItemsSource="{Binding SectionLines}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Canvas />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Line X1="{Binding X1}" Y1="{Binding Y1}" X2="{Binding X2}" Y2="{Binding Y2}" Stroke="{Binding Stroke}" StrokeThickness="{Binding Thickness}" StrokeDashArray="{Binding StrokeDashArray}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl ItemsSource="{Binding SectionTexts}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Canvas />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                  <Style TargetType="{x:Type ContentPresenter}">
+                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                  </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding Text}" Foreground="{Binding Color}" FontSize="{Binding FontSize}" FontWeight="{Binding FontWeight}">
+                      <FrameworkElement.LayoutTransform>
+                        <RotateTransform Angle="{Binding Rotation}" />
+                      </FrameworkElement.LayoutTransform>
+                    </TextBlock>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Canvas>
+          </Viewbox>
+        </Border>
+      </GroupBox>
+    </Grid>
+    <GridSplitter Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Stretch" Width="5" ResizeBehavior="PreviousAndNext" />
+    <Border Name="ViewBorder" Grid.Column="3" BorderBrush="{DynamicResource BorderDarkBrush}" BorderThickness="1" Background="{DynamicResource PanelBgBrush}" ClipToBounds="True" MouseWheel="C3nsIOaJB4J" MouseLeftButtonDown="GEEsIqerU3a" MouseLeftButtonUp="rt2sIajNtkV" MouseMove="vNcsIgJ3MjU">
+      <Grid>
+        <Grid Name="DrawingGrid">
+          <UIElement.RenderTransform>
+            <TransformGroup>
+              <ScaleTransform x:Name="CanvasScaleTransform" ScaleX="1" ScaleY="1" />
+              <TranslateTransform x:Name="qkisIzD35Cb" X="0" Y="0" />
+            </TransformGroup>
+          </UIElement.RenderTransform>
+          <ItemsControl ItemsSource="{Binding CanvasShapes}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <Canvas Width="5000" Height="5000" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Polygon Points="{Binding Points}" Fill="{Binding Fill}" Stroke="{Binding Stroke}" StrokeThickness="{Binding Thickness}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl ItemsSource="{Binding CanvasLines}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <Canvas Width="2000" Height="2000" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Line X1="{Binding X1}" Y1="{Binding Y1}" X2="{Binding X2}" Y2="{Binding Y2}" Stroke="{Binding Stroke}" StrokeThickness="{Binding Thickness}" StrokeDashArray="{Binding StrokeDashArray}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl ItemsSource="{Binding CanvasTexts}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <Canvas Width="2000" Height="2000" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+              <Style TargetType="{x:Type ContentPresenter}">
+                <Setter Property="Canvas.Left" Value="{Binding X}" />
+                <Setter Property="Canvas.Top" Value="{Binding Y}" />
+              </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Text}" Foreground="{Binding Color}" FontSize="{Binding FontSize}" FontWeight="{Binding FontWeight}">
+                  <FrameworkElement.LayoutTransform>
+                    <RotateTransform Angle="{Binding Rotation}" />
+                  </FrameworkElement.LayoutTransform>
+                </TextBlock>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+        <Canvas Name="TextBoxOverlayCanvas" IsHitTestVisible="True" Background="#00FFFFFF">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="OverlayTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="Width" Value="50" />
+                <Setter Property="Height" Value="20" />
+                <Setter Property="FontSize" Value="10" />
+                <Setter Property="Background" Value="#252526" />
+                <Setter Property="Foreground" Value="#4FC3F7" />
+                <Setter Property="BorderBrush" Value="#555558" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="0" />
+                <Style.Resources>
+                  <ResourceDictionary>
+                    <Style x:Key="{x:Type Border}" TargetType="{x:Type Border}">
+                      <Setter Property="Border.CornerRadius" Value="2" />
+                    </Style>
+                  </ResourceDictionary>
+                </Style.Resources>
+                <Style.Triggers>
+                  <Trigger Property="UIElement.IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#00E5FF" />
+                    <Setter Property="Background" Value="#1E1E24" />
+                  </Trigger>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#00E5FF" />
+                  </Trigger>
+                </Style.Triggers>
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <TextBox Name="TopAnchorTextBox" Style="{StaticResource OverlayTextBoxStyle}" Text="{Binding Model.TopAnchorLength, UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsTopAnchorTextBoxVisible, Converter={StaticResource BoolToVisibility}}" KeyDown="vkOsIKwa9xU" />
+          <TextBox Name="DowelBendTextBox" Style="{StaticResource OverlayTextBoxStyle}" Text="{Binding Model.DowelHorizontalBend, UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsDowelBendTextBoxVisible, Converter={StaticResource BoolToVisibility}}" KeyDown="vkOsIKwa9xU" />
+          <TextBox Name="FoundationHeightTextBox" Style="{StaticResource OverlayTextBoxStyle}" RenderTransformOrigin="0.5,0.5" Text="{Binding Model.FoundationHeight, UpdateSourceTrigger=LostFocus}" Visibility="{Binding IsFoundationHeightTextBoxVisible, Converter={StaticResource BoolToVisibility}}" KeyDown="vkOsIKwa9xU">
+            <UIElement.RenderTransform>
+              <RotateTransform Angle="-90" />
+            </UIElement.RenderTransform>
+          </TextBox>
+        </Canvas>
+      </Grid>
+    </Border>
+    <StackPanel Grid.Row="1" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_ToThp}" Width="100" Height="30" Margin="5,0" Command="{Binding ApplyCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.WallDetailing_Ng}" Width="100" Height="30" Margin="5,0" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

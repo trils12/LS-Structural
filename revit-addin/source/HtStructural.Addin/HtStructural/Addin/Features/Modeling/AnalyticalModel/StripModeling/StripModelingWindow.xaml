@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.StripModeling.StripModelingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" Title="Draw Design Strip to ETABS" Height="700" Width="1200" WindowStartupLocation="CenterScreen" xmlns:stripmodeling="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.StripModeling">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+      <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Orientation="Vertical" Margin="10,10,10,5" Background="#00FFFFFF">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+        <TextBlock Text="Phần mềm:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="70" Margin="0,0,10,0" Height="26" ItemsSource="{Binding SoftwareTypes}" SelectedItem="{Binding SelectedSoftwareType}" />
+        <ComboBox DisplayMemberPath="Display" Width="150" Height="26" Margin="0,0,5,0" ItemsSource="{Binding CsiInstances}" SelectedItem="{Binding SelectedCsiInstance}" />
+        <Button Content="Quét" Height="26" Width="45" Margin="0,0,10,0" ToolTip="Quét các file đang mở" Command="{Binding ScanInstancesCommand}" />
+        <Button Content="Kết nối" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,15,0" Height="26" Padding="15,0" Command="{Binding ConnectCommand}" />
+        <TextBlock Text="Tầng:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="90" Margin="0,0,10,0" Height="26" ItemsSource="{Binding Stories}" SelectedItem="{Binding SelectedStory}" />
+        <Button Content="Tải Hình Học" Margin="0,0,20,0" Height="26" Padding="15,0" Command="{Binding ImportGeometryCommand}" />
+        <TextBlock Text="|" VerticalAlignment="Center" Margin="0,0,20,0" Foreground="{StaticResource BorderBrush}" />
+        <TextBlock Text="Cơ chế Strip:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="160" Margin="0,0,10,0" Height="26" ItemsSource="{Binding StripAlgorithms}" SelectedItem="{Binding SelectedAlgorithm}" />
+        <TextBlock Text="Bề rộng (mm):" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <TextBox Width="50" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,20,0" Height="26" Text="{Binding ManualWidth, UpdateSourceTrigger=PropertyChanged, ConverterCulture=en-US}" IsEnabled="{Binding IsManualMode}" />
+        <TextBlock Text="Layer:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="55" Margin="0,0,15,0" Height="26" ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}" />
+        <CheckBox Content="Middle Strip" VerticalAlignment="Center" Margin="0,0,20,0" IsChecked="{Binding IsMiddleStrip}" />
+        <CheckBox Content="Né dầm" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="Tự động co bề rộng dải Strip để né bề rộng dầm song song" IsChecked="{Binding AvoidBeams}" />
+        <TextBlock Text="Khoảng né (mm):" VerticalAlignment="Center" Margin="0,0,5,0" IsEnabled="{Binding AvoidBeams}" />
+        <TextBox Width="50" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,20,0" Height="26" ToolTip="Khoảng hở thêm tính từ mép dầm thật (mặc định 50mm)" Text="{Binding AvoidBeamClearance, UpdateSourceTrigger=PropertyChanged, ConverterCulture=en-US}" IsEnabled="{Binding AvoidBeams}" />
+        <CheckBox Content="Chia tại giao dầm" VerticalAlignment="Center" Margin="0,0,20,0" ToolTip="Tự động chia nhỏ dải Strip tại điểm giao cắt với dầm" IsChecked="{Binding SplitAtBeams}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Bước (m):" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <TextBox Width="45" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,15,0" Height="26" Text="{Binding AutoStripStep, UpdateSourceTrigger=PropertyChanged, ConverterCulture=en-US}" />
+        <CheckBox Content="Dir X" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="Sinh strip chạy theo phương X (Layer A)" IsChecked="{Binding AutoStripDirectionX}" />
+        <CheckBox Content="Dir Y" VerticalAlignment="Center" Margin="0,0,20,0" ToolTip="Sinh strip chạy theo phương Y (Layer B)" IsChecked="{Binding AutoStripDirectionY}" />
+        <Button Content="⚡ Auto Strip" Style="{StaticResource AccentButtonStyle}" Margin="0,0,20,0" Height="26" Padding="15,0" ToolTip="Tự động sinh strip cho TOÀN BỘ mặt bằng" Command="{Binding AutoGenerateStripsCommand}" />
+        <TextBlock Text="|" VerticalAlignment="Center" Margin="0,0,20,0" Foreground="{StaticResource BorderBrush}" />
+        <ToggleButton Name="btnDrawStrip" Content="Vẽ Strip thủ công" Style="{StaticResource ToggleButtonStyle}" Margin="0,0,10,0" Height="26" Padding="15,0" Checked="Gi9mSRpfDAj" Unchecked="epCmSJXol68" />
+        <Button Content="Xóa toàn bộ" Margin="0,0,10,0" Height="26" Padding="15,0" ToolTip="Xóa tất cả các dải Strip trên hình chiếu (Canvas) hiện tại." Command="{Binding ClearStripsCommand}" />
+        <Button Content="Xóa Strip ở File Kết Nối" Margin="0,0,10,0" Height="26" Padding="15,0" ToolTip="Xóa tất cả dải thiết kế đang nằm trong mô hình ETABS/SAFE đã kết nối." Command="{Binding DeleteEtabsStripsCommand}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+        <CheckBox Content="Kèm tên tầng" VerticalAlignment="Center" Margin="0,0,15,0" ToolTip="Bỏ chọn để đánh số liên tục toàn mô hình không kèm tên tầng" IsChecked="{Binding IncludeStoryName}" />
+        <TextBlock Text="Tên viết tắt tầng:" VerticalAlignment="Center" Margin="0,0,5,0" Visibility="{Binding IncludeStoryName, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TextBox Width="70" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,15,0" Height="26" ToolTip="Tên tầng hiển thị tự đặt cho tầng hiện tại, ví dụ: T2, FL2..." Text="{Binding SelectedStoryOverrideName, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding IncludeStoryName, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TextBlock Text="Tiền tố:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <TextBox Width="50" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,15,0" Height="26" ToolTip="Tiền tố tên strip, ví dụ: AS, STRIP..." Text="{Binding StripPrefix, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Chữ số đuôi:" VerticalAlignment="Center" Margin="0,0,5,0" />
+        <ComboBox Width="50" Margin="0,0,15,0" Height="26" ToolTip="Số lượng chữ số hiển thị ở phần đuôi, ví dụ: 4 chữ số -&gt; 0001, 2 chữ số -&gt; 01" ItemsSource="{Binding SuffixLengthOptions}" SelectedItem="{Binding SuffixLength}" />
+        <Button Content="Cập nhật tên" Height="26" Padding="15,0" ToolTip="Đánh số và cập nhật lại tên cho toàn bộ Strip hiện có" Click="YV5mSPgEBU8" />
+      </StackPanel>
+    </StackPanel>
+    <Border Grid.Row="1" Background="#1A1D24" Margin="10,0" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+      <Canvas Name="StripCanvas" KeyboardNavigation.AcceptsReturn="False" Background="#00FFFFFF" SizeChanged="i3omSBFKawB" MouseWheel="VammSGN5bFA" MouseRightButtonDown="iH5mShs1Y3N" MouseRightButtonUp="YedmSwD1KEi" MouseMove="E7hmSQpp2B6" MouseLeftButtonDown="Md1mSXrteRr" />
+    </Border>
+    <Border Grid.Row="2" Padding="8,6" Background="{StaticResource FooterBgBrush}" BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderBrush}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="Sẵn sàng vẽ Strip. Chiều rộng Auto ACI 318 tính theo nhịp L nhỏ nhất chia 4." VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox Content="Hiện Lưới" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowGrids}" />
+          <CheckBox Content="Hiện Dầm" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowBeams}" />
+          <CheckBox Content="Hiện Cột" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowColumns}" />
+          <CheckBox Content="Hiện Sàn" VerticalAlignment="Center" Margin="0,0,20,0" IsChecked="{Binding ShowSlabs}" />
+          <TextBlock Text="|" VerticalAlignment="Center" Margin="0,0,20,0" />
+          <CheckBox Content="A (X)" Foreground="#FF5050" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding ShowStripA}" />
+          <CheckBox Content="B (Y)" Foreground="#5050FF" VerticalAlignment="Center" Margin="0,0,20,0" IsChecked="{Binding ShowStripB}" />
+          <Button Content="Cancel" Margin="0,0,10,0" Click="vbumSZ1r54t" />
+          <Button Content="Model sang phần mềm" Style="{StaticResource SuccessButtonStyle}" Margin="0,0,10,0" ToolTip="Tạo dải thiết kế trên đồ họa phần mềm đang kết nối" Command="{Binding ModelToEtabsCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

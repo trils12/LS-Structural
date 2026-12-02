@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Beam.DamXien.UI.SlopedBeamQuickLayoutWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="clr-namespace:HtStructural.Addin.Models" xmlns:local="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.DamXien" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.DamXien.UI" Title="Dầm Xiên - Bố trí cốt thép nhanh" SizeToContent="WidthAndHeight" MinWidth="700" ResizeMode="NoResize" Topmost="True" Background="{DynamicResource WindowBgBrush}" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.DamXien.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="GroupBoxStyle" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource {x:Type GroupBox}}">
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+      </Style>
+      <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Column="0" Grid.Row="0" Margin="0,0,15,0" MaxHeight="620" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,5,0">
+      <StackPanel>
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Thư mục:" Grid.Column="0" Style="{StaticResource LabelStyle}" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#FF808080" FontSize="12" Text="{Binding ConfigFolderPath}" ToolTip="{Binding ConfigFolderPath}" />
+          <Button Content="..." Grid.Column="2" Width="30" Height="22" VerticalAlignment="Center" Style="{StaticResource DefaultButtonStyle}" Margin="5,0,0,0" Command="{Binding BrowseConfigFolderCommand}" />
+        </Grid>
+        <Grid Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Cấu hình:" Grid.Column="0" Style="{StaticResource LabelStyle}" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <ComboBox Grid.Column="1" IsEditable="True" Height="22" VerticalContentAlignment="Center" Margin="0,0,5,0" Text="{Binding SelectedConfigName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding SavedConfigs}" SelectedItem="{Binding SelectedConfigItem, Mode=TwoWay}" />
+          <Button Grid.Column="2" Width="26" Height="22" ToolTip="Lưu/Cập nhật cấu hình" Style="{StaticResource DefaultButtonStyle}" Margin="2,0" Command="{Binding SaveConfigCommand}">
+            <Path Data="M2,2 L9,2 L12,5 L12,12 L2,12 M4,2 L4,5 L9,5 M4,8 L10,8 L10,12" StrokeThickness="1.2" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Grid.Column="3" Width="26" Height="22" ToolTip="Xóa cấu hình" Style="{StaticResource DefaultButtonStyle}" Margin="2,0" Command="{Binding DeleteConfigCommand}">
+            <Path Data="M4,2 L4,3 L12,3 L12,2 M2,4 L14,4 L14,5 L2,5 M3,6 L3,14 L13,14 L13,6 M5,8 L5,12 M8,8 L8,12 M11,8 L11,12" StrokeThickness="1.2" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Grid.Column="4" Width="26" Height="22" ToolTip="Tải cấu hình từ ngoài vào" Style="{StaticResource DefaultButtonStyle}" Margin="2,0" Command="{Binding ImportConfigCommand}">
+            <Path Data="M2,11 L14,11 L14,13 L2,13 M8,2 L8,9 M5,6 L8,9 L11,6" StrokeThickness="1.2" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Grid.Column="5" Width="26" Height="22" ToolTip="Xuất cấu hình ra ngoài" Style="{StaticResource DefaultButtonStyle}" Margin="2,0,0,0" Command="{Binding ExportConfigCommand}">
+            <Path Data="M2,11 L14,11 L14,13 L2,13 M8,10 L8,3 M5,6 L8,3 L11,6" StrokeThickness="1.2" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+        </Grid>
+        <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Margin="0,0,0,10" Padding="0" />
+        <GroupBox Header="Cài đặt chung" Style="{StaticResource GroupBoxStyle}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+            </Grid.ColumnDefinitions>
+            <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6" Content="Neo thép tại chiều cao dầm" VerticalAlignment="Center" Margin="0,3,0,5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" IsChecked="{Binding AnchorAtBeamHeight}" />
+            <TextBlock Text="A.bảo vệ:" Grid.Row="1" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,5,5,5" />
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3,5,3" Text="{Binding ConcreteCover}" />
+            <TextBlock Text="HS neo trên:" Grid.Row="1" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,5,5,5" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="0,3,5,3" Text="{Binding TopAnchorMultiplier}" />
+            <TextBlock Text="HS neo dưới:" Grid.Row="1" Grid.Column="4" Style="{StaticResource LabelStyle}" Margin="5,5,5,5" />
+            <TextBox Grid.Row="1" Grid.Column="5" Margin="0,3" Text="{Binding BottomAnchorMultiplier}" />
+            <TextBlock Text="HS gia cường gối (L/n):" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource LabelStyle}" Margin="0,5,5,5" />
+            <TextBox Grid.Row="2" Grid.Column="2" Margin="0,3,5,3" Text="{Binding SupportReinforcementDivisor}" />
+            <TextBlock Text="HS gia cường nhịp:" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Style="{StaticResource LabelStyle}" Margin="5,5,5,5" />
+            <TextBox Grid.Row="2" Grid.Column="5" Margin="0,3" Text="{Binding MidspanReinforcementDivisor}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Thép chủ" Style="{StaticResource GroupBoxStyle}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Content="Lớp trên" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,5,0,5" IsChecked="{Binding ApplyTopMain}" />
+            <CheckBox Grid.Row="1" Grid.Column="0" Content="Lớp 1:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsTopMainL1}" IsEnabled="{Binding ApplyTopMain}" />
+            <ComboBox Grid.Row="1" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding TopMainL1Diameter}" IsEnabled="{Binding ApplyTopMain}" />
+            <TextBlock Text="SL:" Grid.Row="1" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="0,3" Text="{Binding TopMainL1Quantity}" IsEnabled="{Binding ApplyTopMain}" />
+            <CheckBox Grid.Row="2" Grid.Column="0" Content="Lớp 2:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsTopMainL2}" IsEnabled="{Binding ApplyTopMain}" />
+            <ComboBox Grid.Row="2" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding TopMainL2Diameter}" IsEnabled="{Binding ApplyTopMain}" />
+            <TextBlock Text="SL:" Grid.Row="2" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="2" Grid.Column="3" Margin="0,3" Text="{Binding TopMainL2Quantity}" IsEnabled="{Binding ApplyTopMain}" />
+            <CheckBox Grid.Row="3" Grid.Column="0" Content="Lớp 3:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsTopMainL3}" IsEnabled="{Binding ApplyTopMain}" />
+            <ComboBox Grid.Row="3" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding TopMainL3Diameter}" IsEnabled="{Binding ApplyTopMain}" />
+            <TextBlock Text="SL:" Grid.Row="3" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="3" Grid.Column="3" Margin="0,3" Text="{Binding TopMainL3Quantity}" IsEnabled="{Binding ApplyTopMain}" />
+            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="5" Content="Lớp dưới" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,10,0,5" IsChecked="{Binding ApplyBottomMain}" />
+            <CheckBox Grid.Row="5" Grid.Column="0" Content="Lớp 1:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsBottomMainL1}" IsEnabled="{Binding ApplyBottomMain}" />
+            <ComboBox Grid.Row="5" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding BottomMainL1Diameter}" IsEnabled="{Binding ApplyBottomMain}" />
+            <TextBlock Text="SL:" Grid.Row="5" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="5" Grid.Column="3" Margin="0,3" Text="{Binding BottomMainL1Quantity}" IsEnabled="{Binding ApplyBottomMain}" />
+            <CheckBox Grid.Row="6" Grid.Column="0" Content="Lớp 2:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsBottomMainL2}" IsEnabled="{Binding ApplyBottomMain}" />
+            <ComboBox Grid.Row="6" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding BottomMainL2Diameter}" IsEnabled="{Binding ApplyBottomMain}" />
+            <TextBlock Text="SL:" Grid.Row="6" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="6" Grid.Column="3" Margin="0,3" Text="{Binding BottomMainL2Quantity}" IsEnabled="{Binding ApplyBottomMain}" />
+            <CheckBox Grid.Row="7" Grid.Column="0" Content="Lớp 3:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsBottomMainL3}" IsEnabled="{Binding ApplyBottomMain}" />
+            <ComboBox Grid.Row="7" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding BottomMainL3Diameter}" IsEnabled="{Binding ApplyBottomMain}" />
+            <TextBlock Text="SL:" Grid.Row="7" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="7" Grid.Column="3" Margin="0,3" Text="{Binding BottomMainL3Quantity}" IsEnabled="{Binding ApplyBottomMain}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Thép gia cường" Style="{StaticResource GroupBoxStyle}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Content="Gối (Top Add)" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,5,0,5" IsChecked="{Binding ApplyTopAdd}" />
+            <CheckBox Grid.Row="1" Grid.Column="0" Content="Lớp 1:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsTopAddL1}" IsEnabled="{Binding ApplyTopAdd}" />
+            <ComboBox Grid.Row="1" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding TopAddL1Diameter}" IsEnabled="{Binding ApplyTopAdd}" />
+            <TextBlock Text="SL:" Grid.Row="1" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" IsEnabled="{Binding ApplyTopAdd}" />
+            <TextBox Grid.Row="1" Grid.Column="3" Margin="0,3" Text="{Binding TopAddL1Quantity}" IsEnabled="{Binding ApplyTopAdd}" />
+            <CheckBox Grid.Row="2" Grid.Column="0" Content="Lớp 2:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsTopAddL2}" IsEnabled="{Binding ApplyTopAdd}" />
+            <ComboBox Grid.Row="2" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding TopAddL2Diameter}" IsEnabled="{Binding ApplyTopAdd}" />
+            <TextBlock Text="SL:" Grid.Row="2" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" IsEnabled="{Binding ApplyTopAdd}" />
+            <TextBox Grid.Row="2" Grid.Column="3" Margin="0,3" Text="{Binding TopAddL2Quantity}" IsEnabled="{Binding ApplyTopAdd}" />
+            <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="5" Content="Nhịp (Bottom Add)" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,10,0,5" IsChecked="{Binding ApplyBottomAdd}" />
+            <CheckBox Grid.Row="4" Grid.Column="0" Content="Lớp 1:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsBottomAddL1}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <ComboBox Grid.Row="4" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding BottomAddL1Diameter}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <TextBlock Text="SL:" Grid.Row="4" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" IsEnabled="{Binding ApplyBottomAdd}" />
+            <TextBox Grid.Row="4" Grid.Column="3" Margin="0,3" Text="{Binding BottomAddL1Quantity}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <CheckBox Grid.Row="5" Grid.Column="0" Content="Lớp 2:" VerticalAlignment="Center" Margin="20,0,10,0" IsChecked="{Binding IsBottomAddL2}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <ComboBox Grid.Row="5" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" Text="{Binding BottomAddL2Diameter}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <TextBlock Text="SL:" Grid.Row="5" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" IsEnabled="{Binding ApplyBottomAdd}" />
+            <TextBox Grid.Row="5" Grid.Column="3" Margin="0,3" Text="{Binding BottomAddL2Quantity}" IsEnabled="{Binding ApplyBottomAdd}" />
+            <Grid Row="6" Column="0" ColumnSpan="5" Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Grid.Column="0" Content="Nếu L &lt;=" VerticalAlignment="Center" Margin="0,0,5,0" IsChecked="{Binding IsLimitAddRebar}" />
+              <TextBox Grid.Column="1" Width="50" Text="{Binding AddRebarLimit}" IsEnabled="{Binding IsLimitAddRebar}" />
+              <TextBlock Grid.Column="2" Text="mm thì không bố trí gia cường" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            </Grid>
+          </Grid>
+        </GroupBox>
+        <GroupBox Style="{StaticResource GroupBoxStyle}">
+          <HeaderedContentControl.Header>
+            <CheckBox Content="Thép đai" FontWeight="Bold" VerticalAlignment="Center" IsChecked="{Binding ApplyStirrup}" />
+          </HeaderedContentControl.Header>
+          <Grid IsEnabled="{Binding ApplyStirrup}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Đường kính:" Grid.Row="0" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,5,10,5" />
+            <ComboBox Grid.Row="0" Grid.Column="1" IsEditable="true" Margin="0,3,5,3" ItemsSource="{Binding BarDiameters}" SelectedItem="{Binding StirrupDiameter, Mode=TwoWay}" />
+            <TextBlock Text="Móc:" Grid.Row="0" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <ComboBox Grid.Row="0" Grid.Column="3" DisplayMemberPath="Name" Margin="0,3" ItemsSource="{Binding StirrupHookTypes}" SelectedItem="{Binding StirrupHook}" />
+            <TextBlock Text="Kiểu bố trí:" Grid.Row="1" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,5,10,5" />
+            <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" SelectedValuePath="Value" DisplayMemberPath="DisplayName" Margin="0,3" ItemsSource="{Binding StirrupDistributionTypes}" SelectedValue="{Binding StirrupDistribution}" />
+            <TextBlock Text="KC gối (mm):" Grid.Row="2" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,5,10,5" />
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="0,3,5,3" Text="{Binding StirrupSpacingSupport}" />
+            <TextBlock Text="KC nhịp (mm):" Grid.Row="2" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <TextBox Grid.Row="2" Grid.Column="3" Margin="0,3" Text="{Binding StirrupSpacingCenter}" />
+            <TextBlock Text="Nhánh đai (Index 0,1..):" Grid.Row="3" Grid.Column="0" Style="{StaticResource LabelStyle}" Margin="0,5,10,5" />
+            <TextBox Grid.Row="3" Grid.Column="1" Margin="0,3,5,3" ToolTip="Nhập index thép cần vắt nhánh đai (0, 1, 2...). Phân cách bằng dấu phẩy. Mặc định đánh số từ trái qua phải." Text="{Binding VerticalStirrupIndices}" />
+            <TextBlock Text="Móc:" Grid.Row="3" Grid.Column="2" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+            <ComboBox Grid.Row="3" Grid.Column="3" DisplayMemberPath="Name" Margin="0,3" ItemsSource="{Binding StirrupHookTypes}" SelectedItem="{Binding StructuralStirrupHook}" />
+            <Grid Row="4" Column="0" ColumnSpan="4" Margin="0,5,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Grid.Column="0" Content="Nếu L &lt;=" VerticalAlignment="Center" Margin="0,0,5,0" IsChecked="{Binding IsSmartStirrup}" />
+              <TextBox Grid.Column="1" Width="50" Text="{Binding SmartStirrupLimit}" IsEnabled="{Binding IsSmartStirrup}" />
+              <TextBlock Grid.Column="2" Text="mm thì bố trí đai a=" Style="{StaticResource LabelStyle}" Margin="5,0,5,0" />
+              <TextBox Grid.Column="3" Width="50" Text="{Binding SmartStirrupSpacing}" IsEnabled="{Binding IsSmartStirrup}" />
+            </Grid>
+          </Grid>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Column="1" Row="0" Margin="10,0" VerticalAlignment="Top">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="0" Text="Danh sách dầm" FontWeight="Bold" Margin="0,0,0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,5">
+        <Button Content="Tất cả" Padding="5,2" Margin="0,0,5,0" FontSize="{StaticResource FontSizeCaption}" Command="{Binding SelectAllCommand}" />
+        <Button Content="Bỏ chọn" Padding="5,2" Margin="0,0,10,0" FontSize="{StaticResource FontSizeCaption}" Command="{Binding UnselectAllCommand}" />
+        <TextBlock VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryLightBrush}" Text="{Binding BeamCountText}" />
+      </StackPanel>
+      <TreeView Grid.Row="2" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" MaxHeight="450" MinWidth="300" ItemsSource="{Binding LevelGroups}">
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type beam:SlopedBeamLevelGroupItem}}" xmlns:beam="clr-namespace:HtStructural.Addin.Features.Rebar.Beam" DataType="{x:Type beam:SlopedBeamLevelGroupItem}" ItemsSource="{Binding Groups}">
+              <StackPanel Orientation="Horizontal">
+                <CheckBox VerticalAlignment="Center" Margin="0,0,5,0" IsChecked="{Binding IsSelected}" />
+                <TextBlock FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="{Binding LevelName}" />
+              </StackPanel>
+            </HierarchicalDataTemplate>
+            <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type beam2:SlopedBeamGroupItem}}" xmlns:beam2="clr-namespace:HtStructural.Addin.Features.Rebar.Beam" DataType="{x:Type beam2:SlopedBeamGroupItem}">
+              <Grid Margin="0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,5,0" IsChecked="{Binding IsSelected}" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Name}" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                  <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource GoldBrush}" FontSize="{StaticResource FontSizeCaption}">
+                    <TextBlock.Text>
+                      <MultiBinding StringFormat="{}{0:F0}x{1:F0}">
+                        <Binding Path="Width" />
+                        <Binding Path="Height" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                  <TextBlock VerticalAlignment="Center" Margin="0,0,5,0" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeSmall}" Text="{Binding SpanCount, StringFormat=({0} nhịp)}" />
+                  <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryLightBrush}" FontSize="{StaticResource FontSizeCaption}" Text="{Binding TotalLength, StringFormat='L={0:F0}'}" />
+                </StackPanel>
+              </Grid>
+            </HierarchicalDataTemplate>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <Control.Background>
+          <SolidColorBrush Color="{DynamicResource InputBgColor}" />
+        </Control.Background>
+        <ItemsControl.ItemContainerStyle>
+          <Style BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="{x:Type TreeViewItem}">
+            <Setter Property="TreeViewItem.IsExpanded" Value="True" />
+          </Style>
+        </ItemsControl.ItemContainerStyle>
+      </TreeView>
+    </Grid>
+    <Border Grid.Column="2" Grid.Row="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource PanelBgBrush}" Padding="10,8" VerticalAlignment="Top">
+      <StackPanel MinWidth="170">
+        <TextBlock Text="Bộ lọc dầm" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeCaption}" />
+        <CheckBox Content="Ẩn dầm đã bố trí" Margin="0,0,0,3" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource PrimaryLightBrush}" FontWeight="SemiBold" IsChecked="{Binding FilterAlreadyConfigured}" />
+        <CheckBox Content="Ẩn dầm chưa bố trí" Margin="0,0,0,3" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource WarningBrush}" FontWeight="SemiBold" IsChecked="{Binding FilterNotConfigured}" />
+        <Separator Margin="0,6,0,6" Background="{StaticResource BorderBrush}" />
+        <TextBlock Text="Lọc kích thước" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeCaption}" />
+        <Grid Margin="0,0,0,4">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="60" />
+          </Grid.ColumnDefinitions>
+          <CheckBox Grid.Column="0" Content="Lớn hơn: b &gt;=" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource WarningBrush}" FontWeight="SemiBold" VerticalAlignment="Center" IsChecked="{Binding FilterWidthMinEnabled}" />
+          <TextBox Grid.Column="1" Height="22" Padding="3,2" VerticalContentAlignment="Center" Text="{Binding FilterWidthMin}" IsEnabled="{Binding FilterWidthMinEnabled}" />
+        </Grid>
+        <Grid Margin="0,0,0,4">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="60" />
+          </Grid.ColumnDefinitions>
+          <CheckBox Grid.Column="0" Content="Bé hơn: b &lt;=" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource WarningBrush}" FontWeight="SemiBold" VerticalAlignment="Center" IsChecked="{Binding FilterWidthMaxEnabled}" />
+          <TextBox Grid.Column="1" Height="22" Padding="3,2" VerticalContentAlignment="Center" Text="{Binding FilterWidthMax}" IsEnabled="{Binding FilterWidthMaxEnabled}" />
+        </Grid>
+        <CheckBox Content="Lọc chiều dài (mm)" Margin="0,0,0,4" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" IsChecked="{Binding FilterLengthRangeEnabled}" />
+        <Grid Margin="16,0,0,0" IsEnabled="{Binding FilterLengthRangeEnabled}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="55" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="55" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Từ:" VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" Margin="0,0,4,0" />
+          <TextBox Grid.Column="1" Height="22" Padding="3,2" VerticalContentAlignment="Center" Text="{Binding FilterLengthMin}" />
+          <TextBlock Grid.Column="2" Text="Đến:" VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" Margin="8,0,4,0" />
+          <TextBox Grid.Column="3" Height="22" Padding="3,2" VerticalContentAlignment="Center" Text="{Binding FilterLengthMax}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="1" Grid.ColumnSpan="3" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,8" Margin="-15,15,-15,-15" CornerRadius="0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Hủy bỏ" Width="100" Style="{StaticResource DefaultButtonStyle}" Margin="0,0,10,0" Command="{Binding CancelCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+        <Button Content="Áp dụng" Width="100" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ApplyCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Click="a6WeNOROeB4" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

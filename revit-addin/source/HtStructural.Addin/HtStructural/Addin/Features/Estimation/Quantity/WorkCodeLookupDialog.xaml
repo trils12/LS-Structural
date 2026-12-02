@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Quantity.WorkCodeLookupDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:EstimationStrings.WorkCodeLookup_TraCuMAmpTnCngTc}" Height="500" Width="700" WindowStartupLocation="CenterOwner" FontSize="{StaticResource FontSizeNormal}" ResizeMode="CanResize" xmlns:quantity="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Label Grid.Row="0" Content="{x:Static loc:EstimationStrings.WorkCodeLookup_TmKimMHocTnCngTc}" Margin="0,0,0,10" />
+    <TextBox Name="searchTextBox" Grid.Row="1" Margin="0,0,0,15" Height="30" VerticalContentAlignment="Center" TextChanged="mAqnNDR590x" KeyDown="Tv0nNb1rfnM" />
+    <DataGrid Name="workCodeDataGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single" GridLinesVisibility="All" HeadersVisibility="Column" AlternatingRowBackground="{StaticResource RowAltBgBrush}" MouseDoubleClick="aQqnNGm7YAg" SelectionChanged="KZ8nNBajMO0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{x:Static loc:EstimationStrings.WorkCodeLookup_MCngTc}" Width="150" IsReadOnly="True" Binding="{Binding MaHieu}" />
+        <DataGridTextColumn Header="{x:Static loc:EstimationStrings.WorkCodeLookup_TnCngTc}" Width="*" IsReadOnly="True" Binding="{Binding TenCongTac}" />
+        <DataGridTextColumn Header="{x:Static loc:EstimationStrings.WorkCodeLookup_NV}" Width="100" IsReadOnly="True" Binding="{Binding DonVi}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Name="okButton" Content="{x:Static loc:EstimationStrings.WorkCodeLookup_Chn}" IsDefault="True" Padding="20,5" Margin="0,0,10,0" Style="{StaticResource SuccessButtonStyle}" FontWeight="Bold" Click="SNXnNhudVar" />
+      <Button Name="cancelButton" Content="{x:Static loc:EstimationStrings.WorkCodeLookup_Hy}" IsCancel="True" Padding="20,5" Click="yKMnNwmSlTD" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

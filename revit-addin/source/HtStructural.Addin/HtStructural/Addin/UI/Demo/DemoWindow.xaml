@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.UI.Demo.DemoWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" Title="HT Structural — Design System Demo" Height="780" Width="900" WindowStartupLocation="CenterScreen" ShowInTaskbar="True" xmlns:demo="clr-namespace:HtStructural.Addin.UI.Demo">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+      <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="HT Structural" Subtitle="Design System — Demo tat ca controls" IconText="">
+      <ctrl:HeaderPanel.HeaderContent>
+        <TextBlock Text="v2.0" Foreground="#FFFFFFFF" Opacity="0.7" FontSize="{StaticResource FontSizeCaption}" VerticalAlignment="Center" />
+      </ctrl:HeaderPanel.HeaderContent>
+    </ctrl:HeaderPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0">
+      <StackPanel Margin="16">
+        <GroupBox Header="Button Styles">
+          <WrapPanel Margin="4">
+            <Button Content="Default Button" Margin="4" />
+            <Button Content="Primary" Style="{StaticResource PrimaryButtonStyle}" Margin="4" />
+            <Button Content="Accent (Rebar)" Style="{StaticResource AccentButtonStyle}" Margin="4" />
+            <Button Content="Success" Style="{StaticResource SuccessButtonStyle}" Margin="4" />
+            <Button Content="Danger" Style="{StaticResource DangerButtonStyle}" Margin="4" />
+            <Button Content="Disabled" IsEnabled="False" Style="{StaticResource PrimaryButtonStyle}" Margin="4" />
+          </WrapPanel>
+        </GroupBox>
+        <GroupBox Header="Typography" Style="{StaticResource LightGroupBoxStyle}">
+          <StackPanel Margin="4">
+            <TextBlock Style="{StaticResource HeroTextStyle}" Text="Hero Text (24px)" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource TitleTextStyle}" Text="Title Text (20px)" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource HeaderTextStyle}" Text="Header Text (16px)" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource SubHeaderTextStyle}" Text="SubHeader Text (14px)" Margin="0,0,0,4" />
+            <TextBlock Style="{StaticResource BodyTextStyle}" Text="Body Text (12px) — Noi dung chinh" />
+            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Caption Text (11px) — Ghi chu, mo ta" />
+            <TextBlock Style="{StaticResource SmallTextStyle}" Text="Small Text (10px) — Chi tiet nho" />
+            <TextBlock Style="{StaticResource MonoTextStyle}" Text="Mono Text — Code, so lieu: 1234.56" Margin="0,4,0,0" />
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Input Controls">
+          <Grid Margin="4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="16" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="0">
+              <TextBlock Text="TextBox (mac dinh):" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <TextBox Text="Nhap noi dung..." />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="2">
+              <TextBlock Text="TextBox (ReadOnly):" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <TextBox Text="Chi doc, khong sua duoc" IsReadOnly="True" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0">
+              <TextBlock Text="LabeledTextBox:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <controls:LabeledTextBox xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Label="Duong kinh:" Text="16" Unit="mm" LabelWidth="90" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2">
+              <TextBlock Text="LabeledTextBox:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <controls:LabeledTextBox Label="Cuong do:" Text="400" Unit="MPa" LabelWidth="90" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="0">
+              <TextBlock Text="NumericUpDown (so nguyen):" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <controls2:NumericUpDown xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Value="16" Minimum="6" Maximum="40" Increment="2" Unit="mm" Width="150" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="2">
+              <TextBlock Text="NumericUpDown (thap phan):" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <controls2:NumericUpDown Value="2.5" Minimum="0" Maximum="10" Increment="0.5" DecimalPlaces="1" Unit="m" Width="150" HorizontalAlignment="Left" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            </StackPanel>
+            <StackPanel Grid.Row="6" Grid.Column="0">
+              <TextBlock Text="ComboBox:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <ComboBox SelectedIndex="0">
+                <ComboBoxItem Content="D10" />
+                <ComboBoxItem Content="D12" />
+                <ComboBoxItem Content="D16" />
+                <ComboBoxItem Content="D20" />
+                <ComboBoxItem Content="D25" />
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Row="6" Grid.Column="2">
+              <TextBlock Text="CheckBox &amp; RadioButton:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <CheckBox Content="Kiem tra chong cat" IsChecked="True" Margin="0,2" />
+              <CheckBox Content="Tinh toan cot dai" Margin="0,2" />
+              <RadioButton Content="Phuong an A" IsChecked="True" GroupName="DemoGroup" Margin="0,2" />
+              <RadioButton Content="Phuong an B" GroupName="DemoGroup" Margin="0,2" />
+            </StackPanel>
+            <StackPanel Grid.Row="8" Grid.Column="0">
+              <TextBlock Text="Disabled TextBox:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,2" />
+              <TextBox Text="Khong su dung duoc" IsEnabled="False" />
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="Mode Selection Buttons" Style="{StaticResource LightGroupBoxStyle}">
+          <Grid Margin="4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="16" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="Chon mode:" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,6" />
+              <controls3:ModeSelectionButton xmlns:controls3="clr-namespace:HtStructural.Addin.UI.Controls" Text="Thep Chu (Main)" ModeValue="Main" CurrentMode="Main" Margin="0,0,0,4" />
+              <controls3:ModeSelectionButton Text="Thep Dai (Stirrup)" ModeValue="Stirrup" CurrentMode="Main" Margin="0,0,0,4" xmlns:controls3="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls3:ModeSelectionButton Text="Thep Gia Cuong" ModeValue="Extra" CurrentMode="Main" Margin="0,0,0,4" xmlns:controls3="clr-namespace:HtStructural.Addin.UI.Controls" />
+              <controls3:ModeSelectionButton Text="Cai Dat" ModeValue="Settings" CurrentMode="Main" IconText="" Margin="0,0,0,4" xmlns:controls3="clr-namespace:HtStructural.Addin.UI.Controls" />
+            </StackPanel>
+            <Border Grid.Column="2" Background="{StaticResource PrimaryVeryLightBrush}" CornerRadius="{StaticResource CornerRadiusNormal}" Padding="16">
+              <StackPanel>
+                <TextBlock Text="Mode Active: Main" Style="{StaticResource SubHeaderTextStyle}" />
+                <TextBlock Text="Button 'Thep Chu' dang active (highlight Teal)." Style="{StaticResource CaptionTextStyle}" Margin="0,6,0,0" />
+                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}">
+                  <Run Text="Truoc:" /> <Run Text="12 dong XAML moi button" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}" /><LineBreak /><Run Text="Sau:" /> <Run Text="3 dong XAML moi button" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" /></TextBlock>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="DataGrid">
+          <DataGrid Height="160" Margin="4">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="STT" Width="50" Binding="{Binding STT}" />
+              <DataGridTextColumn Header="Duong kinh" Width="90" Binding="{Binding DuongKinh}" />
+              <DataGridTextColumn Header="So luong" Width="80" Binding="{Binding SoLuong}" />
+              <DataGridTextColumn Header="Chieu dai (mm)" Width="120" Binding="{Binding ChieuDai}" />
+              <DataGridTextColumn Header="Ghi chu" Width="*" Binding="{Binding GhiChu}" />
+            </DataGrid.Columns>
+            <ItemsControl.Items>
+              <unsorted:RebarScheduleRow xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" STT="1" DuongKinh="D16" SoLuong="4" ChieuDai="6200" GhiChu="Thep chu tren" />
+              <unsorted:RebarScheduleRow STT="2" DuongKinh="D16" SoLuong="3" ChieuDai="6200" GhiChu="Thep chu duoi" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+              <unsorted:RebarScheduleRow STT="3" DuongKinh="D10" SoLuong="45" ChieuDai="920" GhiChu="Thep dai" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+              <unsorted:RebarScheduleRow STT="4" DuongKinh="D12" SoLuong="2" ChieuDai="3100" GhiChu="Thep gia cuong" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+              <unsorted:RebarScheduleRow STT="5" DuongKinh="D20" SoLuong="4" ChieuDai="8500" GhiChu="Thep goi" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+            </ItemsControl.Items>
+          </DataGrid>
+        </GroupBox>
+        <GroupBox Header="TabControl" Style="{StaticResource LightGroupBoxStyle}">
+          <TabControl Height="100" Margin="4">
+            <TabItem Header="Thong so">
+              <StackPanel Margin="12,8">
+                <TextBlock Text="Noi dung tab Thong so" Style="{StaticResource BodyTextStyle}" />
+                <TextBlock Text="Chua cac thong so tinh toan" Style="{StaticResource CaptionTextStyle}" />
+              </StackPanel>
+            </TabItem>
+            <TabItem Header="Ket qua">
+              <StackPanel Margin="12,8">
+                <TextBlock Text="Noi dung tab Ket qua" Style="{StaticResource BodyTextStyle}" />
+              </StackPanel>
+            </TabItem>
+            <TabItem Header="Xuat ban ve">
+              <StackPanel Margin="12,8">
+                <TextBlock Text="Noi dung tab Xuat ban ve" Style="{StaticResource BodyTextStyle}" />
+              </StackPanel>
+            </TabItem>
+          </TabControl>
+        </GroupBox>
+        <GroupBox Header="Color Palette">
+          <WrapPanel Margin="4">
+            <StackPanel Margin="4" Width="80" HorizontalAlignment="Center">
+              <Border Background="{StaticResource PrimaryBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="Primary" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#147D87" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource PrimaryDarkBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="PrimaryDark" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#0D626A" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource PrimaryLightBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="PrimaryLight" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#6CC6CF" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource AccentBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="Accent" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#3E82B8" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource AccentLightBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="AccentLight" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#6EA8D2" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource SuccessBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="Success" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#2F7D4A" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource WarningBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="Warning" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#C8871A" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource ErrorBrush}" Height="40" CornerRadius="4" />
+              <TextBlock Text="Error" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#C62828" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Margin="4" Width="80">
+              <Border Background="{StaticResource ModeActiveBrush}" Height="40" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" />
+              <TextBlock Text="ModeActive" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Margin="0,2,0,0" />
+              <TextBlock Text="#263B40" HorizontalAlignment="Center" Style="{StaticResource SmallTextStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+          </WrapPanel>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="San sang — Design System v2.0 loaded" StatusType="Success">
+      <ctrl:StatusFooter.FooterContent>
+        <TextBlock Text="8 files | 15 controls | Dark Slate + Teal + Coral CTA" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeSmall}" />
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+  </Grid>
+</local:BaseWindow>

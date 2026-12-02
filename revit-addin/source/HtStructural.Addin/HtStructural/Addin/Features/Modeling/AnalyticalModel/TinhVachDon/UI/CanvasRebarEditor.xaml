@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhVachDon.UI.CanvasRebarEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:HtStructural.Addin.UI.Core" Title="Bố trí thép vách — chọn hai góc" Width="1200" Height="820" MinWidth="1000" MinHeight="700" WindowStartupLocation="CenterOwner" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhVachDon.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}" Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <WrapPanel Margin="0,0,0,8">
+      <Button Content="Pick hai góc đối diện" Padding="10,5" Style="{StaticResource PrimaryButtonStyle}" Click="Nv1jp4qVqlE" />
+      <Button Content="Vừa khung" Margin="6,0" Padding="8,5" Click="FMRjpWlXM6D" />
+      <TextBlock Text="Bảo vệ đến mép thép (mm)" VerticalAlignment="Center" />
+      <TextBox Name="CoverBox" Text="30" Width="50" Margin="6,0" />
+      <TextBlock Text="Lăn: zoom · Giữ chuột giữa: kéo · Esc: hủy chọn" VerticalAlignment="Center" />
+    </WrapPanel>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="330" />
+      </Grid.ColumnDefinitions>
+      <Border Margin="0,0,10,0" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" ClipToBounds="True">
+        <Canvas Name="Drawing" Background="{DynamicResource CardBgBrush}" Focusable="True" ClipToBounds="True" SizeChanged="yZujp8iFQjp" MouseDown="DuAjp7Xs2vb" MouseMove="cqBjpOnpUrf" MouseUp="GUUjpqq0Sgu" LostMouseCapture="pxGjpgtdG9V" MouseWheel="jUfjpaql5Wu" KeyDown="trYjpKmlZx4" />
+      </Border>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Name="Hint" Text="Chọn góc thứ nhất, sau đó góc đối diện. Bắt điểm tại góc/cạnh bê tông." TextWrapping="Wrap" Margin="0,0,0,8" />
+          <TextBlock Name="Dimensions" FontWeight="SemiBold" Margin="0,0,0,8" />
+          <TextBlock Text="Tên vùng" />
+          <TextBox Name="RegionName" Text="Vùng 1" Margin="0,3,0,8" />
+          <TextBlock Text="Phương A → B (trái → phải của vùng)" />
+          <ComboBox Name="Axis" SelectedIndex="0" Margin="0,3,0,8" SelectionChanged="prQjpuxJjjk">
+            <ComboBoxItem Content="Ngang X: trái → phải" />
+            <ComboBoxItem Content="Đứng Y: dưới → trên" />
+          </ComboBox>
+          <ComboBox Name="Mode" SelectedIndex="0" Margin="0,0,0,8" SelectionChanged="Anojp5Ld0JZ">
+            <ComboBoxItem Content="1. Nhập số cây theo cạnh" />
+            <ComboBoxItem Content="2. Bố trí đều theo Ø/a" />
+            <ComboBoxItem Content="3. Gia cường biên và mid" />
+          </ComboBox>
+          <StackPanel Name="RegularPanel">
+            <TextBlock Text="Đường kính (mm)" />
+            <TextBox Name="Diameter" Text="16" Margin="0,3,0,6" />
+            <StackPanel Name="CountPanel">
+              <TextBlock Text="Số cây mỗi cạnh dọc A–B / mỗi cạnh ngang" TextWrapping="Wrap" />
+              <UniformGrid Columns="2" Margin="0,3,0,6">
+                <TextBox Name="AlongCount" Text="8" Margin="0,0,5,0" />
+                <TextBox Name="AcrossCount" Text="2" />
+              </UniformGrid>
+              <TextBlock Text="Số cây gồm hai góc. Thanh góc chỉ tính một lần." FontSize="11" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Name="SpacingPanel" Visibility="Collapsed">
+              <TextBlock Text="Khoảng cách tối đa (mm)" />
+              <TextBox Name="Spacing" Text="150" Margin="0,3,0,6" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Name="ZonedPanel" Visibility="Collapsed">
+            <ComboBox Name="Sides" SelectedIndex="2" Margin="0,0,0,6" SelectionChanged="prQjpuxJjjk">
+              <ComboBoxItem Content="Gia cường trái (A)" />
+              <ComboBoxItem Content="Gia cường phải (B)" />
+              <ComboBoxItem Content="Gia cường cả hai biên" />
+            </ComboBox>
+            <StackPanel Name="LeftPanel">
+              <TextBlock Text="BIÊN TRÁI (A): dài / Ø / a (mm)" />
+              <UniformGrid Columns="3" Margin="0,3,0,8">
+                <TextBox Name="LeftLength" Text="300" Margin="0,0,4,0" />
+                <TextBox Name="LeftDia" Text="20" Margin="0,0,4,0" />
+                <TextBox Name="LeftSpacing" Text="100" />
+              </UniformGrid>
+            </StackPanel>
+            <TextBlock Text="MID: Ø / a (mm) — chiều dài tự tính" />
+            <UniformGrid Columns="2" Margin="0,3,0,8">
+              <TextBox Name="MidDia" Text="12" Margin="0,0,4,0" />
+              <TextBox Name="MidSpacing" Text="200" />
+            </UniformGrid>
+            <StackPanel Name="RightPanel">
+              <TextBlock Text="BIÊN PHẢI (B): dài / Ø / a (mm)" />
+              <UniformGrid Columns="3" Margin="0,3,0,8">
+                <TextBox Name="RightLength" Text="300" Margin="0,0,4,0" />
+                <TextBox Name="RightDia" Text="20" Margin="0,0,4,0" />
+                <TextBox Name="RightSpacing" Text="100" />
+              </UniformGrid>
+            </StackPanel>
+            <TextBlock Name="MidInfo" TextWrapping="Wrap" FontSize="11" />
+          </StackPanel>
+          <WrapPanel Margin="0,10,0,4">
+            <Button Content="Xem trước" Padding="8,5" Margin="0,0,5,5" Click="c0IjpA2VbGN" />
+            <Button Content="Lưu vùng" Padding="8,5" Margin="0,0,5,5" Click="sx7jpFPx2GU" />
+            <Button Content="Xóa vùng" Padding="8,5" Margin="0,0,5,5" Click="yitjpdbTcGb" />
+          </WrapPanel>
+          <TextBlock Text="Vùng đã lưu — chọn để sửa" />
+          <ListBox Name="RegionsList" Height="110" Margin="0,4,0,6" SelectionChanged="CqQjpYeXldd" />
+          <WrapPanel>
+            <Button Content="Sao chép" Padding="8,4" Margin="0,0,4,4" Click="UKajpp9Hh3G" />
+            <Button Content="Đối xứng X" Padding="8,4" Margin="0,0,4,4" Click="t8kjpt0rH2s" />
+            <Button Content="Đối xứng Y" Padding="8,4" Margin="0,0,4,4" Click="fJFjpza1aHb" />
+            <Button Content="Hoàn tác" Padding="8,4" Margin="0,0,4,4" Click="fwdjtVPvLot" />
+          </WrapPanel>
+          <TextBlock Text="Vùng lưu sau thay thế thanh vùng trước nằm trong khung. Bố trí chữ nhật thay bố trí cũ khi Áp dụng; Hủy giữ nguyên." TextWrapping="Wrap" FontSize="11" Margin="0,5,0,0" />
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="0,8,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+        <Button Content="Áp dụng vào vách" Style="{StaticResource PrimaryButtonStyle}" Padding="12,7" Margin="8,0" Click="RyRjtnjHHmh" />
+        <Button Content="Hủy" IsCancel="True" Padding="12,7" />
+      </StackPanel>
+      <TextBox Name="StatusBox" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+    </DockPanel>
+  </Grid>
+</core:BaseWindow>

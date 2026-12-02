@@ -1,0 +1,603 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.UI.GenericConnectionWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.UI" xmlns:models="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" Title="HT-Structural | Chi Tiết Liên Kết Thép 3D (Tổng Quát)" Width="1480" Height="860" MinWidth="1100" MinHeight="640" ResizeMode="CanResize" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="GcLabel" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+      </Style>
+      <Style x:Key="GcInput" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="GcCombo" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="0,2" />
+      </Style>
+      <Style x:Key="GcSymbol" TargetType="{x:Type Path}">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+        <Setter Property="Shape.Stretch" Value="Uniform" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="Shape.StrokeStartLineCap" Value="Round" />
+        <Setter Property="Shape.StrokeEndLineCap" Value="Round" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <DataTemplate x:Key="{DataTemplateKey {x:Type models:PlatePart}}" DataType="{x:Type models:PlatePart}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Tên" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Text="{Binding Name}" />
+          <TextBlock Grid.Row="1" Text="Mặt phẳng" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.PlaneOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding Plane}" />
+          <TextBlock Grid.Row="2" Text="Cao độ mặt (mm)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Text="{Binding Depth}" />
+          <TextBlock Grid.Row="3" Text="Chiều dày / VL" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2,3,2" ToolTip="Chiều dày bản mã (mm)" Style="{StaticResource GcInput}" Text="{Binding Thickness}" />
+          <TextBox Grid.Row="3" Grid.Column="2" Margin="3,2,0,2" ToolTip="Mác thép bản mã" Style="{StaticResource GcInput}" Text="{Binding Material}" />
+          <TextBlock Grid.Row="4" Text="Hướng dày" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.SideOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding Side}" />
+          <TextBlock Grid.Row="5" Text="Rộng U / Cao V" ToolTip="Nhập kích thước phủ bì ngang U và đứng V (mm) để co giãn đa giác đúng số đo yêu cầu" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="5" Grid.Column="1" Margin="0,2,3,2" ToolTip="Bề rộng ngang U (mm)" Style="{StaticResource GcInput}" Text="{Binding SpanU}" />
+          <TextBox Grid.Row="5" Grid.Column="2" Margin="3,2,0,2" ToolTip="Chiều cao đứng V (mm)" Style="{StaticResource GcInput}" Text="{Binding SpanV}" />
+          <TextBlock Grid.Row="6" Text="Tọa độ đỉnh" ToolTip="Chuỗi tọa độ u,v các đỉnh (vd: 170,200; 250,200; 170,280). Mẹo: kéo nút đỉnh, chuột phải trên Canvas hoặc double-click cạnh để nhập chiều dài" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Text="{Binding VerticesText, UpdateSourceTrigger=LostFocus}" />
+          <UniformGrid Grid.Row="7" Grid.ColumnSpan="3" Rows="1" Margin="0,4,0,0">
+            <Button Content="Áp mặt" Height="26" Padding="2,0" Margin="0,0,2,0" ToolTip="Áp sát cao độ bản mã (và nhóm bu lông trên bản mã) vào mặt cánh / mặt bụng / đầu cấu kiện gần nhất (kiểu Tekla)" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.SnapPlateFaceCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="Vát Cope" Height="26" Padding="2,0" Margin="2,0" ToolTip="Bật / tắt vát góc Cope 15×15mm cho sườn bụng hoặc khôi phục về hình chữ nhật 4 đỉnh" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.ChamferPlateCopeCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="+ Đỉnh" Height="26" Padding="2,0" Margin="2,0" ToolTip="Chèn thêm 1 đỉnh vào cạnh dài nhất của bản mã để kéo tạo hình L / T / đa giác (hoặc chuột phải vào cạnh trên Canvas)" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.InsertPlateVertexCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="- Đỉnh" Height="26" Padding="2,0" Margin="2,0" ToolTip="Xóa 1 đỉnh thừa của đa giác bản mã (giữ tối thiểu 3 đỉnh)" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.DeletePlateVertexCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="Xoay 90°" Height="26" Padding="2,0" Margin="2,0,0,0" ToolTip="Xoay đa giác bản mã một góc 90° quanh tâm trong mặt phẳng đang chọn" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.RotatePlate90Command, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+          </UniformGrid>
+        </Grid>
+      </DataTemplate>
+      <DataTemplate x:Key="{DataTemplateKey {x:Type models:MemberPart}}" DataType="{x:Type models:MemberPart}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Tên" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource GcInput}" Text="{Binding Name}" />
+          <TextBlock Grid.Row="1" Text="Tiết diện" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.ProfileOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding Profile}" />
+          <TextBlock Grid.Row="2" Text="H / B (mm)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding H}" />
+          <TextBox Grid.Row="2" Grid.Column="2" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding B}" />
+          <TextBlock Grid.Row="3" Text="tw / tf (mm)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding Tw}" />
+          <TextBox Grid.Row="3" Grid.Column="2" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding Tf}" />
+          <TextBlock Grid.Row="4" Text="Đầu X/Y/Z" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding StartX}" />
+          <TextBox Grid.Row="4" Grid.Column="2" Margin="3,2,3,2" Style="{StaticResource GcInput}" Text="{Binding StartY}" />
+          <TextBox Grid.Row="4" Grid.Column="3" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding StartZ}" />
+          <TextBlock Grid.Row="5" Text="Cuối X/Y/Z" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="5" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding EndX}" />
+          <TextBox Grid.Row="5" Grid.Column="2" Margin="3,2,3,2" Style="{StaticResource GcInput}" Text="{Binding EndY}" />
+          <TextBox Grid.Row="5" Grid.Column="3" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding EndZ}" />
+          <TextBlock Grid.Row="6" Text="Góc xoay (°)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="6" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding Roll}" />
+          <TextBlock Grid.Row="7" Text="Cắt đầu/cuối" ToolTip="Kiểu cắt vát đầu/cuối cấu kiện (Vuông góc / Cắt đứng YZ cho đỉnh kèo mái / Cắt ngang XY)" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="7" Grid.Column="1" Margin="0,2,3,2" SelectedValuePath="Value" DisplayMemberPath="Label" ToolTip="Kiểu cắt ở điểm Đầu" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.EndCutOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding StartCut}" />
+          <ComboBox Grid.Row="7" Grid.Column="2" Grid.ColumnSpan="2" Margin="3,2,0,2" SelectedValuePath="Value" DisplayMemberPath="Label" ToolTip="Kiểu cắt ở điểm Cuối" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.EndCutOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding EndCut}" />
+          <UniformGrid Grid.Row="8" Grid.ColumnSpan="4" Rows="1" Margin="0,4,0,0">
+            <Button Content="Khớp đầu" Height="26" Padding="4,0" Margin="0,0,2,0" ToolTip="Tự động kéo đầu cấu kiện đang chọn khớp sát vào mặt bản bích hoặc mặt cánh/bụng cấu kiện chính gần nhất (Fit Part End kiểu Tekla)" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.FitMemberEndCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="Bằng đỉnh" Height="26" Padding="4,0" Margin="2,0" ToolTip="Căn mặt cánh trên dầm phụ bằng mặt đỉnh dầm chính (bấm lần 2 để gác đáy dầm phụ lên đỉnh dầm chính), kéo theo bản mã &amp; bu lông" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.FlushMemberTopCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="+ Sườn bụng" Height="26" Padding="4,0" Margin="2,0" ToolTip="Tự động tạo cặp sườn gia cường bụng 2 bên có vát góc Cope 15×15mm nằm khít trong lòng bụng cấu kiện" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.AddMemberStiffenersCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+            <Button Content="+ Bản bích" Height="26" Padding="4,0" Margin="2,0,0,0" ToolTip="Tự động lùi đầu dầm 1 khoảng bằng chiều dày t, tạo bản bích áp sát đầu dầm kèm nhóm 4 bu lông đối xứng" Style="{StaticResource DefaultButtonStyle}" Command="{Binding DataContext.AddMemberEndPlateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+          </UniformGrid>
+        </Grid>
+      </DataTemplate>
+      <DataTemplate x:Key="{DataTemplateKey {x:Type models:BoltGroup}}" DataType="{x:Type models:BoltGroup}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Tên" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Text="{Binding Name}" />
+          <TextBlock Grid.Row="1" Text="Mặt phẳng" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.PlaneOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding Plane}" />
+          <TextBlock Grid.Row="2" Text="ĐK M / Cấp bền" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding Diameter}" />
+          <ComboBox Grid.Row="2" Grid.Column="2" Margin="3,2,0,2" IsEditable="True" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.GradeOptions, RelativeSource={RelativeSource AncestorType=Window}}" Text="{Binding Grade, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Grid.Row="3" Text="Cao độ / Đầu BL" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding Depth}" />
+          <ComboBox Grid.Row="3" Grid.Column="2" Margin="3,2,0,2" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.SideOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding HeadSide}" />
+          <TextBlock Grid.Row="4" Text="Tâm U / V (mm)" ToolTip="Tọa độ tâm nhóm bu lông trên mặt phẳng đang chọn" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2,3,2" ToolTip="Tâm ngang U (mm)" Style="{StaticResource GcInput}" Text="{Binding OriginU}" />
+          <TextBox Grid.Row="4" Grid.Column="2" Margin="3,2,0,2" ToolTip="Tâm đứng V (mm)" Style="{StaticResource GcInput}" Text="{Binding OriginV}" />
+          <TextBlock Grid.Row="5" Text="KC ngang U" ToolTip="Khoảng cách các cột bu lông kiểu Tekla: vd '0' (1 cột), '100' (2 cột cách 100), '2*80' (3 cột cách 80), '80 120 80'" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" ToolTip="Ví dụ: 0 | 100 | 2*80 | 80 120 80" Style="{StaticResource GcInput}" Text="{Binding DistUSpec, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Grid.Row="6" Text="KC đứng V" ToolTip="Khoảng cách các hàng bu lông kiểu Tekla: vd '0' (1 hàng), '120' (2 hàng), '3*90' (4 hàng), '95 280 95'" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" ToolTip="Ví dụ: 0 | 120 | 3*90 | 95 280 95" Style="{StaticResource GcInput}" Text="{Binding DistVSpec, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Grid.Row="7" Text="Loại bu lông" ToolTip="Chọn Bu lông liên kết thép-thép, Bu lông neo móng chữ L hoặc Bu lông Ramset cấy bê tông cải tạo" Style="{StaticResource GcLabel}" />
+          <ComboBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" SelectedValuePath="Value" DisplayMemberPath="Label" Style="{StaticResource GcCombo}" ItemsSource="{Binding DataContext.BoltKindOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding BoltType}" />
+          <TextBlock Grid.Row="8" Text="Dài neo L / Móc" ToolTip="Chiều dài chôn bu lông neo / cấy Ramset L (mm) và chiều dài đoạn móc ngang chữ L (mm)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="8" Grid.Column="1" Margin="0,2,3,2" ToolTip="Chiều dài chôn bu lông neo / cấy Ramset L (mm)" Style="{StaticResource GcInput}" Text="{Binding AnchorEmbedLength}" />
+          <TextBox Grid.Row="8" Grid.Column="2" Margin="3,2,0,2" ToolTip="Chiều dài móc ngang chữ L (mm) — bằng 0 với Ramset" Style="{StaticResource GcInput}" Text="{Binding AnchorHookLength}" />
+          <UniformGrid Grid.Row="9" Grid.ColumnSpan="3" Rows="1" Margin="0,4,0,0">
+            <Button Content="Căn tâm bản mã" Height="26" ToolTip="Tự động căn tâm nhóm bu lông vào tâm bản mã cùng mặt phẳng" Style="{StaticResource DefaultButtonStyle}" Click="Y5aTjDZSCIi" />
+          </UniformGrid>
+        </Grid>
+      </DataTemplate>
+      <DataTemplate x:Key="{DataTemplateKey {x:Type models:WeldPart}}" DataType="{x:Type models:WeldPart}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Tên" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource GcInput}" Text="{Binding Name}" />
+          <TextBlock Grid.Row="1" Text="Chiều cao hf (mm)" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource GcInput}" Text="{Binding Size}" />
+          <TextBlock Grid.Row="2" Text="Đầu X/Y/Z" ToolTip="Tọa độ 3D điểm đầu đường hàn (mm) — tự đồng bộ qua 3 mặt chiếu 2D" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding StartX}" />
+          <TextBox Grid.Row="2" Grid.Column="2" Margin="3,2,3,2" Style="{StaticResource GcInput}" Text="{Binding StartY}" />
+          <TextBox Grid.Row="2" Grid.Column="3" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding StartZ}" />
+          <TextBlock Grid.Row="3" Text="Cuối X/Y/Z" ToolTip="Tọa độ 3D điểm cuối đường hàn (mm) — tự đồng bộ qua 3 mặt chiếu 2D" Style="{StaticResource GcLabel}" />
+          <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2,3,2" Style="{StaticResource GcInput}" Text="{Binding EndX}" />
+          <TextBox Grid.Row="3" Grid.Column="2" Margin="3,2,3,2" Style="{StaticResource GcInput}" Text="{Binding EndY}" />
+          <TextBox Grid.Row="3" Grid.Column="3" Margin="3,2,0,2" Style="{StaticResource GcInput}" Text="{Binding EndZ}" />
+          <UniformGrid Grid.Row="4" Grid.ColumnSpan="4" Rows="1" Margin="0,6,0,0">
+            <Button Content="Đảo chân 1" Height="26" Margin="0,0,3,0" ToolTip="Đảo phía chân hàn 1" Style="{StaticResource DefaultButtonStyle}" Click="lcUTjRjDqUJ" />
+            <Button Content="Đảo chân 2" Height="26" Margin="3,0,0,0" ToolTip="Đảo phía chân hàn 2" Style="{StaticResource DefaultButtonStyle}" Click="OfkTjJHRlJa" />
+          </UniformGrid>
+        </Grid>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <UniformGrid Grid.Column="0" Rows="1" Width="540">
+          <RadioButton Name="ToolSelect" Tag="Select" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="0,0,2,0" IsChecked="True" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSelectPointer}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Chọn" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="ToolPolygon" Tag="Polygon" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolPolyline}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Đa giác" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="ToolRect" Tag="Rect" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolBasePlate}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Chữ nhật" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="ToolBolt" Tag="Bolt" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolBolts}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Bu lông" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="ToolMember" Tag="Member" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSteelBeam}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Cấu kiện" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton Name="ToolWeld" Tag="Weld" GroupName="GcTool" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0,0,0" Checked="h2WTjxTKAee">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolWeldLine}" Style="{StaticResource GcSymbol}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+              <TextBlock Text="Hàn" VerticalAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+        </UniformGrid>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+          <UniformGrid Rows="1" Width="136" Margin="0,0,10,0">
+            <Button Content="Hoàn tác" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,2,0" ToolTip="Hoàn tác thao tác hoặc đỉnh vừa vẽ (Ctrl+Z)" Click="FXATjbjakW3" />
+            <Button Content="Làm lại" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" ToolTip="Làm lại thao tác hoặc đỉnh vừa hoàn tác (Ctrl+Y)" Click="OfRTjvsneqN" />
+          </UniformGrid>
+          <TextBlock Text="Lưới" Style="{StaticResource GcLabel}" />
+          <TextBox Width="44" Style="{StaticResource GcInput}" Text="{Binding GridStep}" />
+          <CheckBox Content="Bắt lưới" Margin="6,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding GridSnap}" />
+          <CheckBox Content="CK" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Cho phép chọn Cấu kiện" IsChecked="{Binding FilterMember}" />
+          <CheckBox Content="BM" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Cho phép chọn Bản mã" IsChecked="{Binding FilterPlate}" />
+          <CheckBox Content="BL" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Cho phép chọn Bu lông" IsChecked="{Binding FilterBolt}" />
+          <CheckBox Content="Hàn" Margin="0,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Cho phép chọn Đường hàn" IsChecked="{Binding FilterWeld}" />
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+          <ComboBox Width="256" Height="26" Margin="0,0,6,0" DisplayMemberPath="DisplayText" Style="{StaticResource GcCombo}" ToolTip="Chọn nhanh 1 trong 20 mẫu thư viện liên kết thép phổ biến để nạp và hiệu chỉnh" ItemsSource="{Binding SampleCatalog}" SelectedItem="{Binding SelectedSample}" />
+          <UniformGrid Rows="1" Width="468">
+            <Button Name="PickRevitButton" Content="Chọn Revit" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,2,0" ToolTip="Chọn cấu kiện Cột / Dầm thép từ mô hình Revit để nạp vào liên kết" Click="i9fTjBjXnma" />
+            <Button Name="Create3DRevitButton" Content="Tạo 3D" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" ToolTip="Tạo khối 3D DirectShape (Structural Connections) trực tiếp trong mô hình Revit" Click="gabTjGfcMKp" />
+            <Button Content="Nạp mẫu" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" ToolTip="Khôi phục / nạp lại mẫu thư viện đang chọn" Command="{Binding LoadSampleCommand}" />
+            <Button Content="Mở" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" Command="{Binding OpenCommand}" />
+            <Button Content="Lưu" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="2,0" Command="{Binding SaveCommand}" />
+            <Button Content="Xóa hết" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" Command="{Binding ClearCommand}" />
+          </UniformGrid>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1" Margin="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="336" MinWidth="260" />
+        <ColumnDefinition Width="6" />
+        <ColumnDefinition Width="1.35*" MinWidth="420" />
+        <ColumnDefinition Width="6" />
+        <ColumnDefinition Width="0.85*" MinWidth="280" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0" Margin="0,0,2,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Header="Thông số tạo mới" Style="{StaticResource CardGroupBoxStyle}">
+          <Grid Margin="2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="92" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Cao độ Y/X/Z" Style="{StaticResource GcLabel}" ToolTip="Cao độ mặt vẽ: Y cho Mặt đứng, X cho Mặt cạnh, Z cho Mặt bằng" />
+            <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" ToolTip="Y của Mặt đứng (XZ)" Text="{Binding DepthXZ}" />
+            <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource GcInput}" Margin="3,2,3,2" ToolTip="X của Mặt cạnh (YZ)" Text="{Binding DepthYZ}" />
+            <TextBox Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Margin="3,2,0,2" ToolTip="Z của Mặt bằng (XY)" Text="{Binding DepthXY}" />
+            <TextBlock Grid.Row="1" Text="Bản mã t / hướng" Style="{StaticResource GcLabel}" />
+            <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" Text="{Binding NewThickness}" />
+            <ComboBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource GcCombo}" Margin="3,2,0,2" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding SideOptions}" SelectedValue="{Binding NewSide}" />
+            <TextBlock Grid.Row="2" Text="Bu lông M / cấp" Style="{StaticResource GcLabel}" />
+            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" Text="{Binding NewBoltDiameter}" />
+            <ComboBox Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource GcCombo}" Margin="3,2,0,2" IsEditable="True" ItemsSource="{Binding GradeOptions}" Text="{Binding NewBoltGrade, UpdateSourceTrigger=LostFocus}" />
+            <TextBlock Grid.Row="3" Text="Loại BL / Dài L" Style="{StaticResource GcLabel}" ToolTip="Chọn loại bu lông tạo mới (Liên kết / Neo chữ L / Ramset cải tạo), chiều dài neo/cấy L và chiều dài móc (mm)" />
+            <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcCombo}" Margin="0,2,2,2" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding BoltKindOptions}" SelectedValue="{Binding NewBoltKind}" />
+            <TextBox Grid.Row="3" Grid.Column="3" Style="{StaticResource GcInput}" Margin="2,2,2,2" ToolTip="Chiều dài bu lông neo / cấy Ramset L (mm)" Text="{Binding NewBoltEmbedLength}" />
+            <TextBox Grid.Row="3" Grid.Column="4" Style="{StaticResource GcInput}" Margin="2,2,0,2" ToolTip="Chiều dài móc ngang chữ L (mm) — bằng 0 với Ramset" Text="{Binding NewBoltHookLength}" />
+            <TextBlock Grid.Row="4" Text="Lưới BL U / V" Style="{StaticResource GcLabel}" ToolTip="Khoảng cách nhóm bu lông kiểu Tekla khi click đặt mới (vd U='100', V='2*80' hoặc '95 280 95')" />
+            <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,2,2" ToolTip="Khoảng cách ngang U (vd: 0, 100, 2*80)" Text="{Binding NewBoltDistU}" />
+            <TextBox Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Margin="2,2,4,2" ToolTip="Khoảng cách đứng V (vd: 0, 120, 3*90, 95 280 95)" Text="{Binding NewBoltDistV}" />
+            <CheckBox Grid.Row="4" Grid.Column="4" Content="Lưới" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Bật: 1 click tạo cả lưới bu lông U×V. Tắt: click từng bu lông đơn lẻ" IsChecked="{Binding BoltPlaceAsGrid}" />
+            <TextBlock Grid.Row="5" Text="Tiết diện" Style="{StaticResource GcLabel}" />
+            <ComboBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource GcCombo}" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding ProfileOptions}" SelectedValue="{Binding NewProfile}" />
+            <TextBlock Grid.Row="6" Text="H / B / tw / tf" Style="{StaticResource GcLabel}" />
+            <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,2,2" Text="{Binding NewH}" />
+            <TextBox Grid.Row="6" Grid.Column="2" Style="{StaticResource GcInput}" Margin="2,2,2,2" Text="{Binding NewB}" />
+            <TextBox Grid.Row="6" Grid.Column="3" Style="{StaticResource GcInput}" Margin="2,2,2,2" Text="{Binding NewTw}" />
+            <TextBox Grid.Row="6" Grid.Column="4" Style="{StaticResource GcInput}" Margin="2,2,0,2" Text="{Binding NewTf}" />
+            <TextBlock Grid.Row="7" Text="Đường hàn hf" Style="{StaticResource GcLabel}" />
+            <TextBox Grid.Row="7" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,2,2" Text="{Binding NewWeldSize}" />
+          </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="1" Header="Danh sách chi tiết" Style="{StaticResource CardGroupBoxStyle}" Margin="0,6,0,0">
+          <ListBox Name="PartsListBox" DisplayMemberPath="DisplayText" Style="{StaticResource DefaultListBoxStyle}" BorderThickness="0" ItemsSource="{Binding Parts}" SelectedItem="{Binding SelectedPart}" />
+        </GroupBox>
+        <GroupBox Grid.Row="2" Header="Thuộc tính &amp; Biến đổi (Tekla)" Style="{StaticResource CardGroupBoxStyle}" Margin="0,6,0,0">
+          <StackPanel Margin="2">
+            <ContentControl Content="{Binding SelectedPart}" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,4,0,0" Text="{Binding SelectedInfo}" />
+            <UniformGrid Rows="1" Margin="0,6,0,0">
+              <Button Content="Đ.xứng X" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,2,0" ToolTip="Tạo bản sao đối xứng qua mặt phẳng X = 0" Command="{Binding MirrorXCommand}" />
+              <Button Content="Đ.xứng Y" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" ToolTip="Tạo bản sao đối xứng qua mặt phẳng Y = 0" Command="{Binding MirrorYCommand}" />
+              <Button Content="Đ.xứng Z" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" ToolTip="Tạo bản sao đối xứng qua mặt phẳng Z = 0" Command="{Binding MirrorZCommand}" />
+              <Button Content="Xóa" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" ToolTip="Xóa các chi tiết đang chọn (Delete)" Command="{Binding DeleteSelectedCommand}" />
+            </UniformGrid>
+            <Grid Margin="0,6,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="92" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="42" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="ΔX/Y/Z &amp; SL" Style="{StaticResource GcLabel}" ToolTip="Khoảng cách bước rải ΔX, ΔY, ΔZ (mm) và Số lượng bản sao (SL)" />
+              <TextBox Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,2,2" ToolTip="Bước ΔX (mm)" Text="{Binding CopyDx}" />
+              <TextBox Grid.Column="2" Style="{StaticResource GcInput}" Margin="2,2,2,2" ToolTip="Bước ΔY (mm)" Text="{Binding CopyDy}" />
+              <TextBox Grid.Column="3" Style="{StaticResource GcInput}" Margin="2,2,2,2" ToolTip="Bước ΔZ (mm)" Text="{Binding CopyDz}" />
+              <TextBox Grid.Column="4" Style="{StaticResource GcInput}" Margin="2,2,0,2" ToolTip="Số lượng bản sao cần tạo" Text="{Binding CopyCount}" />
+            </Grid>
+            <UniformGrid Rows="1" Margin="0,4,0,0">
+              <Button Content="Copy / Rải" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,2,0" ToolTip="Tạo N bản sao liên tiếp theo bước (ΔX, ΔY, ΔZ)" Command="{Binding CopyArrayCommand}" />
+              <Button Content="Dời chỗ" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0" ToolTip="Dời các chi tiết đang chọn theo (ΔX, ΔY, ΔZ)" Command="{Binding MoveSelectedCommand}" />
+              <Button Content="Hàn tiếp xúc" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" ToolTip="Tự động tạo đường hàn góc 3D tại mọi bề mặt tiếp xúc của Bản mã / Cấu kiện đang chọn (kiểu Tekla) và đồng bộ sang 2D" Command="{Binding AutoWeldSelectedCommand}" />
+            </UniformGrid>
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+      <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" ResizeBehavior="PreviousAndNext" ToolTip="Kéo để thay đổi độ rộng bảng thông số bên trái" />
+      <Border Grid.Column="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+        <TabControl Name="PlaneTabs" Background="#00FFFFFF" BorderThickness="0" SelectionChanged="X91TjmsDXCD">
+          <TabItem Header="Mặt đứng (XZ)">
+            <models2:ConnectionPlaneCanvas xmlns:models2="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" x:Name="CanvasXZ" Plane="XZ" />
+          </TabItem>
+          <TabItem Header="Mặt cạnh (YZ)">
+            <models2:ConnectionPlaneCanvas x:Name="CanvasYZ" Plane="YZ" xmlns:models2="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+          </TabItem>
+          <TabItem Header="Mặt bằng (XY)">
+            <models2:ConnectionPlaneCanvas x:Name="CanvasXY" Plane="XY" xmlns:models2="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+          </TabItem>
+          <TabItem Name="DrawingTab" Header="Bản vẽ">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" MinWidth="268" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" MinWidth="320" />
+              </Grid.ColumnDefinitions>
+              <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="4,4,2,4">
+                <StackPanel>
+                  <GroupBox Header="Hình chiếu" Style="{StaticResource CardGroupBoxStyle}">
+                    <StackPanel Margin="2">
+                      <ListBox DisplayMemberPath="DisplayText" Style="{StaticResource DefaultListBoxStyle}" Height="120" BorderThickness="0" ItemsSource="{Binding Views}" SelectedItem="{Binding SelectedView}" />
+                      <UniformGrid Rows="1" Margin="0,6,0,0">
+                        <Button Content="Thêm" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Command="{Binding AddViewCommand}" />
+                        <Button Content="Góc 3D" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0" ToolTip="Thêm hình chiếu theo góc nhìn hiện tại của khung 3D" Click="nEmTjjWGcpB" />
+                        <Button Content="Xóa" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Command="{Binding RemoveViewCommand}" />
+                      </UniformGrid>
+                    </StackPanel>
+                  </GroupBox>
+                  <GroupBox Header="Thuộc tính hình chiếu" Style="{StaticResource CardGroupBoxStyle}" Margin="0,8,0,0" IsEnabled="{Binding HasSelectedView}">
+                    <Grid Margin="2">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="82" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                      <TextBlock Grid.Row="0" Text="Tên" Style="{StaticResource GcLabel}" />
+                      <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcInput}" Text="{Binding SelectedView.Name}" />
+                      <TextBlock Grid.Row="1" Text="Hướng nhìn" Style="{StaticResource GcLabel}" />
+                      <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource GcCombo}" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding ViewKindOptions}" SelectedValue="{Binding SelectedView.Kind}" />
+                      <TextBlock Grid.Row="2" Text="Tỉ lệ 1:" Style="{StaticResource GcLabel}" />
+                      <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" Text="{Binding SelectedView.Scale}" />
+                      <TextBlock Grid.Row="3" Text="Yaw / Pitch" Style="{StaticResource GcLabel}" ToolTip="Chỉ dùng cho Trục đo / Góc nhìn tùy chọn" />
+                      <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" Text="{Binding SelectedView.Yaw}" />
+                      <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource GcInput}" Margin="3,2,0,2" Text="{Binding SelectedView.Pitch}" />
+                      <WrapPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,4,0,0">
+                        <CheckBox Content="Nét khuất" Margin="0,0,10,4" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding SelectedView.ShowHidden}" />
+                        <CheckBox Content="Kích thước" Margin="0,0,10,4" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding SelectedView.ShowDims}" />
+                        <CheckBox Content="Ghi chú" Margin="0,0,10,4" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding SelectedView.ShowTags}" />
+                      </WrapPanel>
+                      <CheckBox Grid.Row="5" Grid.ColumnSpan="3" Content="Là mặt cắt (bỏ phần phía trước mặt cắt)" Margin="0,2,0,4" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding SelectedView.IsSection}" IsEnabled="{Binding SelectedView.CanSection}" />
+                      <TextBlock Grid.Row="6" Text="Vị trí / Sâu" Style="{StaticResource GcLabel}" ToolTip="Tọa độ mặt cắt theo trục hướng nhìn và Độ sâu vùng nhìn (mm, 0 = không giới hạn)" />
+                      <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource GcInput}" Margin="0,2,3,2" ToolTip="Tọa độ mặt cắt (mm)" Text="{Binding SelectedView.SectionPos}" IsEnabled="{Binding SelectedView.IsSection}" />
+                      <TextBox Grid.Row="6" Grid.Column="2" Style="{StaticResource GcInput}" Margin="3,2,0,2" ToolTip="Độ sâu vùng nhìn của mặt cắt (mm, 0 = nhìn xuyên suốt)" Text="{Binding SelectedView.SectionDepth}" IsEnabled="{Binding SelectedView.IsSection}" />
+                    </Grid>
+                  </GroupBox>
+                  <GroupBox Header="Khổ giấy &amp; Sheet" Style="{StaticResource CardGroupBoxStyle}" Margin="0,8,0,0">
+                    <Grid Margin="2">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="82" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                      </Grid.RowDefinitions>
+                      <TextBlock Grid.Row="0" Text="Tên liên kết" Style="{StaticResource GcLabel}" />
+                      <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource GcInput}" Text="{Binding ConnectionName}" />
+                      <TextBlock Grid.Row="1" Text="Khổ giấy" Style="{StaticResource GcLabel}" />
+                      <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource GcCombo}" ItemsSource="{Binding PaperOptions}" SelectedItem="{Binding Sheet.Paper}" />
+                      <TextBlock Grid.Row="2" Text="Tỉ lệ khung 1:" Style="{StaticResource GcLabel}" />
+                      <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource GcInput}" Text="{Binding Sheet.FrameScale}" />
+                      <TextBlock Grid.Row="3" Text="Tiền tố Sheet" Style="{StaticResource GcLabel}" />
+                      <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource GcInput}" Text="{Binding Sheet.SheetPrefix}" />
+                      <TextBlock Grid.Row="4" Text="Sheet đích" Style="{StaticResource GcLabel}" ToolTip="Chọn Sheet có sẵn trong dự án để đặt bản vẽ vào, hoặc tạo Sheet mới tự động" />
+                      <Grid Row="4" Column="1" Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="42" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0" Style="{StaticResource GcCombo}" Margin="0,0,4,0" SelectedValuePath="Value" DisplayMemberPath="Label" ToolTip="Chọn Sheet đích trong dự án để đặt Drafting View vào" ItemsSource="{Binding AvailableSheets}" SelectedValue="{Binding Sheet.TargetSheetNumber}" />
+                        <Button Grid.Column="1" Content="Tải" Height="24" Padding="2,0" Style="{StaticResource DefaultButtonStyle}" ToolTip="Tải / làm mới danh sách các Sheet hiện có trong dự án Revit" Click="rYxTjw29Gog" />
+                      </Grid>
+                    </Grid>
+                  </GroupBox>
+                  <GroupBox Header="Kiểu bản vẽ" Style="{StaticResource CardGroupBoxStyle}" Margin="0,8,0,0">
+                    <StackPanel Margin="2">
+                      <CheckBox Content="Cắt ngắn cấu kiện + nét ngắt" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.TrimMembers}" />
+                      <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="140" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Đoạn giữ lại (mm)" Style="{StaticResource GcLabel}" />
+                        <TextBox Grid.Column="1" Style="{StaticResource GcInput}" Text="{Binding Sheet.TrimMargin}" IsEnabled="{Binding Sheet.TrimMembers}" />
+                      </Grid>
+                      <CheckBox Content="Cắt ngắn chân đường gióng Dim" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.TrimDimExtensions}" />
+                      <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="140" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Chân dim (mm giấy)" Style="{StaticResource GcLabel}" />
+                        <TextBox Grid.Column="1" Style="{StaticResource GcInput}" Text="{Binding Sheet.DimTailMm}" IsEnabled="{Binding Sheet.TrimDimExtensions}" />
+                      </Grid>
+                      <CheckBox Content="Ký hiệu bu lông đơn giản" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.SimpleBolts}" />
+                      <CheckBox Content="Đường tim cấu kiện" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.CenterLines}" />
+                      <CheckBox Content="Nhãn đường hàn tự động" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Khi tắt: ẩn các nhãn đường hàn sinh tự động trên hình chiếu, nhưng VẪN HIỂN THỊ các tag đường hàn do bạn đặt thủ công bằng nút 'Tag hàn'" IsChecked="{Binding Sheet.ShowAutoWeldTags}" />
+                      <CheckBox Content="Ký hiệu đường cắt mặt cắt" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.ShowSectionCallouts}" />
+                      <CheckBox Content="Gộp đánh số bản mã giống nhau" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.GroupIdenticalPlates}" />
+                      <CheckBox Content="Bảng thống kê vật tư" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.ShowBomTable}" />
+                      <CheckBox Content="Bản vẽ chi tiết từng bản mã" Margin="0,2" Foreground="{DynamicResource TextSecondaryBrush}" IsChecked="{Binding Sheet.IncludePlateDetails}" />
+                      <CheckBox Content="Tách trang Shop bản mã riêng" Margin="16,2,0,2" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Khi tắt (mặc định): đặt toàn bộ bản vẽ chi tiết tấm bản mã (PL1, PL2...) chung trên Tờ 1 cùng các hình chiếu. Khi bật: tách sang Tờ 2" IsChecked="{Binding Sheet.SeparatePlateShopSheet}" IsEnabled="{Binding Sheet.IncludePlateDetails}" />
+                      <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="140" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Phương pháp chiếu" Style="{StaticResource GcLabel}" />
+                        <ComboBox Grid.Column="1" Style="{StaticResource GcCombo}" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding ProjectionOptions}" SelectedValue="{Binding Sheet.Projection}" />
+                      </Grid>
+                    </StackPanel>
+                  </GroupBox>
+                  <UniformGrid Rows="1" Margin="0,10,0,0">
+                    <Button Content="Cập nhật" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="0,0,2,0" Command="{Binding RefreshDrawingCommand}" />
+                    <Button Name="ExportRevitButton" Content="Xuất Revit" Style="{StaticResource PrimaryButtonStyle}" Height="26" Padding="4,0" Margin="2,0" Click="bbuTjQWIH5U" />
+                    <Button Content="Xuất CAD" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0" Command="{Binding ExportCadCommand}" />
+                    <Button Content="Shop BM" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0,0,0" ToolTip="Xuất bộ file DXF 1:1 CNC cho từng tấm bản mã + bản vẽ Shop Bản Mã tổng hợp (DXF &amp; AutoCAD)" Command="{Binding ExportPlateShopCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+              </ScrollViewer>
+              <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" ResizeBehavior="PreviousAndNext" ToolTip="Kéo để mở rộng / thu hẹp bảng thiết lập bản vẽ" />
+              <Grid Column="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Background="{DynamicResource SteelNavyBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="6,4">
+                  <Grid>
+                    <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,180,0" Text="{Binding PageLabel}" />
+                    <UniformGrid Rows="1" HorizontalAlignment="Right" Width="170">
+                      <Button Content="Trước" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Command="{Binding PrevPageCommand}" />
+                      <Button Content="Sau" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0" Command="{Binding NextPageCommand}" />
+                      <Button Content="Vừa" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="GHhTjNcsvrq" />
+                    </UniformGrid>
+                  </Grid>
+                </Border>
+                <Border Grid.Row="1" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="6,4">
+                  <WrapPanel>
+                    <UniformGrid Rows="1" Width="532" Margin="0,0,8,0">
+                      <RadioButton Tag="Select" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="0,0,2,0" IsChecked="True" Content="Chọn" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="DimH" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Content="Dim ngang" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="DimV" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Content="Dim dọc" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="TagWeld" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Content="Tag hàn" ToolTip="Ghi chú đường hàn thủ công: Click 1 vào đường hàn / mép hàn, Click 2 đặt vị trí ký hiệu hàn (luôn hiển thị kể cả khi tắt Nhãn đường hàn tự động)" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="TagPlate" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Content="Tag BM" ToolTip="Ghi chú tấm bản mã / cấu kiện thủ công: Click 1 vào tấm bản mã (tự nhận PL1, PL2...), Click 2 đặt khung nhãn" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="SectionH" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0" Content="Cắt ngang" ToolTip="Đặt mặt cắt ngang trên Mặt đứng / Mặt cạnh / Mặt bằng (Click 1: đường cắt, Click 2: hướng nhìn + độ sâu)" Checked="ui8TjcgZ0yr" />
+                      <RadioButton Tag="SectionV" GroupName="GcDrawMode" Style="{StaticResource SegmentedButtonStyle}" Height="26" Margin="2,0,0,0" Content="Cắt dọc" ToolTip="Đặt mặt cắt dọc trên Mặt đứng / Mặt cạnh / Mặt bằng (Click 1: đường cắt, Click 2: hướng nhìn + độ sâu)" Checked="ui8TjcgZ0yr" />
+                    </UniformGrid>
+                    <UniformGrid Rows="1" Width="430" Margin="0,0,8,0">
+                      <Button Content="Gióng trái" Tag="left" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="0,0,2,0" ToolTip="Gióng mép trái các nhãn đang chọn" Click="BnqTjTrZIgk" />
+                      <Button Content="Gióng phải" Tag="right" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0" ToolTip="Gióng mép phải các nhãn đang chọn" Click="BnqTjTrZIgk" />
+                      <Button Content="Cùng hàng" Tag="row" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0" ToolTip="Đưa các nhãn / dim ngang về cùng một hàng (theo đối tượng chọn đầu tiên)" Click="BnqTjTrZIgk" />
+                      <Button Content="Cùng cột" Tag="column" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0" ToolTip="Đưa các nhãn / dim dọc về cùng một cột (theo đối tượng chọn đầu tiên)" Click="BnqTjTrZIgk" />
+                      <Button Content="Chia đều" Tag="distribute" Style="{StaticResource DefaultButtonStyle}" Height="26" Padding="4,0" Margin="2,0,0,0" Click="BnqTjTrZIgk" />
+                    </UniformGrid>
+                    <UniformGrid Rows="1" Width="170">
+                      <Button Content="Xóa" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,2,0" ToolTip="Xóa / ẩn chú thích đang chọn (Delete)" Click="DvdTj3SCgmy" />
+                      <Button Content="Khôi phục" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" ToolTip="Xóa mọi chỉnh tay của hình chiếu đang chọn trong danh sách" Command="{Binding ResetViewEditsCommand}" />
+                    </UniformGrid>
+                  </WrapPanel>
+                </Border>
+                <genericdetailer:DrawingSheetCanvas xmlns:genericdetailer="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer" x:Name="DrawingPreview" Grid.Row="2" />
+              </Grid>
+            </Grid>
+          </TabItem>
+        </TabControl>
+      </Border>
+      <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" ResizeBehavior="PreviousAndNext" />
+      <Border Grid.Column="4" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Border Background="{DynamicResource SteelNavyBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="8,4">
+            <Grid>
+              <TextBlock Text="Mô hình 3D" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <UniformGrid Rows="1" HorizontalAlignment="Right" Width="330">
+                <Button Content="Iso" Tag="iso" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Click="jqlTj6K5EFy" />
+                <Button Content="Đứng" Tag="front" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0" Click="jqlTj6K5EFy" />
+                <Button Content="Cạnh" Tag="side" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0" Click="jqlTj6K5EFy" />
+                <Button Content="Bằng" Tag="top" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0" Click="jqlTj6K5EFy" />
+                <Button Content="Vừa khung" Tag="fit" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="jqlTj6K5EFy" />
+              </UniformGrid>
+            </Grid>
+          </Border>
+          <models3:SoftwareViewport3D xmlns:models3="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" x:Name="Viewport3DHost" Grid.Row="1" />
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,5">
+      <StackPanel>
+        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Text="{Binding ToolHint}" />
+        <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.5" Margin="0,2,0,0" Text="{Binding Status}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

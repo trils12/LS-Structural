@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN.BeamGroupConfigWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.BG_Title}" Height="720" Width="480" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip" xmlns:tinhdamtcvn="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="8,8,8,0">
+      <StackPanel>
+        <Border Margin="0,10,0,12" Padding="16,8" Background="#00FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+          <StackPanel>
+            <TextBlock Text="{x:Static loc:GeneralStrings.BG_GroupRules}" Margin="0,-16,0,8" Background="{StaticResource WindowBgBrush}" Padding="4,0" HorizontalAlignment="Left" Foreground="{StaticResource TextSecondaryBrush}" />
+            <RadioButton Content="{x:Static loc:GeneralStrings.BG_ContinuousIgnore}" Margin="0,0,0,8" Style="{StaticResource {x:Type RadioButton}}" IsChecked="{Binding IsContinuousIgnoreSection}" />
+            <RadioButton Content="{x:Static loc:GeneralStrings.BG_ContinuousConsider}" Margin="0,0,0,8" Style="{StaticResource {x:Type RadioButton}}" IsChecked="{Binding IsContinuousConsiderSection}" />
+            <RadioButton Content="{x:Static loc:GeneralStrings.BG_SingleBeam}" Margin="0,0,0,12" Style="{StaticResource {x:Type RadioButton}}" IsChecked="{Binding IsSingleBeam}" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <CheckBox Content="Chiều rộng gối tựa tối đa &lt;= :" Margin="0,0,8,0" IsChecked="True" />
+              <TextBox Width="60" Margin="0,0,4,0" Text="{Binding Config.MaxSupportWidth}" />
+              <TextBlock Text="m" VerticalAlignment="Center" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Margin="0,0,0,12" Padding="16,12" Background="#00FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+          <StackPanel>
+            <TextBlock Text="{x:Static loc:GeneralStrings.BG_GroupNameSection}" Margin="0,-20,0,10" Background="{StaticResource WindowBgBrush}" Padding="4,0" HorizontalAlignment="Left" Foreground="{StaticResource TextSecondaryBrush}" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static loc:GeneralStrings.BG_GroupNameX}" VerticalAlignment="Center" Margin="0,0,0,10" />
+              <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBox Width="55" Text="{Binding Config.GroupNameX}" />
+                <TextBlock Text="  bắt đầu:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                <TextBox Width="40" Margin="4,0,0,0" Text="{Binding Config.StartNumberX}" />
+              </StackPanel>
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Static loc:GeneralStrings.BG_GroupNameY}" VerticalAlignment="Center" Margin="0,0,0,10" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBox Width="55" Text="{Binding Config.GroupNameY}" />
+                <TextBlock Text="  bắt đầu:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                <TextBox Width="40" Margin="4,0,0,0" Text="{Binding Config.StartNumberY}" />
+              </StackPanel>
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="Format tên nhóm:" VerticalAlignment="Center" Margin="0,0,0,10" FontWeight="SemiBold" />
+              <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBox Width="120" FontWeight="Bold" ToolTip="Token: {T}=Tên tầng, {P}=Prefix, {N}=Nhóm, {S}=STT&#xA;VD: D{T}-{P}{N}.{S} → D2-BX1.1" Text="{Binding Config.NameFormat}" />
+                <CheckBox Content="Đánh STT {S}" VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="Bật để mỗi dầm trong nhóm có số thứ tự riêng (token {S})" IsChecked="{Binding Config.IncludeSequenceNumber}" />
+              </StackPanel>
+              <TextBlock Grid.Row="3" Grid.Column="0" Text="Khoảng cách / Góc / Sai lệch:" VerticalAlignment="Center" Margin="0,0,0,10" Foreground="{StaticResource TextSecondaryBrush}" />
+              <WrapPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                  <TextBlock Text="Gap ≤" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox Width="45" Text="{Binding Config.MaxGap}" />
+                  <TextBlock Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                  <TextBlock Text="Góc ≤" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox Width="45" Text="{Binding Config.MaxAngleBreak}" />
+                  <TextBlock Text="°" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
+                  <TextBlock Text="X ≤" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox Width="45" Text="{Binding Config.XAxisDeviation}" />
+                  <TextBlock Text="°" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                  <TextBlock Text="Snap ≤" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox Width="45" Text="{Binding Config.SnapErrorTolerance}" />
+                  <TextBlock Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+              </WrapPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Margin="0,0,0,8" Padding="16,12" Background="#00FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Mapping tên tầng (token {T})" Margin="0,-20,0,8" Background="{StaticResource WindowBgBrush}" Padding="4,0" HorizontalAlignment="Left" Foreground="{StaticResource TextSecondaryBrush}" />
+            <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" RowHeaderWidth="0" MinHeight="60" MaxHeight="200" ItemsSource="{Binding StoryMappings}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Tầng ETABS" Width="*" IsReadOnly="True" Foreground="{StaticResource TextSecondaryBrush}" Binding="{Binding StoryName}" />
+                <DataGridTextColumn Header="Tên gọn" Width="100" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Binding="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <CheckBox Grid.Column="0" Content="{x:Static loc:GeneralStrings.BG_MultiStory}" VerticalAlignment="Center" IsChecked="{Binding Config.MultiStoryGrouping}" />
+        <Button Grid.Column="2" Content="Group" MinWidth="90" Margin="0,0,12,0" Command="{Binding GroupCommand}" />
+        <Button Grid.Column="3" Content="Delete" Style="{StaticResource DangerButtonStyle}" MinWidth="90" Command="{Binding DeleteCommand}" />
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

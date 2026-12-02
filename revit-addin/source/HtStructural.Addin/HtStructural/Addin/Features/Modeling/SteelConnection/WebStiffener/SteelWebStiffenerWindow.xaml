@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SteelConnection.WebStiffener.SteelWebStiffenerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="HT-Structural | Tấm Gia Cường Bụng Dầm / Cột Thép" Width="1160" Height="720" ResizeMode="CanResize" xmlns:webstiffener="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.WebStiffener">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="FlatTransButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#252535" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource DefaultFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True" CornerRadius="{StaticResource CornerRadiusNormal}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#35354A" />
+                  <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#1E1E2A" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.4" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="450" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource SidebarBgBrush}" CornerRadius="8" Padding="10" Margin="0,0,15,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+          <TextBlock Text="CẤU HÌNH SƯỜN GIA CƯỜNG" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
+          <Border BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="0,0,0,2" Margin="0,5,0,10" />
+          <TextBlock Text="Mẫu Thiết Lập:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+          <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox Name="PresetComboBox" Grid.Column="0" Height="26" SelectionChanged="wDHnCZqtUxm" />
+            <Button Name="DeletePresetButton" Grid.Column="1" Content="Xóa" Style="{StaticResource DefaultButtonStyle}" Margin="5,0,0,0" Padding="8,2" Click="lb0nCRVHDGf" />
+          </Grid>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Name="PresetNameTextBox" Grid.Column="0" Height="26" VerticalContentAlignment="Center" />
+            <Button Name="SavePresetButton" Grid.Column="1" Content="Lưu Mẫu" Style="{StaticResource DefaultButtonStyle}" Margin="5,0,0,0" Padding="8,2" Click="lojnCPD0YV2" />
+          </Grid>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,5,0">
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="Thông Tin Cấu Kiện" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,5" />
+                <TextBlock Name="MemberNameTextBlock" Text="Cấu kiện: UB254x102x28 (ID: 000000)" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,2" />
+                <TextBlock Name="MemberDimsTextBlock" Text="Kích thước: H=260 × B=102 (tf=10, tw=6.3)" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="Chế Độ Bố Trí &amp; Khoảng Cách" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8" />
+                <TextBlock Text="Kiểu rải khoảng cách:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                <ComboBox Name="DistributionModeComboBox" Height="26" Margin="0,0,0,8" SelectionChanged="gN6nCDGLBoy">
+                  <ComboBoxItem Content="1. Chuỗi khoảng cách (Tekla list: 150 2*200 150)" IsSelected="True" />
+                  <ComboBoxItem Content="2. Rải đều theo bước cố định (s = const)" />
+                  <ComboBoxItem Content="3. Chia đều theo số lượng (N tấm)" />
+                  <ComboBoxItem Content="4. Danh sách toạ độ cụ thể (Offsets)" />
+                </ComboBox>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Điểm gốc xuất phát:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Name="OriginRefComboBox" Height="26" SelectionChanged="hNOnCJAfNo8">
+                      <ComboBoxItem Content="1. Đầu / Chân (Start)" IsSelected="True" />
+                      <ComboBoxItem Content="2. Cuối / Đỉnh (End)" />
+                      <ComboBoxItem Content="3. Từ Tâm / Đỉnh mái (Center - Đối xứng)" />
+                      <ComboBoxItem Content="4. Từ 2 Đầu dồn về Tâm (Both Ends to Center)" />
+                    </ComboBox>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Vị trí trên tiết diện:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Name="SidePlacementComboBox" Height="26" SelectionChanged="hNOnCJAfNo8">
+                      <ComboBoxItem Content="Cả 2 bên bụng" IsSelected="True" />
+                      <ComboBoxItem Content="Chỉ bên trái" />
+                      <ComboBoxItem Content="Chỉ bên phải" />
+                    </ComboBox>
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <StackPanel>
+                    <TextBlock Text="Phương góc nghiêng tấm sườn:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Name="AlignmentModeComboBox" Height="26" SelectionChanged="hNOnCJAfNo8">
+                      <ComboBoxItem Content="1. Vuông góc trục dầm / cột (Mặc định)" IsSelected="True" />
+                      <ComboBoxItem Content="2. Vuông góc Cánh Trên (Top Flange)" />
+                      <ComboBoxItem Content="3. Vuông góc Cánh Dưới (Bottom Flange)" />
+                    </ComboBox>
+                  </StackPanel>
+                </Grid>
+                <StackPanel Name="SpacingListPanel" Margin="0,0,0,5">
+                  <TextBlock Text="Chuỗi khoảng cách rải (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                  <TextBox Name="SpacingListTextBox" Text="150 2*200 150" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  <TextBlock Text="Ví dụ: 150 2*200 300 150 hoặc 150 200 200 150" FontSize="9.5" Foreground="{StaticResource TextDisabledBrush}" Margin="0,2,0,0" />
+                </StackPanel>
+                <Grid Name="UniformStepPanel" Visibility="Collapsed" Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                    <TextBlock Text="Bước rải s (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="StepSpacingTextBox" Text="300" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="2,0,2,0">
+                    <TextBlock Text="Lùi đầu (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="StartOffsetTextBox" Text="150" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Margin="4,0,0,0">
+                    <TextBlock Text="Lùi cuối (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="EndOffsetTextBox" Text="150" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <Grid Name="EqualCountPanel" Visibility="Collapsed" Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                    <TextBlock Text="Số lượng N:" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="NumberOfStiffenersTextBox" Text="4" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="2,0,2,0">
+                    <TextBlock Text="Lùi đầu (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="CountStartOffsetTextBox" Text="150" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Margin="4,0,0,0">
+                    <TextBlock Text="Lùi cuối (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="CountEndOffsetTextBox" Text="150" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <StackPanel Name="SpecificOffsetsPanel" Visibility="Collapsed" Margin="0,0,0,5">
+                  <TextBlock Text="Danh sách toạ độ offset (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                  <TextBox Name="CustomOffsetsTextBox" Text="500, 1000, 1500" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  <TextBlock Text="Ví dụ: 300, 600, 900, 1500 (ngăn cách bởi dấu phẩy hoặc khoảng trắng)" FontSize="9.5" Foreground="{StaticResource TextDisabledBrush}" Margin="0,2,0,0" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="Kích Thước Tấm Sườn (Stiffener)" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Bề dày ts (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="ThicknessTextBox" Text="10" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Lùi mép cánh (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="FlangeSetbackTextBox" Text="0" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Name="AutoFitDepthCheckBox" Grid.Column="0" Content="Khớp lòng bụng" IsChecked="True" VerticalAlignment="Center" Checked="vP9nCbWkABE" Unchecked="vP9nCbWkABE" />
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Chiều dài Ls (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="CustomLengthTextBox" Text="240" Height="26" VerticalContentAlignment="Center" IsEnabled="False" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Name="AutoFitWidthCheckBox" Grid.Column="0" Content="Khớp nửa cánh" IsChecked="True" VerticalAlignment="Center" Checked="c9onCvfEoMP" Unchecked="c9onCvfEoMP" />
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Chiều rộng Ws (mm):" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="CustomWidthTextBox" Text="100" Height="26" VerticalContentAlignment="Center" IsEnabled="False" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="Vát góc trong (tránh góc lượn r):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Vát X (mm):" FontSize="10" Foreground="{StaticResource TextDisabledBrush}" Margin="0,0,0,2" />
+                    <TextBox Name="InnerChamferXTextBox" Text="25" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Vát Y (mm):" FontSize="10" Foreground="{StaticResource TextDisabledBrush}" Margin="0,0,0,2" />
+                    <TextBox Name="InnerChamferYTextBox" Text="25" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="Vát góc ngoài mép cánh:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Vát X (mm):" FontSize="10" Foreground="{StaticResource TextDisabledBrush}" Margin="0,0,0,2" />
+                    <TextBox Name="OuterChamferXTextBox" Text="0" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Vát Y (mm):" FontSize="10" Foreground="{StaticResource TextDisabledBrush}" Margin="0,0,0,2" />
+                    <TextBox Name="OuterChamferYTextBox" Text="0" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="Đường Hàn (Welds)" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Hàn bản bụng (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="WeldWebTextBox" Text="6" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Hàn bản cánh (mm):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Name="WeldFlangeTextBox" Text="6" Height="26" VerticalContentAlignment="Center" TextChanged="hNOnCJAfNo8" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+          <Grid Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="ApplyButton" Grid.Column="0" Content="Dựng Hình" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,4,0" Height="34" Click="PZbnCSjIHAV" />
+            <Button Name="BatchApplyButton" Grid.Column="1" Content="Dựng Hàng Loạt" Style="{StaticResource PrimaryButtonStyle}" Margin="4,0,0,0" Height="34" Click="PgcnCWGMmP5" />
+          </Grid>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="SelectElementButton" Grid.Column="0" Content="Chọn Cấu Kiện" Style="{StaticResource DefaultButtonStyle}" Margin="0,0,4,0" Height="30" Click="GBvnC8CsxEE" />
+            <Button Name="CloseButton" Grid.Column="1" Content="Đóng" Style="{StaticResource DefaultButtonStyle}" Margin="4,0,0,0" Height="30" Click="tTqnCupJam7" />
+          </Grid>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#1E1E2A" CornerRadius="8" Padding="10">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="PreviewTitleTextBlock" Grid.Column="0" Text="BẢN VẼ PHÁC HỌA TẤM GIA CƯỜNG BỤNG DẦM / CỘT (PHỐI CẢNH 3D)" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <CheckBox Name="ShowDimsCheckBox" Content="Kích Thước 3D" IsChecked="True" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" Click="LjQnCBhVBk2" />
+            <TextBlock Text="Trong suốt:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <Slider Name="TransparencySlider" Width="70" Minimum="0" Maximum="80" Value="0" VerticalAlignment="Center" ValueChanged="I8lnCGPcc5j" />
+            <TextBlock FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" Width="28" VerticalAlignment="Center" Margin="3,0,12,0" Text="{Binding Value, ElementName=TransparencySlider, StringFormat='{}{0:F0}%'}" />
+            <Button Content="3D" Style="{StaticResource FlatTransButtonStyle}" Margin="0,0,3,0" Padding="5,2" FontSize="10" Click="xNonCK3X0rh" />
+            <Button Content="Trước" Style="{StaticResource FlatTransButtonStyle}" Margin="0,0,3,0" Padding="5,2" FontSize="10" Click="zrAnCEXnpZ4" />
+            <Button Content="Cạnh" Style="{StaticResource FlatTransButtonStyle}" Margin="0,0,3,0" Padding="5,2" FontSize="10" Click="oC1nC4nko8B" />
+            <Button Content="Trên" Style="{StaticResource FlatTransButtonStyle}" Margin="0,0,3,0" Padding="5,2" FontSize="10" Click="Q2KnCoWp9vE" />
+            <Button Content="Mặc Định" Style="{StaticResource FlatTransButtonStyle}" Padding="5,2" FontSize="10" Click="A2jnCktdZvM" />
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Background="#0F172A" CornerRadius="6" ClipToBounds="True">
+          <Grid>
+            <Viewport3D Name="PreviewViewport3D" IsHitTestVisible="False">
+              <Viewport3D.Camera>
+                <OrthographicCamera x:Name="PreviewCamera" Position="800,-1200,600" LookDirection="-800,1200,-600" UpDirection="0,0,1" Width="1000" />
+              </Viewport3D.Camera>
+              <ModelVisual3D x:Name="naWnihLYm0l" />
+            </Viewport3D>
+            <Canvas Name="PreviewCanvas" Background="#00FFFFFF" MouseWheel="Dj9nC7Oai4F" MouseDown="XoqnCO1bBl0" MouseUp="GnEnCqmoARd" MouseMove="cjwnCg4EnJU" SizeChanged="VCKnCamAuSt" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtColumnInteraction3DWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="KIỂM TOÁN CỘT TCVN (8 CỘT) &amp; BIỂU ĐỒ TƯƠNG TÁC 3D (P-M2-M3) - STRUCTURAL 3D FEM" Height="720" Width="1240" MinHeight="520" MinWidth="960" WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip" Background="#06090E" Foreground="#E0E2EC" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/Features/Modeling/AnalyticalModel/HTAnalysis/UI/Styles/FemStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="38" />
+      <RowDefinition Height="28" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="24" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#14151B" BorderBrush="#282A34" BorderThickness="0,0,0,1" Padding="12,0">
+      <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+          <Button Style="{DynamicResource PrimaryButtonStyle}" Height="24" Padding="10,0" Margin="0,0,8,0" Cursor="Hand" ToolTip="Kiểm toán lại cột này và dựng lại biểu đồ tương tác 3D" Command="{Binding RecalculateSelectedColumnAuditCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolRefresh}" Width="10" Height="10" Stretch="Uniform" Stroke="#FFFFFFFF" StrokeThickness="1.5" Margin="0,0,5,0" VerticalAlignment="Center" />
+              <TextBlock Text="Tính lại (F5)" FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="12,0" Cursor="Hand" Click="icKNkgcjudR">
+            <TextBlock Text="Đóng" FontSize="11" Foreground="#A0A4B8" VerticalAlignment="Center" />
+          </Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Width="20" Height="20" CornerRadius="3" Margin="0,0,8,0" Background="#A78BFA" VerticalAlignment="Center">
+            <Path Data="{StaticResource SymbolColumn}" Width="11" Height="11" Stretch="Uniform" Stroke="#14151B" StrokeThickness="1.75" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="KIỂM TOÁN CỘT TCVN &amp; TƯƠNG TÁC 3D" FontSize="11.5" FontWeight="Bold" Foreground="#A78BFA" VerticalAlignment="Center" Margin="0,0,16,0" />
+          <TextBlock Text="Chọn cột:" FontSize="11" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <ComboBox DisplayMemberPath="ElementName" Width="110" Height="24" FontSize="11" FontWeight="Bold" Background="#14151B" Foreground="#CBD5E1" BorderBrush="#282A34" Margin="0,0,12,0" VerticalAlignment="Center" ItemsSource="{Binding ColumnRebarResults}" SelectedItem="{Binding SelectedColumnRebarResult, Mode=TwoWay}" SelectionChanged="vGUNka6iLod" />
+          <Border CornerRadius="3" Background="#20222A" BorderBrush="#282A34" BorderThickness="1" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center">
+            <TextBlock FontSize="11" Foreground="#E0E2EC">
+              <Run Text="Tiết diện: " />
+              <Run FontWeight="Bold" Foreground="#CBD5E1" Text="{Binding SelectedColumnRebarResult.Section, FallbackValue=--}" /> <Run Text=" (H = " /><Run FontWeight="Bold" Foreground="#CBD5E1" Text="{Binding SelectedColumnRebarResult.Height, FallbackValue=--, StringFormat='{}{0:F2} m'}" /><Run Text=")" /></TextBlock>
+          </Border>
+          <Border CornerRadius="3" Background="#20222A" BorderBrush="#282A34" BorderThickness="1" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center">
+            <TextBlock FontSize="11" Foreground="#E0E2EC">
+              <Run Text="Mặt cắt: " />
+              <Run FontWeight="Bold" Foreground="#FFB35C" Text="{Binding SelectedColumnRebarResult.StationName, FallbackValue=Bot}" />
+            </TextBlock>
+          </Border>
+          <Border CornerRadius="3" Padding="8,2" VerticalAlignment="Center">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="#282A34" />
+                <Style.Triggers>
+                  <DataTrigger Value="TĂNG TIẾT DIỆN" Binding="{Binding SelectedColumnRebarResult.Status}">
+                    <Setter Property="Background" Value="#7F1D1D" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <TextBlock FontSize="11" FontWeight="Bold">
+              <FrameworkElement.Style>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="Text" Value="ĐẠT AN TOÀN" />
+                  <Setter Property="Foreground" Value="#4FD18B" />
+                  <Style.Triggers>
+                    <DataTrigger Value="TĂNG TIẾT DIỆN" Binding="{Binding SelectedColumnRebarResult.Status}">
+                      <Setter Property="Text" Value="TĂNG TIẾT DIỆN" />
+                      <Setter Property="Foreground" Value="#FF5D73" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </TextBlock>
+          </Border>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="#14151B" BorderBrush="#20222A" BorderThickness="0,0,0,1" Padding="12,0">
+      <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+          <TextBlock Text="FS ULS: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#4FD18B" Margin="0,0,12,0" Text="{Binding SelectedColumnRebarResult.SafetyFactorFS, FallbackValue=1.0, StringFormat='{}{0:F2}'}" />
+          <TextBlock Text="Tổ hợp ULS: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#A78BFA" Text="{Binding SelectedColumnRebarResult.GoverningCombo, FallbackValue=--}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Bê tông: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#CBD5E1" Margin="0,0,12,0" Text="{Binding SelectedColumnMaterial.DisplayName, FallbackValue='B25 (γb=0.85)'}" />
+          <TextBlock Text="Thép dọc: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#4FD18B" Margin="0,0,4,0" Text="{Binding SelectedColumnRebarResult.RebarChosenCol, FallbackValue=4d18}" />
+          <TextBlock FontSize="10" Foreground="#FCD34D" Margin="0,0,12,0" Text="{Binding SelectedColumnRebarResult.RatioMu, FallbackValue=1.5%, StringFormat=({0})}" />
+          <TextBlock Text="N: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#FF5D73" Margin="0,0,12,0" Text="{Binding SelectedColumnRebarResult.AxialN, FallbackValue=0, StringFormat='{}{0:F0} kN'}" />
+          <TextBlock Text="Mx: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#CBD5E1" Margin="0,0,12,0" Text="{Binding SelectedColumnRebarResult.MomentMx, FallbackValue=0, StringFormat='{}{0:F1} kNm'}" />
+          <TextBlock Text="My: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#FFB35C" Margin="0,0,12,0" Text="{Binding SelectedColumnRebarResult.MomentMy, FallbackValue=0, StringFormat='{}{0:F1} kNm'}" />
+          <TextBlock Text="Đai: " FontSize="10" Foreground="#6E7388" />
+          <TextBlock FontSize="10" FontWeight="Bold" Foreground="#CBD5E1" Text="{Binding SelectedColumnRebarResult.StirrupAsw, FallbackValue=d8 a100/200}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Row="2" Background="#06090E">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="580" MinWidth="420" />
+        <ColumnDefinition Width="5" />
+        <ColumnDefinition Width="*" MinWidth="420" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0" Background="#06090E">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="28" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#14151B" BorderBrush="#20222A" BorderThickness="0,0,0,1" Padding="10,0">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Path Data="{StaticResource SymbolFilter}" Width="10" Height="10" Stretch="Uniform" Stroke="#CBD5E1" StrokeThickness="1.5" Margin="0,0,6,0" VerticalAlignment="Center" />
+            <TextBlock Text="BẢNG KIỂM TOÁN CỘT 8 CỘT (TCVN 5574:2018)" FontSize="10.5" FontWeight="Bold" Foreground="#CBD5E1" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <DataGrid Grid.Row="1" Style="{StaticResource EngGridStyle}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True" FontSize="11" RowHeight="26" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding SelectedColumnRebarResult.Checklist}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="ĐIỀU KIỆN KIỂM TOÁN" Width="190" FontWeight="SemiBold" Foreground="#FFFFFFFF" Binding="{Binding Label, Mode=OneWay}" />
+            <DataGridTextColumn Header="CÔNG THỨC TCVN" Width="150" Foreground="#A0A4B8" Binding="{Binding Formula, Mode=OneWay}" />
+            <DataGridTextColumn Header="DIỄN GIẢI THAY SỐ" Width="230" Foreground="#CBD5E1" Binding="{Binding Substituted, Mode=OneWay}" />
+            <DataGridTextColumn Header="GIÁ TRỊ TÍNH" Width="95" FontWeight="Bold" Foreground="#CBD5E1" Binding="{Binding Value, Mode=OneWay, StringFormat='{}{0:F2}'}" />
+            <DataGridTextColumn Header="TOÁN TỬ" Width="60" Foreground="#A0A4B8" Binding="{Binding Operator, Mode=OneWay}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="HorizontalAlignment" Value="Center" />
+                  <Setter Property="FontWeight" Value="SemiBold" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="GIỚI HẠN CP" Width="95" FontWeight="Bold" Foreground="#FFB35C" Binding="{Binding Limit, Mode=OneWay, StringFormat='{}{0:F2}'}" />
+            <DataGridTextColumn Header="ĐƠN VỊ" Width="60" Foreground="#6E7388" Binding="{Binding Unit, Mode=OneWay}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="HorizontalAlignment" Value="Center" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn Header="TỶ SỐ &amp; KẾT QUẢ" Width="120">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock FontWeight="Bold" Margin="0,0,5,0" VerticalAlignment="Center" Text="{Binding Ratio, Mode=OneWay, StringFormat='{}{0:P0}'}">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                          <Setter Property="Foreground" Value="#4FD18B" />
+                          <Style.Triggers>
+                            <DataTrigger Value="False" Binding="{Binding Pass}">
+                              <Setter Property="Foreground" Value="#FF5D73" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                    </TextBlock>
+                    <Border CornerRadius="3" Padding="4,1" VerticalAlignment="Center">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Border}">
+                          <Setter Property="Background" Value="#282A34" />
+                          <Style.Triggers>
+                            <DataTrigger Value="False" Binding="{Binding Pass}">
+                              <Setter Property="Background" Value="#7F1D1D" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                      <TextBlock FontSize="9" FontWeight="Bold">
+                        <FrameworkElement.Style>
+                          <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Text" Value="ĐẠT" />
+                            <Setter Property="Foreground" Value="#4FD18B" />
+                            <Style.Triggers>
+                              <DataTrigger Value="False" Binding="{Binding Pass}">
+                                <Setter Property="Text" Value="VƯỢT" />
+                                <Setter Property="Foreground" Value="#FF5D73" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </FrameworkElement.Style>
+                      </TextBlock>
+                    </Border>
+                  </StackPanel>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+      <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#20222A" Cursor="SizeWE" />
+      <TabControl Name="RightTabControl" Grid.Column="2" Background="#06090E" BorderBrush="#20222A" Margin="4" SelectionChanged="loMNkKikdd8">
+        <TabItem Header="Mặt Bao 3D (P - M2 - M3)" FontSize="11" FontWeight="SemiBold">
+          <Grid Name="GridHost3D" Background="#14151B" Cursor="Hand" MouseDown="uqdNkz1OSby" MouseMove="HVUNAVWgg9w" MouseUp="tofNAn6TycB" MouseWheel="vHKNAssVnQp">
+            <Viewport3D Name="Viewport3DCol" IsHitTestVisible="False">
+              <Viewport3D.Camera>
+                <PerspectiveCamera x:Name="Camera3D" Position="130, -160, 90" LookDirection="-130, 160, -90" UpDirection="0, 0, 1" FieldOfView="45" />
+              </Viewport3D.Camera>
+              <ModelVisual3D>
+                <ModelVisual3D.Content>
+                  <Model3DGroup x:Name="Main3DGroup">
+                    <AmbientLight Color="#606060" />
+                    <DirectionalLight Color="#FFFFFF" Direction="-1, 1, -2" />
+                    <DirectionalLight Color="#708090" Direction="1, -1, 1" />
+                    <GeometryModel3D x:Name="aDLNA6Hw5OJ">
+                      <GeometryModel3D.Material>
+                        <DiffuseMaterial>
+                          <DiffuseMaterial.Brush>
+                            <SolidColorBrush Color="#CBD5E1" Opacity="0.04" />
+                          </DiffuseMaterial.Brush>
+                        </DiffuseMaterial>
+                      </GeometryModel3D.Material>
+                    </GeometryModel3D>
+                    <Model3DGroup x:Name="AxesAndDemandGroup" />
+                  </Model3DGroup>
+                </ModelVisual3D.Content>
+              </ModelVisual3D>
+            </Viewport3D>
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Background="#B0090E17" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="10,8">
+              <StackPanel>
+                <TextBlock Text="MÔ HÌNH KHÔNG GIAN 3D P-M2-M3" FontSize="11" FontWeight="Bold" Foreground="#CBD5E1" Margin="0,0,0,4" />
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <Border Width="10" Height="10" Background="#FF5D73" Margin="0,0,6,0" CornerRadius="2" />
+                  <TextBlock Text="Trục X: Moment M3 (kNm)" FontSize="10" Foreground="#CBD5E1" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <Border Width="10" Height="10" Background="#4FD18B" Margin="0,0,6,0" CornerRadius="2" />
+                  <TextBlock Text="Trục Y: Moment M2 (kNm)" FontSize="10" Foreground="#CBD5E1" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <Border Width="10" Height="10" Background="#CBD5E1" Margin="0,0,6,0" CornerRadius="2" />
+                  <TextBlock Text="Trục Z: Lực nén P (kN)" FontSize="10" Foreground="#CBD5E1" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <Border Width="10" Height="3" Background="#CBD5E1" Margin="0,0,6,0" VerticalAlignment="Center" />
+                  <TextBlock Text="Lưới khung dây (Meridian / Rings)" FontSize="10" Foreground="#CBD5E1" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                  <Border Width="10" Height="10" Background="#FFB35C" Margin="0,0,6,0" CornerRadius="5" />
+                  <TextBlock Text="Điểm tổ hợp thực tế (Demand)" FontSize="10" FontWeight="Bold" Foreground="#FFB35C" />
+                </StackPanel>
+                <TextBlock Text="* Giữ chuột trái để Xoay, cuộn chuột để Phóng to/Thu nhỏ" FontSize="9" Foreground="#6E7388" Margin="0,6,0,0" />
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+              <Button Name="BtnToggle3DMode" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="8,0" Margin="0,0,6,0" Cursor="Hand" ToolTip="Chuyển đổi giữa chế độ Khung dây (nhìn xuyên thấu 100%) và Vỏ mờ" Click="L1VNkqQ4enL">
+                <TextBlock Name="Txt3DMode" Text="Khung dây" FontSize="10.5" Foreground="#CBD5E1" FontWeight="SemiBold" />
+              </Button>
+              <Button HorizontalAlignment="Right" VerticalAlignment="Top" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="8,0" Cursor="Hand" ToolTip="Khôi phục góc nhìn 3D chuẩn" Click="SFRNAHeGUfT">
+                <TextBlock Text="Góc chuẩn 3D" FontSize="10.5" Foreground="#A0A4B8" />
+              </Button>
+            </StackPanel>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Lát Cắt 2D (P - M) theo θ" FontSize="11" FontWeight="SemiBold">
+          <Grid Background="#14151B">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="36" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#14151B" BorderBrush="#20222A" BorderThickness="0,0,0,1" Padding="12,0">
+              <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="Góc xoay hướng moment θ:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,8,0" />
+                  <Slider Name="SliderTheta" Minimum="0" Maximum="360" Value="45" SmallChange="5" LargeChange="15" Width="180" VerticalAlignment="Center" ValueChanged="EqkNAUF45kV" />
+                  <TextBlock Name="TxtThetaVal" Text="45°" FontSize="11" FontWeight="Bold" Foreground="#CBD5E1" Width="45" TextAlignment="Right" VerticalAlignment="Center" Margin="6,0,16,0" />
+                  <Button Style="{DynamicResource DefaultButtonStyle}" Height="22" Padding="8,0" Margin="0,0,8,0" Cursor="Hand" ToolTip="Khớp góc xoay theo góc moment thực tế của tổ hợp nguy hiểm nhất" Click="x0JNALsTsNw">
+                    <TextBlock Text="Khớp góc tổ hợp" FontSize="10" Foreground="#CBD5E1" />
+                  </Button>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Canvas Name="CanvasCutPM" Grid.Row="1" ClipToBounds="True" SizeChanged="Wq1NACdSMTK" />
+          </Grid>
+        </TabItem>
+        <TabItem Header="Lát Cắt 2D (M2 - M3) theo P" FontSize="11" FontWeight="SemiBold">
+          <Grid Background="#14151B">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="36" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#14151B" BorderBrush="#20222A" BorderThickness="0,0,0,1" Padding="12,0">
+              <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="Lực nén P kiểm tra:" FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,8,0" />
+                  <Slider Name="SliderP" Minimum="0" Maximum="3000" Value="500" SmallChange="50" LargeChange="200" Width="180" VerticalAlignment="Center" ValueChanged="RABNAeadviS" />
+                  <TextBlock Name="TxtPVal" Text="500 kN" FontSize="11" FontWeight="Bold" Foreground="#4FD18B" Width="65" TextAlignment="Right" VerticalAlignment="Center" Margin="6,0,16,0" />
+                  <Button Style="{DynamicResource DefaultButtonStyle}" Height="22" Padding="8,0" Margin="0,0,8,0" Cursor="Hand" ToolTip="Khớp lực nén theo lực nén thực tế của tổ hợp nguy hiểm nhất" Click="wQtNAlmy6TG">
+                    <TextBlock Text="Khớp lực nén N" FontSize="10" Foreground="#CBD5E1" />
+                  </Button>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Canvas Name="CanvasCutM2M3" Grid.Row="1" ClipToBounds="True" SizeChanged="GNdNAMwA0Re" />
+          </Grid>
+        </TabItem>
+      </TabControl>
+    </Grid>
+    <Border Grid.Row="3" Background="#14151B" BorderBrush="#20222A" BorderThickness="0,1,0,0" Padding="12,0">
+      <DockPanel LastChildFill="True">
+        <TextBlock DockPanel.Dock="Right" Text="* Đồng bộ dữ liệu 2 chiều thời gian thực với cửa sổ chính và mô hình 3D" FontSize="10" Foreground="#6E7388" VerticalAlignment="Center" />
+        <TextBlock Text="* Tiêu chuẩn áp dụng: TCVN 5574:2018 (Nén uốn xiên không gian ULS, Độ mảnh, Uốn dọc, Cắt có xét N)" FontSize="10" Foreground="#A0A4B8" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

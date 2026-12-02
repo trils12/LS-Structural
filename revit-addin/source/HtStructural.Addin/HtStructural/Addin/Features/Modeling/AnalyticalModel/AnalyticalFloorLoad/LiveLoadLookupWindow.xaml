@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalFloorLoad.LiveLoadLookupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Tra Cứu Hoạt Tải (TCVN 2737:2023)" Height="600" Width="950" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" xmlns:analyticalfloorload="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalFloorLoad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="Tra cứu Hoạt tải sàn theo TCVN 2737:2023" FontSize="16" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,15" />
+    <Grid Row="1" Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="300" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Grid.Column="0" Text="Lọc theo khu vực:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,10,0" />
+      <ComboBox Name="CboKhuVucFilter" Grid.Column="1" VerticalAlignment="Center" Height="28" SelectionChanged="pvrjTfdB3rf" />
+    </Grid>
+    <DataGrid Name="GridLiveLoads" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" SelectionMode="Single" RowHeight="NaN" HeadersVisibility="Column" Margin="0,0,0,15" MouseDoubleClick="RfOjTyRe6F6">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Khu vực" Width="250" Binding="{Binding KhuVuc}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,6" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="Phân loại" Width="*" Binding="{Binding TenCongNang}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,6" />
+              <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="qtc (kN/m²)" Width="110" Binding="{Binding GiaTriTieuChuan, StringFormat='{}{0:F2}'}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="HorizontalAlignment" Value="Right" />
+              <Setter Property="Margin" Value="5,6" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="γ (HSVT)" Width="100" Binding="{Binding HeSoVuotTai, StringFormat='{}{0:F2}'}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="HorizontalAlignment" Value="Right" />
+              <Setter Property="Margin" Value="5,6" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Đóng" MinWidth="100" Margin="0,0,10,0" Click="YFkjTWTPhUC" />
+      <Button Content="Áp Dụng Hoạt Tải Này" MinWidth="180" Style="{StaticResource PrimaryButtonStyle}" Click="QJUjTIQxSkH" />
+    </StackPanel>
+  </Grid>
+</local_core:BaseWindow>

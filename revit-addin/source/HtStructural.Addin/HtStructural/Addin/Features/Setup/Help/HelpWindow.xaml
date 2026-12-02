@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="HtStructural.Addin.Features.Setup.Help.HelpWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:SetupStrings.Help_HngDnSDngDngLiTCad}" Height="600" Width="700" WindowStartupLocation="CenterScreen" Background="{StaticResource InputBgBrush}" xmlns:help="clr-namespace:HtStructural.Addin.Features.Setup.Help">
+  <Grid Margin="15">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_HngDnSDngToolDngLiTCad}" FontSize="{StaticResource FontSizeTitle}" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,20" HorizontalAlignment="Center" />
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_1ChnFileCad}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_ChnCadLinkTDanhSchTrongCombobo}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolSTNgTiDanhSchCcCadLinkCImp}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_SauKhiChnCadLinkDanhSchLayerST}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_2ChnLayerTrc}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_ChnLayerChaCcLinepolylineIDinC}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolSTNgNhnDinCcLineVPolylineT}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolTNgPhnTchTtCCcLineTm2HngCh}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_NhmLineGnVungGcHnGc90TrcYThngN}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_NhmLineCnLiGc0HocKhcTrcXNmNgan}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolHTrMtBngNghingTNgNhnDin2Hn}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_3ChnLayerTextTyChn}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_NuCadFileCLayerChaTextNhSTrcCh}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolSTNgMapTextViLineGnNhtGnTn}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_NuKhngChnLayerTextHocKhngTmThy}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_4XemTrcHTrc}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_SauKhiChnLayerTrcHTrcSTNgHinTh}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TrcXThngNgHinThMuXanhDng}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TrcYNmNgangHinThMu}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TnTrcHinThGnMiLineTngNg}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_SDngCcNtZoomHocResetIuChnhView}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_5ThitLpQuyTcNhS}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_TrcXThngNg}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_PrefixTinTVDTruc}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_SuffixHuTVDX}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_BtUSBtUMcNh1}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_DngChNuChnSNhSBngChCiABCNuKhng}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TrcYNmNgangTngTNhTrcX}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_PreviewSHinThVDTnTrcTheoQuyTcC}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_6XemThngK}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_BngThngKLiBnTriHinTh}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_SLngTrcXThngNg}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_SLngTrcYNmNgang}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TngCngSTrc}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_7ToLiTrongRevit}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_SauKhiKimTraPreviewVThngKNhnNt}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolSTNgToCcGridTrongRevitTiNg}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_LiSCToTrnLevelHinTiNuAngViewPl}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_TnLiSCGnTheoTextTCadNuCHocTheo}" />
+        </TextBlock>
+        <TextBlock Text="{x:Static loc:SetupStrings.Help_Lu}" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource AccentBrush}" />
+        <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" Foreground="{StaticResource TextDisabledBrush}">
+          <Run Text="{x:Static loc:SetupStrings.Help_MBoCadLinkCImportlinkVoDNRevit}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_LayerTrcPhiChaLineHocPolylineG}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_NuKhngTmThyTrcNoKimTraLiLayerC}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_ToolTNgSpXpTrcTheoTaNhSTunT}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_MtBngNghingToolTNgPhnTchTm2Hng}" />
+          <LineBreak />
+          <Run Text="{x:Static loc:SetupStrings.Help_NuKtQuPhnLoiKhngNgCThDoCcLineK}" />
+        </TextBlock>
+        <Button Content="{x:Static loc:SetupStrings.Help_Ng}" Padding="20,10" FontSize="{StaticResource FontSizeMedium}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,20,0,0" Click="nIJ7XAW84F">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Button}">
+              <Setter Property="Background" Value="#007ACC" />
+              <Setter Property="Foreground" Value="#FFFFFFFF" />
+              <Setter Property="BorderThickness" Value="0" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Control.Background}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+              <Style.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="#005A9E" />
+                </Trigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+        </Button>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

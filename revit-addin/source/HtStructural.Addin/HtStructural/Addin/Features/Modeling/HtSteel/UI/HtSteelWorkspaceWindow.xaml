@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.HtSteel.UI.HtSteelWorkspaceWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:uictrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:controls="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls" xmlns:gcui="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.UI" Title="HT STEEL — MÔ HÌNH KẾT CẤU THÉP" Width="1480" Height="900" MinWidth="1180" MinHeight="720" WindowStartupLocation="CenterScreen" Background="{DynamicResource BodyBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/Features/Modeling/HtSteel/UI/Styles/HtSteelStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="8,5">
+      <DockPanel LastChildFill="False">
+        <UniformGrid DockPanel.Dock="Left" Rows="1" Width="136">
+          <Button Name="BtnOpen" Style="{StaticResource HtTopButton}" Margin="2,0" ToolTip="Mở file .htsteel" AutomationProperties.Name="Mở mô hình" Command="{Binding OpenCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolFolderOpen}" Stretch="Uniform" Style="{StaticResource HtIcon}" />
+              <TextBlock Text="Mở" Style="{StaticResource HtIconText}" />
+            </StackPanel>
+          </Button>
+          <Button Name="BtnSave" Style="{StaticResource HtTopButton}" Margin="2,0" ToolTip="Lưu file .htsteel" AutomationProperties.Name="Lưu mô hình" Command="{Binding SaveCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSave}" Stretch="Uniform" Style="{StaticResource HtIcon}" />
+              <TextBlock Text="Lưu" Style="{StaticResource HtIconText}" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+        <UniformGrid DockPanel.Dock="Left" Rows="1" Width="136">
+          <Button Name="BtnUndo" ToolTipService.ShowOnDisabled="True" Style="{StaticResource HtTopButton}" Margin="2,0" AutomationProperties.Name="Hoàn tác" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" ToolTip="{Binding UndoTip}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolUndo}" Stretch="Uniform" Style="{StaticResource HtIcon}" />
+              <TextBlock Text="Lùi" Style="{StaticResource HtIconText}" />
+            </StackPanel>
+          </Button>
+          <Button Name="BtnRedo" ToolTipService.ShowOnDisabled="True" Style="{StaticResource HtTopButton}" Margin="2,0" AutomationProperties.Name="Làm lại" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}" ToolTip="{Binding RedoTip}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolRedo}" Stretch="Uniform" Style="{StaticResource HtIcon}" />
+              <TextBlock Text="Tiến" Style="{StaticResource HtIconText}" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+        <UniformGrid DockPanel.Dock="Left" Rows="1" Width="324">
+          <RadioButton Name="TabModeFrame" GroupName="HtWorkspaceMode" CommandParameter="frame" Style="{StaticResource HtSegment}" Content="Khung nhà" ToolTip="Thông số khung, bắt điểm và chỉnh sửa cấu kiện" IsChecked="{Binding IsModeFrame, Mode=TwoWay}" Command="{Binding ModeCommand}" />
+          <RadioButton Name="TabModeConn" GroupName="HtWorkspaceMode" CommandParameter="conn" Style="{StaticResource HtSegment}" Content="Liên kết" ToolTip="Thư viện 85 mẫu liên kết thép" IsChecked="{Binding IsModeConn, Mode=TwoWay}" Command="{Binding ModeCommand}" />
+          <RadioButton Name="TabModeDraw" GroupName="HtWorkspaceMode" CommandParameter="draw" Style="{StaticResource HtSegment}" Content="Bản vẽ &amp; Revit" ToolTip="Xuất bản vẽ 2D/CAD, LOD và đồng bộ Revit" IsChecked="{Binding IsModeDraw, Mode=TwoWay}" Command="{Binding ModeCommand}" />
+        </UniformGrid>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtKpi}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Part" Style="{StaticResource HtKpiCaption}" />
+            <TextBlock Style="{StaticResource HtKpiValue}" Text="{Binding PartCountText}" />
+          </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtKpi}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="KL" Style="{StaticResource HtKpiCaption}" />
+            <TextBlock Style="{StaticResource HtKpiValue}" Text="{Binding TotalWeightText}" />
+            <TextBlock Text=" t" Style="{StaticResource HtKpiCaption}" Margin="0" />
+          </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtKpi}" ToolTip="{Binding DetachedText}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Sửa tay" Style="{StaticResource HtKpiCaption}" />
+            <TextBlock Style="{StaticResource HtKpiValue}" Text="{Binding DetachedCountText}" />
+          </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Left" Style="{StaticResource HtKpi}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Chọn" Style="{StaticResource HtKpiCaption}" />
+            <TextBlock Style="{StaticResource HtKpiValue}" Text="{Binding Selection.Count}" />
+          </StackPanel>
+        </Border>
+        <Button Name="BtnGenerate" DockPanel.Dock="Right" Style="{StaticResource HtTopPrimary}" Width="136" AutomationProperties.Name="Sinh mô hình" Command="{Binding GenerateCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolRefresh}" Stretch="Uniform" Style="{StaticResource HtIcon}" />
+            <TextBlock Text="Sinh mô hình" Style="{StaticResource HtIconText}" />
+          </StackPanel>
+        </Button>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="8,4">
+      <Grid>
+        <DockPanel LastChildFill="False" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource InverseBoolToVisibility}}">
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="216">
+            <RadioButton Name="BtnViewIso" GroupName="HtSteelView" CommandParameter="iso" Style="{StaticResource HtSegment}" Content="3D" ToolTip="Phối cảnh 3D (0)" AutomationProperties.Name="Phối cảnh 3D" IsChecked="{Binding IsViewIso, Mode=TwoWay}" Command="{Binding ViewCommand}" />
+            <RadioButton Name="BtnViewTop" GroupName="HtSteelView" CommandParameter="top" Style="{StaticResource HtSegment}" Content="Bằng" ToolTip="Mặt bằng (1)" AutomationProperties.Name="Mặt bằng" IsChecked="{Binding IsViewTop, Mode=TwoWay}" Command="{Binding ViewCommand}" />
+            <RadioButton Name="BtnViewFront" GroupName="HtSteelView" CommandParameter="front" Style="{StaticResource HtSegment}" Content="Đứng" ToolTip="Mặt đứng trước (2)" AutomationProperties.Name="Mặt đứng" IsChecked="{Binding IsViewFront, Mode=TwoWay}" Command="{Binding ViewCommand}" />
+            <RadioButton Name="BtnViewSide" GroupName="HtSteelView" CommandParameter="side" Style="{StaticResource HtSegment}" Content="Bên" ToolTip="Mặt bên phải (3)" AutomationProperties.Name="Mặt bên" IsChecked="{Binding IsViewSide, Mode=TwoWay}" Command="{Binding ViewCommand}" />
+          </UniformGrid>
+          <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="512">
+            <Button Name="BtnDrawCol" Style="{StaticResource HtSubButton}" Content="+ Cột" ToolTip="Dựng Cột thép thủ công trên giao lưới / cao trình (Phím B)" AutomationProperties.Name="Vẽ cột" Command="{Binding DrawColumnToolCommand}" />
+            <Button Name="BtnDrawBeam" Style="{StaticResource HtSubButton}" Content="+ Dầm" ToolTip="Dựng Dầm / Kèo đơn / Thanh chống bằng 2 điểm 3D (Phím G)" AutomationProperties.Name="Vẽ dầm" Command="{Binding DrawBeamToolCommand}" />
+            <Button Name="BtnDrawPortalRafter" Style="{StaticResource HtSubButton}" Content="+ Kèo 2M" ToolTip="Dựng cặp Kèo 2 mái qua 2 đỉnh cột tự động tính đỉnh mái &amp; gắn liên kết (Phím R)" AutomationProperties.Name="Dựng kèo 2 mái" Command="{Binding DrawPortalRafterToolCommand}" />
+            <Button Name="BtnDrawPurlinArr" Style="{StaticResource HtSubButton}" Content="+ Xà gồ" ToolTip="Rải tự động dãy Xà gồ mái Z / Xà gồ tường C giữa 2 Kèo hoặc 2 Cột (Phím U)" AutomationProperties.Name="Rải dãy xà gồ" Command="{Binding DrawPurlinArrayToolCommand}" />
+            <Button Name="BtnDrawXBrace" Style="{StaticResource HtSubButton}" Content="+ Giằng X" ToolTip="Dựng cặp Giằng chữ X qua 2 góc chéo ô khung (Phím D)" AutomationProperties.Name="Dựng giằng chữ X" Command="{Binding DrawXBracingToolCommand}" />
+            <Button Name="BtnPickConn" Style="{StaticResource HtSubButton}" Content="+ LK (L)" ToolTip="Gắn Liên kết 3D theo Cấu kiện Chính -&gt; Phụ kèm tự động Cutback (Phím L)" AutomationProperties.Name="Gắn liên kết Chính Phụ" Command="{Binding PickConnectionPartsCommand}" />
+            <Button Name="BtnTopDrawConstLine" Style="{StaticResource HtSubButton}" Content="+ Đường TC" ToolTip="Vẽ Đường tham chiếu tạm 2 điểm hỗ trợ bắt điểm Giao / Vuông góc / Trên cạnh (Phím Q)" AutomationProperties.Name="Vẽ đường tham chiếu" Command="{Binding DrawConstructionLineCommand}" />
+          </UniformGrid>
+          <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="280">
+            <Button Name="BtnMove" Style="{StaticResource HtSubButton}" Content="Dời" ToolTip="Di chuyển bằng 2 điểm trên Canvas (M)" AutomationProperties.Name="Di chuyển" Command="{Binding MoveToolCommand}" />
+            <Button Name="BtnCopy" Style="{StaticResource HtSubButton}" Content="Chép" ToolTip="Sao chép bằng 2 điểm trên Canvas (C)" AutomationProperties.Name="Sao chép" Command="{Binding CopyToolCommand}" />
+            <Button Name="BtnExtend" Style="{StaticResource HtSubButton}" Content="Kéo" ToolTip="Kéo/thu đầu thanh tới điểm chọn (E)" AutomationProperties.Name="Kéo đầu thanh" Command="{Binding ExtendToolCommand}" />
+            <Button Name="BtnSplit" Style="{StaticResource HtSubButton}" Content="Cắt" ToolTip="Cắt thanh tại điểm chọn trên thân (X)" AutomationProperties.Name="Cắt thanh" Command="{Binding SplitToolCommand}" />
+            <Button Name="BtnDelete" Style="{StaticResource HtSubButton}" Content="Xoá" ToolTip="Xoá cấu kiện đang chọn (Del)" AutomationProperties.Name="Xoá" Command="{Binding DeleteCommand}" />
+          </UniformGrid>
+          <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="192">
+            <Button Name="BtnHide" Style="{StaticResource HtSubButton}" Content="Ẩn" ToolTip="Ẩn vùng chọn (H)" AutomationProperties.Name="Ẩn" Command="{Binding HideCommand}" />
+            <Button Name="BtnIsolate" Style="{StaticResource HtSubButton}" Content="Cô lập" ToolTip="Chỉ hiện vùng chọn (I)" AutomationProperties.Name="Chỉ hiện" Command="{Binding IsolateCommand}" />
+            <Button Name="BtnShowAll" Style="{StaticResource HtSubButton}" Content="Hiện" ToolTip="Hiện tất cả (Shift+H)" AutomationProperties.Name="Hiện hết" Command="{Binding ShowAllCommand}" />
+          </UniformGrid>
+          <UniformGrid DockPanel.Dock="Right" Rows="1" Width="152">
+            <Button Name="BtnFitSelection" Style="{StaticResource HtSubButton}" Content="Vừa chọn" ToolTip="Zoom vừa vùng chọn (Shift+F)" AutomationProperties.Name="Vùng chọn" Command="{Binding FitSelectionCommand}" />
+            <Button Name="BtnFitAll" Style="{StaticResource HtSubButton}" Content="Vừa hình" ToolTip="Zoom vừa toàn mô hình (F)" AutomationProperties.Name="Vừa hình" Command="{Binding FitCommand}" />
+          </UniformGrid>
+        </DockPanel>
+        <DockPanel LastChildFill="False" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource BoolToVisibility}}">
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="336">
+            <Button Name="Btn2DSelect" Style="{StaticResource HtSubPrimary}" Content="Chọn" ToolTip="Chế độ Chọn &amp; Kéo thả đường Dim, Nhãn Tag, Chân mũi tên hoặc Khối hình chiếu (Esc)" Command="{Binding CanvasSelectModeCommand}" />
+            <Button Name="Btn2DDimH" Style="{StaticResource HtSubButton}" Content="Dim ngang" ToolTip="Đo kích thước ngang: Click điểm 1 -&gt; Click điểm 2 -&gt; Click đặt đường Dim (Click tiếp nối chuỗi)" Command="{Binding CanvasDimHCommand}" />
+            <Button Name="Btn2DDimV" Style="{StaticResource HtSubButton}" Content="Dim dọc" ToolTip="Đo kích thước dọc: Click điểm 1 -&gt; Click điểm 2 -&gt; Click đặt đường Dim (Click tiếp nối chuỗi)" Command="{Binding CanvasDimVCommand}" />
+            <Button Name="Btn2DDimA" Style="{StaticResource HtSubButton}" Content="Dim xiên" ToolTip="Đo kích thước song song cạnh xiên: Click 2 đầu cạnh -&gt; Click đặt đường Dim" Command="{Binding CanvasDimAlignedCommand}" />
+          </UniformGrid>
+          <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="480">
+            <Button Name="Btn2DTagPart" Style="{StaticResource HtSubButton}" Content="Tag CK" ToolTip="Gắn nhãn cấu kiện / bản mã tự động trích xuất Mark &amp; Quy cách" Command="{Binding CanvasTagPartCommand}" />
+            <Button Name="Btn2DTagWeld" Style="{StaticResource HtSubButton}" Content="Tag hàn" ToolTip="Gắn ký hiệu đường hàn góc z6 / z8" Command="{Binding CanvasTagWeldCommand}" />
+            <Button Name="Btn2DSectionCut" Style="{StaticResource HtSubButton}" Content="Mặt cắt" ToolTip="Vẽ Mặt cắt 2 điểm + Chọn hướng nhìn: Click điểm 1 -&gt; Click điểm 2 -&gt; Click chọn hướng nhìn &amp; độ sâu vùng cắt" Command="{Binding CanvasSectionCutCommand}" />
+            <Button Name="Btn2DDetailCircle" Style="{StaticResource HtSubButton}" Content="Trích CT" ToolTip="Vẽ Vòng tròn Trích Chi tiết phóng đại (Detail Callout D1, D2)" Command="{Binding CanvasDetailCircleCommand}" />
+            <Button Name="Btn2DLevelMark" Style="{StaticResource HtSubButton}" Content="Cao độ" ToolTip="Đặt ký hiệu Cao độ 2D (+8.000, ±0.000)" Command="{Binding CanvasLevelMarkCommand}" />
+            <Button Name="Btn2DTextNote" Style="{StaticResource HtSubButton}" Content="Ghi chú" ToolTip="Chèn chữ ghi chú kỹ thuật 2D" Command="{Binding CanvasTextNoteCommand}" />
+          </UniformGrid>
+          <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+          <UniformGrid DockPanel.Dock="Left" Rows="1" Width="312">
+            <Button Name="Btn2DAlignLeft" CommandParameter="left" Style="{StaticResource HtSubButton}" Content="Căn trái" ToolTip="Căn thẳng hàng mép trái các Nhãn Tag đang chọn" Command="{Binding CanvasAlignCommand}" />
+            <Button Name="Btn2DAlignRow" CommandParameter="row" Style="{StaticResource HtSubButton}" Content="Căn ngang" ToolTip="Căn thẳng hàng ngang các đường Dim / Nhãn Tag đang chọn" Command="{Binding CanvasAlignCommand}" />
+            <Button Name="Btn2DEditText" Style="{StaticResource HtSubButton}" Content="Sửa chữ" ToolTip="Sửa chữ của Dim hoặc Nhãn Tag đang chọn (Hoặc Double-Click)" Command="{Binding CanvasEditTextCommand}" />
+            <Button Name="Btn2DDeleteAnn" Style="{StaticResource HtSubButton}" Content="Xoá mục" ToolTip="Xoá Dim / Nhãn đang chọn (Phím Delete) hoặc bật chế độ Click xoá từng mục" Command="{Binding CanvasDeleteAnnCommand}" />
+          </UniformGrid>
+          <UniformGrid DockPanel.Dock="Right" Rows="1" Width="96">
+            <Button Name="BtnFitPage2D" Style="{StaticResource HtSubButton}" Content="Vừa trang" ToolTip="Zoom vừa khít khung bản vẽ A3 (Phím F)" Command="{Binding FitCommand}" />
+          </UniformGrid>
+        </DockPanel>
+      </Grid>
+    </Border>
+    <Grid Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="328" MinWidth="296" MaxWidth="450" />
+        <ColumnDefinition Width="4" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="4" />
+        <ColumnDefinition Width="328" MinWidth="296" MaxWidth="480" />
+      </Grid.ColumnDefinitions>
+      <controls3:HtSteelToolOptionsPanel Grid.Column="0" xmlns:controls3="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls" />
+      <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFFFF" ShowsPreview="False" Cursor="SizeWE" ToolTip="Kéo để thay đổi độ rộng bảng bên trái" />
+      <Border Grid.Column="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0" ClipToBounds="True">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="34" />
+          </Grid.RowDefinitions>
+          <models:HtSteelViewport3D xmlns:models="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" x:Name="Viewport" Row="0" AutomationProperties.Name="Canvas 3D" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource InverseBoolToVisibility}}" />
+          <genericdetailer:DrawingSheetCanvas xmlns:genericdetailer="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer" x:Name="DrawingPreviewCanvas" Grid.Row="0" AutomationProperties.Name="Canvas Bản vẽ 2D" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource BoolToVisibility}}" />
+          <Border Grid.Row="1" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="8,3">
+            <Grid>
+              <DockPanel LastChildFill="False" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource InverseBoolToVisibility}}">
+                <TextBlock DockPanel.Dock="Left" Text="Chế độ chọn:" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <UniformGrid DockPanel.Dock="Left" Rows="1" Width="288">
+                  <RadioButton Name="BtnSelSingle" GroupName="HtSelectMode" CommandParameter="single" Style="{StaticResource HtSegment}" Content="Đơn (S)" ToolTip="Chế độ chọn Đơn (Select Single Part - Phím S): Click chọn từng thanh, bản mã, đường hàn riêng lẻ" IsChecked="{Binding IsSelectSingle, Mode=TwoWay}" Command="{Binding SelectionModeCommand}" />
+                  <RadioButton Name="BtnSelComp" GroupName="HtSelectMode" CommandParameter="component" Style="{StaticResource HtSegment}" Content="Liên kết" ToolTip="Chế độ chọn Liên kết (Select Component): Click chọn nguyên cụm liên kết 3D" IsChecked="{Binding IsSelectComponent, Mode=TwoWay}" Command="{Binding SelectionModeCommand}" />
+                  <RadioButton Name="BtnSelAsm" GroupName="HtSelectMode" CommandParameter="assembly" Style="{StaticResource HtSegment}" Content="Tổ hợp" ToolTip="Chế độ chọn Tổ hợp hàn (Select Assembly - Phím A): Click chọn nguyên cụm Cột / Kèo kèm bản mã, sườn, con bọ &amp; đường hàn xưởng" IsChecked="{Binding IsSelectAssembly, Mode=TwoWay}" Command="{Binding SelectionModeCommand}" />
+                  <RadioButton Name="BtnSelFrame" GroupName="HtSelectMode" CommandParameter="frame" Style="{StaticResource HtSegment}" Content="Khung" ToolTip="Chế độ chọn Khung ngang theo trục (Select Frame Axis - Phím T): Click chọn toàn bộ Khung ngang theo trục Y" IsChecked="{Binding IsSelectFrame, Mode=TwoWay}" Command="{Binding SelectionModeCommand}" />
+                </UniformGrid>
+                <Border DockPanel.Dock="Left" Style="{StaticResource HtDivider}" />
+                <TextBlock DockPanel.Dock="Left" Text="Tọa độ:" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="2,0,4,0" />
+                <TextBox Name="TxtQuickCoord" DockPanel.Dock="Left" Width="124" Height="24" Style="{StaticResource HtInput}" FontFamily="Consolas" FontSize="11" ToolTip="Nhập X,Y,Z hoặc @dX,dY,dZ hoặc X1,Y1,Z1 -&gt; X2,Y2,Z2 rồi nhấn Enter" Text="{Binding CoordInputText, UpdateSourceTrigger=PropertyChanged}">
+                  <UIElement.InputBindings>
+                    <KeyBinding Key="Return" Command="{Binding SubmitCoordInputCommand}" />
+                  </UIElement.InputBindings>
+                </TextBox>
+                <Button DockPanel.Dock="Left" Width="48" Height="24" Margin="3,0,0,0" Style="{StaticResource HtSubButton}" Content="Nhập" ToolTip="Gửi điểm tọa độ vào lệnh đang vẽ (Enter)" Command="{Binding SubmitCoordInputCommand}" />
+                <UniformGrid DockPanel.Dock="Right" Rows="1" Width="372">
+                  <ToggleButton Name="ToggleCones" Style="{StaticResource HtSubToggle}" Content="Nón LK" ToolTip="Ẩn/hiện ký hiệu Nón xanh Liên kết Component 3D cho đỡ rối" AutomationProperties.Name="Ký hiệu liên kết" IsChecked="{Binding ShowComponentCones}" />
+                  <ToggleButton Name="ToggleWelds" Style="{StaticResource HtSubToggle}" Content="Hàn" ToolTip="Ẩn/hiện đường hàn xưởng 3D (W-z6 / W-z8)" AutomationProperties.Name="Đường hàn" IsChecked="{Binding ShowWelds}" />
+                  <ToggleButton Name="ToggleEdges" Style="{StaticResource HtSubToggle}" Content="Cạnh" ToolTip="Nét cạnh thấy HLR" AutomationProperties.Name="Nét cạnh" IsChecked="{Binding ShowEdges}" />
+                  <ToggleButton Name="ToggleGrids" Style="{StaticResource HtSubToggle}" Content="Lưới" ToolTip="Hiện hệ lưới trục" AutomationProperties.Name="Lưới trục" IsChecked="{Binding ShowGrids}" />
+                  <ToggleButton Name="ToggleMarks" Style="{StaticResource HtSubToggle}" Content="Nhãn" ToolTip="Hiện ký hiệu Mark (K)" AutomationProperties.Name="Ký hiệu" IsChecked="{Binding ShowMarks}" />
+                  <ToggleButton Name="TogglePartList" Style="{StaticResource HtSubToggle}" Content="Bảng" ToolTip="Ẩn/hiện bảng danh sách cấu kiện" AutomationProperties.Name="Bảng cấu kiện" IsChecked="{Binding ShowPartList}" />
+                </UniformGrid>
+              </DockPanel>
+              <DockPanel LastChildFill="False" Visibility="{Binding ShowDrawing2DCanvas, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock DockPanel.Dock="Left" Text="Bắt điểm 2D:" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <UniformGrid DockPanel.Dock="Left" Rows="1" Width="288">
+                  <ToggleButton Name="ToggleSnap2DEnd" Style="{StaticResource HtSubToggle}" Content="Đầu mút" ToolTip="Bắt điểm đầu đoạn thẳng / góc bản mã" IsChecked="{Binding Snap2DEnd}" />
+                  <ToggleButton Name="ToggleSnap2DMid" Style="{StaticResource HtSubToggle}" Content="Giữa" ToolTip="Bắt trung điểm cạnh" IsChecked="{Binding Snap2DMid}" />
+                  <ToggleButton Name="ToggleSnap2DCenter" Style="{StaticResource HtSubToggle}" Content="Tâm lỗ" ToolTip="Bắt chính xác tâm lỗ bu lông / đường tròn" IsChecked="{Binding Snap2DCenter}" />
+                  <ToggleButton Name="ToggleSnap2DGrid" Style="{StaticResource HtSubToggle}" Content="Trục" ToolTip="Bắt đường tâm trục cấu kiện" IsChecked="{Binding Snap2DGrid}" />
+                </UniformGrid>
+                <UniformGrid DockPanel.Dock="Right" Rows="1" Width="462">
+                  <ToggleButton Name="Toggle2DHidden" Style="{StaticResource HtSubToggle}" Content="Khuất" ToolTip="Ẩn/hiện nét đứt cạnh khuất &amp; thành lỗ xuyên qua bản mã" IsChecked="{Binding Show2DLayerHidden}" />
+                  <ToggleButton Name="Toggle2DCenter" Style="{StaticResource HtSubToggle}" Content="Trục tâm" ToolTip="Ẩn/hiện đường trục tâm &amp; chữ thập tâm lỗ bu lông" IsChecked="{Binding Show2DLayerCenter}" />
+                  <ToggleButton Name="Toggle2DHoles" Style="{StaticResource HtSubToggle}" Content="Lỗ BL" ToolTip="Ẩn/hiện ký hiệu lỗ khoan &amp; bu lông" IsChecked="{Binding Show2DLayerHoles}" />
+                  <ToggleButton Name="Toggle2DDims" Style="{StaticResource HtSubToggle}" Content="Dim" ToolTip="Ẩn/hiện kích thước Dim 2D" IsChecked="{Binding Show2DLayerDims}" />
+                  <ToggleButton Name="Toggle2DTags" Style="{StaticResource HtSubToggle}" Content="Tag" ToolTip="Ẩn/hiện nhãn ghi chú Tag" IsChecked="{Binding Show2DLayerTags}" />
+                  <ToggleButton Name="Toggle2DFrames" Style="{StaticResource HtSubToggle}" Content="Khung" ToolTip="Ẩn/hiện khung bao View 2D" IsChecked="{Binding Show2DViewFrames}" />
+                  <ToggleButton Name="TogglePartList2D" Style="{StaticResource HtSubToggle}" Content="Bảng CK" ToolTip="Ẩn/hiện bảng danh sách cấu kiện phía dưới" IsChecked="{Binding ShowPartList}" />
+                </UniformGrid>
+              </DockPanel>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+      <GridSplitter Grid.Column="3" Width="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFFFF" ShowsPreview="False" Cursor="SizeWE" ToolTip="Kéo để thay đổi độ rộng bảng thuộc tính bên phải" />
+      <controls2:HtSteelInspectorPanel Grid.Column="4" xmlns:controls2="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls" />
+    </Grid>
+    <controls4:HtSteelPartListDrawer Grid.Row="3" Height="175" xmlns:controls4="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls" Visibility="{Binding ShowPartList, Converter={StaticResource BoolToVisibility}}" />
+    <uictrl:StatusFooter Grid.Row="4" StatusText="{Binding StatusText}">
+      <uictrl:StatusFooter.FooterContent>
+        <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" FontSize="10" Text="{Binding EdgeInfo}" />
+      </uictrl:StatusFooter.FooterContent>
+    </uictrl:StatusFooter>
+  </Grid>
+</uicore:BaseWindow>

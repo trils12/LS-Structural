@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Quantity.EstimationWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:local="clr-namespace:HtStructural.Addin.Windows.Estimation" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:EstimationStrings.Estimation_QunLDTon}" Height="800" Width="1400" MinHeight="600" MinWidth="1000" FontSize="{StaticResource FontSizeNormal}" xmlns:quantity4="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+      <Button Name="addCategoryButton" Content="{x:Static loc:EstimationStrings.Estimation_ThmHm}" Padding="10,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_ThmHngMc}" Click="tu1njJMhj6a" />
+      <Button Name="editCategoryButton" Content="{x:Static loc:EstimationStrings.Estimation_SaHm}" Padding="10,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_SaHngMc}" IsEnabled="False" Click="M3LnjDachmk" />
+      <Button Name="deleteCategoryButton" Content="{x:Static loc:EstimationStrings.Estimation_XaHm}" Padding="10,5" Margin="0,0,10,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_XaHngMc}" IsEnabled="False" Style="{StaticResource DangerButtonStyle}" Click="fg6njBUvglu" />
+      <Button Name="addWorkItemButton" Content="{x:Static loc:EstimationStrings.Estimation_ThmUMc}" Padding="10,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_ThmUMc_1}" Click="yIxnjbZ3QBj" />
+      <Button Name="editWorkItemButton" Content="{x:Static loc:EstimationStrings.Estimation_SaUMc}" Padding="10,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_SaUMc_1}" IsEnabled="False" Click="ojanjvp2VQm" />
+      <Button Name="deleteWorkItemButton" Content="{x:Static loc:EstimationStrings.Estimation_XaUMc}" Padding="10,5" Margin="0,0,10,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_XaUMc_1}" IsEnabled="False" Style="{StaticResource DangerButtonStyle}" Click="IVPnjG88ErC" />
+      <Button Name="parameterButton" Content="Parameter" Padding="10,5" Margin="0,0,10,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_CiTParameter}" Click="g0Enj6Q1bL8" />
+      <Button Name="initDefaultDataButton" Content="{x:Static loc:EstimationStrings.Estimation_ToDLiuMu}" Padding="10,5" Margin="0,0,10,0" ToolTip="{x:Static loc:EstimationStrings.Estimation_ToLiDLiuMu}" Click="rd3njrbVclV" />
+      <Button Name="exportExcelButton" Content="{x:Static loc:EstimationStrings.Estimation_XutExcel}" Padding="10,5" Margin="0,0,10,0" FontWeight="Bold" ToolTip="{x:Static loc:EstimationStrings.Estimation_XutDLiuRaExcel}" Command="{Binding ExportExcelCommand}" />
+      <Button Name="refreshButton" Content="{x:Static loc:EstimationStrings.Estimation_LmMi}" Padding="10,5" Margin="0,0,10,0" FontWeight="Bold" Click="EGinjwWrRd1" />
+      <Button Name="addComponentButton" Content="{x:Static loc:EstimationStrings.Estimation_ThmCuKin}" Padding="10,5" Margin="0,0,5,0" IsEnabled="False" Style="{StaticResource SuccessButtonStyle}" FontWeight="Bold" ToolTip="{x:Static loc:EstimationStrings.Estimation_ThmCuKinTRevitModel}" Click="QcWnjhDHWPl" />
+      <Button Name="addRowButton" Content="{x:Static loc:EstimationStrings.Estimation_ThmDng}" Padding="10,5" Margin="0,0,5,0" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" FontWeight="Bold" ToolTip="{x:Static loc:EstimationStrings.Estimation_ThmDngTrngMi}" Click="RH2nj7LyKBA" />
+      <Button Name="deleteRowButton" Content="{x:Static loc:EstimationStrings.Estimation_XaDng}" Padding="10,5" Margin="0,0,10,0" IsEnabled="False" Style="{StaticResource DangerButtonStyle}" FontWeight="Bold" ToolTip="{x:Static loc:EstimationStrings.Estimation_XaDngCChn}" Click="IYjnjOJ7LHn" />
+    </StackPanel>
+    <Grid Row="1">
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <Style x:Key="HiddenForHeaderStyle" TargetType="{x:Type TextBlock}">
+            <Style.Triggers>
+              <DataTrigger Value="True" Binding="{Binding IsHeader}">
+                <Setter Property="Visibility" Value="Hidden" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+          <unsorted:BindingDataProxy x:Key="proxy" Data="{Binding}" xmlns:unsorted="clr-namespace:HtStructural.Addin.Unsorted" />
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" MinWidth="300" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="7*" MinWidth="500" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,0,0">
+        <TreeView Name="categoryTreeView" BorderThickness="0" SelectedItemChanged="iyxnj3j3358">
+          <FrameworkElement.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_MRngTtC}" Click="aYYnjqpLTog" />
+              <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_ThuGnTtC}" Click="x1OnjgKaX4I" />
+            </ContextMenu>
+          </FrameworkElement.ContextMenu>
+          <ItemsControl.ItemContainerStyle>
+            <Style TargetType="{x:Type TreeViewItem}">
+              <Setter Property="HorizontalContentAlignment" Value="Left" />
+              <Setter Property="Padding" Value="2" />
+              <Setter Property="TreeViewItem.IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            </Style>
+          </ItemsControl.ItemContainerStyle>
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type quantity:EstimationCategoryNode}}" xmlns:quantity="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity" DataType="{x:Type quantity:EstimationCategoryNode}" ItemsSource="{Binding Children}">
+                <StackPanel Orientation="Horizontal" Background="{StaticResource AccentVeryLightBrush}">
+                  <TextBlock FontWeight="Bold" Margin="5,2" FontSize="{StaticResource FontSizeMedium}" Foreground="{StaticResource PrimaryBrush}" Text="{Binding Name}" />
+                </StackPanel>
+              </HierarchicalDataTemplate>
+              <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type quantity2:EstimationWorkItemNode}}" xmlns:quantity2="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity" DataType="{x:Type quantity2:EstimationWorkItemNode}" ItemsSource="{Binding Children}">
+                <StackPanel Orientation="Horizontal" Margin="0,1,0,1" Background="{StaticResource WarningLightBrush}">
+                  <TextBlock Margin="5,2" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}" Text="{Binding Name}" />
+                </StackPanel>
+              </HierarchicalDataTemplate>
+              <DataTemplate x:Key="{DataTemplateKey {x:Type quantity3:WorkCodeNode}}" xmlns:quantity3="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity" DataType="{x:Type quantity3:WorkCodeNode}">
+                <StackPanel Orientation="Horizontal" Margin="0,1,0,1">
+                  <TextBlock Margin="5,2" Text="{Binding DisplayName}" />
+                </StackPanel>
+              </DataTemplate>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+        </TreeView>
+      </Border>
+      <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="{StaticResource SidebarBgBrush}" />
+      <Border Grid.Column="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <DataGrid Name="componentsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Extended" GridLinesVisibility="All" HeadersVisibility="Column" AlternatingRowBackground="{StaticResource RowAltBgBrush}" PreviewMouseLeftButtonDown="VXdnj0JKpFZ" RowEditEnding="rkTnjA7E6Rn" CellEditEnding="ivTnjkJpqnc">
+          <ItemsControl.GroupStyle>
+            <GroupStyle>
+              <GroupStyle.HeaderTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" Background="{StaticResource AccentVeryLightBrush}" Margin="5,2">
+                    <TextBlock FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" VerticalAlignment="Center" Margin="0,0,10,0" Text="{Binding Name}" />
+                    <TextBlock Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Text="{Binding ItemCount, StringFormat=({0} cấu kiện)}" />
+                  </StackPanel>
+                </DataTemplate>
+              </GroupStyle.HeaderTemplate>
+              <GroupStyle.Panel>
+                <ItemsPanelTemplate>
+                  <DataGridRowsPresenter />
+                </ItemsPanelTemplate>
+              </GroupStyle.Panel>
+            </GroupStyle>
+          </ItemsControl.GroupStyle>
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_MCngTc}" Width="120" IsReadOnly="True" Binding="{Binding WorkCode}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsHeader}">
+                      <Setter Property="Foreground" Value="#FF1565C0" />
+                      <Setter Property="FontSize" Value="13" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_TnCngVic}" Width="*" IsReadOnly="True" Binding="{Binding WorkItemName}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="TextWrapping" Value="Wrap" />
+                  <Setter Property="VerticalAlignment" Value="Center" />
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsHeader}">
+                      <Setter Property="Foreground" Value="#FF1565C0" />
+                      <Setter Property="FontSize" Value="13" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_NV}" Width="80" IsReadOnly="True" Binding="{Binding Unit}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Style.Triggers>
+                    <DataTrigger Value="True" Binding="{Binding IsHeader}">
+                      <Setter Property="Foreground" Value="#FF1565C0" />
+                      <Setter Property="FontSize" Value="13" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_SLng}" Width="80" ElementStyle="{StaticResource HiddenForHeaderStyle}" Binding="{Binding Quantity}" />
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_Di}" Width="60" ElementStyle="{StaticResource HiddenForHeaderStyle}" Binding="{Binding Length}" />
+            <DataGridTextColumn Header="{x:Static loc:EstimationStrings.Estimation_Rng}" Width="60" ElementStyle="{StaticResource HiddenForHeaderStyle}" Binding="{Binding Width}" />
+            <DataGridTextColumn Header="Cao" Width="60" ElementStyle="{StaticResource HiddenForHeaderStyle}" Binding="{Binding Height}" />
+            <DataGridTemplateColumn Header="{x:Static loc:EstimationStrings.Estimation_KhiLng}" Width="120" IsReadOnly="True">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock VerticalAlignment="Center" Margin="2,0" Text="{Binding Volume, StringFormat=N3}">
+                    <FrameworkElement.Style>
+                      <Style TargetType="{x:Type TextBlock}">
+                        <Style.Triggers>
+                          <DataTrigger Value="True" Binding="{Binding IsHeader}">
+                            <Setter Property="Foreground" Value="#FF1565C0" />
+                            <Setter Property="FontSize" Value="13" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </FrameworkElement.Style>
+                  </TextBlock>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+          <DataGrid.RowStyle>
+            <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="{x:Type DataGridRow}">
+              <Setter Property="FrameworkElement.ContextMenu">
+                <Setter.Value>
+                  <ContextMenu>
+                    <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_SaDng}" Command="{Binding Source={StaticResource proxy}, Path=Data.EditRowCommand}" CommandParameter="{Binding}" />
+                    <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_XaDng_1}" Command="{Binding Source={StaticResource proxy}, Path=Data.DeleteRowCommand}" CommandParameter="{Binding}" />
+                    <Separator />
+                    <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_ThmCngTc}" Command="{Binding Source={StaticResource proxy}, Path=Data.AddWorkCodeCommand}" CommandParameter="{Binding}" />
+                    <MenuItem Header="{x:Static loc:EstimationStrings.Estimation_XaCngTc}" Command="{Binding Source={StaticResource proxy}, Path=Data.DeleteWorkCodeCommand}" CommandParameter="{Binding}" />
+                  </ContextMenu>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </DataGrid.RowStyle>
+        </DataGrid>
+      </Border>
+    </Grid>
+    <Grid Row="2" Margin="0,10,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Name="statusTextBlock" Grid.Column="0" Text="{x:Static loc:EstimationStrings.Estimation_SnSng}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

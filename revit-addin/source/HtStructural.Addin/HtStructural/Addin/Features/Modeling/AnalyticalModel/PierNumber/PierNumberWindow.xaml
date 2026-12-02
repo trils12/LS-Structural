@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.PierNumber.PierNumberWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Đánh số Pier cho Vách — ETABS" Height="750" Width="950" MinHeight="600" MinWidth="800" WindowStartupLocation="CenterScreen" xmlns:piernumber="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.PierNumber">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" Padding="16,12">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="⬡" FontSize="22" Margin="0,0,8,0" Foreground="{StaticResource PrimaryBrush}" />
+          <TextBlock Text="Đánh số Pier cho Vách ETABS" Style="{StaticResource HeaderTextStyle}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Ellipse Name="ConnectionDot" Width="10" Height="10" Margin="0,0,6,0" />
+          <TextBlock Name="ConnectionText" VerticalAlignment="Center" Text="{Binding ConnectionStatusText}" />
+          <Button Content="Kết nối ETABS" Margin="10,0,0,0" Style="{StaticResource PrimaryButtonStyle}" Padding="12,5" Command="{Binding ConnectCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1" Margin="12,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="280" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Margin="0,0,8,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <GroupBox Header="Chọn vách từ ETABS" Margin="0,0,0,6" Style="{StaticResource LightGroupBoxStyle}">
+              <StackPanel Margin="4">
+                <TextBlock Text="Chọn vách trong ETABS trước, rồi bấm nút:" TextWrapping="Wrap" Margin="0,0,0,6" FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <Button Content="▶ Load vách được chọn" Style="{StaticResource SuccessButtonStyle}" Padding="8,7" Margin="0,0,0,4" ToolTip="Chọn vách trong ETABS → bấm nút này → chỉ load những vách đó" Command="{Binding LoadSelectedCommand}" />
+                <Button Content="✕ Load vách loại trừ" Style="{StaticResource DangerButtonStyle}" Padding="8,7" Margin="0,0,0,4" ToolTip="Chọn vách trong ETABS → bấm nút này → loại bỏ vách đó khỏi danh sách" Command="{Binding LoadExclusionCommand}" />
+                <Border Margin="0,4,0,0" Padding="6,4" CornerRadius="3" Background="{DynamicResource PanelBgBrush}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Foreground="{DynamicResource WarningBrush}" Text="{Binding ExcludedInfo}" />
+                    <Button Grid.Column="1" Content="Xóa" Padding="6,1" FontSize="11" Command="{Binding ClearExclusionCommand}" />
+                  </Grid>
+                </Border>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Quy tắc đặt tên">
+              <StackPanel Margin="4">
+                <TextBlock Text="Tiền tố (Prefix)" Margin="0,0,0,4" />
+                <TextBox Padding="6,4" Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Số bắt đầu" Margin="0,10,0,4" />
+                <TextBox Padding="6,4" Text="{Binding StartNumber, UpdateSourceTrigger=LostFocus}" />
+                <TextBlock Text="Ví dụ: P1, P2, P3..." Margin="0,6,0,0" FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Thứ tự đánh số" Margin="0,8,0,0">
+              <StackPanel Margin="4">
+                <ComboBox DisplayMemberPath="Display" SelectedValuePath="Value" Padding="6,4" ItemsSource="{Binding SortOrders}" SelectedValue="{Binding SelectedSortOrder, Mode=TwoWay}" />
+                <TextBlock Text="Dung sai gom nhóm (m)" Margin="0,10,0,4" />
+                <TextBox Padding="6,4" Text="{Binding Tolerance, UpdateSourceTrigger=LostFocus}" />
+                <TextBlock Text="Vách cùng vị trí XY (trong dung sai) ở các tầng khác nhau sẽ nhận cùng 1 tên Pier" Margin="0,6,0,0" TextWrapping="Wrap" FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Thống kê" Margin="0,8,0,0" Style="{StaticResource LightGroupBoxStyle}">
+              <StackPanel Margin="4">
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <TextBlock Text="Tổng vách ETABS: " />
+                  <TextBlock FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding TotalAllWalls}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <TextBlock Text="Đã lọc: " />
+                  <TextBlock FontWeight="Bold" Foreground="{DynamicResource PrimaryLightBrush}" Text="{Binding TotalWalls}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,2">
+                  <TextBlock Text="Tổng Pier: " />
+                  <TextBlock FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Text="{Binding TotalPiers}" />
+                </StackPanel>
+              </StackPanel>
+            </GroupBox>
+            <StackPanel Margin="0,12,0,0">
+              <Button Content="Xem trước (Preview)" Style="{StaticResource PrimaryButtonStyle}" Padding="8,8" Margin="0,0,0,6" Command="{Binding PreviewCommand}" />
+              <Button Content="Áp dụng vào ETABS" Style="{StaticResource AccentButtonStyle}" Padding="8,8" Margin="0,0,0,6" Command="{Binding ApplyCommand}" />
+              <Button Content="Làm mới danh sách" Padding="8,6" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Border Grid.Column="1">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+            <CheckBox Content="Chọn tất cả" Margin="0,0,12,0" VerticalAlignment="Center" IsChecked="{Binding SelectAll}" />
+            <TextBlock Text="Danh sách vị trí Pier (theo mặt bằng)" Style="{StaticResource SubHeaderTextStyle}" VerticalAlignment="Center" />
+          </StackPanel>
+          <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" IsReadOnly="False" SelectionMode="Extended" HeadersVisibility="Column" GridLinesVisibility="Horizontal" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" ItemsSource="{Binding PierGroups}">
+            <DataGrid.Columns>
+              <DataGridCheckBoxColumn Header="Chọn" Width="45" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="STT" IsReadOnly="True" Width="45" Binding="{Binding Index}" />
+              <DataGridTextColumn Header="Tên Pier" Width="80" Binding="{Binding PierName, UpdateSourceTrigger=LostFocus}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="Foreground" Value="{DynamicResource PrimaryLightBrush}" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Section" IsReadOnly="True" Width="90" Binding="{Binding SectionName}" />
+              <DataGridTextColumn Header="X (m)" IsReadOnly="True" Width="65" Binding="{Binding CenterX, StringFormat=F2}" />
+              <DataGridTextColumn Header="Y (m)" IsReadOnly="True" Width="65" Binding="{Binding CenterY, StringFormat=F2}" />
+              <DataGridTextColumn Header="Số tầng" IsReadOnly="True" Width="60" Binding="{Binding WallCount}" />
+              <DataGridTextColumn Header="Các tầng" IsReadOnly="True" Width="*" Binding="{Binding StoriesText}" />
+              <DataGridTextColumn Header="Pier cũ" IsReadOnly="True" Width="70" Binding="{Binding CurrentPier}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource FooterBgBrush}" Padding="12,8">
+      <TextBlock TextWrapping="Wrap" Text="{Binding StatusText}" />
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

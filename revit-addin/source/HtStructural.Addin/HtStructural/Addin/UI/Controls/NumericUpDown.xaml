@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="HtStructural.Addin.UI.Controls.NumericUpDown" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <conv:NullToVisibilityConverter x:Key="NullToVisibility" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource CornerRadiusSmall}" Background="{DynamicResource PanelBgBrush}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource SidebarBgBrush}" CornerRadius="2,0,0,2" Cursor="Hand" Width="24" MouseLeftButtonDown="tHA9YbH5o5">
+        <TextBlock Text="−" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+      </Border>
+      <TextBox Name="ValueTextBox" Grid.Column="1" BorderThickness="0" TextAlignment="Center" VerticalContentAlignment="Center" Height="Auto" FontSize="{DynamicResource FontSizeNormal}" Text="{Binding Value, StringFormat='{}{0:G}', UpdateSourceTrigger=LostFocus, RelativeSource={RelativeSource AncestorType=UserControl}}" PreviewTextInput="Rxd9dDUxvI" LostFocus="iM89peKxbZ" />
+      <TextBlock Grid.Column="2" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center" Margin="0,0,4,0" Text="{Binding Unit, RelativeSource={RelativeSource AncestorType=UserControl}}" Visibility="{Binding Unit, Converter={StaticResource NullToVisibility}, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+      <Border Grid.Column="3" Background="{DynamicResource SidebarBgBrush}" CornerRadius="0,2,2,0" Cursor="Hand" Width="24" MouseLeftButtonDown="uuQ9F9Yvxb">
+        <TextBlock Text="+" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,505 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.Beam.AutoDimTagRebarDamMcd.MultiMcd.MultiMcdDetailingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="Multi MCD Detailing" Height="650" Width="1180" MinHeight="650" MinWidth="1180" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" xmlns:multimcd="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.Beam.AutoDimTagRebarDamMcd.MultiMcd">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="320" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0" LastChildFill="True">
+          <GroupBox DockPanel.Dock="Top" Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_CiTTemplate}" Margin="0,0,0,10">
+            <StackPanel Margin="5" DataContext="{Binding ConfigViewModel}">
+              <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TnTemplate}" Margin="0,0,0,2" />
+              <TextBox Margin="0,0,0,5" Text="{Binding SelectedConfigName, UpdateSourceTrigger=PropertyChanged}" />
+              <WrapPanel Margin="0,0,0,5">
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_Thm}" Margin="0,0,3,0" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ToTemplateMi}" Command="{Binding AddConfigCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_CpNht}" Margin="0,0,3,0" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_LuCiTHinTi}" Command="{Binding SaveSettingsCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_Xa}" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_XaTemplateAngChn}" Command="{Binding DeleteConfigCommand}" />
+              </WrapPanel>
+              <ComboBox Margin="0,0,0,10" ItemsSource="{Binding SavedConfigs}" SelectedItem="{Binding SelectedConfigName}" />
+              <WrapPanel>
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TiVo}" Margin="0,0,3,0" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ImportTFileJson}" Command="{Binding ImportConfigCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_Xut}" Padding="8,2" ToolTip="Export ra file .json" Command="{Binding ExportConfigCommand}" />
+              </WrapPanel>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Danh sách View MCD" Margin="0,0,0,0">
+            <DockPanel>
+              <Grid DockPanel.Dock="Top" Margin="0,0,0,5">
+                <TextBox Padding="5,2,25,2" ToolTip="Tìm kiếm theo tên dầm/view..." Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="🔍" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#FF808080" />
+              </Grid>
+              <DataGrid Name="ViewsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" Background="{StaticResource PanelBgBrush}" SelectionMode="Extended" ItemsSource="{Binding GroupedViews}">
+                <ItemsControl.GroupStyle>
+                  <GroupStyle>
+                    <GroupStyle.ContainerStyle>
+                      <Style TargetType="{x:Type GroupItem}">
+                        <Setter Property="Template">
+                          <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type GroupItem}">
+                              <Expander IsExpanded="True">
+                                <HeaderedContentControl.Header>
+                                  <Grid>
+                                    <Grid.ColumnDefinitions>
+                                      <ColumnDefinition Width="Auto" />
+                                      <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" Grid.Column="0">
+                                      <TextBlock FontWeight="Bold" Text="{Binding Name}" />
+                                      <TextBlock Margin="5,0,0,0" Foreground="#FF808080" Text="{Binding ItemCount, StringFormat=' ({0} views)'}" />
+                                    </StackPanel>
+                                    <ComboBox Grid.Column="1" HorizontalAlignment="Right" Width="150" Margin="20,0,10,0" ToolTip="Chọn Template riêng cho nhóm dầm này (để trống sẽ dùng cài đặt bên phải)" ItemsSource="{Binding DataContext.ConfigViewModel.SavedConfigs, RelativeSource={RelativeSource AncestorType=Window}}" Tag="{Binding Name}" SelectionChanged="S6OUK4v7MpG" />
+                                  </Grid>
+                                </HeaderedContentControl.Header>
+                                <ItemsPresenter />
+                              </Expander>
+                            </ControlTemplate>
+                          </Setter.Value>
+                        </Setter>
+                      </Style>
+                    </GroupStyle.ContainerStyle>
+                  </GroupStyle>
+                </ItemsControl.GroupStyle>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="40">
+                    <DataGridColumn.Header>
+                      <CheckBox HorizontalAlignment="Center" IsChecked="{Binding DataContext.SelectAll, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                    </DataGridColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Click="E9FUKKCujbn" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Tên View" Width="*" IsReadOnly="True" Binding="{Binding Name}" />
+                  <DataGridCheckBoxColumn Header="On Sheet" Width="70" IsReadOnly="True" Binding="{Binding IsOnSheet}" />
+                </DataGrid.Columns>
+                <!--Unknown connection ID: 1-->
+              </DataGrid>
+            </DockPanel>
+          </GroupBox>
+        </DockPanel>
+        <DockPanel Grid.Column="1" LastChildFill="True" Margin="10,0,0,0" Visibility="Visible" DataContext="{Binding ConfigViewModel}">
+          <TextBlock DockPanel.Dock="Top" Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_CiTBnVMcdDm}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,10" />
+          <TabControl Margin="0,0,0,10" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+            <TabItem Header="Cấu hình Gối &amp; Tùy chọn 2D">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="15" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <GroupBox Grid.Column="0" Header="Cấu hình Gối &amp; Nhận diện">
+                    <StackPanel Margin="8">
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_UTinGiLMngDimDiDngMng}" Margin="0,2,0,0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_DimHngTrnDngCtDimHngDiUTinMng}" IsChecked="{Binding IsPriorityFoundationSupport}" />
+                      <TextBlock Text="Cấu hình nhận diện gối:" FontWeight="Bold" Margin="0,8,0,2" />
+                      <CheckBox Content="Chọn Cột làm gối" Margin="0,0,0,4" ToolTip="Cho phép cắt nhịp tại các vị trí giao với cột" IsChecked="{Binding IsSupportColumn}" />
+                      <CheckBox Content="Chọn Móng làm gối" Margin="0,0,0,4" ToolTip="Cho phép cắt nhịp tại các vị trí giao với móng" IsChecked="{Binding IsSupportFoundation}" />
+                      <CheckBox Content="Chọn Dầm giao làm gối" Margin="0,0,0,4" ToolTip="Cho phép cắt nhịp tại các vị trí dầm giao vuông góc/xéo (phải thỏa mãn đk kích thước)" IsChecked="{Binding IsSupportBeam}" />
+                      <Separator Margin="0,4,0,4" />
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThMc}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                        <TextBlock Grid.Column="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="{StaticResource FontSizeSmall}" Foreground="#FF808080" Text="{Binding ConfigFolderPath}" ToolTip="{Binding ConfigFolderPath}" />
+                        <Button Grid.Column="2" Content="..." Width="25" Margin="5,0,0,0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ChnThMcCuHnh}" Command="{Binding BrowseConfigFolderCommand}" />
+                      </Grid>
+                    </StackPanel>
+                  </GroupBox>
+                  <GroupBox Grid.Column="2" Header="Tùy chọn cập nhật 2D (Toggles)">
+                    <StackPanel Margin="8">
+                      <CheckBox Content="Tạo DIM" Margin="0,4,0,4" ToolTip="Tạo Dim (Kích thước) dọc dầm" IsChecked="{Binding IsCreateDim}" />
+                      <CheckBox Content="Tag Thép Chủ" Margin="0,4,0,4" IsChecked="{Binding IsCreateTagMainRebar}" />
+                      <CheckBox Content="Tag Thép Gia Cường" Margin="0,4,0,4" IsChecked="{Binding IsCreateTagExtraRebar}" />
+                      <CheckBox Content="Tag Thép Đai" Margin="0,4,0,4" IsChecked="{Binding IsCreateTagStirrup}" />
+                      <CheckBox Content="Nét dấu cắt (BreakLine)" Margin="0,4,0,4" IsChecked="{Binding IsCreateBreakLine}" />
+                      <CheckBox Content="Nét cắt thép (EndSymbol)" Margin="0,4,0,4" IsChecked="{Binding IsCreateRebarEndSymbol}" />
+                      <CheckBox Content="Tag Cao Độ (SpotElev)" Margin="0,4,0,4" IsChecked="{Binding IsCreateSpotElevation}" />
+                    </StackPanel>
+                  </GroupBox>
+                </Grid>
+              </ScrollViewer>
+            </TabItem>
+            <TabItem Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_BnVDcMcd}">
+              <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="240" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                  <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KchThcDim}">
+                    <StackPanel Margin="5">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KiuDim}" Margin="0,0,0,2" />
+                      <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding DimensionTypes}" SelectedItem="{Binding SelectedDimensionType}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetTrnMm}" Margin="0,0,0,2" />
+                      <TextBox Margin="0,0,0,5" Text="{Binding DimOffsetL1}" />
+                      <TextBlock Text="Offset L2 (mm):" Margin="0,0,0,2" Visibility="Collapsed" />
+                      <TextBox Margin="0,0,0,5" Visibility="Collapsed" Text="{Binding DimOffsetL2}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetDiMm}" Margin="0,0,0,2" />
+                      <TextBox Margin="0,0,0,5" Text="{Binding DimOffsetL2}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetTriXMm}" Margin="0,0,0,2" />
+                      <TextBox Margin="0,0,0,5" Text="{Binding BeamHeightDimOffsetXMM}" />
+                    </StackPanel>
+                  </GroupBox>
+                  <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ChThCng}" Margin="0,10,0,0">
+                    <StackPanel Margin="5">
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_SDngKchThcPick}" Margin="0,0,0,5" IsChecked="{Binding IsUseManualGeometry}" />
+                      <DataGrid Height="150" AutoGenerateColumns="False" CanUserAddRows="False" Background="{StaticResource PanelBgBrush}" ItemsSource="{Binding ManualItems}" SelectedItem="{Binding SelectedManualItem}">
+                        <DataGrid.Columns>
+                          <DataGridTextColumn Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_LoimT}" Width="*" Binding="{Binding Description}" />
+                          <DataGridTemplateColumn Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                              <DataTemplate>
+                                <TextBlock Text="Xóa" Foreground="#E53935" Cursor="Hand" TextDecorations="Underline" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_Xa}">
+                                  <UIElement.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.RemoveManualItemCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                                  </UIElement.InputBindings>
+                                </TextBlock>
+                              </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                          </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                      </DataGrid>
+                      <WrapPanel Margin="0,5,0,0">
+                        <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TunT}" MinWidth="80" Margin="0,0,5,0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_PickLnLtGiNhpGi}" Padding="8,2" Command="{Binding PickSequentialCommand}" />
+                        <Button Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_XaHt}" MinWidth="60" Padding="8,2" Command="{Binding ClearManualItemsCommand}" />
+                      </WrapPanel>
+                    </StackPanel>
+                  </GroupBox>
+                </StackPanel>
+                <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThpLpTrn}" Grid.Column="2" VerticalAlignment="Top">
+                  <StackPanel Margin="5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThpChMainY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding MainTopOffsetY}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_GiaCngTrnY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding ExtraTopOffsetY}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_GcCngLpTrnY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding SameLayerExtraTopOffsetY}" />
+                    <TextBlock Text="Offset X (Left/Mid/Right):" Margin="0,0,0,2" />
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <TextBox Grid.Column="0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetXLeftGiTri}" Text="{Binding TagOffsetX_Left, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBox Grid.Column="2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetXMidNhp}" Text="{Binding TagOffsetX_Mid, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBox Grid.Column="4" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetXRightGiPhi}" Text="{Binding TagOffsetX_Right, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_DiVaiTag}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding TagShoulderLength}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetYThpGi}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding SideBarTagOffsetY}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TagZonePhi}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedTagTypeRight}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TagZoneTrimid}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedTagType}" />
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThpLpDi}" Grid.Column="4" VerticalAlignment="Top">
+                  <StackPanel Margin="5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThpChMainY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding MainBottomOffsetY}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_GiaCngDiY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding ExtraBottomOffsetY}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_GcCngLpDiY}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding SameLayerExtraBottomOffsetY}" />
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_ThpAi}" Grid.Column="6" VerticalAlignment="Top">
+                  <StackPanel Margin="5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KiuTagAi}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedStirrupTagType}" />
+                    <TextBlock Text="Offset X (mm):" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding StirrupTagOffsetX}" />
+                    <TextBlock Text="Offset Y (mm):" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding StirrupTagOffsetY}" />
+                    <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_BQuaAiVngGiaDim}" Margin="0,5,0,0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_NuBtChDimAiVngUVCuiMiNhpNuTtDi}" IsChecked="{Binding SkipMidZoneStirrups}" />
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KHiuAnnotations}" Grid.Column="8" VerticalAlignment="Top">
+                  <StackPanel Margin="5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_DuCtBreakLine}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding BreakLineTypes}" SelectedItem="{Binding SelectedBreakLineType}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetDuCtMm}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding BreakLineOffsetMM}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_CaoSpotElev}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding SpotElevationTypes}" SelectedItem="{Binding SelectedSpotElevationType}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_OffsetCaoMm}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding SpotElevationOffsetXMM}" />
+                    <Separator Margin="0,5" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_DiLineThpMm}" Margin="0,0,0,2" />
+                    <TextBox Margin="0,0,0,5" Text="{Binding RebarEndLineLengthMM}" />
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KiuLineThp}" Margin="0,0,0,2" />
+                    <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,5" ItemsSource="{Binding LineStyles}" SelectedItem="{Binding SelectedRebarEndLineStyle}" />
+                  </StackPanel>
+                </GroupBox>
+              </Grid>
+            </TabItem>
+            <TabItem Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_MtCtSection}">
+              <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="15" />
+                  <ColumnDefinition Width="1.35*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                  <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_CuHnhMtCtSettings}" Margin="0,0,0,8">
+                    <StackPanel Margin="6">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_LoiMtCtViewFamilyType}" Margin="0,0,0,2" />
+                      <ComboBox DisplayMemberPath="DisplayName" Margin="0,0,0,6" ItemsSource="{Binding SectionTypes}" SelectedItem="{Binding SelectedSectionType}" />
+                      <TextBlock Text="Phân đoạn Nhịp (MCN):" FontWeight="Bold" Margin="0,2,0,2" />
+                      <CheckBox Content="Dùng Cột phân đoạn nhịp tạo view Mcn" Margin="0,0,0,3" IsChecked="{Binding IsMcnUseColumnSpan}" />
+                      <CheckBox Content="Dùng Móng phân đoạn nhịp tạo view Mcn" Margin="0,0,0,5" IsChecked="{Binding IsMcnUseFoundationSpan}" />
+                      <Separator Margin="0,3" />
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_LunTo3MtCtForceAll}" Margin="0,2,0,3" FontWeight="Bold" IsChecked="{Binding IsForceAllSections}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TLVTrMtCt0010}" Margin="0,2,0,2" />
+                      <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="5" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="5" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_VTr1VD025}" Text="{Binding SectionRatio1}" />
+                        <TextBox Grid.Column="2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_VTr2VD050}" Text="{Binding SectionRatio2}" />
+                        <TextBox Grid.Column="4" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_VTr3VD075}" Text="{Binding SectionRatio3}" />
+                      </Grid>
+                      <Separator Margin="0,3" />
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_DngKhongCchCNhMm}" Margin="0,2,0,3" FontWeight="Bold" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TMtCtTheoKhongCchTMpGiThayVTL}" IsChecked="{Binding UseSectionDistanceMode}" />
+                      <Grid Margin="0,0,0,5" IsEnabled="{Binding UseSectionDistanceMode}">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="10" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                          <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TMpPhiGiTriMm}" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KhongCchTMpPhiCaGiBnTri}" Text="{Binding SectionDistanceLeftMM}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                          <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TMpTriGiPhiMm}" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox ToolTip="{x:Static loc:DetailingStrings.AutoDimRebarMcd_KhongCchTMpTriCaGiBnPhi}" Text="{Binding SectionDistanceRightMM}" />
+                        </StackPanel>
+                      </Grid>
+                      <Grid Margin="0,2,0,0">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="5" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="5" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="5" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                          <TextBlock Text="Crop Top:" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox Text="{Binding SectionCropOffsetTop}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                          <TextBlock Text="Crop Bot:" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox Text="{Binding SectionCropOffsetBottom}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                          <TextBlock Text="Crop Side:" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox Text="{Binding SectionCropOffsetSide}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="6">
+                          <TextBlock Text="Far Clip:" FontSize="{StaticResource FontSizeSmall}" />
+                          <TextBox Text="{Binding SectionFarClipOffset}" />
+                        </StackPanel>
+                      </Grid>
+                    </StackPanel>
+                  </GroupBox>
+                  <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebarMcd_BTrSheetSheetLayout}" Margin="0,0,0,8">
+                    <StackPanel Margin="6">
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TVoSheetPlaceOnSheet}" Margin="0,0,0,3" FontWeight="Bold" IsChecked="{Binding IsPlaceOnSheet}" />
+                      <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebarMcd_TNgTheoViewDcAutodetect}" Margin="20,0,0,3" IsChecked="{Binding IsAutoDetectSheet}" IsEnabled="{Binding IsPlaceOnSheet}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebarMcd_SheetDPhngFallback}" Margin="20,0,0,2" />
+                      <ComboBox DisplayMemberPath="DisplayName" Margin="20,0,0,3" ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheet}" IsEnabled="{Binding IsPlaceOnSheet}" />
+                      <DockPanel Margin="20,3,0,0">
+                        <TextBlock Text="Loại Viewport:" Margin="0,0,5,0" VerticalAlignment="Center" />
+                        <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding ViewportTypes}" SelectedItem="{Binding SelectedViewportType}" IsEnabled="{Binding IsPlaceOnSheet}" />
+                      </DockPanel>
+                      <DockPanel Margin="20,3,0,0">
+                        <TextBlock Text="Offset Title (mm):" Margin="0,0,5,0" VerticalAlignment="Center" />
+                        <TextBox Width="60" HorizontalAlignment="Left" Text="{Binding ViewportLabelOffsetMM}" IsEnabled="{Binding IsPlaceOnSheet}" />
+                      </DockPanel>
+                    </StackPanel>
+                  </GroupBox>
+                  <GroupBox Header="Tùy chọn thực hiện MCN">
+                    <Grid Margin="6">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0">
+                        <CheckBox Content="Tạo đường Dimension" Margin="0,0,0,3" IsChecked="{Binding IsCreateMcnDim}" />
+                        <CheckBox Content="Tag Thép Chủ" Margin="0,0,0,3" IsChecked="{Binding IsCreateMcnMainTag}" />
+                        <CheckBox Content="Tag Thép Đai" Margin="0,0,0,0" IsChecked="{Binding IsCreateMcnStirrupTag}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1">
+                        <CheckBox Content="Tag Thép Hông (Cấu tạo)" Margin="0,0,0,3" IsChecked="{Binding IsCreateMcnSideTag}" />
+                        <CheckBox Content="Tạo ký hiệu Cao Độ" Margin="0,0,0,3" IsChecked="{Binding IsCreateMcnSpotElevation}" />
+                        <CheckBox Content="Tạo nét ngắt tai sàn" Margin="0,0,0,0" IsChecked="{Binding IsCreateMcnBreakLine}" />
+                      </StackPanel>
+                    </Grid>
+                  </GroupBox>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                  <GroupBox Header="Cấu hình Dimension kích thước dầm" Margin="0,0,0,8">
+                    <DockPanel Margin="6">
+                      <TextBlock Text="Kiểu Dim:" Width="80" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding DimensionTypes}" SelectedItem="{Binding SelectedDimensionType}" />
+                    </DockPanel>
+                  </GroupBox>
+                  <GroupBox Header="Cấu hình Tag cốt thép" Margin="0,0,0,8">
+                    <Grid Margin="6">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="15" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0">
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag Thép chủ:" Width="120" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedTagType}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag thép chấm (1 cây):" Width="120" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedSingleRebarTagType}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag Thép đai phải:" Width="120" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedStirrupTagType}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag Thép đai trái:" Width="120" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedLeftStirrupTagType}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag thép MRA:" Width="120" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding MultiRebarTagTypes}" SelectedItem="{Binding SelectedMultiRebarTagType}" />
+                        </DockPanel>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2">
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Khoảng cách đặt Tag (X):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding TagOffsetMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="C.cao chữ Tag (mm giấy):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding TagHeightMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="K.hở tag tối thiểu (mm):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding TagPaddingMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Độ lệch tag tối đa (mm):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding MaxDeviationMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Hệ số dịch thép hàng 2:" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding RebarOffsetFactor}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Tag biên cách dầm (mm):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding OuterTagGapMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Dim cách Tag (mm giấy):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding DimTagOffsetMM}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="K.cách hàng Tag (mm):" Width="145" VerticalAlignment="Center" />
+                          <TextBox Height="24" VerticalContentAlignment="Center" Text="{Binding OuterTagSpacingMM}" />
+                        </DockPanel>
+                      </StackPanel>
+                    </Grid>
+                  </GroupBox>
+                  <GroupBox Header="Cấu hình Nét ngắt tai sàn &amp; Cao độ">
+                    <Grid Margin="6">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="15" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0">
+                        <TextBlock Text="Nét Ngắt Tai Sàn" FontWeight="Bold" Margin="0,0,0,3" />
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Kiểu Family:" Width="80" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding BreakLineTypes}" SelectedItem="{Binding SelectedBreakLineType}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Offset X (mm):" Width="80" VerticalAlignment="Center" />
+                          <TextBox Height="23" VerticalContentAlignment="Center" Text="{Binding BreakLineOffsetMM}" />
+                        </DockPanel>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2">
+                        <TextBlock Text="Cao Độ Mặt Đứng (Spot)" FontWeight="Bold" Margin="0,0,0,3" />
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Kiểu Cao độ:" Width="80" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding SpotElevationTypes}" SelectedItem="{Binding SelectedSpotElevationType}" />
+                        </DockPanel>
+                        <Separator Margin="0,4" />
+                        <DockPanel Margin="0,2">
+                          <TextBlock Text="Nét Cắt Thép:" Width="80" VerticalAlignment="Center" />
+                          <ComboBox DisplayMemberPath="DisplayName" Height="23" ItemsSource="{Binding LineStyles}" SelectedItem="{Binding SelectedRebarEndLineStyle}" />
+                        </DockPanel>
+                      </StackPanel>
+                    </Grid>
+                  </GroupBox>
+                </StackPanel>
+              </Grid>
+            </TabItem>
+          </TabControl>
+        </DockPanel>
+      </Grid>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="15,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox Content="Xóa 2D cũ" Margin="0,0,15,0" VerticalAlignment="Center" IsChecked="{Binding ConfigViewModel.IsClear2D}" />
+          <CheckBox Content="Tạo MCN" Margin="0,0,15,0" VerticalAlignment="Center" ToolTip="Tạo đồng thời Mặt Cắt Ngang (MCN) khi tạo bản vẽ dọc" IsChecked="{Binding ConfigViewModel.IsCreateMcnWithTag}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Content="Thực hiện Multi" Height="32" Width="130" Margin="0,0,10,0" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding ExecuteCommand}" />
+          <Button Content="Đóng" Height="32" Width="90" Command="{Binding CloseCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="Sẵn sàng" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

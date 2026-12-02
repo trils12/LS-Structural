@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalFloorLoad.AnalyticalFloorLoadWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.FL_Title}" Height="680" Width="950" WindowStartupLocation="CenterScreen" xmlns:analyticalfloorload="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.AnalyticalFloorLoad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="15">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="3*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Grid.Row="0" Header="{x:Static loc:GeneralStrings.FL_LoadTable}" Margin="0,0,0,10">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Width="150" Height="30" Margin="0,0,10,0" Style="{StaticResource TransparentCyanButtonStyle}" Command="{Binding PickCommand}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{StaticResource SymbolSelect}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{x:Static loc:GeneralStrings.FL_PickPanel}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button ToolTip="{x:Static loc:GeneralStrings.FL_LoadEtabsTip}" Width="130" Height="30" Margin="0,0,15,0" Style="{StaticResource TransparentGrayButtonStyle}" Command="{Binding LoadFromEtabsCommand}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path Data="{StaticResource SymbolETABS}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{x:Static loc:GeneralStrings.FL_LoadEtabs}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Text="{x:Static loc:GeneralStrings.FL_PickNote}" FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+          </StackPanel>
+          <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" ItemsSource="{Binding TargetItems}" SelectedItem="{Binding SelectedTargetItem, Mode=TwoWay}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColPanelId}" Width="80" Binding="{Binding PanelId}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColNote}" Width="130" Binding="{Binding ThongTin}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColLevel}" Width="110" Binding="{Binding TenTang}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColGroup}" Width="140" Binding="{Binding TenGroup}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColElev}" Width="70" Binding="{Binding CaoDo}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColArea}" Width="90" Binding="{Binding Area}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColDead}" Width="80" Foreground="{StaticResource ErrorBrush}" Binding="{Binding DeadLoadInfo}" />
+              <DataGridTextColumn Header="{x:Static loc:GeneralStrings.FL_ColLive}" Width="80" Foreground="{StaticResource SuccessBrush}" Binding="{Binding LiveLoadInfo}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Row="2" Header="Thiết lập tải trọng sàn">
+        <Grid Margin="5">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="150" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Preset Tĩnh tải (Group):" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,5,10,5" />
+          <ComboBox Grid.Row="0" Grid.Column="1" DisplayMemberPath="TenCauTao" VerticalAlignment="Center" Margin="0,5,10,5" ItemsSource="{Binding DeadConfigs}" SelectedItem="{Binding SelectedDeadConfig}" />
+          <Button Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,5,10,5" Padding="12,0" Height="28" Style="{StaticResource TransparentGrayButtonStyle}" Command="{Binding OpenConfigManagerCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolSettings}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Thiết lập loại sàn..." VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <StackPanel Grid.Row="0" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,5,20,5">
+            <TextBlock Text="Tĩnh tải:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock FontSize="{StaticResource FontSizeNormal}" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}" VerticalAlignment="Center" Text="{Binding CurrentDeadLoadArea, StringFormat='{}{0:F2}'}" />
+            <TextBlock Text=" TC" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="2,1,0,0" />
+            <TextBlock Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="5,1,0,0" Text="{Binding CurrentDeadLoadFactored, StringFormat=' (TT: {0:F2})'}" />
+            <TextBlock Text=" kN/m²" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" />
+          </StackPanel>
+          <ComboBox Grid.Row="0" Grid.Column="4" DisplayMemberPath="Name" VerticalAlignment="Center" Margin="0,5,0,5" ToolTip="Load Case cho Tĩnh tải" ItemsSource="{Binding LoadCases}" SelectedItem="{Binding SelectedDeadLoadCase}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Hoạt tải (Công năng):" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,5,10,5" />
+          <ComboBox Grid.Row="1" Grid.Column="1" DisplayMemberPath="TenCongNang" VerticalAlignment="Center" Margin="0,5,10,5" ItemsSource="{Binding LiveConfigs}" SelectedItem="{Binding SelectedLiveConfig}" />
+          <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,5,10,5">
+            <TextBlock Text="TC: " Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            <TextBlock FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center" Text="{Binding SelectedLiveConfig.GiaTriTieuChuan, StringFormat='{}{0:F2}'}" />
+            <TextBlock Text=" | HSVT: " Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="5,0,0,0" />
+            <TextBlock FontWeight="Bold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Text="{Binding SelectedLiveConfig.HeSoVuotTai, StringFormat='{}{0:F2}'}" />
+          </StackPanel>
+          <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,5,20,5">
+            <TextBlock Text="Hoạt tải:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock FontSize="{StaticResource FontSizeNormal}" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center" Text="{Binding CurrentLiveLoadArea, StringFormat='{}{0:F2}'}" />
+            <TextBlock Text=" TC" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="2,1,0,0" />
+            <TextBlock Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" Margin="5,1,0,0" Text="{Binding CurrentLiveLoadFactored, StringFormat=' (TT: {0:F2})'}" />
+            <TextBlock Text=" kN/m²" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeNormal}" VerticalAlignment="Center" />
+          </StackPanel>
+          <ComboBox Grid.Row="1" Grid.Column="4" DisplayMemberPath="Name" VerticalAlignment="Center" Margin="0,5,0,5" ToolTip="Load Case cho Hoạt tải" ItemsSource="{Binding LoadCases}" SelectedItem="{Binding SelectedLiveLoadCase}" />
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <Border Grid.Row="1" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="15,10">
+      <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+          <Ellipse Width="8" Height="8" Fill="{StaticResource SuccessBrush}" Margin="0,0,10,0" />
+          <TextBlock Text="{x:Static loc:GeneralStrings.FL_StatusReady}" Foreground="{StaticResource TextSecondaryBrush}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button MinWidth="110" Height="30" Margin="0,0,10,0" Padding="10,0" Style="{StaticResource TransparentGrayButtonStyle}" ToolTip="Xuất thuyết minh tải trọng sàn ra file HTML độc lập" Command="{Binding ExportHtmlCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolExport}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Xuất HTML" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button MinWidth="110" Height="30" Margin="0,0,10,0" Padding="10,0" Style="{StaticResource TransparentGrayButtonStyle}" ToolTip="Xuất thuyết minh tải trọng sàn ra file Excel" Command="{Binding ExportToExcelCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolExcel}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Xuất Excel" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Content="{x:Static loc:GeneralStrings.FL_BtnCancel}" MinWidth="100" Height="30" Margin="0,0,10,0" Style="{StaticResource TransparentGrayButtonStyle}" Click="NRwjcFsQFmk" />
+          <Button ToolTip="{x:Static loc:GeneralStrings.FL_AssignEtabsTip}" MinWidth="110" Height="30" Margin="0,0,10,0" Padding="12,0" Style="{StaticResource TransparentGrayButtonStyle}" Command="{Binding AssignToEtabsCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolETABS}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.FL_BtnAssignEtabs}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button MinWidth="130" Height="30" Padding="14,0" Style="{StaticResource TransparentCyanButtonStyle}" Command="{Binding ApplyCommand}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="{StaticResource SymbolApply}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="{x:Static loc:GeneralStrings.FL_BtnApplyRevit}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</ui:BaseWindow>

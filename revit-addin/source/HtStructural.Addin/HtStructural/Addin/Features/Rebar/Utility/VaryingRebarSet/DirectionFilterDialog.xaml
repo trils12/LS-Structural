@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.VaryingRebarSet.DirectionFilterDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.DirectionFilter_ChnPhngThp}" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" ShowInTaskbar="False" xmlns:varyingrebarset="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.VaryingRebarSet">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Grid.Row="0" Text="{x:Static loc:GeneralStrings.DirectionFilter_ChnPhngThpLcKhiQut}" FontWeight="SemiBold" FontSize="{StaticResource FontSizeMedium}" Margin="0,0,0,15" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
+      <Button Content="{x:Static loc:GeneralStrings.DirectionFilter_PhngX}" MinWidth="100" Height="40" Margin="0,0,10,0" ToolTip="{x:Static loc:GeneralStrings.DirectionFilter_LcThpTheoPhngXNgang}" Click="vZXeUZisXOB" />
+      <Button Content="{x:Static loc:GeneralStrings.DirectionFilter_PhngY}" MinWidth="100" Height="40" Margin="0,0,10,0" ToolTip="{x:Static loc:GeneralStrings.DirectionFilter_LcThpTheoPhngYDc}" Click="giQeUPa1Jb4" />
+      <Button Content="{x:Static loc:GeneralStrings.DirectionFilter_TtC}" MinWidth="100" Height="40" Style="{DynamicResource PrimaryButtonStyle}" ToolTip="{x:Static loc:GeneralStrings.DirectionFilter_KhngLcTheoPhng}" Click="vpMeURUjXfD" />
+    </StackPanel>
+    <Button Grid.Row="2" Content="{x:Static loc:GeneralStrings.DirectionFilter_Hy}" MinWidth="80" Height="32" Margin="0,15,0,0" HorizontalAlignment="Center" Click="CTkeUJYMvak" />
+  </Grid>
+</uicore:BaseWindow>

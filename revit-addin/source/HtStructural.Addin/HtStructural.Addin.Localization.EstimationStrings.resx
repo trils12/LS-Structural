@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="AdminDinhMuc_ChXaCcNhMcDoNgiDngNhpHocImport" xml:space="preserve"><value>Chỉ xóa các định mức do người dùng nhập hoặc import, giữ lại dữ liệu gốc</value></data>
+  <data name="Estimation_Rng" xml:space="preserve"><value>Rộng</value></data>
+  <data name="WorkItemEdit_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="WallLoad_XutExcel" xml:space="preserve"><value>Xuất Excel</value></data>
+  <data name="BoqSettings_KhiPhcMcNh" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="BoqSettings_ThngTinCngTc" xml:space="preserve"><value>Thông Tin Công Tác</value></data>
+  <data name="Estimation_ToLiDLiuMu" xml:space="preserve"><value>Tạo lại dữ liệu mẫu</value></data>
+  <data name="FloorLoad_ChnLoiSn" xml:space="preserve"><value>Chọn Loại Sàn:</value></data>
+  <data name="BoqSettings_CuHnhTnParameter" xml:space="preserve"><value>Cấu Hình Tên Parameter</value></data>
+  <data name="JoinCauKien_LuTemplate" xml:space="preserve"><value>Lưu template:</value></data>
+  <data name="AdminDinhMuc_MHiu" xml:space="preserve"><value>Mã Hiệu</value></data>
+  <data name="AdminDinhMuc_LmMi" xml:space="preserve"><value>🔄 Làm mới</value></data>
+  <data name="AdminDinhMuc_Xa_1" xml:space="preserve"><value>🗑️ Xóa</value></data>
+  <data name="AssignConstructionCode_ParameterNV" xml:space="preserve"><value>Parameter Đơn Vị:</value></data>
+  <data name="AddConstructionCode_NV" xml:space="preserve"><value>Đơn Vị *</value></data>
+  <data name="AddConstructionCode_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="AddConstructionCode_Ci" xml:space="preserve"><value>cái</value></data>
+  <data name="AddConstructionCode_Tn" xml:space="preserve"><value>tấn</value></data>
+  <data name="Estimation_MRngTtC" xml:space="preserve"><value>Mở rộng tất cả</value></data>
+  <data name="RebarManager_ThngTinThpTrongCcITngChn" xml:space="preserve"><value>Thông tin thép trong các đối tượng đã chọn</value></data>
+  <data name="AddConstructionCode_ChnFile" xml:space="preserve"><value>Chọn File...</value></data>
+  <data name="FloorLoad_DyMm" xml:space="preserve"><value>Dày (mm)</value></data>
+  <data name="FloorLoad_Hsvt" xml:space="preserve"><value>γ (HSVT)</value></data>
+  <data name="FloorLoad_SaTn" xml:space="preserve"><value>Sửa Tên</value></data>
+  <data name="FloorLoad_XaLp" xml:space="preserve"><value>Xóa Lớp</value></data>
+  <data name="Password_XcThcAdmin" xml:space="preserve"><value>Xác thực Admin</value></data>
+  <data name="WorkItemEdit_ThmsaUMc" xml:space="preserve"><value>Thêm/Sửa Đầu Mục</value></data>
+  <data name="FloorLoad_XaVtLiu" xml:space="preserve"><value>Xóa Vật Liệu</value></data>
+  <data name="ScheduleExporter_ToVinChoBngDLiu" xml:space="preserve"><value>Tạo viền cho bảng dữ liệu</value></data>
+  <data name="AddConstructionCode_ImportFileCsv" xml:space="preserve"><value>📁 Import File CSV</value></data>
+  <data name="AssignConstructionCode_2TiITngRevit" xml:space="preserve"><value>2. Tải Đối Tượng Revit</value></data>
+  <data name="BoqSettings_HngMc" xml:space="preserve"><value>Hạng mục:</value></data>
+  <data name="RebarManager_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ScanFoundations_TngKhiLng0000M" xml:space="preserve"><value>Tổng khối lượng: 0.000 m³</value></data>
+  <data name="AdminDinhMuc_ChnThMcChaFileDinhmucdb" xml:space="preserve"><value>Chọn thư mục chứa file DinhMuc.db</value></data>
+  <data name="JoinCauKien_DN" xml:space="preserve"><value>Dự án</value></data>
+  <data name="JoinCauKien_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="JoinCauKien_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="JoinCauKien_JoinOnlyIfSolidIntersect" xml:space="preserve"><value>Chỉ Join khi Solid giao nhau</value></data>
+  <data name="WallLoad_HsvtGch" xml:space="preserve"><value>HSVT Gạch:</value></data>
+  <data name="WallLoad_LuThitLp" xml:space="preserve"><value>Lưu thiết lập</value></data>
+  <data name="ScheduleExporter_XutExcel" xml:space="preserve"><value>Xuất Excel</value></data>
+  <data name="RebarManager_NhSThp" xml:space="preserve"><value>Đánh số Thép</value></data>
+  <data name="AssignConstructionCode_LoadSharedParameters" xml:space="preserve"><value>🔄 Load Shared Parameters</value></data>
+  <data name="AssignConstructionCode_XemHngDnSDngChiTit" xml:space="preserve"><value>Xem hướng dẫn sử dụng chi tiết</value></data>
+  <data name="AddConstructionCode_NhpThCng" xml:space="preserve"><value>✍ Nhập Thủ Công</value></data>
+  <data name="ScanBeams_TngSLng0" xml:space="preserve"><value>Tổng số lượng: 0</value></data>
+  <data name="AdminDinhMuc_TnCngTc" xml:space="preserve"><value>Tên Công Tác</value></data>
+  <data name="FloorLoad_ThmVtLiu" xml:space="preserve"><value>Thêm Vật Liệu</value></data>
+  <data name="FloorLoad_TngHotTiTc" xml:space="preserve"><value>Tổng Hoạt Tải (TC):</value></data>
+  <data name="Estimation_ThmCuKinTRevitModel" xml:space="preserve"><value>Thêm cấu kiện từ Revit model</value></data>
+  <data name="BoqSettings_ThitLpTnCcParameterSDngTrongBo" xml:space="preserve"><value>Thiết lập tên các parameter sử dụng trong báo cáo khối lượng</value></data>
+  <data name="AddConstructionCode_M" xml:space="preserve"><value>m³</value></data>
+  <data name="AddConstructionCode_B" xml:space="preserve"><value>bộ</value></data>
+  <data name="AddConstructionCode_M_1" xml:space="preserve"><value>m²</value></data>
+  <data name="EditDinhMuc_MHiu" xml:space="preserve"><value>Mã Hiệu:</value></data>
+  <data name="FloorLoad_HsvtMcNh" xml:space="preserve"><value>HSVT mặc định</value></data>
+  <data name="AddConstructionCode_XemTrc5DngU" xml:space="preserve"><value>Xem Trước (5 dòng đầu)</value></data>
+  <data name="BoqSettings_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="BoqSettings_Lu" xml:space="preserve"><value>💡 Lưu ý:</value></data>
+  <data name="Estimation_SaUMc_1" xml:space="preserve"><value>Sửa đầu mục</value></data>
+  <data name="AssignConstructionCode_ToolGnMNhMcDTon" xml:space="preserve"><value>Tool Gán Mã Định Mức Dự Toán</value></data>
+  <data name="Estimation_SaHngMc" xml:space="preserve"><value>Sửa hạng mục</value></data>
+  <data name="BoqSettings_TnParameterChaMCngTcVdAf31111" xml:space="preserve"><value>Tên parameter chứa mã công tác (VD: AF.31111)</value></data>
+  <data name="ScheduleExporter_ChnTtC" xml:space="preserve"><value>Chọn Tất Cả</value></data>
+  <data name="Estimation_ToDLiuMu" xml:space="preserve"><value>Tạo dữ liệu mẫu</value></data>
+  <data name="ScheduleExporter_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="JoinCauKien_ThmRule" xml:space="preserve"><value>Thêm Rule</value></data>
+  <data name="Estimation_ThuGnTtC" xml:space="preserve"><value>Thu gọn tất cả</value></data>
+  <data name="Estimation_KhiLng" xml:space="preserve"><value>Khối Lượng</value></data>
+  <data name="AdminDinhMuc_CiTNgDn" xml:space="preserve"><value>📂 Cài đặt đường dẫn</value></data>
+  <data name="ScheduleExporter_BChnTtC" xml:space="preserve"><value>Bỏ Chọn Tất Cả</value></data>
+  <data name="EditDinhMuc_TnCngTc" xml:space="preserve"><value>Tên Công Tác:</value></data>
+  <data name="AddConstructionCode_ChnFileCsvXemTrc" xml:space="preserve"><value>Chọn file CSV để xem trước...</value></data>
+  <data name="FloorLoad_CsdlVtLiu" xml:space="preserve"><value>CSDL Vật Liệu</value></data>
+  <data name="AssignConstructionCode_MarkMCuKin" xml:space="preserve"><value>Mark / Mã cấu kiện</value></data>
+  <data name="ScanBeams_ThngSDm" xml:space="preserve"><value>Thông số Dầm</value></data>
+  <data name="AdminDinhMuc_XaTonBDLiuHinTiVNpLiDLiuGcTPhn" xml:space="preserve"><value>Xóa toàn bộ dữ liệu hiện tại và nạp lại dữ liệu gốc từ phần mềm</value></data>
+  <data name="WallLoad_TnhTonNhanhTiTrngTngXy_1" xml:space="preserve"><value>Tính toán nhanh tải trọng tường xây</value></data>
+  <data name="AssignConstructionCode_TraCuMNhMcNhpPGn" xml:space="preserve"><value>Tra cứu Mã Định Mức (nhấp đúp để gán)</value></data>
+  <data name="Estimation_MCngTc" xml:space="preserve"><value>Mã công tác</value></data>
+  <data name="Estimation_ThmUMc_1" xml:space="preserve"><value>Thêm đầu mục</value></data>
+  <data name="Estimation_LmMi" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Estimation_SaHm" xml:space="preserve"><value>Sửa HM</value></data>
+  <data name="Estimation_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="Estimation_XaHm" xml:space="preserve"><value>Xóa HM</value></data>
+  <data name="JoinCauKien_MsgComplete" xml:space="preserve"><value>Hoàn thành!</value></data>
+  <data name="ComponentSelection_KhngNhm_1" xml:space="preserve"><value>(Không nhóm)</value></data>
+  <data name="Estimation_ThmCuKin" xml:space="preserve"><value>Thêm cấu kiện</value></data>
+  <data name="ScanFoundations_ThngKMng" xml:space="preserve"><value>Thống kê Móng</value></data>
+  <data name="Estimation_ThmCngTc" xml:space="preserve"><value>Thêm công tác</value></data>
+  <data name="Estimation_ThmHngMc" xml:space="preserve"><value>Thêm hạng mục</value></data>
+  <data name="JoinCauKien_MsgNewJoins" xml:space="preserve"><value>Đã tạo mới: {0} joins.</value></data>
+  <data name="EditDinhMuc_NV" xml:space="preserve"><value>Đơn Vị:</value></data>
+  <data name="EditDinhMuc_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="EditDinhMuc_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="BoqSettings_CiTBoCoKhiLng" xml:space="preserve"><value>Cài Đặt Báo Cáo Khối Lượng</value></data>
+  <data name="ComponentSelection_ChnCuKin" xml:space="preserve"><value>Chọn Cấu Kiện</value></data>
+  <data name="AddConstructionCode_100m" xml:space="preserve"><value>100m²</value></data>
+  <data name="AddConstructionCode_MHiu" xml:space="preserve"><value>Mã Hiệu *</value></data>
+  <data name="ScanColumns_TngKhiLng0000M" xml:space="preserve"><value>Tổng khối lượng: 0.000 m³</value></data>
+  <data name="Estimation_XutDLiuRaExcel" xml:space="preserve"><value>Xuất dữ liệu ra Excel</value></data>
+  <data name="WorkCodeLookup_NV" xml:space="preserve"><value>Đơn vị</value></data>
+  <data name="WorkCodeLookup_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="RebarManager_PDngThayI" xml:space="preserve"><value>Áp dụng thay đổi</value></data>
+  <data name="ComponentSelection_NhmCp1" xml:space="preserve"><value>Nhóm cấp 1:</value></data>
+  <data name="ComponentSelection_NhmCp2" xml:space="preserve"><value>Nhóm cấp 2:</value></data>
+  <data name="AssignConstructionCode_MCaSQunTrCSDLiuNhMcYuCuMtKhu" xml:space="preserve"><value>Mở cửa sổ quản trị cơ sở dữ liệu định mức (yêu cầu mật khẩu)</value></data>
+  <data name="WorkCodeLookup_MCngTc" xml:space="preserve"><value>Mã công tác</value></data>
+  <data name="Estimation_ThmUMc" xml:space="preserve"><value>Thêm đầu mục</value></data>
+  <data name="Estimation_ThmDng" xml:space="preserve"><value>Thêm dòng</value></data>
+  <data name="JoinCauKien_ViewAngM" xml:space="preserve"><value>View đang mở</value></data>
+  <data name="AssignConstructionCode_LoadFileSharedParameterVoProje" xml:space="preserve"><value>Load file shared parameter vào project để sử dụng các parameter cần thiết</value></data>
+  <data name="ComponentSelection_KhngNhm" xml:space="preserve"><value>(Không nhóm)</value></data>
+  <data name="AdminDinhMuc_QunTrCSDLiuNhMc" xml:space="preserve"><value>Quản trị Cơ sở Dữ liệu Định Mức</value></data>
+  <data name="Password_NhpMtKhuAdmin" xml:space="preserve"><value>Nhập mật khẩu Admin:</value></data>
+  <data name="ComponentSelection_KchThc" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="FloorLoad_TngTiTrngTc" xml:space="preserve"><value>TỔNG TẢI TRỌNG (TC):</value></data>
+  <data name="RebarManager_QunLThngTinThpCuKin" xml:space="preserve"><value>Quản lý Thông tin Thép Cấu kiện</value></data>
+  <data name="Password_XcNhn" xml:space="preserve"><value>Xác nhận</value></data>
+  <data name="AddConstructionCode_NhDngFileCsvYuCu" xml:space="preserve"><value>📋 Định dạng file CSV yêu cầu:</value></data>
+  <data name="WallLoad_TnhTonNhanhTiTrngTngXy" xml:space="preserve"><value>Tính toán nhanh tải trọng tường xây</value></data>
+  <data name="WallLoad_CcaoDmMm" xml:space="preserve"><value>C.Cao Dầm (mm)</value></data>
+  <data name="WallLoad_CcaoTngM" xml:space="preserve"><value>C.Cao Tầng (m)</value></data>
+  <data name="WorkCodeLookup_TmKimMHocTnCngTc" xml:space="preserve"><value>Tìm kiếm mã hoặc tên công tác:</value></data>
+  <data name="AddConstructionCode_VDA123oTThCngm" xml:space="preserve"><value>Ví dụ: A.1.2.3,Đào đất thủ công,m³</value></data>
+  <data name="ScanColumns_VolumeM" xml:space="preserve"><value>Volume (m³)</value></data>
+  <data name="CategoryEdit_ThmsaHngMc" xml:space="preserve"><value>Thêm/Sửa Hạng Mục</value></data>
+  <data name="ComponentSelection_PDngNhm" xml:space="preserve"><value>Áp dụng nhóm</value></data>
+  <data name="AssignConstructionCode_1QunLCSDLiu" xml:space="preserve"><value>1. Quản lý Cơ sở Dữ liệu</value></data>
+  <data name="AddConstructionCode_CcTrngBtBuc" xml:space="preserve"><value>* Các trường bắt buộc</value></data>
+  <data name="WallLoad_TtTnhTonKnm" xml:space="preserve"><value>TT Tính Toán (kN/m)</value></data>
+  <data name="JoinCauKien_JoinAbuttingElements" xml:space="preserve"><value>Chỉ join đối tượng tiếp xúc nhau</value></data>
+  <data name="ScheduleExporter_GpVo1FileExcel" xml:space="preserve"><value>Gộp vào 1 file Excel</value></data>
+  <data name="AddConstructionCode_ChnPhngThc" xml:space="preserve"><value>Chọn Phương Thức</value></data>
+  <data name="BoqSettings_MCngTc" xml:space="preserve"><value>Mã công tác:</value></data>
+  <data name="BoqSettings_TnParameterChaTnCngTc" xml:space="preserve"><value>Tên parameter chứa tên công tác</value></data>
+  <data name="AssignConstructionCode_ParameterMHiu" xml:space="preserve"><value>Parameter Mã Hiệu:</value></data>
+  <data name="Estimation_Di" xml:space="preserve"><value>Dài</value></data>
+  <data name="Estimation_NV" xml:space="preserve"><value>Đơn vị</value></data>
+  <data name="ScanColumns_TngSLng0" xml:space="preserve"><value>Tổng số lượng: 0</value></data>
+  <data name="ComponentSelection_MarkMCu" xml:space="preserve"><value>Mark / Mã cấu</value></data>
+  <data name="Estimation_XutExcel" xml:space="preserve"><value>Xuất Excel</value></data>
+  <data name="JoinCauKien_OverrideExistingJoin" xml:space="preserve"><value>Ghi đè Join hiện có</value></data>
+  <data name="RebarManager_TngChiuDi" xml:space="preserve"><value>Tổng chiều dài:</value></data>
+  <data name="WallLoad_CpNht" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="WallLoad_XaDng" xml:space="preserve"><value>Xóa Dòng</value></data>
+  <data name="RebarManager_SLoiShape" xml:space="preserve"><value>Số loại shape:</value></data>
+  <data name="WallLoad_TnTng" xml:space="preserve"><value>Tên tầng</value></data>
+  <data name="AssignConstructionCode_MHiu_1" xml:space="preserve"><value>Mã Hiệu</value></data>
+  <data name="AssignConstructionCode_NhmCp2" xml:space="preserve"><value>Nhóm cấp 2:</value></data>
+  <data name="AssignConstructionCode_NhmCp1" xml:space="preserve"><value>Nhóm cấp 1:</value></data>
+  <data name="AddConstructionCode_TnCngTc" xml:space="preserve"><value>Tên Công Tác *</value></data>
+  <data name="ScheduleExporter_InMVTMuTiu" xml:space="preserve"><value>In đậm và tô màu tiêu đề</value></data>
+  <data name="AddConstructionCode_NhpTnCngTcBtBuc" xml:space="preserve"><value>Nhập tên công tác (bắt buộc)</value></data>
+  <data name="WallLoad_TtTiuChunKnm" xml:space="preserve"><value>TT Tiêu Chuẩn (kN/m)</value></data>
+  <data name="FloorLoad_PDngHotTiNy" xml:space="preserve"><value>Áp Dụng Hoạt Tải Này</value></data>
+  <data name="AdminDinhMuc_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AdminDinhMuc_NV" xml:space="preserve"><value>Đơn Vị</value></data>
+  <data name="AdminDinhMuc_Sa" xml:space="preserve"><value>✏️ Sửa</value></data>
+  <data name="AdminDinhMuc_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AdminDinhMuc_KhiPhcGc" xml:space="preserve"><value>♻️ Khôi phục Gốc</value></data>
+  <data name="FloorLoad_ThmLp" xml:space="preserve"><value>Thêm Lớp</value></data>
+  <data name="FloorLoad_ThmMi" xml:space="preserve"><value>Thêm Mới</value></data>
+  <data name="FloorLoad_TnhTi" xml:space="preserve"><value>Tĩnh Tải</value></data>
+  <data name="FloorLoad_KhuVc" xml:space="preserve"><value>Khu vực</value></data>
+  <data name="JoinCauKien_TuChnJoin" xml:space="preserve"><value>Tuỳ chọn Join</value></data>
+  <data name="ScanBeams_XutExcelCsv" xml:space="preserve"><value>Xuất Excel (CSV)</value></data>
+  <data name="AddConstructionCode_ThmNhMcMi" xml:space="preserve"><value>Thêm Định Mức Mới</value></data>
+  <data name="AdminDinhMuc_ImportCsv" xml:space="preserve"><value>📥 Import CSV</value></data>
+  <data name="BoqSettings_ThngTinPhnT" xml:space="preserve"><value>Thông Tin Phần Tử</value></data>
+  <data name="ScheduleExporter_XutBngThngKRaExcel" xml:space="preserve"><value>Xuất Bảng Thống Kê Ra Excel</value></data>
+  <data name="BoqSettings_TnParameterChaHngMcVdPhnThHngM" xml:space="preserve"><value>Tên parameter chứa hạng mục (VD: Phần Thô, Hàng Mộc)</value></data>
+  <data name="RebarManager_ZoomNElement" xml:space="preserve"><value>Zoom đến Element</value></data>
+  <data name="WorkCodeLookup_TnCngTc" xml:space="preserve"><value>Tên công tác</value></data>
+  <data name="AddConstructionCode_ThmMiNhMc" xml:space="preserve"><value>Thêm Mới Định Mức</value></data>
+  <data name="JoinCauKien_MsgSwitched" xml:space="preserve"><value>Đã cập nhật/đảo thứ tự: {0} joins.</value></data>
+  <data name="AssignConstructionCode_GTraCu" xml:space="preserve"><value>Gõ để tra cứu...</value></data>
+  <data name="FloorLoad_LcTheoKhuVc" xml:space="preserve"><value>Lọc theo khu vực:</value></data>
+  <data name="AddConstructionCode_MiDngSauLMtNhMcVi3Ct" xml:space="preserve"><value>Mỗi dòng sau là một định mức với 3 cột</value></data>
+  <data name="CategoryEdit_TnHngMc" xml:space="preserve"><value>Tên hạng mục:</value></data>
+  <data name="WallLoad_CaoM" xml:space="preserve"><value>Cao độ (m)</value></data>
+  <data name="AssignConstructionCode_DanhSchITng" xml:space="preserve"><value>Danh sách Đối Tượng</value></data>
+  <data name="FloorLoad_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="FloorLoad_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AddConstructionCode_ChnHocNhpNVBtBuc" xml:space="preserve"><value>Chọn hoặc nhập đơn vị (bắt buộc)</value></data>
+  <data name="RebarManager_TngSThanhThp" xml:space="preserve"><value>Tổng số thanh thép:</value></data>
+  <data name="AddConstructionCode_ThmMi" xml:space="preserve"><value>Thêm Mới</value></data>
+  <data name="RebarManager_XutExcelCsv" xml:space="preserve"><value>Xuất Excel (CSV)</value></data>
+  <data name="ScheduleExporter_TuChnNhDng" xml:space="preserve"><value>Tuỳ chọn định dạng</value></data>
+  <data name="FloorLoad_TnVtLiu" xml:space="preserve"><value>Tên vật liệu</value></data>
+  <data name="Estimation_TnCngVic" xml:space="preserve"><value>Tên Công Việc</value></data>
+  <data name="ScanColumns_XutExcelCsv" xml:space="preserve"><value>Xuất Excel (CSV)</value></data>
+  <data name="AddConstructionCode_ChnFileCsv" xml:space="preserve"><value>Chọn File CSV</value></data>
+  <data name="ScanFoundations_XutExcelCsv" xml:space="preserve"><value>Xuất Excel (CSV)</value></data>
+  <data name="BoqSettings_TnParameterChaMarkkHiu" xml:space="preserve"><value>Tên parameter chứa Mark/Ký hiệu</value></data>
+  <data name="ScanColumns_ThngKCt" xml:space="preserve"><value>Thống kê Cột</value></data>
+  <data name="WallLoad_HsvtVa" xml:space="preserve"><value>HSVT Vữa:</value></data>
+  <data name="AssignConstructionCode_NV" xml:space="preserve"><value>Đơn Vị</value></data>
+  <data name="AddConstructionCode_NhpMNhMcBtBuc" xml:space="preserve"><value>Nhập mã định mức (bắt buộc)</value></data>
+  <data name="WallLoad_TlRingGchKnm" xml:space="preserve"><value>TL riêng gạch (kN/m³):</value></data>
+  <data name="WallLoad_ChnCuTo" xml:space="preserve"><value>Chọn cấu tạo:</value></data>
+  <data name="WorkCodeLookup_TraCuMAmpTnCngTc" xml:space="preserve"><value>Tra Cứu Mã &amp;amp; Tên Công Tác</value></data>
+  <data name="AssignConstructionCode_TnCngTc_1" xml:space="preserve"><value>Tên Công Tác</value></data>
+  <data name="FloorLoad_TnhTonTiTrng" xml:space="preserve"><value>Tính Toán Tải Trọng</value></data>
+  <data name="ScheduleExporter_ChnCcBngThngKCnXut" xml:space="preserve"><value>Chọn các bảng thống kê cần xuất:</value></data>
+  <data name="WallLoad_DyVaTrtMm" xml:space="preserve"><value>Dày vữa trát (mm):</value></data>
+  <data name="BoqSettings_TnCngTc" xml:space="preserve"><value>Tên công tác:</value></data>
+  <data name="AssignConstructionCode_HngDn" xml:space="preserve"><value>❓ Hướng dẫn</value></data>
+  <data name="FloorLoad_TnhTonTiTrngSnTcvn27372023V70F" xml:space="preserve"><value>Tính Toán Tải Trọng Sàn (TCVN 2737:2023) - v7.0 Final</value></data>
+  <data name="AssignConstructionCode_Admin" xml:space="preserve"><value>🔐 Admin</value></data>
+  <data name="AssignConstructionCode_ChaTi" xml:space="preserve"><value>Chưa tải</value></data>
+  <data name="ScanBeams_TngKhiLng0000M" xml:space="preserve"><value>Tổng khối lượng: 0.000 m³</value></data>
+  <data name="Estimation_CiTParameter" xml:space="preserve"><value>Cài đặt parameter</value></data>
+  <data name="BoqSettings_ChiuRngB" xml:space="preserve"><value>Chiều rộng (b):</value></data>
+  <data name="BoqSettings_ChiuCaoH" xml:space="preserve"><value>Chiều cao (h):</value></data>
+  <data name="ComponentSelection_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="WallLoad_DyGchMm" xml:space="preserve"><value>Dày gạch (mm):</value></data>
+  <data name="BoqSettings_TnParameterChaChiuCaoThngDngCh" xml:space="preserve"><value>Tên parameter chứa chiều cao (thường dùng cho cột, dầm)</value></data>
+  <data name="AssignConstructionCode_TnCngTc" xml:space="preserve"><value>Tên Công Tác</value></data>
+  <data name="FloorLoad_TngTnhTiTc" xml:space="preserve"><value>Tổng Tĩnh Tải (TC):</value></data>
+  <data name="ScheduleExporter_TNgCnChnhCtTheoNiDung" xml:space="preserve"><value>Tự động căn chỉnh cột theo nội dung</value></data>
+  <data name="AssignConstructionCode_NV_1" xml:space="preserve"><value>Đơn Vị</value></data>
+  <data name="AssignConstructionCode_MHiu" xml:space="preserve"><value>Mã Hiệu</value></data>
+  <data name="EditDinhMuc_ChnhSaNhMc" xml:space="preserve"><value>Chỉnh sửa Định Mức</value></data>
+  <data name="AddConstructionCode_DngUTinHeaderMahieutencongtacd" xml:space="preserve"><value>Dòng đầu tiên (header): MaHieu,TenCongTac,DonVi</value></data>
+  <data name="JoinCauKien_ChySwitchJoin" xml:space="preserve"><value>Chạy Switch Join</value></data>
+  <data name="AdminDinhMuc_ThmMi" xml:space="preserve"><value>➕ Thêm Mới</value></data>
+  <data name="WallLoad_CcaoTngMm" xml:space="preserve"><value>C.Cao Tường (mm)</value></data>
+  <data name="Estimation_QunLDTon" xml:space="preserve"><value>Quản Lý Dự Toán</value></data>
+  <data name="WallLoad_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="ScanBeams_VolumeM" xml:space="preserve"><value>Volume (m³)</value></data>
+  <data name="BoqSettings_TnParameterChaChiuRngThngDngCh" xml:space="preserve"><value>Tên parameter chứa chiều rộng (thường dùng cho cột, dầm)</value></data>
+  <data name="ScanFoundations_TngSLng0" xml:space="preserve"><value>Tổng số lượng: 0</value></data>
+  <data name="FloorLoad_XutExcel" xml:space="preserve"><value>Xuất Excel</value></data>
+  <data name="ComponentSelection_ALcCategory" xml:space="preserve"><value>A. Lọc Category</value></data>
+  <data name="ComponentSelection_VolumeM" xml:space="preserve"><value>Volume (m³)</value></data>
+  <data name="FloorLoad_LuTtCThitLp" xml:space="preserve"><value>Lưu Tất Cả Thiết Lập</value></data>
+  <data name="WorkItemEdit_TnUMc" xml:space="preserve"><value>Tên đầu mục:</value></data>
+  <data name="AddConstructionCode_ChaChnFile" xml:space="preserve"><value>Chưa chọn file...</value></data>
+  <data name="AssignConstructionCode_3PDngThayIVoRevit" xml:space="preserve"><value>3. Áp dụng thay đổi vào Revit</value></data>
+  <data name="AssignConstructionCode_ParameterTnCngTc" xml:space="preserve"><value>Parameter Tên Công Tác:</value></data>
+  <data name="WorkCodeLookup_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="ScanFoundations_VolumeM" xml:space="preserve"><value>Volume (m³)</value></data>
+  <data name="RebarManager_NgKnhMm" xml:space="preserve"><value>Đường kính (mm)</value></data>
+  <data name="FloorLoad_TraCuHotTi" xml:space="preserve"><value>Tra Cứu Hoạt Tải</value></data>
+  <data name="AdminDinhMuc_XaDLiuNhp" xml:space="preserve"><value>🗑️ Xóa dữ liệu nhập</value></data>
+  <data name="AdminDinhMuc_MHiu_1" xml:space="preserve"><value>Mã Hiệu</value></data>
+  <data name="FloorLoad_TlrKnm" xml:space="preserve"><value>TLR (kN/m³)</value></data>
+  <data name="FloorLoad_TngCng" xml:space="preserve"><value>TỔNG CỘNG</value></data>
+  <data name="AdminDinhMuc_XaTonBNhmNy" xml:space="preserve"><value>🗑️ Xóa toàn bộ nhóm này</value></data>
+  <data name="FloorLoad_TnVtLiu_1" xml:space="preserve"><value>Tên vật liệu</value></data>
+  <data name="CategoryEdit_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="FloorLoad_TiTrngTcKnm" xml:space="preserve"><value>Tải trọng TC (kN/m²)</value></data>
+  <data name="FloorLoad_TiTrngTtKnm" xml:space="preserve"><value>Tải trọng TT (kN/m²)</value></data>
+  <data name="FloorLoad_QtcKnm" xml:space="preserve"><value>qtc (kN/m²)</value></data>
+  <data name="FloorLoad_TlrKnmHocKnm" xml:space="preserve"><value>TLR (kN/m³ hoặc kN/m²)</value></data>
+  <data name="Password_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Estimation_ThmDngTrngMi" xml:space="preserve"><value>Thêm dòng trống mới</value></data>
+  <data name="FloorLoad_PhnLoi" xml:space="preserve"><value>Phân loại</value></data>
+  <data name="WallLoad_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="WallLoad_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="JoinCauKien_LaChn" xml:space="preserve"><value>Lựa chọn</value></data>
+  <data name="WallLoad_ThitLpCuToTng" xml:space="preserve"><value>Thiết lập cấu tạo tường</value></data>
+  <data name="JoinCauKien_TuChn" xml:space="preserve"><value>Tuỳ Chọn</value></data>
+  <data name="JoinCauKien_Title" xml:space="preserve"><value>Auto Join Tool</value></data>
+  <data name="JoinCauKien_PhmVi" xml:space="preserve"><value>Phạm vi</value></data>
+  <data name="JoinCauKien_ChyJoin" xml:space="preserve"><value>Chạy Join</value></data>
+  <data name="AssignConstructionCode_ALcCategory" xml:space="preserve"><value>A. Lọc Category</value></data>
+  <data name="Estimation_XaHngMc" xml:space="preserve"><value>Xóa hạng mục</value></data>
+  <data name="Estimation_XaUMc_1" xml:space="preserve"><value>Xóa đầu mục</value></data>
+  <data name="Estimation_XaDng_1" xml:space="preserve"><value>Xóa dòng</value></data>
+  <data name="Estimation_XaCngTc" xml:space="preserve"><value>Xóa công tác</value></data>
+  <data name="WallLoad_TnCuTo" xml:space="preserve"><value>Tên cấu tạo:</value></data>
+  <data name="Estimation_SaUMc" xml:space="preserve"><value>Sửa đầu mục</value></data>
+  <data name="Estimation_SaDng" xml:space="preserve"><value>Sửa dòng</value></data>
+  <data name="Estimation_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Estimation_ThmHm" xml:space="preserve"><value>Thêm HM</value></data>
+  <data name="AssignConstructionCode_BParameterGnThngTin" xml:space="preserve"><value>B. Parameter Gán Thông Tin</value></data>
+  <data name="Estimation_XaUMc" xml:space="preserve"><value>Xóa đầu mục</value></data>
+  <data name="Estimation_XaDng" xml:space="preserve"><value>Xóa dòng</value></data>
+  <data name="WallLoad_ThmDng" xml:space="preserve"><value>Thêm Dòng</value></data>
+  <data name="Estimation_XaDngCChn" xml:space="preserve"><value>Xóa dòng được chọn</value></data>
+  <data name="WallLoad_TlRingVaKnm" xml:space="preserve"><value>TL riêng vữa (kN/m³):</value></data>
+  <data name="ComponentSelection_DanhSchITng" xml:space="preserve"><value>Danh sách Đối Tượng</value></data>
+  </root>

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations.DeleteCombosWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.DC_Title}" Height="500" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:loadcombinations="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <CheckBox Grid.Row="0" Content="{x:Static loc:GeneralStrings.DC_SelectAll}" Margin="4,0,0,8" FontWeight="Medium" IsChecked="{Binding IsAllSelected}" />
+      <DataGrid Name="ComboDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Extended" HeadersVisibility="Column" Background="#00FFFFFF" ItemsSource="{Binding ExistingCombos}">
+        <DataGrid.Columns>
+          <DataGridTemplateColumn Width="40">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Click="q9ymFWTxjyF" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="{x:Static loc:GeneralStrings.DC_ColComboName}" IsReadOnly="True" Width="*" Binding="{Binding Name}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+    <Border Grid.Row="1" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="16,12">
+        <Button Content="{x:Static loc:GeneralStrings.DC_BtnCancel}" Style="{DynamicResource SecondaryButtonStyle}" Width="80" Margin="0,0,12,0" Command="{Binding CancelCommand}" />
+        <Button Content="{x:Static loc:GeneralStrings.DC_BtnDelete}" Style="{DynamicResource DangerButtonStyle}" Width="110" Command="{Binding DeleteCommand}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</local:BaseWindow>

@@ -1,0 +1,690 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Tag.Alignment.TagAlignmentWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:DetailingStrings.TagAlignment_ToTagAmpCnChnhVTr}" SizeToContent="Height" Width="700" xmlns:alignment="clr-namespace:HtStructural.Addin.Features.Annotation.Tag.Alignment">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TabControl Name="tabControl" Grid.Row="0">
+      <TabItem Header="{x:Static loc:DetailingStrings.TagAlignment_Ct}" Tag="Column">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbColCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="O87RRv6a4v" />
+                  <TextBlock Name="txtColFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbColTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_CuHnhTagCt}" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChnMuCnChnh}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Button Name="btnColUpperLeft" Grid.Row="0" Grid.Column="0" Height="70" Tag="UpperLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trntri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrntri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnColUpperRight" Grid.Row="0" Grid.Column="2" Height="70" Tag="UpperRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trnphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrnphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnColLowerLeft" Grid.Row="2" Grid.Column="0" Height="70" Tag="LowerLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Ditri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDitri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnColLowerRight" Grid.Row="2" Grid.Column="2" Height="70" Tag="LowerRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Diphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDiphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkColAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="True" Margin="0,3" />
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ArrowTi}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" />
+                      <ComboBox Name="cbColLeaderSide" Width="110" SelectedIndex="0">
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_TNg}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Tri}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Phi}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Trn}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Di}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Tm}" />
+                      </ComboBox>
+                    </StackPanel>
+                    <CheckBox Name="chkColKeepSelection" Content="{x:Static loc:DetailingStrings.TagAlignment_GiLaChnSauKhiSDng}" Margin="0,3" />
+                    <CheckBox Name="chkColDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkColHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CiTLeaderLineTnhTTmCt}" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_GcXin090}" FontWeight="Normal" />
+                  <Slider Name="sliderColAngle" Grid.Column="1" Minimum="1" Maximum="89" Value="45" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,5,0" />
+                  <TextBox Name="txtColAngle" Grid.Column="2" Width="35" Margin="0" Text="{Binding ElementName=sliderColAngle, Path=Value, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChiuDiOnXin}" FontWeight="Normal" />
+                  <TextBox Name="txtColDiagonalLength" Grid.Column="1" Text="700" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_KcNgangElbowTag}" FontWeight="Normal" />
+                  <TextBox Name="txtColElbowToTag" Grid.Column="1" Text="500" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{x:Static loc:DetailingStrings.TagAlignment_Dm}" Tag="Beam">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbBeamCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="tPJRJeURcE" />
+                  <TextBlock Name="txtBeamFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbBeamTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_CuHnhTagDm}" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChnPhaTag}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Button Name="btnBeamTop" Grid.Column="0" Height="60" Tag="Top" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="UhkRfBlGFY">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trn_1}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_TagMtTrnDm}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnBeamBottom" Grid.Column="2" Height="60" Tag="Bottom" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="UhkRfBlGFY">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Di_1}" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_TagMtDiDm}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkBeamAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="True" Margin="0,3" />
+                    <CheckBox Name="chkBeamKeepSelection" Content="{x:Static loc:DetailingStrings.TagAlignment_GiLaChnSauKhiSDng}" Margin="0,3" />
+                    <CheckBox Name="chkBeamDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkBeamHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CiTVTrTagDm}" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CchMpDm}" FontWeight="Normal" />
+                  <TextBox Name="txtBeamEdgeOffset" Grid.Column="1" Text="200" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <CheckBox Name="chkBeamShortSpanTag" Content="{x:Static loc:DetailingStrings.TagAlignment_NhpNgnDngTagLoiKhc}" Margin="0,10,0,5" Checked="It5Ry15KXf" Unchecked="It5Ry15KXf" />
+                <StackPanel Name="pnlShortSpanOptions" Visibility="Collapsed" Margin="20,0,0,0">
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="40" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhpNhHn}" FontWeight="Normal" />
+                    <TextBox Name="txtBeamShortSpanThreshold" Grid.Column="1" Text="1000" Margin="0,0,5,0" />
+                    <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_DngNhn}" FontWeight="Normal" />
+                    <ComboBox Name="cbBeamShortSpanTag" Grid.Column="1" DisplayMemberPath="Name" />
+                  </Grid>
+                </StackPanel>
+                <CheckBox Name="chkBeamFoundationFilter" Content="{x:Static loc:DetailingStrings.TagAlignment_LcLoiMngChiaOn}" Margin="0,10,0,5" FontWeight="SemiBold" Checked="GQ1RuF0ZYN" Unchecked="GQ1RuF0ZYN" />
+                <StackPanel Name="pnlBeamFoundationFilter" Visibility="Collapsed" Margin="0,0,0,5">
+                  <Button Name="btnScanBeamFoundationTypes" Content="{x:Static loc:DetailingStrings.TagAlignment_QutLoiMngTrongView}" Margin="0,0,0,5" Padding="5,3" HorizontalAlignment="Left" Click="BEdR1oCEOZ" />
+                  <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" MaxHeight="150" Padding="3">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                      <StackPanel Name="pnlBeamFoundationTypeList" />
+                    </ScrollViewer>
+                  </Border>
+                  <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <Button Content="{x:Static loc:DetailingStrings.TagAlignment_ChnTtC}" Padding="8,2" Margin="0,0,5,0" Click="qHcR7Pxbjm" />
+                    <Button Content="{x:Static loc:DetailingStrings.TagAlignment_BChnTtC}" Padding="8,2" Click="HFJRO1dBEu" />
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{x:Static loc:DetailingStrings.TagAlignment_Vch}" Tag="Wall">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbWallCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="P9DRDtG4hX" />
+                  <TextBlock Name="txtWallFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbWallTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_CuHnhTagVch}" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChnMuCnChnh}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Button Name="btnWallUpperLeft" Grid.Row="0" Grid.Column="0" Height="70" Tag="UpperLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trntri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrntri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnWallUpperRight" Grid.Row="0" Grid.Column="2" Height="70" Tag="UpperRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trnphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrnphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnWallLowerLeft" Grid.Row="2" Grid.Column="0" Height="70" Tag="LowerLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Ditri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDitri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnWallLowerRight" Grid.Row="2" Grid.Column="2" Height="70" Tag="LowerRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Diphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDiphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkWallAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="True" Margin="0,3" />
+                    <StackPanel Orientation="Horizontal" Margin="0,3">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ArrowTi}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" />
+                      <ComboBox Name="cbWallLeaderSide" Width="110" SelectedIndex="0">
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_TNg}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Tri}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Phi}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Trn}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Di}" />
+                        <ComboBoxItem Content="{x:Static loc:DetailingStrings.TagAlignment_Tm}" />
+                      </ComboBox>
+                    </StackPanel>
+                    <CheckBox Name="chkWallKeepSelection" Content="{x:Static loc:DetailingStrings.TagAlignment_GiLaChnSauKhiSDng}" Margin="0,3" />
+                    <CheckBox Name="chkWallDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkWallHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CiTLeaderLineTnhTCnhVch}" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_GcXin090}" FontWeight="Normal" />
+                  <Slider Name="sliderWallAngle" Grid.Column="1" Minimum="1" Maximum="89" Value="45" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,5,0" />
+                  <TextBox Name="txtWallAngle" Grid.Column="2" Width="35" Margin="0" Text="{Binding ElementName=sliderWallAngle, Path=Value, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChiuDiOnXin}" FontWeight="Normal" />
+                  <TextBox Name="txtWallDiagonalLength" Grid.Column="1" Text="700" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_KcNgangElbowTag}" FontWeight="Normal" />
+                  <TextBox Name="txtWallElbowToTag" Grid.Column="1" Text="500" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{x:Static loc:DetailingStrings.TagAlignment_Mng}" Tag="Foundation">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbFoundationCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="sB3RbUVZuR" />
+                  <TextBlock Name="txtFoundationFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbFoundationTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_CuHnhTagMng}" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChnMuCnChnh}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Button Name="btnFoundationUpperLeft" Grid.Row="0" Grid.Column="0" Height="70" Tag="UpperLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trntri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrntri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnFoundationUpperRight" Grid.Row="0" Grid.Column="2" Height="70" Tag="UpperRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trnphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrnphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnFoundationLowerLeft" Grid.Row="2" Grid.Column="0" Height="70" Tag="LowerLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Ditri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDitri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnFoundationLowerRight" Grid.Row="2" Grid.Column="2" Height="70" Tag="LowerRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Diphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDiphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkFoundationAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="True" Margin="0,3" />
+                    <CheckBox Name="chkFoundationKeepSelection" Content="{x:Static loc:DetailingStrings.TagAlignment_GiLaChnSauKhiSDng}" Margin="0,3" />
+                    <CheckBox Name="chkFoundationDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkFoundationHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <CheckBox Name="chkFoundationTypeFilter" Content="{x:Static loc:DetailingStrings.TagAlignment_LcLoiMngChTagLoiChn}" Margin="0,5,0,5" FontWeight="SemiBold" Checked="gEXRSMfjra" Unchecked="gEXRSMfjra" />
+                <StackPanel Name="pnlFoundationTypeFilter" Visibility="Collapsed" Margin="0,0,0,10">
+                  <Button Name="btnScanFoundationTypes" Content="{x:Static loc:DetailingStrings.TagAlignment_QutLoiMngTrongView}" Margin="0,0,0,5" Padding="5,3" HorizontalAlignment="Left" Click="IWmRWPhZGP" />
+                  <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" MaxHeight="150" Padding="3">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                      <StackPanel Name="pnlFoundationTypeList" />
+                    </ScrollViewer>
+                  </Border>
+                  <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <Button Content="{x:Static loc:DetailingStrings.TagAlignment_ChnTtC}" Padding="8,2" Margin="0,0,5,0" Click="TG8R8JLrNN" />
+                    <Button Content="{x:Static loc:DetailingStrings.TagAlignment_BChnTtC}" Padding="8,2" Click="FiXR5dWHnk" />
+                  </StackPanel>
+                </StackPanel>
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CiTLeaderLineTnhTCnhMng}" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_GcXin090}" FontWeight="Normal" />
+                  <Slider Name="sliderFoundationAngle" Grid.Column="1" Minimum="1" Maximum="89" Value="45" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,5,0" />
+                  <TextBox Name="txtFoundationAngle" Grid.Column="2" Width="35" Margin="0" Text="{Binding ElementName=sliderFoundationAngle, Path=Value, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChiuDiOnXin}" FontWeight="Normal" />
+                  <TextBox Name="txtFoundationDiagonalLength" Grid.Column="1" Text="700" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_KcNgangElbowTag}" FontWeight="Normal" />
+                  <TextBox Name="txtFoundationElbowToTag" Grid.Column="1" Text="500" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="{x:Static loc:DetailingStrings.TagAlignment_Cc}" Tag="Pile">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbPileCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="gnPRvGsXag" />
+                  <TextBlock Name="txtPileFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbPileTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_CuHnhTagCc}" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChnMuCnChnh}" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Button Name="btnPileUpperLeft" Grid.Row="0" Grid.Column="0" Height="70" Tag="UpperLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trntri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrntri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnPileUpperRight" Grid.Row="0" Grid.Column="2" Height="70" Tag="UpperRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Trnphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnTrnphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnPileLowerLeft" Grid.Row="2" Grid.Column="0" Height="70" Tag="LowerLeft" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Ditri}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDitri}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnPileLowerRight" Grid.Row="2" Grid.Column="2" Height="70" Tag="LowerRight" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="p0kR2QGoyZ">
+                    <StackPanel>
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_Diphi}" FontWeight="Bold" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_NhnDiphi}" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkPileAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="True" Margin="0,3" />
+                    <CheckBox Name="chkPileKeepSelection" Content="{x:Static loc:DetailingStrings.TagAlignment_GiLaChnSauKhiSDng}" Margin="0,3" />
+                    <CheckBox Name="chkPileDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkPileHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_CiTLeaderLineTnhTCnhCc}" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_GcXin090}" FontWeight="Normal" />
+                  <Slider Name="sliderPileAngle" Grid.Column="1" Minimum="1" Maximum="89" Value="45" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,5,0" />
+                  <TextBox Name="txtPileAngle" Grid.Column="2" Width="35" Margin="0" Text="{Binding ElementName=sliderPileAngle, Path=Value, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_ChiuDiOnXin}" FontWeight="Normal" />
+                  <TextBox Name="txtPileDiagonalLength" Grid.Column="1" Text="700" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Static loc:DetailingStrings.TagAlignment_KcNgangElbowTag}" FontWeight="Normal" />
+                  <TextBox Name="txtPileElbowToTag" Grid.Column="1" Text="500" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Name="tabFloor" Header="Sàn" Tag="Floor">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10">
+            <GroupBox Header="{x:Static loc:DetailingStrings.TagAlignment_ChnDanhMcVNhn}" FontWeight="Bold" Margin="0,0,0,10">
+              <StackPanel Margin="5">
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_DanhMc}" FontWeight="Normal" />
+                  <ComboBox Name="cbFloorCategory" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,47,0" SelectionChanged="efiRBDNvVG" />
+                  <TextBlock Name="txtFloorFamilyTag" Grid.Column="2" Text="{x:Static loc:DetailingStrings.TagAlignment_LoiNhn}" FontWeight="Normal" Background="{StaticResource SidebarBgBrush}" Padding="5" Height="30" VerticalAlignment="Center" Margin="0" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{x:Static loc:DetailingStrings.TagAlignment_Nhn}" FontWeight="Normal" />
+                  <ComboBox Name="cbFloorTag" Grid.Column="1" DisplayMemberPath="Name" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Cấu Hình Tag Sàn" FontWeight="Bold">
+              <StackPanel Margin="5">
+                <TextBlock Text="Chọn Hướng Nhãn:" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Button Name="btnFloorHorizontal" Grid.Column="0" Height="60" Tag="Horizontal" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="tbERIiEtOj">
+                    <StackPanel>
+                      <TextBlock Text="NGANG" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="Nhãn nằm ngang tại điểm chọn" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Name="btnFloorVertical" Grid.Column="2" Height="60" Tag="Vertical" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Click="tbERIiEtOj">
+                    <StackPanel>
+                      <TextBlock Text="DỌC" FontWeight="Bold" FontSize="{StaticResource FontSizeMedium}" Foreground="{StaticResource TextPrimaryBrush}" />
+                      <TextBlock Text="Nhãn xoay đứng tại điểm chọn" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Margin="0,10,0,10" Background="{StaticResource PanelBgBrush}">
+                  <StackPanel>
+                    <CheckBox Name="chkFloorAttachedLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_GnLeaderVoPhnT}" IsChecked="False" Margin="0,3" />
+                    <CheckBox Name="chkFloorDeleteOldTags" Content="{x:Static loc:DetailingStrings.TagAlignment_XaTagCTrcKhiToMi}" IsChecked="False" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <CheckBox Name="chkFloorHideLeader" Content="{x:Static loc:DetailingStrings.TagAlignment_NLeaderLineSauKhiTo}" IsChecked="False" Margin="0,3" Foreground="{StaticResource TextPrimaryBrush}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="Độ Lệch Vị Trí Tag So Với Điểm Pick:" FontWeight="SemiBold" Margin="0,5,0,10" />
+                <Grid Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Độ lệch ngang (Offset X)" FontWeight="Normal" />
+                  <TextBox Name="txtFloorOffsetX" Grid.Column="1" Text="0" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Độ lệch dọc (Offset Y)" FontWeight="Normal" />
+                  <TextBox Name="txtFloorOffsetY" Grid.Column="1" Text="0" Margin="0,0,5,0" />
+                  <TextBlock Grid.Column="2" Text="mm" FontWeight="Normal" />
+                </Grid>
+                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8" Background="{StaticResource SidebarBgBrush}">
+                  <TextBlock Text="Thao tác: Nhấn 'Thực Hiện', sau đó click điểm bất kỳ vào ô sàn trên mặt bằng để tự động nhận diện sàn host và đặt Tag ngay tại vị trí vừa pick (Nhấn ESC để kết thúc)." TextWrapping="Wrap" Margin="0" FontSize="{StaticResource FontSizeSmall}" Foreground="{StaticResource TextSecondaryBrush}" />
+                </Border>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <StackPanel Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,10,0,0" Width="320">
+      <UniformGrid Rows="1">
+        <Button Name="btnSaveTabConfig" Content="Lưu" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" ToolTip="Lưu cấu hình của tab hiện tại vào file riêng của cấu kiện" Click="F05JqVBltg" />
+        <Button Name="btnReloadTabConfig" Content="Tải lại" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" ToolTip="Nạp lại cấu hình của tab hiện tại từ file" Click="yQ8JgNojIR" />
+        <Button Name="btnResetTabConfig" Content="Mặc định" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" ToolTip="Đưa tab hiện tại về giá trị mặc định (chưa ghi file cho đến khi Lưu)" Click="IVEJaD2YJt" />
+        <Button Name="btnConfigFolder" Content="Thư mục" Height="26" Style="{DynamicResource DefaultButtonStyle}" ToolTip="Chọn thư mục lưu chung cho các file cấu hình. Chuột phải: mở thư mục" Click="OyMJK6Mm3l" MouseRightButtonUp="L8wJE4JEJq" />
+      </UniformGrid>
+      <TextBlock Name="txtConfigStatus" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" FontSize="{StaticResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" />
+    </StackPanel>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button Name="btnProceed" Content="{x:Static loc:DetailingStrings.TagAlignment_ThcHin}" Background="{StaticResource PrimaryBrush}" Foreground="{StaticResource TextOnPrimaryBrush}" FontWeight="Bold" Height="40" MinWidth="120" Margin="0,0,10,0" Click="Rh4RorCCV8" />
+      <Button Name="btnCancel" Content="{x:Static loc:DetailingStrings.TagAlignment_Ng}" Click="atWJ0EKl7m" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

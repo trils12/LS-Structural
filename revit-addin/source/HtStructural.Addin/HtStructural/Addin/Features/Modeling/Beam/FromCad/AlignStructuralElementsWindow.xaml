@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Beam.FromCad.AlignStructuralElementsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ModelingStrings.AlignStructuralElements_CnChnhDmct_1}" SizeToContent="Height" Width="300" ResizeMode="NoResize" xmlns:fromcad="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.FromCad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <GroupBox Header="{x:Static loc:ModelingStrings.AlignStructuralElements_ITng_1}" Grid.Row="0" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" Margin="5">
+        <CheckBox Content="{x:Static loc:ModelingStrings.AlignStructuralElements_Dm_1}" Margin="0,0,20,0" VerticalContentAlignment="Center" IsChecked="{Binding IsBeamSelected}" />
+        <CheckBox Content="{x:Static loc:ModelingStrings.AlignStructuralElements_Ct_1}" VerticalContentAlignment="Center" IsChecked="{Binding IsColumnSelected}" />
+      </StackPanel>
+    </GroupBox>
+    <GroupBox Header="{x:Static loc:ModelingStrings.AlignStructuralElements_TyChnCnChnh_1}" Grid.Row="1" Margin="0,0,0,10">
+      <StackPanel Margin="5">
+        <RadioButton Content="{x:Static loc:ModelingStrings.AlignStructuralElements_CnTheoMpEdge_1}" Margin="0,0,0,5" VerticalContentAlignment="Center" IsChecked="{Binding IsAlignEdge}" />
+        <RadioButton Content="{x:Static loc:ModelingStrings.AlignStructuralElements_CnTheoTimCenter_1}" VerticalContentAlignment="Center" IsChecked="{Binding IsAlignCenter}" />
+      </StackPanel>
+    </GroupBox>
+    <StackPanel Grid.Row="2">
+      <Button Content="{x:Static loc:ModelingStrings.AlignStructuralElements_ChnITngAmpCnChnh_1}" Height="40" FontWeight="Bold" Command="{Binding ExecuteAlignCommand}" />
+    </StackPanel>
+    <TextBlock Grid.Row="3" TextWrapping="Wrap" Margin="0,10,0,0" Foreground="#FF0000FF" Text="{Binding StatusMessage}" />
+    <Button Grid.Row="4" Content="{x:Static loc:ModelingStrings.AlignStructuralElements_Ng_1}" Height="25" Width="80" HorizontalAlignment="Right" Command="{Binding CloseCommand}" />
+  </Grid>
+</uicore:BaseWindow>

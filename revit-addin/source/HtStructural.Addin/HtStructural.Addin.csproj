@@ -1,0 +1,100 @@
+<Project Sdk="Nice3point.Revit.Sdk/6.3.2">
+
+  <PropertyGroup>
+    <AssemblyName>LSTool</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <RootNamespace />
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <IsRepackable>false</IsRepackable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AddinPublishDir>bin\$(Configuration)\publish\</AddinPublishDir>
+    <!-- V9.10a is a .NET 8+ assembly -> Revit 2025+ only (Revit 2022-2024 run .NET Framework 4.8). -->
+    <Configurations>Debug.R25;Debug.R26;Debug.R27;Release.R25;Release.R26;Release.R27</Configurations>
+  </PropertyGroup>
+
+  <!-- Revit 2026+ ships its runtime/API against .NET 10 (System.Runtime 10.x); override the
+       Nice3Point default TFM so the Advance Steel references (net10) resolve. Revit 2025 is .NET 8. -->
+  <PropertyGroup Condition="$(Configuration.EndsWith('R26')) Or $(Configuration.EndsWith('R27'))">
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <!-- Recovered (decompiled) source: keep the original compiler behaviour -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <NoWarn>$(NoWarn);CS8632;CS0108;CS0114;CS0162;CS0168;CS0169;CS0219;CS0414;CS0649;CS0067;CS8981;CS0105;CA1416;CS0628;CS0659;CS0660;CS0661;CS0252;CS0253;CS0164;CS0436;NU1701</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(Configuration.StartsWith('Debug'))">
+    <DeployAddin>true</DeployAddin>
+    <LaunchRevit>true</LaunchRevit>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(Configuration.StartsWith('Release'))">
+    <PublishAddin>true</PublishAddin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Revit API via Nice3Point NuGet, resolved per $(RevitVersion) -->
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).*" />
+    <PackageReference Include="Nice3point.Revit.Api.AdWindows" Version="$(RevitVersion).*" />
+    <!-- Runtime dependencies (NuGet) -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.5" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.6" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2592.51" />
+    <PackageReference Include="System.Management" Version="9.0.10" />
+    <PackageReference Include="Polyfill" Version="11.4.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Advance Steel: compile-only references to the matching Revit version (Revit loads them at runtime). -->
+  <PropertyGroup>
+    <SteelDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\AddIns\SteelConnections</SteelDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Third-party, IL-only (not shipped by Revit) -> bundled and copied out -->
+    <Reference Include="PdfSharp"><HintPath>lib\PdfSharp.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="CSiAPIv1"><HintPath>lib\CSiAPIv1.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="ASObjectsMgd"><HintPath>$(SteelDir)\ASObjectsMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASGeometryMgd"><HintPath>$(SteelDir)\ASGeometryMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASCADLinkMgd"><HintPath>$(SteelDir)\ASCADLinkMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Autodesk.SteelConnectionsDB"><HintPath>$(SteelDir)\Autodesk.SteelConnectionsDB.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Resources. XAML is picked up as Page by the SDK (UseWPF); its BAML name follows the file path. -->
+  <ItemGroup>
+    <Resource Include="features\**\*.png;resources\images\**\*.png;resources\images\**\*.jpg" />
+    <!-- Files read through GetManifestResourceStream: the file name is the manifest resource name. -->
+    <None Remove="EmbeddedResources\**" />
+    <EmbeddedResource Include="EmbeddedResources\*" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- Runtime assets the add-in reads from disk next to the DLL (Data/Family/Resources/Tools,
+       localization, and companion DLLs it loads reflectively: HandyControl, Microsoft.Extensions.*,
+       extra PdfSharp modules, HtStructural.Acad, the .config). These are ~150 MB and version-independent,
+       so they are NOT bundled in the repo but copied from the installed build at build time. -->
+  <PropertyGroup>
+    <HtRuntimeAssets Condition="'$(HtRuntimeAssets)' == ''">$(AppData)\HtStructural\2026</HtRuntimeAssets>
+  </PropertyGroup>
+  <!-- Runs before the SDK's PublishAddin (AfterTargets=CoreBuild) so the assets also land in the publish/installer payload. -->
+  <Target Name="CopyHtRuntimeAssets" AfterTargets="CoreBuild" BeforeTargets="PublishAddin" Condition="Exists('$(HtRuntimeAssets)')">
+    <ItemGroup>
+      <HtAsset Include="$(HtRuntimeAssets)\**"
+               Exclude="$(HtRuntimeAssets)\HtStructural.Addin.dll;$(HtRuntimeAssets)\HtStructural.Addin.deps.json;$(HtRuntimeAssets)\HtStructural.Addin.runtimeconfig.json;$(HtRuntimeAssets)\Microsoft.Data.Sqlite.dll;$(HtRuntimeAssets)\Newtonsoft.Json.dll;$(HtRuntimeAssets)\PdfSharp.dll;$(HtRuntimeAssets)\System.Management.dll;$(HtRuntimeAssets)\e_sqlite3.dll;$(HtRuntimeAssets)\SQLitePCLRaw.*.dll;$(HtRuntimeAssets)\Microsoft.Web.WebView2.*.dll;$(HtRuntimeAssets)\WebView2Loader.dll;$(HtRuntimeAssets)\runtimes\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HtAsset)"
+          DestinationFiles="@(HtAsset->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" />
+    <Message Importance="high" Text="HtRuntimeAssets: copied @(HtAsset->Count()) files from $(HtRuntimeAssets) to $(OutDir)" />
+  </Target>
+
+</Project>

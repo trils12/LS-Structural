@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Foundation.CoreFoundation.FoundationFamilyGuideWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" Title="HT Structural - Lưu ý dựng family móng cọc" Width="720" Height="720" WindowStartupLocation="CenterOwner" xmlns:corefoundation="clr-namespace:HtStructural.Addin.Features.Rebar.Foundation.CoreFoundation">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="H2" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource CoralAccentBrush}" />
+        <Setter Property="Margin" Value="0,14,0,6" />
+      </Style>
+      <Style x:Key="Body" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="TextBlock.LineHeight" Value="19" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+      </Style>
+      <Style x:Key="Note" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Body}">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontStyle" Value="Italic" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="14" Background="{StaticResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource CardBgBrush}" CornerRadius="8" Padding="14,10">
+      <StackPanel>
+        <TextBlock Text="LƯU Ý DỰNG FAMILY MÓNG CỌC (ĐÀI + CỌC + BÊ TÔNG LÓT CHUNG 1 FAMILY)" FontSize="13" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" TextWrapping="Wrap" />
+        <TextBlock Style="{StaticResource Note}" Margin="0,6,0,0" Text="Tool chỉ rải thép trong khối ĐÀI MÓNG. Để nhận diện đúng khối đài, family cần được dựng theo 1 trong các cách dưới đây." />
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="1" Background="{StaticResource InputBgBrush}" CornerRadius="6" Padding="12,8" Margin="0,10,0,0">
+      <StackPanel>
+        <TextBlock Text="KẾT QUẢ NHẬN DIỆN CỦA MÓNG ĐANG CHỌN" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+        <TextBlock Name="DetectionText" Style="{StaticResource Body}" Foreground="{StaticResource GoldBrush}" FontWeight="SemiBold" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+      <StackPanel Margin="2,0,12,0">
+        <TextBlock Style="{StaticResource H2}" Text="TOOL NHẬN DIỆN KHỐI ĐÀI THEO 3 TẦNG ƯU TIÊN" />
+        <TextBlock Style="{StaticResource Body}">
+          <Run FontWeight="Bold">1. Subcategory của khối</Run> (chính xác nhất) → <Run FontWeight="Bold">2. Vật liệu của khối</Run> → <Run FontWeight="Bold">3. Tự động suy luận theo hình học.</Run> Tầng nào có kết quả thì dừng ở tầng đó. Nếu vẫn sai, chọn tay khối đài trong mục <Run FontWeight="Bold">THÔNG TIN HÌNH HỌC</Run>.</TextBlock>
+        <TextBlock Style="{StaticResource H2}" Text="CÁCH 1 - GÁN SUBCATEGORY (KHUYẾN NGHỊ)" />
+        <TextBlock Style="{StaticResource Body}" Text="Trong môi trường Family: chọn khối → thanh Properties → Subcategory. Tạo 3 subcategory và gán cho từng khối:" />
+        <Border Background="{StaticResource CardBgBrush}" CornerRadius="6" Padding="12,8" Margin="0,4,0,0">
+          <StackPanel>
+            <TextBlock Style="{StaticResource Body}">
+              <Run FontWeight="Bold" Foreground="#4CAF50">• Khối đài:</Run> <Run>đặt tên chứa "Đài", "Đài móng", "DaiMong", "DaiCoc" hoặc "PileCap".</Run></TextBlock>
+            <TextBlock Style="{StaticResource Body}">
+              <Run FontWeight="Bold" Foreground="#FF9800">• Khối cọc:</Run> <Run>đặt tên chứa "Cọc", "Coc", "Pile" hoặc "Barrette".</Run></TextBlock>
+            <TextBlock Style="{StaticResource Body}">
+              <Run FontWeight="Bold" Foreground="#FF9800">• Bê tông lót:</Run> <Run>đặt tên chứa "Bê tông lót", "BeTongLot", "Lót", "Lean" hoặc "Blinding".</Run></TextBlock>
+            <TextBlock Style="{StaticResource Note}" Margin="0,4,0,0" Text="Tên không phân biệt hoa thường và không phân biệt dấu tiếng Việt." />
+          </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource H2}" Text="CÁCH 2 - GÁN VẬT LIỆU" />
+        <TextBlock Style="{StaticResource Body}" Text="Nếu không muốn tạo subcategory, hãy gán vật liệu bê tông lót mác thấp cho khối lót: tên vật liệu chứa &quot;lót&quot;, &quot;Lean&quot;, &quot;Blinding&quot;, &quot;B7.5&quot;, &quot;M100&quot;... Tool sẽ tự loại khối này ra." />
+        <TextBlock Style="{StaticResource H2}" Text="CÁCH 3 - ĐỂ TOOL TỰ SUY LUẬN (KHÔNG CẦN SỬA FAMILY)" />
+        <TextBlock Style="{StaticResource Body}">Khi không có subcategory và vật liệu, tool sẽ tự loại:<LineBreak />• Khối <Run FontWeight="Bold">mảnh, cao</Run> (chiều cao &gt; 1.5 lần cạnh lớn nhất) → coi là cọc hoặc cột chờ.<LineBreak />• Khối <Run FontWeight="Bold">mỏng nằm hoàn toàn bên dưới</Run> khối khác (dày ≤ 250mm và &lt; 35% cạnh lớn nhất) → coi là bê tông lót.<LineBreak />• Khối còn lại có <Run FontWeight="Bold">thể tích lớn nhất</Run> → chọn làm đài móng.</TextBlock>
+        <TextBlock Style="{StaticResource H2}" Text="YÊU CẦU BẮT BUỘC VỚI FAMILY" />
+        <TextBlock Style="{StaticResource Body}">
+          <Run FontWeight="Bold">• Vẽ tách khối:</Run> đài, cọc, bê tông lót phải là các khối Extrusion/Blend RIÊNG BIỆT. Nếu vẽ dính liền thành 1 khối (ví dụ dùng 1 Extrusion cho cả đài lẫn lót) thì không tách được, thép sẽ rải sai.<LineBreak /><Run FontWeight="Bold">• Mặt trên đài phải phẳng:</Run> tool lấy biên đa giác từ mặt phẳng hướng lên có diện tích lớn nhất của khối đài.<LineBreak /><Run FontWeight="Bold">• Category:</Run> family để ở Structural Foundation.<LineBreak /><Run FontWeight="Bold">• Cột chờ / cổ móng</Run> nếu vẽ trong cùng family cũng nên gán subcategory riêng (Cot / Column) để tool bỏ qua.<LineBreak /><Run FontWeight="Bold">• Void:</Run> các Void đã cut sẽ được tính vào hình khối thực, không cần xử lý gì thêm.</TextBlock>
+        <TextBlock Style="{StaticResource H2}" Text="KIỂM TRA NHANH TRƯỚC KHI BỐ TRÍ THÉP" />
+        <TextBlock Style="{StaticResource Body}">1. Mở mục <Run FontWeight="Bold">THÔNG TIN HÌNH HỌC</Run> và đối chiếu Dài × Rộng × Dày với kích thước ĐÀI thực tế (không phải kích thước bê tông lót, không gồm chiều dài cọc).<LineBreak />2. Nếu sai, chọn lại khối đúng ở ô <Run FontWeight="Bold">"Khối bê tông rải thép"</Run> ngay bên dưới.<LineBreak />3. Xem hình mặt bằng / mặt cắt xem trước ở panel bên phải trước khi bấm BỐ TRÍ THÉP ĐÀI CỌC.</TextBlock>
+        <Border Background="{StaticResource CardBgBrush}" CornerRadius="6" Padding="12,8" Margin="0,14,0,4">
+          <TextBlock Style="{StaticResource Note}" Text="Mẹo: sau khi chuẩn hoá 1 family mẫu (đã gán đủ subcategory), hãy dùng lại family đó cho các dự án sau - tool sẽ luôn nhận diện đúng ngay từ lần chọn đầu tiên." />
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Content="Đã hiểu" Width="110" Height="30" Click="AF9sXq7usbB" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

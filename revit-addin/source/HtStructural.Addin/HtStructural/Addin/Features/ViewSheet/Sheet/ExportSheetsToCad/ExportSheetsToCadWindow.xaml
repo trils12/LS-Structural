@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.ViewSheet.Sheet.ExportSheetsToCad.ExportSheetsToCadWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Xuất Sheet ra AutoCAD (DWG)" Height="580" Width="700" ResizeMode="CanResizeWithGrip" xmlns:exportsheetstocad="clr-namespace:HtStructural.Addin.Features.ViewSheet.Sheet.ExportSheetsToCad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PrimaryBrush}" Padding="20,14">
+      <StackPanel>
+        <TextBlock Text="Xuất Sheet ra AutoCAD" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Foreground="#FFFFFFFF" />
+        <TextBlock Text="Chọn sheet cần xuất — mỗi sheet thành 1 file DWG" FontSize="{StaticResource FontSizeCaption}" Foreground="#FFFFFFFF" Opacity="0.8" Margin="0,2,0,0" />
+      </StackPanel>
+    </Border>
+    <Grid Row="1" Margin="15,10,15,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+        <Button Name="BtnSelectAll" Content="Chọn tất cả" Style="{DynamicResource AccentButtonStyle}" MinWidth="90" Padding="10,4" Margin="0,0,8,0" />
+        <Button Name="BtnSelectNone" Content="Bỏ chọn" MinWidth="80" Padding="10,4" Margin="0,0,8,0" />
+        <Button Name="BtnSaveSelection" Content="💾 Lưu DS đã chọn" Style="{DynamicResource SuccessButtonStyle}" MinWidth="120" Padding="10,4" />
+      </StackPanel>
+      <Border Grid.Row="1" Background="{DynamicResource PanelBgBrush}" CornerRadius="6" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <ListView Name="LstSheets" BorderThickness="0" Background="#00FFFFFF" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListView.View>
+            <GridView>
+              <GridViewColumn Width="35">
+                <GridViewColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                  </DataTemplate>
+                </GridViewColumn.CellTemplate>
+              </GridViewColumn>
+              <GridViewColumn Header="Sheet Number" Width="130" DisplayMemberBinding="{Binding SheetNumber}" />
+              <GridViewColumn Header="Sheet Name" Width="400" DisplayMemberBinding="{Binding SheetName}" />
+            </GridView>
+          </ListView.View>
+        </ListView>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource PanelBgBrush}" CornerRadius="6" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="15,10,15,0" Padding="12">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,10">
+          <TextBlock Text="Export Setup:" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <ComboBox Name="CmbExportSetup" Width="200" Margin="0,0,20,0" ItemsSource="{Binding ExportSetupNames}" SelectedItem="{Binding SelectedExportSetup}" />
+          <TextBlock Text="Phiên bản CAD:" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <ComboBox Name="CmbAcadVersion" Width="150" ItemsSource="{Binding AcadVersions}" SelectedItem="{Binding SelectedAcadVersion}" />
+        </StackPanel>
+        <TextBlock Text="Thư mục xuất:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="{StaticResource FontSizeMedium}" FontWeight="SemiBold" Margin="0,0,10,0" />
+        <TextBox Name="TxtOutPath" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" Padding="6,0" />
+        <Button Name="BtnBrowse" Grid.Row="1" Grid.Column="2" Content="Duyệt..." MinWidth="70" Height="28" Margin="8,0,0,0" />
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,6,0,0" FontSize="{StaticResource FontSizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}" Text="File DWG sẽ được đặt tên theo định dạng: [Sheet Number] - [Sheet Name]" />
+      </Grid>
+    </Border>
+    <Border Grid.Row="3" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="15,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Name="TxtSelectedCount" Grid.Column="0" VerticalAlignment="Center" FontSize="{StaticResource FontSizeNormal}" Foreground="{DynamicResource TextSecondaryBrush}" />
+        <Button Name="BtnCancel" Grid.Column="2" Content="Đóng" MinWidth="80" Height="32" Margin="0,0,8,0" />
+        <Button Name="BtnExport" Grid.Column="3" Content="Xuất DWG" MinWidth="100" Height="32" Style="{DynamicResource PrimaryButtonStyle}" />
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

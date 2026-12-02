@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Beam.DucDamHaCote.DucDamHaCoteWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" Title="Đục Dầm Hạ Cốt WC" Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" xmlns:ducdamhacote="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.DucDamHaCote">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,14">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Path Data="{StaticResource SymbolSlabOpening}" Width="20" Height="20" Stretch="Uniform" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,8,0" />
+        <TextBlock Text="Đục Dầm Hạ Cốt WC" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center" />
+      </StackPanel>
+      <TextBlock Text="Pick 2 điểm góc chéo trên mặt bằng để xác định vùng WC và tự động đục dầm giao cắt." Style="{StaticResource SubHeaderTextStyle}" Margin="0,4,0,0" TextWrapping="Wrap" />
+      <Border Background="{DynamicResource PrimaryVeryLightBrush}" CornerRadius="4" Padding="8,4" Margin="0,6,0,0" HorizontalAlignment="Left">
+        <TextBlock Foreground="{DynamicResource PrimaryLightBrush}" FontWeight="SemiBold" Text="{Binding BeamSummaryText}" />
+      </Border>
+    </StackPanel>
+    <GroupBox Grid.Row="1" Header="Thông số hạ cốt" Padding="12" Margin="0,0,0,12">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="150" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều sâu hạ cốt (H):" VerticalAlignment="Center" Margin="0,4" />
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4">
+          <TextBox Width="90" VerticalContentAlignment="Center" Padding="4,2" Text="{Binding ChieuSauMm, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Text="mm" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+        </StackPanel>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Mức phổ biến:" VerticalAlignment="Center" Margin="0,4" />
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,4">
+          <Button Content="50 mm" Width="55" Margin="0,0,6,0" Padding="2" Click="Ee1lwFjsUPM" />
+          <Button Content="70 mm" Width="55" Margin="0,0,6,0" Padding="2" Click="gRnlwYST7Hd" />
+          <Button Content="100 mm" Width="60" Margin="0,0,6,0" Padding="2" Click="OJqlwdkQUVH" />
+          <Button Content="150 mm" Width="60" Padding="2" Click="A9HlwpVimCZ" />
+        </StackPanel>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Mở rộng biên (δ):" VerticalAlignment="Center" Margin="0,4" />
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4">
+          <TextBox Width="90" VerticalContentAlignment="Center" Padding="4,2" Text="{Binding MoRongBienMm, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Text="mm (0 = đúng vùng pick, &gt;0 = mở rộng thêm)" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+        </StackPanel>
+      </Grid>
+    </GroupBox>
+    <GroupBox Grid.Row="2" Header="Chế độ đục dầm" Padding="12" Margin="0,0,0,12">
+      <StackPanel>
+        <RadioButton Content="By Face (Mặt phẳng song song với dầm - Native Opening)" Margin="0,4" ToolTip="Đục trực tiếp trên mặt phẳng song song với dầm bằng Revit NewOpening." IsChecked="{Binding IsByFaceMode}" />
+        <RadioButton Content="Khối Void (Family HT_BeamVoidCutter - Structural Framing)" Margin="0,4" ToolTip="Sử dụng Family Void độc lập của Dầm (Cut with Voids When Loaded) để cắt dầm chuẩn kích thước." IsChecked="{Binding IsVoidMode}" />
+      </StackPanel>
+    </GroupBox>
+    <TextBlock Grid.Row="3" FontStyle="Italic" Margin="0,0,0,10" Foreground="{DynamicResource CoralAccentBrush}" TextWrapping="Wrap" Text="{Binding StatusMessage}" />
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Khôi Phục Dầm (Xóa Đục)" Style="{StaticResource DefaultButtonStyle}" MinWidth="140" Margin="0,0,8,0" Padding="8,5" ToolTip="Chọn dầm để gỡ bỏ vết đục, khôi phục dầm liền mạch như cũ" Click="LQklwzeuXP4" />
+      <Button Content="Chọn Vùng WC &amp; Đục Dầm" Style="{StaticResource PrimaryButtonStyle}" MinWidth="160" Margin="0,0,8,0" Padding="8,5" ToolTip="Pick 2 điểm góc chéo trên mặt bằng để xác định vùng WC" Click="mZ2lwtdY8XF" />
+      <Button Content="Đóng" MinWidth="70" Padding="8,5" Click="sMZlQVJdVao" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

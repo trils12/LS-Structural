@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.DimColumn.DimColumnWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:converters="clr-namespace:HtStructural.Addin.Support" ResizeMode="NoResize" Title="Cài Đặt Dim Cột &amp; Vách" Width="460" SizeToContent="Height" WindowStartupLocation="CenterScreen" xmlns:dimcolumn="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.DimColumn">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <converters:FeetToMmConverter x:Key="FeetToMmConverter" />
+      <converters:DimensionDirectionConverter x:Key="DimensionDirectionConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16,14,16,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14,12" Margin="0,0,0,10">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+          <Path Data="{StaticResource SymbolDimension}" Width="15" Height="15" Stretch="Uniform" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <TextBlock Text="CẤU HÌNH KÍCH THƯỚC &amp; ĐỐI TƯỢNG" FontWeight="SemiBold" FontSize="{StaticResource FontSizeCaption}" Foreground="{DynamicResource PrimaryLightBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="90" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Label Grid.Column="0" Content="Loại Dim:" VerticalAlignment="Center" Padding="0" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding DimensionTypes}" SelectedItem="{Binding SelectedDimensionType}" />
+        </Grid>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="90" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Label Grid.Column="0" Content="Hướng đặt:" VerticalAlignment="Center" Padding="0" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <CheckBox Content="Trái" Margin="0,0,16,0" VerticalAlignment="Center" IsChecked="{Binding DimLeft}" />
+            <CheckBox Content="Phải" Margin="0,0,16,0" VerticalAlignment="Center" IsChecked="{Binding DimRight}" />
+            <CheckBox Content="Trên" Margin="0,0,16,0" VerticalAlignment="Center" IsChecked="{Binding DimTop}" />
+            <CheckBox Content="Dưới" VerticalAlignment="Center" IsChecked="{Binding DimBottom}" />
+          </StackPanel>
+        </Grid>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="90" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Label Grid.Column="0" Content="Đối tượng:" VerticalAlignment="Center" Padding="0" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <CheckBox Content="Cột (Column)" Margin="0,0,24,0" VerticalAlignment="Center" IsChecked="{Binding DimColumns}" />
+            <CheckBox Content="Vách (Wall)" VerticalAlignment="Center" IsChecked="{Binding DimWalls}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="1" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14,12" Margin="0,0,0,10">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+          <Path Data="{StaticResource SymbolMeasure}" Width="15" Height="15" Stretch="Uniform" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <TextBlock Text="KHOẢNG CÁCH &amp; HÀNG DIM" FontWeight="SemiBold" FontSize="{StaticResource FontSizeCaption}" Foreground="{DynamicResource PrimaryLightBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="80" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Label Grid.Column="0" Content="Khoảng cách tới cấu kiện (mm):" VerticalAlignment="Center" Padding="0" />
+          <TextBox Name="DistanceToColumnTextBox" Grid.Column="1" TextAlignment="Right" Height="26" VerticalAlignment="Center" Text="{Binding DistanceToColumn, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="z9iPxn3qXK" PreviewKeyDown="O6YPmkjPu7" />
+          <TextBlock Grid.Column="2" Text="Offset" FontSize="{StaticResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" Width="45" />
+        </Grid>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="80" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Label Grid.Column="0" Content="Khoảng cách 2 hàng dim (mm):" VerticalAlignment="Center" Padding="0" />
+          <TextBox Name="DistanceBetweenRowsTextBox" Grid.Column="1" TextAlignment="Right" Height="26" VerticalAlignment="Center" Text="{Binding DistanceBetweenRows, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="z9iPxn3qXK" PreviewKeyDown="O6YPmkjPu7" />
+          <TextBlock Grid.Column="2" Text="2 hàng" FontSize="{StaticResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" Width="45" />
+        </Grid>
+        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+          <CheckBox Content="Tạo hàng Dim tổng (khi có ≥ 3 reference)" IsChecked="{Binding CreateTotalDimension}" />
+        </Border>
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="2" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14,12" Margin="0,0,0,14">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+          <Path Data="{StaticResource SymbolTextNote}" Width="15" Height="15" Stretch="Uniform" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <TextBlock Text="TỐI ƯU CHỮ SỐ DIMENSION" FontWeight="SemiBold" FontSize="{StaticResource FontSizeCaption}" Foreground="{DynamicResource PrimaryLightBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <CheckBox Content="Tự động dời text dim nhỏ (chống đè chữ)" Margin="0,0,0,8" IsChecked="{Binding AutoMoveSmallDimText}" />
+        <Grid Margin="20,0,0,0" IsEnabled="{Binding AutoMoveSmallDimText}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="Hệ số Offset:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Width="55" Height="24" TextAlignment="Center" VerticalAlignment="Center" Text="{Binding TextOffsetFactor, StringFormat=N2}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="Ngưỡng:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox Name="TextMoveThresholdTextBox" Width="50" Height="24" TextAlignment="Center" VerticalAlignment="Center" Text="{Binding TextMoveThreshold, UpdateSourceTrigger=LostFocus, StringFormat=N2}" LostFocus="xe5PNWKBZV" />
+            <TextBlock Text="(≥ 1.0)" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="{StaticResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Lưu Cấu Hình" IsDefault="True" Margin="0,0,8,0" MinWidth="110" Height="32" Style="{DynamicResource PrimaryButtonStyle}" Click="osqP9CcJjg" />
+      <Button Content="Đóng" IsCancel="True" MinWidth="80" Height="32" Style="{DynamicResource DefaultButtonStyle}" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

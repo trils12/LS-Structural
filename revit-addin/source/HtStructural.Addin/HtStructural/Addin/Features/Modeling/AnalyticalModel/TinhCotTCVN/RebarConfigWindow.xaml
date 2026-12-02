@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhCotTCVN.RebarConfigWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="Cấu Hình Thép Dọc &amp; Thép Đai" Height="620" Width="880" MinWidth="760" MinHeight="520" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" ShowInTaskbar="False" Background="{DynamicResource WindowBgBrush}" xmlns:tinhcottcvn="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhCotTCVN">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1*" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="1.15*" />
+      </Grid.ColumnDefinitions>
+      <GroupBox Grid.Column="0" Header="A. Thép chủ (Thép dọc)">
+        <Grid Margin="6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="8" />
+            <ColumnDefinition Width="1.25*" />
+          </Grid.ColumnDefinitions>
+          <Grid Column="0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="1. Đường kính (mm)" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeCaption}" Margin="0,0,0,6" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding DiameterFilters}">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Dùng" Width="46">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Đường kính" Width="*" IsReadOnly="True" Binding="{Binding Name}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+          <Grid Column="2">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="2. Số thanh tối đa theo cạnh" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeCaption}" Margin="0,0,0,6" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" CanUserSortColumns="True" HeadersVisibility="Column" SelectionMode="Extended" ItemsSource="{Binding EdgeBarLimits}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Cạnh (mm) ≤" Width="*" Binding="{Binding EdgeLimit, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Số thanh" Width="*" Binding="{Binding MaxBars, UpdateSourceTrigger=PropertyChanged}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Column="2" Header="B. Thép đai (Đề xuất tự động)">
+        <Grid Margin="6">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="145" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Row="0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="3. Đường kính đai cho phép" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeCaption}" Margin="0,0,0,6" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding StirrupDiameterFilters}">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Dùng" Width="52">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Đường kính đai" Width="*" IsReadOnly="True" Binding="{Binding Name}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+          <DockPanel Grid.Row="1" Margin="0,10,0,6" LastChildFill="False">
+            <TextBlock Text="4. Bảng khoảng cách đai gối / nhịp" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            <UniformGrid DockPanel.Dock="Right" Rows="1" Columns="3" Width="234">
+              <Button Height="26" Margin="0,0,4,0" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding AddStirrupSpacingCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolAdd}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Thêm" />
+                </StackPanel>
+              </Button>
+              <Button Height="26" Margin="0,0,4,0" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding DeleteStirrupSpacingCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolMinus}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Xóa" />
+                </StackPanel>
+              </Button>
+              <Button Height="26" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding ResetStirrupConfigCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolReset}" Width="11" Height="11" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Đặt lại" />
+                </StackPanel>
+              </Button>
+            </UniformGrid>
+          </DockPanel>
+          <DataGrid Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" CanUserSortColumns="False" HeadersVisibility="Column" SelectionMode="Extended" ItemsSource="{Binding StirrupSpacingConfigs}">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Dùng" Width="52">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="s gối (mm)" Width="*" Binding="{Binding StepSupport, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="s nhịp (mm)" Width="*" Binding="{Binding StepSpan, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Ký hiệu" Width="88" IsReadOnly="True" Binding="{Binding Display}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <ctrl:StatusFooter Grid.Row="1" StatusText="Thuật toán tự động dò tìm cấu hình thép dọc &amp; đai kinh tế nhất thỏa TCVN 5574:2018.">
+      <ctrl:StatusFooter.FooterContent>
+        <Button Content="Đóng" Width="92" Height="26" Style="{DynamicResource PrimaryButtonStyle}" Click="zZim3tvEGgd" />
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+  </Grid>
+</local_core:BaseWindow>

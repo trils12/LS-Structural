@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Column.Marks.AssignColumnMarksWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Views" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_NhTnCtMark}" Height="630" Width="620" ResizeMode="CanResize" xmlns:marks="clr-namespace:HtStructural.Addin.Features.Rebar.Column.Marks">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="{x:Type DataGrid}" TargetType="{x:Type DataGrid}">
+        <Setter Property="Foreground" Value="{StaticResource DataCellTextBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+        <Setter Property="DataGrid.RowHeaderWidth" Value="0" />
+        <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+        <Setter Property="DataGrid.CanUserAddRows" Value="False" />
+        <Setter Property="DataGrid.IsReadOnly" Value="True" />
+        <Setter Property="DataGrid.GridLinesVisibility" Value="All" />
+        <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="DataGrid.VerticalGridLinesBrush" Value="{StaticResource BorderBrush}" />
+      </Style>
+      <Style x:Key="{x:Type DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Background" Value="{StaticResource WindowBgBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Padding" Value="5,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15" TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_ThitLpQuyTc}" FontWeight="Bold" FontSize="{StaticResource FontSizeLarge}" Margin="0,0,0,15" />
+    <Border Grid.Row="1" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12">
+      <StackPanel>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_TinTPrefix}" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <TextBox Grid.Column="1" VerticalContentAlignment="Center" Height="25" Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Grid.Column="3" Text="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_SBtU}" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <TextBox Grid.Column="4" VerticalContentAlignment="Center" Height="25" Text="{Binding StartIndex, UpdateSourceTrigger=PropertyChanged}" />
+          <CheckBox Grid.Column="5" Content="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_TMuPhnBit}" VerticalAlignment="Center" Margin="20,0,0,0" FlowDirection="RightToLeft" IsChecked="{Binding IsColorize}" />
+        </Grid>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="145" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Thứ tự ưu tiên:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" Height="25" VerticalContentAlignment="Center" ItemsSource="{Binding PriorityOptions}" SelectedIndex="{Binding PriorityIndex}" />
+        </Grid>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="145" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Hướng quét mặt bằng:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" Height="25" VerticalContentAlignment="Center" ItemsSource="{Binding DirectionOptions}" SelectedIndex="{Binding DirectionIndex}" />
+        </Grid>
+        <Border Background="{DynamicResource WindowBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="8,6">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="60" />
+              <ColumnDefinition Width="15" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="50" />
+            </Grid.ColumnDefinitions>
+            <CheckBox Content="Tách tiền tố riêng cho Trụ cấy" VerticalAlignment="Center" IsChecked="{Binding SeparatePlantedPrefix}" />
+            <TextBlock Grid.Column="1" Text="Tiền tố cấy:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox Grid.Column="2" VerticalContentAlignment="Center" Height="23" Text="{Binding PlantedPrefix, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding SeparatePlantedPrefix}" />
+            <TextBlock Grid.Column="4" Text="Bắt đầu:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBox Grid.Column="5" VerticalContentAlignment="Center" Height="23" Text="{Binding PlantedStartIndex, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding SeparatePlantedPrefix}" />
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+    <Grid Row="2" Margin="0,0,0,6">
+      <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_XemTrcKtQu}" FontWeight="Bold" VerticalAlignment="Center" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="▲ Lên" Width="65" Height="24" Margin="0,0,6,0" ToolTip="Đẩy nhóm lên trước để nhận số nhỏ hơn" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding MoveUpCommand}" />
+        <Button Content="▼ Xuống" Width="65" Height="24" Margin="0,0,6,0" ToolTip="Đẩy nhóm xuống sau để nhận số lớn hơn" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding MoveDownCommand}" />
+        <Button Content="Làm mới" Width="70" Height="24" ToolTip="Tính toán lại danh sách theo quy tắc hiện tại" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding RefreshCommand}" />
+      </StackPanel>
+    </Grid>
+    <DataGrid Grid.Row="3" Margin="0,0,0,10" CanUserSortColumns="False" ItemsSource="{Binding PreviewGroups}" SelectedItem="{Binding SelectedRow}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_MarkDKin}" Width="100" Binding="{Binding ProposedMark, UpdateSourceTrigger=PropertyChanged}" />
+        <DataGridTextColumn Header="Phân Loại" Width="100" IsReadOnly="True" Binding="{Binding RoleText}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_TitDin}" Width="150" Binding="{Binding Section}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_SVTr}" Width="60" Binding="{Binding ChainCount}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_TngCt}" Width="60" Binding="{Binding Count}" />
+        <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_MT}" Width="*" Binding="{Binding Description}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_PDngAmpNg}" Width="120" Height="30" Margin="0,0,10,0" FontWeight="SemiBold" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding ApplyCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+      <Button Content="{x:Static loc:ColumnWallRebarStrings.AssignColumnMarks_Hy}" Width="80" Height="30" Style="{DynamicResource DefaultButtonStyle}" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

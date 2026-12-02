@@ -1,0 +1,1092 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="BB_InsertBtn" xml:space="preserve"><value>Chèn Lên Revit</value></data>
+  <data name="RebarViewUnobscured_SnFloors" xml:space="preserve"><value>Sàn (Floors)</value></data>
+  <data name="EE_ColSection" xml:space="preserve"><value>Tiết diện</value></data>
+  <data name="EE_TabLoad" xml:space="preserve"><value>Tải trọng</value></data>
+  <data name="EE_TabArea" xml:space="preserve"><value>Tấm</value></data>
+  <data name="EE_TabGrid" xml:space="preserve"><value>Lưới</value></data>
+  <data name="SheetNum_GroupByParam" xml:space="preserve"><value>Nhóm theo Parameter</value></data>
+  <data name="DirectionFilter_LcThpTheoPhngXNgang_Duplicate[1]" xml:space="preserve"><value>Lọc thép theo phương X (Ngang)</value></data>
+  <data name="CT_ColSection" xml:space="preserve"><value>Tiết diện Cột:</value></data>
+  <data name="FL_Title" xml:space="preserve"><value>Tải Trọng Sàn Nhanh</value></data>
+  <data name="EE_TabMaterial" xml:space="preserve"><value>Vật liệu</value></data>
+  <data name="ShowFirstLast_IuChnhHinThAi" xml:space="preserve"><value>Điều Chỉnh Hiển Thị Đai</value></data>
+  <data name="TC_TabCalc" xml:space="preserve"><value>Tính Toán - Biểu Đồ</value></data>
+  <data name="RebarViewUnobscured_ChnTtC_1" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Move3D_SelectFunction" xml:space="preserve"><value>1. Chọn chức năng</value></data>
+  <data name="TC_Connect" xml:space="preserve"><value>Kết Nối</value></data>
+  <data name="RoundCrop_BottomRight" xml:space="preserve"><value>Dưới phải</value></data>
+  <data name="AssignPartitionFromHostMark_SnFloors" xml:space="preserve"><value>Sàn (Floors)</value></data>
+  <data name="ConvertToVaryingSetView_GpThpSn" xml:space="preserve"><value>Gộp Thép Sàn</value></data>
+  <data name="TC_DisplayOpts" xml:space="preserve"><value>Hiển thị tùy chọn:</value></data>
+  <data name="EN_TabBeam" xml:space="preserve"><value>DẦM</value></data>
+  <data name="SelectStructure_StructuralConnectionsLinKt" xml:space="preserve"><value>Structural Connections (Liên kết)</value></data>
+  <data name="Move3D_CloseBtn" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AM_OnlyMissing" xml:space="preserve"><value>Chỉ tạo chưa có Analytical Model</value></data>
+  <data name="DirectionFilter_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="CountElementsByMark_VchWalls" xml:space="preserve"><value>Vách (Walls)</value></data>
+  <data name="BB_StirrupCk" xml:space="preserve"><value>Thép đai</value></data>
+  <data name="SheetNum_Find" xml:space="preserve"><value>Tìm kiếm:</value></data>
+  <data name="EE_CopyXGrids" xml:space="preserve"><value>📋 Copy X Grids</value></data>
+  <data name="ColorManager_ThngK" xml:space="preserve"><value>Thống kê:</value></data>
+  <data name="ColorManager_MuRandom" xml:space="preserve"><value>Màu random</value></data>
+  <data name="WD_District" xml:space="preserve"><value>Huyện / Quận:</value></data>
+  <data name="TD_StirrupRebar" xml:space="preserve"><value>Cốt đai:</value></data>
+  <data name="WL_DeleteTip" xml:space="preserve"><value>Xóa</value></data>
+  <data name="ColorManager_ChnMu" xml:space="preserve"><value>Chọn màu</value></data>
+  <data name="ColorManager_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="AssignPartitionFromHostMark_CtStructuralColumns" xml:space="preserve"><value>Cột (Structural Columns)</value></data>
+  <data name="CreateView_OrigName" xml:space="preserve"><value>Tên Gốc</value></data>
+  <data name="ColorManager_TiPreset" xml:space="preserve"><value>Tải Preset</value></data>
+  <data name="ColorManager_ITng0" xml:space="preserve"><value>Đối tượng: 0</value></data>
+  <data name="LV_ZoomTip" xml:space="preserve"><value>Zoom tới nhóm tải này</value></data>
+  <data name="WL_SaveTip" xml:space="preserve"><value>Lưu/Cập nhật</value></data>
+  <data name="RC_Title" xml:space="preserve"><value>Cấu Hình Bảng Tra Mặc Định - Bố Trí Thép Dầm</value></data>
+  <data name="ShowFirstLast_LoiTrAiCNumberwithspacing" xml:space="preserve"><value>Loại trừ đai có NumberWithSpacing</value></data>
+  <data name="ColorManager_ChnMuVGnMuChoITngChn" xml:space="preserve"><value>Chọn màu và gán màu cho đối tượng đã chọn</value></data>
+  <data name="TC_SectionCanvas" xml:space="preserve"><value>MẶT CẮT TIẾT DIỆN</value></data>
+  <data name="DirectionFilter_LcThpTheoPhngXNgang" xml:space="preserve"><value>Lọc thép theo phương X (ngang)</value></data>
+  <data name="FloorLegend_ApplyToView" xml:space="preserve"><value>Áp dụng cho View</value></data>
+  <data name="Purge_CloseBtn" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Move3D_Move" xml:space="preserve"><value>Di chuyển</value></data>
+  <data name="Move3D_Copy" xml:space="preserve"><value>Sao chép</value></data>
+  <data name="SelectStructure_WallsVch" xml:space="preserve"><value>Walls (Vách)</value></data>
+  <data name="FL_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="RoundCrop_Segments" xml:space="preserve"><value>Số đoạn tạo cung bo:</value></data>
+  <data name="SelectElementByParameter_Loi" xml:space="preserve"><value>Loại:</value></data>
+  <data name="SelectElementByParameter_CLp" xml:space="preserve"><value>Cô Lập</value></data>
+  <data name="SelectElementByParameter_Chn" xml:space="preserve"><value>Đã chọn: </value></data>
+  <data name="FL_AssignEtabsTip" xml:space="preserve"><value>Gán trực tiếp sang các phần tử Area đang được chọn trong ETABS</value></data>
+  <data name="SheetNum_Suffix" xml:space="preserve"><value>Hậu tố (Suffix):</value></data>
+  <data name="TC_Offset" xml:space="preserve"><value>Khoảng cách X,Y chéo góc cách tâm cột (mm):</value></data>
+  <data name="TagMultiRebar_VTr" xml:space="preserve"><value>Vị trí (%):</value></data>
+  <data name="EE_CopyYGrids" xml:space="preserve"><value>📋 Copy Y Grids</value></data>
+  <data name="ShowFirstLast_KhiPhcAll" xml:space="preserve"><value>Khôi phục (All)</value></data>
+  <data name="TD_ForceSLS" xml:space="preserve"><value>Nội lực TTGH2 (Tiêu chuẩn)</value></data>
+  <data name="TD_ForceULS" xml:space="preserve"><value>Nội lực TTGH1 (Tính toán)</value></data>
+  <data name="SheetCopy_SelectSheets" xml:space="preserve"><value>Chọn Sheet cần sao chép</value></data>
+  <data name="TC_AnnotHeader" xml:space="preserve"><value>Thiết lập Ghi Text Lên Mặt Bằng Revit</value></data>
+  <data name="ConvertToVaryingSetView_GpThpSnVaryingRebarSet_Duplicate[1]" xml:space="preserve"><value>Gộp Thép Sàn - Varying Rebar Set</value></data>
+  <data name="RC_EqualSupport" xml:space="preserve"><value>Gia cường gối Trái/Phải bằng nhau</value></data>
+  <data name="FloorLegend_Title" xml:space="preserve"><value>Tạo Filter &amp; Legend cho Sàn</value></data>
+  <data name="RC_LongRebar" xml:space="preserve"><value>Thép dọc</value></data>
+  <data name="Create3D_Suffix" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="RoundCrop_SelectViews" xml:space="preserve"><value>Chọn view trong dự án</value></data>
+  <data name="TS_CrackDetail" xml:space="preserve"><value>Chi tiết tính nứt</value></data>
+  <data name="WL_ColStoryH" xml:space="preserve"><value>C.Cao Tầng (m)</value></data>
+  <data name="SelectElement2D_BChnTtC" xml:space="preserve"><value>Bỏ Chọn Tất Cả</value></data>
+  <data name="WD_BeamWindGroup" xml:space="preserve"><value>Gán Tải Dầm Biên</value></data>
+  <data name="SelectStructure_ChnCcLoiITngCnQut" xml:space="preserve"><value>Chọn các loại đối tượng cần quét:</value></data>
+  <data name="CopyLink_MapFamily" xml:space="preserve"><value>3. Map Family &amp; Tiết diện</value></data>
+  <data name="RebarViewUnobscured_BtUnobscured" xml:space="preserve"><value>Bật Unobscured</value></data>
+  <data name="SelectStructure_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="DirectionFilter_PhngX" xml:space="preserve"><value>Phương X →</value></data>
+  <data name="DirectionFilter_PhngY" xml:space="preserve"><value>Phương Y ↑</value></data>
+  <data name="EE_ColThickness" xml:space="preserve"><value>Dày (m)</value></data>
+  <data name="EE_TabFrame" xml:space="preserve"><value>Thanh</value></data>
+  <data name="SelectCrop_ShowCropBox" xml:space="preserve"><value>Hiển thị khung Crop</value></data>
+  <data name="CT_HeaderTitle" xml:space="preserve"><value>Analytical Cầu Thang</value></data>
+  <data name="EE_TabCombo" xml:space="preserve"><value>Tổ hợp</value></data>
+  <data name="BB_ConcreteGrade" xml:space="preserve"><value>Nhóm Cấp Độ Bền:</value></data>
+  <data name="Purge_Note" xml:space="preserve"><value>Lưu ý: Chỉ các đối tượng không sử dụng, không có phụ thuộc mới có thể bị xoá an toàn. Một số đối tượng hệ thống hoặc đang được tham chiếu sẽ không bị ảnh hưởng.</value></data>
+  <data name="CopyLink_Status" xml:space="preserve"><value>Trạng thái:</value></data>
+  <data name="TagMultiRebar_KiuBendingDetail" xml:space="preserve"><value>Kiểu Bending Detail:</value></data>
+  <data name="TagMultiRebar_KiuDimension" xml:space="preserve"><value>Kiểu Dimension:</value></data>
+  <data name="AutoFloorCreation_XaSnBinExteriorWaste" xml:space="preserve"><value>Xóa sàn biên (Exterior Waste)</value></data>
+  <data name="TS_TabForce" xml:space="preserve"><value>Nội lực ETABS</value></data>
+  <data name="WD_TabInput" xml:space="preserve"><value>Nhập Liệu (ETABS)</value></data>
+  <data name="CT_Markpoint" xml:space="preserve"><value>Điểm chèn (Markpoint):</value></data>
+  <data name="CreateView_OrigLevel" xml:space="preserve"><value>Level Gốc</value></data>
+  <data name="Move3D_Distance" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="EE_TabStory" xml:space="preserve"><value>Tầng</value></data>
+  <data name="RoundCrop_Parameters" xml:space="preserve"><value>Thông số bo</value></data>
+  <data name="Move3D_ByCount" xml:space="preserve"><value>Theo tổng số lượng</value></data>
+  <data name="SelectStructure_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="TS_CoverLabel" xml:space="preserve"><value>Bảo vệ (mép cốt đai, mm):</value></data>
+  <data name="WD_Leeward" xml:space="preserve"><value>Hút gió:</value></data>
+  <data name="TD_LongRebar" xml:space="preserve"><value>Cốt dọc:</value></data>
+  <data name="CreateView_SelectAll" xml:space="preserve"><value>✓ Chọn Tất Cả</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiMu" xml:space="preserve"><value>Chiều dài mẫu:</value></data>
+  <data name="CountElementsByMark_ThamSGnChoThp" xml:space="preserve"><value>Tham số gán cho thép</value></data>
+  <data name="SheetNum_Prefix" xml:space="preserve"><value>Tiền tố (Prefix):</value></data>
+  <data name="CopyLink_CopyBtn" xml:space="preserve"><value>📋 Sao chép (Copy)</value></data>
+  <data name="SelectElementByParameter_Mu" xml:space="preserve"><value>Màu:</value></data>
+  <data name="CountElementsByMark_MCuKinVGnChoThp" xml:space="preserve"><value>Đếm Cấu Kiện Và Gán Cho Thép</value></data>
+  <data name="TagMultiRebar_CuHnhChung" xml:space="preserve"><value>Cấu hình Chung:</value></data>
+  <data name="WD_GeneralInfo" xml:space="preserve"><value>Thông Tin Chung</value></data>
+  <data name="RebarViewUnobscured_NhinThp" xml:space="preserve"><value>Ẩn/Hiện Thép</value></data>
+  <data name="TC_TextPosition" xml:space="preserve"><value>Vị trí đặt Text:</value></data>
+  <data name="CreateView_DeselectAll" xml:space="preserve"><value>✗ Bỏ Chọn</value></data>
+  <data name="LC_LookupTCVN" xml:space="preserve"><value>Tra Cứu Bảng TCVN</value></data>
+  <data name="CreateView_CustomName" xml:space="preserve"><value>Tên Tuỳ Chỉnh</value></data>
+  <data name="CategoryAppearance_GnVtLiu" xml:space="preserve"><value>Gán vật liệu</value></data>
+  <data name="WD_ColStory" xml:space="preserve"><value>Tầng</value></data>
+  <data name="EE_ColMaterial" xml:space="preserve"><value>Vật liệu</value></data>
+  <data name="TC_ApplyRevit" xml:space="preserve"><value>Thực Thi Vẽ Tới Revit</value></data>
+  <data name="CreateView_SelectViews" xml:space="preserve"><value>Chọn Views</value></data>
+  <data name="TagMultiRebar_QutChnVNhV" xml:space="preserve"><value>QUÉT CHỌN VÀ ĐỊNH VỊ</value></data>
+  <data name="TagMultiRebar_QutChnVT2d" xml:space="preserve"><value>QUÉT CHỌN VÀ ĐẶT 2D</value></data>
+  <data name="TagMultiRebar_QutChnVTag" xml:space="preserve"><value>QUÉT CHỌN VÀ TAG</value></data>
+  <data name="FL_DeadLoadCaseTip" xml:space="preserve"><value>Load Case để gán Tĩnh tải</value></data>
+  <data name="TC_RenameEtabsTip" xml:space="preserve"><value>Đổi tên cột ETABS thành dạng CT_200x300_4d20(1.54%)</value></data>
+  <data name="ElementNumbering_TPhiQuaTriTTrnXung" xml:space="preserve"><value>Từ phải qua trái – từ trên xuống</value></data>
+  <data name="FloorLegend_RefreshHatch" xml:space="preserve"><value>Làm mới Hatch</value></data>
+  <data name="ElementNumbering_SDngBLcPhngDm" xml:space="preserve"><value>Sử dụng bộ lọc phương dầm</value></data>
+  <data name="SheetNum_SelectSheets" xml:space="preserve"><value>Chọn Sheet để đánh số lại</value></data>
+  <data name="SelectElementByParameter_GiTrParameter" xml:space="preserve"><value>Giá trị Parameter</value></data>
+  <data name="FloorLegend_FilterForView" xml:space="preserve"><value>Tạo filter cho View</value></data>
+  <data name="RoundCrop_Radius" xml:space="preserve"><value>Bán kính bo (mm):</value></data>
+  <data name="FloorLegend_FilterNameRule" xml:space="preserve"><value>Quy cách đặt tên filter:</value></data>
+  <data name="TD_RebarCheck" xml:space="preserve"><value>Thép đã bố trí (Kiểm tra)</value></data>
+  <data name="SheetNum_RestartPerGroup" xml:space="preserve"><value>Bắt đầu lại số cho mỗi nhóm</value></data>
+  <data name="EN_ScanBeamTip" xml:space="preserve"><value>Quét dầm trên tầng đã chọn và tự động gom nhóm đồng trục</value></data>
+  <data name="ColorManager_LutiPresetMu" xml:space="preserve"><value>Lưu/tải preset màu</value></data>
+  <data name="EE_VLEtabs" xml:space="preserve"><value>→ VL ETABS</value></data>
+  <data name="RebarViewUnobscured_QutNgKnh" xml:space="preserve"><value>Quét đường kính</value></data>
+  <data name="EN_ColStatus" xml:space="preserve"><value>Trạng Thái</value></data>
+  <data name="WD_BeamXDir" xml:space="preserve"><value>Dầm biên phương X:</value></data>
+  <data name="WD_BeamYDir" xml:space="preserve"><value>Dầm biên phương Y:</value></data>
+  <data name="EE_VLRevit" xml:space="preserve"><value>VL Revit</value></data>
+  <data name="CountElementsByMark_CtMTheoMarkLevel" xml:space="preserve"><value>Cột (đếm theo Mark + Level)</value></data>
+  <data name="WL_LoadEtabs" xml:space="preserve"><value>Load Dầm (Etabs)</value></data>
+  <data name="TD_Title_Duplicate[1]" xml:space="preserve"><value>Tính Dầm BTCT — TCVN 5574-2018</value></data>
+  <data name="LC_DataSource" xml:space="preserve"><value>Nguồn dữ liệu:</value></data>
+  <data name="TD_Material" xml:space="preserve"><value>Vật liệu</value></data>
+  <data name="SelectCrop_OffsetLabel" xml:space="preserve"><value>Nhập giá trị Offset (mm):</value></data>
+  <data name="WL_LoadTable" xml:space="preserve"><value>Bảng gán tải</value></data>
+  <data name="LC_ParamsGroup" xml:space="preserve"><value>Tham số tính toán</value></data>
+  <data name="ConfigManager_LuThayISave" xml:space="preserve"><value>Lưu Thay Đổi (Save)</value></data>
+  <data name="WL_PlasterDensity" xml:space="preserve"><value>TL riêng vữa (kN/m3):</value></data>
+  <data name="ConvertToVaryingSetView_ToSet_Duplicate[1]" xml:space="preserve"><value>Tạo Set</value></data>
+  <data name="SelectStructure_StructuralFramingDm" xml:space="preserve"><value>Structural Framing (Dầm)</value></data>
+  <data name="WD_Parapet" xml:space="preserve"><value>Lan can hlc (m):</value></data>
+  <data name="ColorManager_UndoredoCcThaoTcGnMu" xml:space="preserve"><value>Undo/Redo các thao tác gán màu</value></data>
+  <data name="CreateView_ClearReview" xml:space="preserve"><value>Xóa toàn bộ review</value></data>
+  <data name="CountElementsByMark_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="SheetNum_Target" xml:space="preserve"><value>Mục tiêu:</value></data>
+  <data name="ConfigManager_TiLiRefresh" xml:space="preserve"><value>Tải Lại (Refresh)</value></data>
+  <data name="WL_PlasterCoeff" xml:space="preserve"><value>Hệ số VT Vữa:</value></data>
+  <data name="DirectionFilter_KhngLcTheoPhng" xml:space="preserve"><value>Không lọc theo phương</value></data>
+  <data name="WL_PlasterThick" xml:space="preserve"><value>Dày vữa trát 2 mặt (mm):</value></data>
+  <data name="TS_DisplayOpts" xml:space="preserve"><value>Hiển thị tùy chọn: </value></data>
+  <data name="TS_CrackMoment" xml:space="preserve"><value>Dùng M tính toán kiểm tra vết nứt</value></data>
+  <data name="LV_RefreshTip" xml:space="preserve"><value>Làm mới danh sách</value></data>
+  <data name="SelectElementByParameter_DanhMc" xml:space="preserve"><value>Danh mục:</value></data>
+  <data name="TS_ConcreteGrade" xml:space="preserve"><value>Cấp độ bền:</value></data>
+  <data name="ViewFilter_Execute" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="TagMultiRebar_KhongCchTSymbolMm" xml:space="preserve"><value>Khoảng cách đặt Symbol (mm):</value></data>
+  <data name="RebarViewUnobscured_XaMuTTrVMcNh" xml:space="preserve"><value>Xóa màu đã tô, trở về mặc định</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiTemplate" xml:space="preserve"><value>Chiều dài template: </value></data>
+  <data name="WL_BtnApplyRevit" xml:space="preserve"><value>Gán Tải (Revit)</value></data>
+  <data name="CreateView_FullName" xml:space="preserve"><value>Tên Hoàn chỉnh</value></data>
+  <data name="RC_SpacingSupp" xml:space="preserve"><value>Khoảng cách đai gối (mm):</value></data>
+  <data name="TagMultiRebar_KiuAnnotation" xml:space="preserve"><value>Kiểu Annotation:</value></data>
+  <data name="SlabRebarVisibility_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="FL_AddLayer" xml:space="preserve"><value>Thêm Lớp</value></data>
+  <data name="ShowFirstLast_HinThChThanhUVCuiCaAi" xml:space="preserve"><value>Hiển thị chỉ thanh đầu và cuối của đai</value></data>
+  <data name="RC_SaveConfig" xml:space="preserve"><value>💾 Lưu Cấu Hình Database</value></data>
+  <data name="CopyLink_ParamName" xml:space="preserve"><value>Tên tham số:</value></data>
+  <data name="EE_OriginLabel" xml:space="preserve"><value>Gốc tọa độ:</value></data>
+  <data name="ElementNumbering_ChnITng" xml:space="preserve"><value>📋 Chọn đối tượng</value></data>
+  <data name="FL_StatusReady" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="WD_StoryInfo" xml:space="preserve"><value>Thông Tin Tầng (từ ETABS)</value></data>
+  <data name="WD_Aerodynamic" xml:space="preserve"><value>Khí động:</value></data>
+  <data name="AM_Display" xml:space="preserve"><value>Hiển thị</value></data>
+  <data name="LC_Ucombo" xml:space="preserve"><value>Tổ hợp cơ bản (TTGH1 - UCOMBO)</value></data>
+  <data name="EE_PickOrigin" xml:space="preserve"><value>🎯 Chọn điểm</value></data>
+  <data name="SheetNum_ReplaceWith" xml:space="preserve"><value>Thay thế bằng:</value></data>
+  <data name="ViewFilter_SelectMode" xml:space="preserve"><value>Chọn đối tượng làm việc:</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiTemplate_Duplicate[1]" xml:space="preserve"><value>Chiều dài Template: </value></data>
+  <data name="AssignPartitionFromHostMark_GnPartition" xml:space="preserve"><value>Gán Partition</value></data>
+  <data name="ColorManager_LuPreset" xml:space="preserve"><value>Lưu Preset</value></data>
+  <data name="CreateView_NamingRule" xml:space="preserve"><value>Quy Tắc Đặt Tên</value></data>
+  <data name="TC_ReadForces" xml:space="preserve"><value>Đọc Nội Lực</value></data>
+  <data name="CreateView_NamingNote" xml:space="preserve"><value>Lưu ý: Quy tắc đặt tên áp dụng theo giá trị trong cột 'Quy Tắc Đặt Tên'</value></data>
+  <data name="Align_CenterX" xml:space="preserve"><value>Giữa X</value></data>
+  <data name="BB_NamingTool" xml:space="preserve"><value>Đặt Tên ETABS</value></data>
+  <data name="FL_MaterialDB" xml:space="preserve"><value>📋 Cơ sở dữ liệu Vật liệu</value></data>
+  <data name="CT_HeaderSub" xml:space="preserve"><value>Dựng sơ đồ tính cầu thang 3 vế bằng Floor</value></data>
+  <data name="AM_PhysicalHeader" xml:space="preserve"><value>Vật lý</value></data>
+  <data name="ColorManager_XemPreviewMuTrcKhiPDng" xml:space="preserve"><value>Xem preview màu trước khi áp dụng</value></data>
+  <data name="LC_ServiceCombo" xml:space="preserve"><value>Tổ hợp nứt, võng (TTGH2)</value></data>
+  <data name="CT_BeamSection" xml:space="preserve"><value>Tiết diện Dầm:</value></data>
+  <data name="DirectionFilter_TtC_Duplicate[1]" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="ViewFilter_SourceFilter" xml:space="preserve"><value>Filter (Nguồn)</value></data>
+  <data name="FL_SaveDB" xml:space="preserve"><value>💾 Lưu CSDL</value></data>
+  <data name="Move3D_SelectDirection" xml:space="preserve"><value>2. Chọn hướng di chuyển</value></data>
+  <data name="AM_SelectElements" xml:space="preserve"><value>Chọn cấu kiện</value></data>
+  <data name="LC_Scombo" xml:space="preserve"><value>Tổ hợp móng (TTGH2 - SCOMBO)</value></data>
+  <data name="TD_ExportTip" xml:space="preserve"><value>Sắp có</value></data>
+  <data name="SelectStructure_StructuralTrussesDn" xml:space="preserve"><value>Structural Trusses (Dàn)</value></data>
+  <data name="ConvertToVaryingSetView_SThanhChn" xml:space="preserve"><value>Số thanh đã chọn:</value></data>
+  <data name="SelectElementByParameter_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="EN_SelectStoryTip" xml:space="preserve"><value>Chọn tầng cần đánh số dầm</value></data>
+  <data name="ConfigManager_NhpTExcelImport" xml:space="preserve"><value>Nhập từ Excel (Import)</value></data>
+  <data name="AM_StatusReady" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="RebarViewUnobscured_ThpNgDnPath_1" xml:space="preserve"><value>Thép đường dẫn (Path)</value></data>
+  <data name="EE_ResetOriginTip" xml:space="preserve"><value>Đặt lại gốc tọa độ về (0, 0)</value></data>
+  <data name="TS_TopRebarGrp" xml:space="preserve"><value>Thông số thép lớp trên</value></data>
+  <data name="Purge_AllObjects" xml:space="preserve"><value>Toàn bộ đối tượng</value></data>
+  <data name="ConvertToVaryingSetView_SnSng_Duplicate[1]" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="TS_Humidity" xml:space="preserve"><value>Độ ẩm môi trường (%):</value></data>
+  <data name="TC_Title" xml:space="preserve"><value>Tính Toán Cột BTCT — Biểu Đồ Tương Tác N-M</value></data>
+  <data name="RebarViewUnobscured_BngMuTheoNgKnh" xml:space="preserve"><value>Bảng màu theo đường kính:</value></data>
+  <data name="TC_Rebar" xml:space="preserve"><value>Thép</value></data>
+  <data name="TS_SyncForces" xml:space="preserve"><value>Lọc nội lực ETABS</value></data>
+  <data name="Align_LabelCenter" xml:space="preserve"><value>Giữa</value></data>
+  <data name="FL_NewGroupTip" xml:space="preserve"><value>Thêm Group mới</value></data>
+  <data name="ConvertToVaryingSetView_LoiThp_Duplicate[1]" xml:space="preserve"><value>Loại thép:</value></data>
+  <data name="ColorManager_LuCcThaoTcSPDngChoCcITngCChnTr" xml:space="preserve"><value>Lưu ý: Các thao tác sẽ áp dụng cho các đối tượng đã được chọn trong bảng bên trái.</value></data>
+  <data name="TC_FilterColumn" xml:space="preserve"><value>Cột</value></data>
+  <data name="AssignPartitionFromHostMark_GnPartitionChoThpTHostMark" xml:space="preserve"><value>Gán Partition Cho Thép Từ Host Mark</value></data>
+  <data name="CreateView_DeleteSelected" xml:space="preserve"><value>Xóa dòng được chọn</value></data>
+  <data name="WD_ColWBeamTC" xml:space="preserve"><value>W dầm TC</value></data>
+  <data name="AM_ScopeAll" xml:space="preserve"><value>Toàn bộ</value></data>
+  <data name="CreateView_TabConfig" xml:space="preserve"><value>Cấu Hình</value></data>
+  <data name="ViewFilter_PullTooltip" xml:space="preserve"><value>Xóa filter khỏi danh sách đích</value></data>
+  <data name="CreateView_TabCreate" xml:space="preserve"><value>Tạo View</value></data>
+  <data name="TS_CalcDesign" xml:space="preserve"><value>Tính Thép Sàn (TCVN 5574:2018)</value></data>
+  <data name="ColorManager_ChnCategoryVFilterTheoParamete" xml:space="preserve"><value>Chọn category và filter theo parameter</value></data>
+  <data name="FL_DeadLoadTitle" xml:space="preserve"><value>Tĩnh Tải (Dead Load)</value></data>
+  <data name="CategoryAppearance_KhiPhcView" xml:space="preserve"><value>Khôi phục View</value></data>
+  <data name="AssignPartitionFromHostMark_VchWalls" xml:space="preserve"><value>Vách (Walls)</value></data>
+  <data name="TC_InputHeader" xml:space="preserve"><value>Thông Số Đầu Vào</value></data>
+  <data name="WD_AssignBeamWind" xml:space="preserve"><value>Gán Tải Dầm Biên</value></data>
+  <data name="EE_ExportTip" xml:space="preserve"><value>Gửi mô hình sang ETABS</value></data>
+  <data name="DirectionFilter_PhngY_Duplicate[1]" xml:space="preserve"><value>Phương Y</value></data>
+  <data name="SheetCopy_DuplicateLegends" xml:space="preserve"><value>Tạo bản sao mới cho Legends</value></data>
+  <data name="RoundCrop_ColType" xml:space="preserve"><value>Loại</value></data>
+  <data name="EN_ScanBeams" xml:space="preserve"><value>Quét Dầm Tầng Này</value></data>
+  <data name="SheetCopy_TitleblockSettings" xml:space="preserve"><value>Thiết lập Khung tên</value></data>
+  <data name="FL_BtnAssignEtabs" xml:space="preserve"><value>Gán (Etabs)</value></data>
+  <data name="ConfigManager_GhiCh" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="ConfigManager_AGi_1" xml:space="preserve"><value>a Gối</value></data>
+  <data name="RebarViewUnobscured_ClickIMu" xml:space="preserve"><value>Click để đổi màu</value></data>
+  <data name="ConfigManager_NgyLu" xml:space="preserve"><value>Ngày Lưu</value></data>
+  <data name="SelectCrop_Title" xml:space="preserve"><value>Thiết lập Crop View</value></data>
+  <data name="ConfigManager_Loi_1" xml:space="preserve"><value>Loại</value></data>
+  <data name="ConfigManager_Tng_1" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ConfigManager_ThpCh" xml:space="preserve"><value>Thép chủ: </value></data>
+  <data name="SelectRebarByCategory_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="WL_Title" xml:space="preserve"><value>Tải Trọng Tường Nhanh</value></data>
+  <data name="AM_Foundation" xml:space="preserve"><value>Móng (Foundation)</value></data>
+  <data name="FloorLegend_CreateFilter" xml:space="preserve"><value>Tạo Filter?</value></data>
+  <data name="LC_Reload" xml:space="preserve"><value>Tải lại</value></data>
+  <data name="SelectRebarByCategory_CtStructuralColumns" xml:space="preserve"><value>Cột (Structural Columns)</value></data>
+  <data name="SelectElementByParameter_ChnITngTheoParameter" xml:space="preserve"><value>Chọn đối tượng theo Parameter</value></data>
+  <data name="AM_DeselectAll" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="ColorManager_CategoryChn0" xml:space="preserve"><value>Category đã chọn: 0</value></data>
+  <data name="TC_ColDiameter" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="RoundCrop_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Align_Right" xml:space="preserve"><value>Phải →</value></data>
+  <data name="Align_Title" xml:space="preserve"><value>Căn chỉnh Viewport</value></data>
+  <data name="EE_CollectTip" xml:space="preserve"><value>Đọc dữ liệu từ mô hình Analytical</value></data>
+  <data name="SlabRebarVisibility_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="CreateView_CreateBtn" xml:space="preserve"><value>Tạo Views</value></data>
+  <data name="FL_ColHSVTDefault" xml:space="preserve"><value>HSVT (mặc định)</value></data>
+  <data name="Align_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ColorManager_MuHinTi_1" xml:space="preserve"><value>Màu hiện tại</value></data>
+  <data name="AM_FoundShort" xml:space="preserve"><value>Móng</value></data>
+  <data name="RoundCrop_ExecuteScope" xml:space="preserve"><value>Thực thi cho View</value></data>
+  <data name="ConfigManager_CuHnhVchComingSoon" xml:space="preserve"><value>Cấu hình Vách (Coming Soon)</value></data>
+  <data name="Move3D_TabArrayPath" xml:space="preserve"><value>Array theo đường dẫn</value></data>
+  <data name="RebarViewUnobscured_MngStructuralFoundations" xml:space="preserve"><value>Móng (Structural Foundations)</value></data>
+  <data name="ConvertToVaryingSetView_SThanhCTnh_Duplicate[1]" xml:space="preserve"><value>Số thanh ước tính: </value></data>
+  <data name="BB_GroupConfig" xml:space="preserve"><value>Thiết Lập Nhóm</value></data>
+  <data name="FL_DeleteConfigTip" xml:space="preserve"><value>Xóa Config</value></data>
+  <data name="TS_ConnBtn" xml:space="preserve"><value>K.Nối - Tải trọn bộ Strip Forces</value></data>
+  <data name="RebarViewUnobscured_CtStructuralColumns" xml:space="preserve"><value>Cột (Structural Columns)</value></data>
+  <data name="WD_ColBeamLeeward" xml:space="preserve"><value>Hút gió</value></data>
+  <data name="WL_AreaLoadTitle" xml:space="preserve"><value>Tải Trọng 1m² Tường</value></data>
+  <data name="EN_OnlySelected" xml:space="preserve"><value>Chỉ dầm được chọn</value></data>
+  <data name="WD_ReadEtabs" xml:space="preserve"><value>Đọc từ ETABS</value></data>
+  <data name="WL_LoadEtabsTip" xml:space="preserve"><value>Lấy danh sách các Dầm đang được chọn trong ETABS</value></data>
+  <data name="AM_StatusCanceled" xml:space="preserve"><value>Đã hủy chọn</value></data>
+  <data name="AM_BtnApply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="EE_Title" xml:space="preserve"><value>Xuất sang ETABS</value></data>
+  <data name="AM_BtnClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="TS_CrackShort" xml:space="preserve"><value>Vết nứt ngắn hạn (mm):</value></data>
+  <data name="TS_SlabThick" xml:space="preserve"><value>Chiều dày sàn (mm):</value></data>
+  <data name="TD_BtnClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="WL_WallConfig" xml:space="preserve"><value>Thiết lập cấu tạo tường</value></data>
+  <data name="CategoryAppearance_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="CategoryAppearance_GnMu" xml:space="preserve"><value>Gán Màu</value></data>
+  <data name="CT_ThreeFlight" xml:space="preserve"><value>Thang 3 vế (2 Chiếu nghỉ)</value></data>
+  <data name="TS_MomentDisplay" xml:space="preserve"><value>Nội lực Moment</value></data>
+  <data name="Create3D_Note" xml:space="preserve"><value>* Nhập bằng mm. Nếu có level phía trên, giới hạn trên sẽ tự giảm cách tối thiểu 30 mm.</value></data>
+  <data name="AssignPartitionFromHostMark_LcThpTheoCategoryHost" xml:space="preserve"><value>Lọc thép theo category host:</value></data>
+  <data name="BB_EtabsCombos" xml:space="preserve"><value>TỔ HỢP TỪ ETABS</value></data>
+  <data name="TagMultiRebar_Family2Lp" xml:space="preserve"><value>Family 2 Lớp:</value></data>
+  <data name="ConfigManager_XutExcelExport" xml:space="preserve"><value>Xuất Excel (Export)</value></data>
+  <data name="CE_NameLabel" xml:space="preserve"><value>Tên Tổ Hợp Bao:</value></data>
+  <data name="FL_ColPanelId" xml:space="preserve"><value>Panel ID</value></data>
+  <data name="WD_Terrain" xml:space="preserve"><value>Dạng địa hình:</value></data>
+  <data name="SelectStructure_ChnITngKtCu" xml:space="preserve"><value>Chọn đối tượng Kết cấu</value></data>
+  <data name="LC_MappingNote" xml:space="preserve"><value>Phân loại các trường hợp tải đã khai báo trong Revit hoặc ETABS để áp dụng đúng hệ số theo chuẩn.</value></data>
+  <data name="SelectStructure_GenericModelsMHnhChung" xml:space="preserve"><value>Generic Models (Mô hình chung)</value></data>
+  <data name="TC_TabEtabs" xml:space="preserve"><value>Nhập Nội Lực (ETABS)</value></data>
+  <data name="WD_ModalAnalysis" xml:space="preserve"><value>Bảng Modal Analysis (từ ETABS)</value></data>
+  <data name="Align_LabelOffset" xml:space="preserve"><value>Căn chỉnh Tiêu đề (Label Offset)</value></data>
+  <data name="WD_DirX" xml:space="preserve"><value>Gió theo Phương X</value></data>
+  <data name="WD_DirY" xml:space="preserve"><value>Gió theo Phương Y</value></data>
+  <data name="WD_PsiT" xml:space="preserve"><value>ψt (tổ hợp gió):</value></data>
+  <data name="RoundCrop_BottomLeft" xml:space="preserve"><value>Dưới trái</value></data>
+  <data name="CreateView_AddToReview" xml:space="preserve"><value>→ Thêm vào Review</value></data>
+  <data name="CountElementsByMark_ViCtMTheoMarkLevelGnChoThpTMng" xml:space="preserve"><value>* Với Cột: đếm theo Mark + Level, gán cho thép từ móng lên mái</value></data>
+  <data name="ConfigManager_ThngTinChiTit_1" xml:space="preserve"><value>THÔNG TIN CHI TIẾT</value></data>
+  <data name="ConfigManager_ThngTinChiTit_2" xml:space="preserve"><value>THÔNG TIN CHI TIẾT</value></data>
+  <data name="ConvertToVaryingSetView_HostSn_Duplicate[1]" xml:space="preserve"><value>Host (Sàn):</value></data>
+  <data name="DC_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="BB_NamingTip" xml:space="preserve"><value>Mở công cụ đánh số cấu kiện Cột/Dầm trên ETABS</value></data>
+  <data name="TD_ResultHeader" xml:space="preserve"><value>KẾT QUẢ TÍNH TOÁN</value></data>
+  <data name="FL_ColThick" xml:space="preserve"><value>Dày (mm)</value></data>
+  <data name="CategoryAppearance_HuB" xml:space="preserve"><value>Huỷ Bỏ</value></data>
+  <data name="WD_ClearLoad" xml:space="preserve"><value>Xóa Tải</value></data>
+  <data name="FL_ColGroup" xml:space="preserve"><value>Group Tải</value></data>
+  <data name="RebarViewUnobscured_VchWalls_1" xml:space="preserve"><value>Vách (Walls)</value></data>
+  <data name="EE_ColShape" xml:space="preserve"><value>Hình dạng</value></data>
+  <data name="WL_LoadCaseLabel" xml:space="preserve"><value>Loại Tải Gán:</value></data>
+  <data name="FL_ColLevel" xml:space="preserve"><value>Tên Tầng</value></data>
+  <data name="LC_ColNature" xml:space="preserve"><value>Bản chất</value></data>
+  <data name="TD_ImportForces" xml:space="preserve"><value>📥 Nạp Nội Lực Đã Chọn</value></data>
+  <data name="CE_Subtitle" xml:space="preserve"><value>Nhóm các tổ hợp đã chọn dưới biểu đồ Envelope</value></data>
+  <data name="ColorManager_CLp" xml:space="preserve"><value>Cô lập</value></data>
+  <data name="ColorManager_Chn" xml:space="preserve"><value>Đã chọn: </value></data>
+  <data name="SelectElementByParameter_IuKinLc" xml:space="preserve"><value>Điều kiện lọc</value></data>
+  <data name="TagMultiRebar_XaCuHnhChn" xml:space="preserve"><value>Xóa cấu hình đã chọn</value></data>
+  <data name="FL_BtnApplyRevit" xml:space="preserve"><value>Gán Tải (Revit)</value></data>
+  <data name="LV_GroupMode" xml:space="preserve"><value>Chế độ nhóm:</value></data>
+  <data name="CreateView_Step1" xml:space="preserve"><value>Bước 1: Chọn Levels và Views để thêm vào danh sách</value></data>
+  <data name="CreateView_Step2" xml:space="preserve"><value>Bước 2: Kiểm tra danh sách Review</value></data>
+  <data name="AutoFloorCreation_LoiSn" xml:space="preserve"><value>Loại Sàn:</value></data>
+  <data name="EE_ColDirection" xml:space="preserve"><value>Hướng</value></data>
+  <data name="CreateView_Title" xml:space="preserve"><value>Tạo View Hàng Loạt</value></data>
+  <data name="EE_TabAreaSection" xml:space="preserve"><value>T.Diện Area</value></data>
+  <data name="SelectCrop_Execute" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="AM_ColumnShort" xml:space="preserve"><value>Cột</value></data>
+  <data name="SelectElementByParameter_TmKim" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="BB_ManualPickTip" xml:space="preserve"><value>Bật: pick điểm gốc trước khi chèn. Tắt: tự động theo tọa độ ETABS</value></data>
+  <data name="CT_SelectType" xml:space="preserve"><value>Chọn loại bản thang</value></data>
+  <data name="WD_TabCalc" xml:space="preserve"><value>Thuyết Minh Tính Toán</value></data>
+  <data name="WD_ColDirX" xml:space="preserve"><value>Phương X</value></data>
+  <data name="WD_ColDirY" xml:space="preserve"><value>Phương Y</value></data>
+  <data name="SelectElementByParameter_QuyTc" xml:space="preserve"><value>Quy tắc:</value></data>
+  <data name="SelectElementByParameter_Chn_1" xml:space="preserve"><value>Chọn</value></data>
+  <data name="SelectElementByParameter_ChnMu" xml:space="preserve"><value>Chọn màu</value></data>
+  <data name="EE_Export" xml:space="preserve"><value>Xuất sang ETABS</value></data>
+  <data name="AM_ResultDetailHeader" xml:space="preserve"><value>--- Chi tiết lỗi ---</value></data>
+  <data name="FL_AddMat" xml:space="preserve"><value>Thêm VL</value></data>
+  <data name="AM_FloorLevel" xml:space="preserve"><value>Sàn ↔ Level:</value></data>
+  <data name="ConvertToVaryingSetView_DiNht" xml:space="preserve"><value>Dài nhất</value></data>
+  <data name="ConvertToVaryingSetView_ToSet" xml:space="preserve"><value>Tạo Set</value></data>
+  <data name="CT_Length" xml:space="preserve"><value>Chiều dài (Length):</value></data>
+  <data name="ConvertToVaryingSetView_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="WL_ColElev" xml:space="preserve"><value>Cao Độ (m)</value></data>
+  <data name="WL_ColNote" xml:space="preserve"><value>Ghi Chú (Tên Etabs)</value></data>
+  <data name="WL_ColTTTC" xml:space="preserve"><value>TT TC (kN/m)</value></data>
+  <data name="AM_FloorShort" xml:space="preserve"><value>Sàn</value></data>
+  <data name="ElementNumbering_BcNhy" xml:space="preserve"><value>Bước nhảy</value></data>
+  <data name="TD_HeaderSub" xml:space="preserve"><value>Bảng tra cứu hệ số tải trọng và tổ hợp được lập trình trong Tool</value></data>
+  <data name="ShowFirstLast_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SelectElement2D_ChnTtC" xml:space="preserve"><value>Chọn Tất Cả</value></data>
+  <data name="Purge_HelpLink" xml:space="preserve"><value>Làm thế nào việc xoá đối tượng ảnh hưởng đến mô hình?</value></data>
+  <data name="ElementNumbering_LoiTitDin" xml:space="preserve"><value>Loại tiết diện</value></data>
+  <data name="DC_Subtitle" xml:space="preserve"><value>Chọn các tổ hợp tải trọng không mong muốn để xóa</value></data>
+  <data name="ConvertToVaryingSetView_KhongCchGiaCcThanhLinK_Duplicate[1]" xml:space="preserve"><value>Khoảng cách giữa các thanh liền kề:</value></data>
+  <data name="RC_StirrupRebar" xml:space="preserve"><value>Thép đai</value></data>
+  <data name="WL_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="LC_HeaderSub" xml:space="preserve"><value>Tự động tạo tổ hợp thiết kế theo TCVN 2737-2023</value></data>
+  <data name="TD_ConcLabel" xml:space="preserve"><value>Bê tông:</value></data>
+  <data name="ElementNumbering_PhngX" xml:space="preserve"><value>Phương X</value></data>
+  <data name="ElementNumbering_PhngY" xml:space="preserve"><value>Phương Y</value></data>
+  <data name="RebarViewUnobscured_HinThThp3dViewUnobscured" xml:space="preserve"><value>Hiển Thị Thép 3D (View Unobscured)</value></data>
+  <data name="SheetNum_SheetNumber" xml:space="preserve"><value>Số hiệu Sheet</value></data>
+  <data name="RoundCrop_TopLeft" xml:space="preserve"><value>Trên trái</value></data>
+  <data name="Align_Bottom" xml:space="preserve"><value>↓ Căn Dưới</value></data>
+  <data name="Move3D_DistanceLabel" xml:space="preserve"><value>Khoảng cách (mm):</value></data>
+  <data name="Create3D_NamingRule" xml:space="preserve"><value>QUY TẮC TÊN &amp; VIEW</value></data>
+  <data name="TS_BotColor" xml:space="preserve"><value>Màu thép lớp dưới:</value></data>
+  <data name="CountElementsByMark_ChnCategoryCuKinM" xml:space="preserve"><value>Chọn category cấu kiện để đếm:</value></data>
+  <data name="Create3D_CreateBtn" xml:space="preserve"><value>TẠO VIEW</value></data>
+  <data name="RoundCrop_Title" xml:space="preserve"><value>Chọn view để CropView Override Crop</value></data>
+  <data name="RC_SpacingMid" xml:space="preserve"><value>Nhịp đai bổ sung (mm): </value></data>
+  <data name="FL_ColMatName" xml:space="preserve"><value>Tên vật liệu</value></data>
+  <data name="TagMultiRebar_CngCThpSn" xml:space="preserve"><value>CÔNG CỤ THÉP SÀN</value></data>
+  <data name="SheetCopy_CopyBtn" xml:space="preserve"><value>Sao chép</value></data>
+  <data name="ElementNumbering_PhnLoiDmTheoPhng" xml:space="preserve"><value>Phân loại dầm theo phương</value></data>
+  <data name="ConvertToVaryingSetView_Hy_Duplicate[1]" xml:space="preserve"><value>Hủy</value></data>
+  <data name="RC_ResetDefault" xml:space="preserve"><value>Khôi phục Mặc định</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiPhnB_Duplicate[1]" xml:space="preserve"><value>Chiều dài phân bố: </value></data>
+  <data name="AM_MsgNoLevel" xml:space="preserve"><value>Vui lòng chọn ít nhất 1 tầng.</value></data>
+  <data name="RC_ColLabel" xml:space="preserve"><value>Nhãn Hiển Thị</value></data>
+  <data name="EE_PickOriginTip" xml:space="preserve"><value>Chọn 1 điểm trên mô hình làm gốc tọa độ X,Y cho ETABS</value></data>
+  <data name="CT_GapA2" xml:space="preserve"><value>K/c tới chiếu nghỉ (a2):</value></data>
+  <data name="CT_GapA1" xml:space="preserve"><value>K/c giữa 2 vế (a1):</value></data>
+  <data name="LV_ResetTip" xml:space="preserve"><value>Bỏ cô lập và hiển thị lại toàn bộ</value></data>
+  <data name="AM_ExtendBeam" xml:space="preserve"><value>Kéo dầm gốc (Hở):</value></data>
+  <data name="CT_Title" xml:space="preserve"><value>Chuyển Sơ Đồ Tính Cầu Thang</value></data>
+  <data name="CT_PickZ" xml:space="preserve"><value>Pick 2 điểm lấy Z lệch</value></data>
+  <data name="CT_Width" xml:space="preserve"><value>Chiều rộng (Width):</value></data>
+  <data name="CreateView_SelectLevels" xml:space="preserve"><value>Chọn Levels</value></data>
+  <data name="CT_Height" xml:space="preserve"><value>Chiều cao (Height):</value></data>
+  <data name="TS_AddColor" xml:space="preserve"><value>Màu thép gia cường:</value></data>
+  <data name="TC_DrawAll" xml:space="preserve"><value>Vẽ Tất cả</value></data>
+  <data name="TC_DrawRow" xml:space="preserve"><value>Vẽ Dòng</value></data>
+  <data name="Move3D_ArrayParams" xml:space="preserve"><value>2. Thông số array</value></data>
+  <data name="LV_ShowSelected" xml:space="preserve"><value>Hiện đã chọn</value></data>
+  <data name="CopyLink_ScanBtn" xml:space="preserve"><value>🔍 Chọn Đối tượng</value></data>
+  <data name="RebarViewUnobscured_TtUnobscured" xml:space="preserve"><value>Tắt Unobscured</value></data>
+  <data name="ColorManager_GnMuChoCategory" xml:space="preserve"><value>Gán màu cho Category</value></data>
+  <data name="TC_Concrete" xml:space="preserve"><value>Bê tông</value></data>
+  <data name="RoundCrop_SaveSettings" xml:space="preserve"><value>Lưu cài đặt</value></data>
+  <data name="TS_ApplyRevit" xml:space="preserve"><value>Áp dụng lên Revit</value></data>
+  <data name="CT_PickMeasure" xml:space="preserve"><value>Pick 2 điểm để đo</value></data>
+  <data name="EE_ColValue1" xml:space="preserve"><value>Giá trị 1</value></data>
+  <data name="EE_ColValue2" xml:space="preserve"><value>Giá trị 2</value></data>
+  <data name="TS_ApplyThick" xml:space="preserve"><value>Áp dụng h</value></data>
+  <data name="TS_TopColor" xml:space="preserve"><value>Màu thép lớp trên:</value></data>
+  <data name="CE_StateLabel" xml:space="preserve"><value>Trạng thái giới hạn:</value></data>
+  <data name="CopyLink_ContainsValue" xml:space="preserve"><value>Giá trị chứa:</value></data>
+  <data name="FL_HeaderSub" xml:space="preserve"><value>Công cụ tự động tính toán cấu tạo và gán Area Load lên sơ đồ tính</value></data>
+  <data name="ElementNumbering_ChnFamilyConNested" xml:space="preserve"><value>Chọn Family con (Nested)</value></data>
+  <data name="TagMultiRebar_ToDimensionMcBinCho" xml:space="preserve"><value>Tạo Dimension mốc biên cho:</value></data>
+  <data name="TagMultiRebar_DngLmVtThThnDimNNhTrnMtBng" xml:space="preserve"><value>Dùng làm vật thế thân để Dim ổn định trên mặt bằng.</value></data>
+  <data name="CountElementsByMark_SnFloors" xml:space="preserve"><value>Sàn (Floors)</value></data>
+  <data name="EN_SelectStory" xml:space="preserve"><value>Chọn Tầng:</value></data>
+  <data name="CT_FlightThickness" xml:space="preserve"><value>Dày vế thang:</value></data>
+  <data name="Align_Distribute" xml:space="preserve"><value>Giãn dòng (Distribute)</value></data>
+  <data name="LC_CreateEnvelope" xml:space="preserve"><value>Tạo Tổ Hợp Bao</value></data>
+  <data name="TC_ResultHeader" xml:space="preserve"><value>KẾT QUẢ KIỂM TRA</value></data>
+  <data name="BB_BotRebar" xml:space="preserve"><value>Thép dưới</value></data>
+  <data name="BB_SectionCk" xml:space="preserve"><value>Tiết diện</value></data>
+  <data name="ConvertToVaryingSetView_ThngTinThpChn" xml:space="preserve"><value>Thông tin thép đã chọn</value></data>
+  <data name="EN_ConnLabel" xml:space="preserve"><value>KẾT NỐI ETABS</value></data>
+  <data name="TC_SelectDia" xml:space="preserve"><value>Chọn các đường kính cho phép:</value></data>
+  <data name="BG_Title" xml:space="preserve"><value>Cấu Hình Nhóm Dầm</value></data>
+  <data name="TC_ApplyFilter" xml:space="preserve"><value>Áp dụng lọc</value></data>
+  <data name="ConfigManager_AGi" xml:space="preserve"><value>a Gối</value></data>
+  <data name="ConfigManager_K_2" xml:space="preserve"><value>Đk</value></data>
+  <data name="ConfigManager_K_1" xml:space="preserve"><value>Đk</value></data>
+  <data name="ConfigManager_NiL" xml:space="preserve"><value>Nối L</value></data>
+  <data name="ConfigManager_Hng" xml:space="preserve"><value>Hướng</value></data>
+  <data name="ConfigManager_Loi" xml:space="preserve"><value>Loại</value></data>
+  <data name="ConfigManager_Mng" xml:space="preserve"><value>Móng: </value></data>
+  <data name="ConfigManager_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="BB_TopRebar" xml:space="preserve"><value>Thép trên</value></data>
+  <data name="SelectRebarByCategory_SnFloors" xml:space="preserve"><value>Sàn (Floors)</value></data>
+  <data name="CountElementsByMark_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="Purge_FilterGroup" xml:space="preserve"><value>Lọc danh sách đối tượng</value></data>
+  <data name="ElementNumbering_NhSCuKin" xml:space="preserve"><value>Đánh Số Cấu Kiện</value></data>
+  <data name="TS_TextHeightLabel" xml:space="preserve"><value>Chiều cao chữ (mm):</value></data>
+  <data name="CountElementsByMark_GnChoThp" xml:space="preserve"><value>Gán cho thép</value></data>
+  <data name="RebarViewUnobscured_ThpNgDnPath" xml:space="preserve"><value>Thép đường dẫn (Path)</value></data>
+  <data name="RebarViewUnobscured_BChnTtC_1" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="SelectRebarByCategory_ChnThpTheoCategoryHost" xml:space="preserve"><value>Chọn Thép Theo Category Host</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiPhnB" xml:space="preserve"><value>Chiều dài phân bố: </value></data>
+  <data name="CountElementsByMark_MngStructuralFoundations" xml:space="preserve"><value>Móng (Structural Foundations)</value></data>
+  <data name="TS_HeaderTitle" xml:space="preserve"><value>Tính toán thép Sàn Etabs theo TCVN 5574:2018</value></data>
+  <data name="CT_DrawColumns" xml:space="preserve"><value>Vẽ Cột tại biên chiếu nghỉ</value></data>
+  <data name="WL_DoorCoeff" xml:space="preserve"><value>Hệ số cửa:</value></data>
+  <data name="Move3D_Title" xml:space="preserve"><value>Di chuyển &amp; Array 3D</value></data>
+  <data name="AM_WallShort" xml:space="preserve"><value>Vách</value></data>
+  <data name="Purge_DeleteList" xml:space="preserve"><value>Danh sách đối tượng được xoá</value></data>
+  <data name="ColorManager_LutiPresetMuTheoCategoryparame" xml:space="preserve"><value>Lưu/tải preset màu theo category/parameter</value></data>
+  <data name="FL_ColLoadTC" xml:space="preserve"><value>Tải TC</value></data>
+  <data name="LC_ColLoadCase" xml:space="preserve"><value>Load Case (Revit)</value></data>
+  <data name="LC_ColCategory" xml:space="preserve"><value>Loại tải (TCVN)</value></data>
+  <data name="EE_ColDimension" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="ElementNumbering_PhngKhc" xml:space="preserve"><value>Phương khác</value></data>
+  <data name="Move3D_AxisZ" xml:space="preserve"><value>Trục Z:</value></data>
+  <data name="Move3D_AxisY" xml:space="preserve"><value>Trục Y:</value></data>
+  <data name="Move3D_AxisX" xml:space="preserve"><value>Trục X:</value></data>
+  <data name="FloorLegend_CreateFilterBtn" xml:space="preserve"><value>Tạo FILTER</value></data>
+  <data name="ConfigManager_LoiType" xml:space="preserve"><value>Loại (Type)</value></data>
+  <data name="EE_ColComponents" xml:space="preserve"><value>Thành phần</value></data>
+  <data name="EN_Connect" xml:space="preserve"><value>Kết Nối ETABS</value></data>
+  <data name="TagMultiRebar_LpTrn" xml:space="preserve"><value>Lớp Trên:</value></data>
+  <data name="TagMultiRebar_McNhY" xml:space="preserve"><value>Mặc định Y:</value></data>
+  <data name="RebarViewUnobscured_DmStructuralFraming_1" xml:space="preserve"><value>Dầm (Structural Framing)</value></data>
+  <data name="TagMultiRebar_ThpSn" xml:space="preserve"><value>THÉP SÀN</value></data>
+  <data name="ElementNumbering_TTriQuaPhiTDiLnTrn" xml:space="preserve"><value>Từ trái qua phải – từ dưới lên trên</value></data>
+  <data name="TC_DetailedCalc" xml:space="preserve"><value>Diễn Giải Tính Toán</value></data>
+  <data name="Purge_Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="WD_TabLookup" xml:space="preserve"><value>Bảng Tra Cứu</value></data>
+  <data name="ViewFilter_Title" xml:space="preserve"><value>Tool Copy View Filter</value></data>
+  <data name="ViewFilter_Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Purge_Title" xml:space="preserve"><value>Xoá đối tượng rác trong Revit</value></data>
+  <data name="EE_ColSelfWeight" xml:space="preserve"><value>Tự trọng</value></data>
+  <data name="TS_StripColor" xml:space="preserve"><value>Màu chữ tên Strip:</value></data>
+  <data name="ViewFilter_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LC_EtabsSource" xml:space="preserve"><value>ETABS đang mở</value></data>
+  <data name="CategoryAppearance_DanhSchCategory" xml:space="preserve"><value>Danh sách Category</value></data>
+  <data name="AutoFloorCreation_ToSnTNg" xml:space="preserve"><value>Tạo Sàn Tự Động</value></data>
+  <data name="TagMultiRebar_TnCuHnh" xml:space="preserve"><value>Tên Cấu hình:</value></data>
+  <data name="ConvertToVaryingSetView_DiNht_Duplicate[1]" xml:space="preserve"><value>Dài nhất</value></data>
+  <data name="LC_SpecialCombo" xml:space="preserve"><value>Tổ hợp đặc biệt (Động đất, Cháy)</value></data>
+  <data name="SelectRebarByCategory_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="CopyLink_SelectRevitLink" xml:space="preserve"><value>Chọn Revit Link:</value></data>
+  <data name="Purge_UsedOnly" xml:space="preserve"><value>Chỉ đối tượng đang được sử dụng</value></data>
+  <data name="DirectionFilter_Hy_Duplicate[1]" xml:space="preserve"><value>Hủy</value></data>
+  <data name="SelectRebarByCategory_VchWalls" xml:space="preserve"><value>Vách (Walls)</value></data>
+  <data name="TD_HeaderTitle" xml:space="preserve"><value>THÔNG SỐ TIÊU CHUẨN TCVN 2737:2023</value></data>
+  <data name="AM_MsgPickElements" xml:space="preserve"><value>Chọn cấu kiện trên mô hình</value></data>
+  <data name="LV_HeaderSub" xml:space="preserve"><value>Bật/tắt hiển thị, cô lập, zoom tải trọng trên mô hình sơ đồ tính</value></data>
+  <data name="ConvertToVaryingSetView_NgnNht" xml:space="preserve"><value>Ngắn nhất</value></data>
+  <data name="ElementNumbering_NhSFamilyCon" xml:space="preserve"><value>Đánh số Family con</value></data>
+  <data name="Purge_UnusedOnly" xml:space="preserve"><value>Chỉ đối tượng không sử dụng</value></data>
+  <data name="SelectStructure_Thot" xml:space="preserve"><value>Thoát</value></data>
+  <data name="TC_Calculate" xml:space="preserve"><value>Tính Toán (F5)</value></data>
+  <data name="SelectElement2D_ChnITng2d" xml:space="preserve"><value>Chọn Đối Tượng 2D</value></data>
+  <data name="WL_ManualWallH" xml:space="preserve"><value>C.cao tường thủ công (mm):</value></data>
+  <data name="AssignPartitionFromHostMark_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="EN_ColDirection" xml:space="preserve"><value>Hướng</value></data>
+  <data name="LC_BtnGenerate" xml:space="preserve"><value>Tạo Tổ Hợp</value></data>
+  <data name="TD_ComboSLS2" xml:space="preserve"><value>Tổ hợp TT+HTDH (SLS M_dh):</value></data>
+  <data name="TD_ComboSLS1" xml:space="preserve"><value>Tổ hợp TT+HT (SLS M_ser):</value></data>
+  <data name="TC_FilterWorst" xml:space="preserve"><value>Chỉ hiện nguy hiểm nhất</value></data>
+  <data name="TC_FilterStory" xml:space="preserve"><value>Tầng</value></data>
+  <data name="TC_FilterSteel" xml:space="preserve"><value>Lọc Hàm lượng vi phạm</value></data>
+  <data name="ColorManager_QunLGnMuChoITng" xml:space="preserve"><value>Quản lý gán màu cho đối tượng</value></data>
+  <data name="CE_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Create3D_SelectSheetPos" xml:space="preserve"><value>Chọn vị trí trên Sheet</value></data>
+  <data name="SheetCopy_Title" xml:space="preserve"><value>Sao chép Sheet</value></data>
+  <data name="SheetNum_NumLength" xml:space="preserve"><value>Độ dài chuỗi số:</value></data>
+  <data name="ConvertToVaryingSetView_LoiThp" xml:space="preserve"><value>Loại thép:</value></data>
+  <data name="WL_EtabsLoadCase" xml:space="preserve"><value>Tải ETABS:</value></data>
+  <data name="TC_StoryDraw" xml:space="preserve"><value>Tầng ETABS cần vẽ:</value></data>
+  <data name="FL_StdValue" xml:space="preserve"><value>TC (kN/m2): </value></data>
+  <data name="SheetCopy_NumberSuffix" xml:space="preserve"><value>Hậu tố Số hiệu:</value></data>
+  <data name="EN_ColStoryNum" xml:space="preserve"><value>Số Tầng</value></data>
+  <data name="DC_BtnDelete" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="CT_DrawFlightBeams" xml:space="preserve"><value>Vẽ Dầm bản xiên (vế dốc)</value></data>
+  <data name="ConfigManager_K" xml:space="preserve"><value>Đk</value></data>
+  <data name="WL_StatusReady" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="SheetNum_StartNumber" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="ConfigManager_CuHnhMngReviewedit" xml:space="preserve"><value>Cấu hình Móng (Review/Edit)</value></data>
+  <data name="AM_TrimBeam" xml:space="preserve"><value>Cắt dầm gốc (Thừa):</value></data>
+  <data name="SelectElementByParameter_PhmViTmKim" xml:space="preserve"><value>Phạm vi tìm kiếm</value></data>
+  <data name="CopyLink_Title" xml:space="preserve"><value>Sao Chép Đối Tượng Từ Link</value></data>
+  <data name="Create3D_Title" xml:space="preserve"><value>Tool Tạo View 3D Từ Level</value></data>
+  <data name="CT_LandingWidth" xml:space="preserve"><value>Bề rộng chiếu nghỉ:</value></data>
+  <data name="EE_PasteNote" xml:space="preserve"><value>→ Dán vào X/Y Grid Data trong ETABS Grid System</value></data>
+  <data name="CreateView_BaseViewName" xml:space="preserve"><value>Tên View Cơ Sở</value></data>
+  <data name="CT_DrawBeams" xml:space="preserve"><value>Vẽ Dầm tại mép chiếu nghỉ</value></data>
+  <data name="ElementNumbering_DanhSchXemTrc" xml:space="preserve"><value>Danh sách xem trước</value></data>
+  <data name="SelectElement2D_Thot" xml:space="preserve"><value>Thoát</value></data>
+  <data name="AM_ResultSummary" xml:space="preserve"><value>Đã tạo: {0} phần tử Analytical
+Bỏ qua: {1}
+Lỗi: {2}</value></data>
+  <data name="RebarViewUnobscured_ThpDinTchArea" xml:space="preserve"><value>Thép diện tích (Area)</value></data>
+  <data name="DirectionFilter_LcThpTheoPhngYDc" xml:space="preserve"><value>Lọc thép theo phương Y (dọc)</value></data>
+  <data name="TS_CrackCalc" xml:space="preserve"><value>Tính toán vết nứt:</value></data>
+  <data name="TS_CrackLong" xml:space="preserve"><value>Vết nứt dài hạn (mm):</value></data>
+  <data name="CT_Landing2Elev" xml:space="preserve"><value>Cao độ Chiếu nghỉ 2:</value></data>
+  <data name="EN_TabColumn" xml:space="preserve"><value>CỘT</value></data>
+  <data name="TS_HeaderSub" xml:space="preserve"><value>Nhập nội lực giải tích trực tiếp từ mô hình ETABS thiết kế Strip</value></data>
+  <data name="SelectElementByParameter_GnMu" xml:space="preserve"><value>Gán màu</value></data>
+  <data name="SelectElementByParameter_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="CT_Landing1Elev" xml:space="preserve"><value>Cao độ Chiếu nghỉ 1:</value></data>
+  <data name="FloorLegend_CancelBtn" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="Purge_DeleteCount" xml:space="preserve"><value>Số lượng đối tượng sẽ bị xoá:</value></data>
+  <data name="CreateView_EditViewList" xml:space="preserve"><value>Chỉnh sửa danh sách View</value></data>
+  <data name="SlabRebarVisibility_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="RC_TableLong" xml:space="preserve"><value>1. BẢNG CHỌN THÉP DỌC DẦM</value></data>
+  <data name="BB_LoadSelected" xml:space="preserve"><value>Tải ID Đang Chọn</value></data>
+  <data name="SelectElement2D_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="CopyLink_FoundElements" xml:space="preserve"><value>4. Danh sách đối tượng tìm thấy</value></data>
+  <data name="WD_ColBeamWindward" xml:space="preserve"><value>Đón gió</value></data>
+  <data name="ConvertToVaryingSetView_HostSn" xml:space="preserve"><value>Host (Sàn):</value></data>
+  <data name="DC_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="EN_ScanColTip" xml:space="preserve"><value>Chuyển sang ETABS, chọn các cột cần đặt tên, rồi nhấn nút này</value></data>
+  <data name="TS_SafeBot" xml:space="preserve"><value>HS an toàn thép dưới:</value></data>
+  <data name="TS_SafeTop" xml:space="preserve"><value>HS an toàn thép trên:</value></data>
+  <data name="WL_NewName" xml:space="preserve"><value>Tên cấu tạo mới:</value></data>
+  <data name="RebarViewUnobscured_ChnCategoryHostPDng" xml:space="preserve"><value>Chọn category host để áp dụng:</value></data>
+  <data name="ColorManager_ThngK_1" xml:space="preserve"><value>Thống kê:</value></data>
+  <data name="ElementNumbering_HyB" xml:space="preserve"><value>✕ Hủy bỏ</value></data>
+  <data name="ElementNumbering_HuT" xml:space="preserve"><value>Hậu tố</value></data>
+  <data name="RoundCrop_ColViewName" xml:space="preserve"><value>Tên View</value></data>
+  <data name="CategoryAppearance_GnTrongSut" xml:space="preserve"><value>Gán độ trong suốt</value></data>
+  <data name="CT_TwoFlight" xml:space="preserve"><value>Thang 2 vế (1 Chiếu nghỉ)</value></data>
+  <data name="ColorManager_GnMuChoITng" xml:space="preserve"><value>Gán màu cho đối tượng</value></data>
+  <data name="TagMultiRebar_ChThpSn2Lp" xml:space="preserve"><value>Chế độ Thép sàn 2 lớp</value></data>
+  <data name="SelectStructure_StructuralBeamSystemsHDm" xml:space="preserve"><value>Structural Beam Systems (Hệ dầm)</value></data>
+  <data name="Create3D_BottomLimit" xml:space="preserve"><value>Giới hạn dưới (mm):</value></data>
+  <data name="EE_ColShellType" xml:space="preserve"><value>Loại Shell</value></data>
+  <data name="ViewFilter_SearchDest" xml:space="preserve"><value>Tìm kiếm View đích...</value></data>
+  <data name="SelectElementByParameter_TnParameter" xml:space="preserve"><value>Tên parameter:</value></data>
+  <data name="TagMultiRebar_LpDi" xml:space="preserve"><value>Lớp Dưới:</value></data>
+  <data name="TagMultiRebar_ThpM" xml:space="preserve"><value>Thép Mũ:</value></data>
+  <data name="DirectionFilter_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="SheetNum_ApplyBtn" xml:space="preserve"><value>Áp dụng thay đổi</value></data>
+  <data name="ViewFilter_DestFilter" xml:space="preserve"><value>Filter (Đích)</value></data>
+  <data name="BB_BeamName" xml:space="preserve"><value>Tên dầm</value></data>
+  <data name="AM_CurvedSegments" xml:space="preserve"><value>Chia dầm cong (số đoạn):</value></data>
+  <data name="CategoryAppearance_VtLiuHngLot" xml:space="preserve"><value>Vật liệu (hàng loạt)</value></data>
+  <data name="SelectRebarByCategory_MngStructuralFoundations" xml:space="preserve"><value>Móng (Structural Foundations)</value></data>
+  <data name="LC_ConsequenceClass" xml:space="preserve"><value>Cấp hậu quả:</value></data>
+  <data name="WD_GroundToZ0" xml:space="preserve"><value>Mặt đất→Z₀ (m):</value></data>
+  <data name="ColorManager_MuHinTi" xml:space="preserve"><value>Màu hiện tại</value></data>
+  <data name="EE_LoadEtabsMatTip" xml:space="preserve"><value>Chọn file .edb template để đọc danh sách vật liệu ETABS</value></data>
+  <data name="TS_ShowStrip" xml:space="preserve"><value>Hiển thị tên Strip</value></data>
+  <data name="RebarViewUnobscured_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="AM_SegmentUnit" xml:space="preserve"><value>đoạn thẳng</value></data>
+  <data name="AM_Options" xml:space="preserve"><value>Tùy chọn</value></data>
+  <data name="Move3D_ApplyBtn" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="CT_Dimensions" xml:space="preserve"><value>Thông số kích thước (mm)</value></data>
+  <data name="TS_ContinuousGrp" xml:space="preserve"><value>Thép chạy suốt</value></data>
+  <data name="Move3D_PathEdges" xml:space="preserve"><value>Cạnh 3D (Edges)</value></data>
+  <data name="RebarViewUnobscured_HinThp" xml:space="preserve"><value>Hiện Thép</value></data>
+  <data name="RC_PreferTwoLayer" xml:space="preserve"><value>Ưu tiên bố trí 2 lớp thép</value></data>
+  <data name="AssignPartitionFromHostMark_QutThp" xml:space="preserve"><value>Quét thép</value></data>
+  <data name="ViewFilter_PushTooltip" xml:space="preserve"><value>Đưa filter vào danh sách đích</value></data>
+  <data name="TC_ExportExcel" xml:space="preserve"><value>Xuất Excel</value></data>
+  <data name="TagMultiRebar_KiuTagThp" xml:space="preserve"><value>Kiểu Tag Thép:</value></data>
+  <data name="ConfigManager_ConfigThp" xml:space="preserve"><value>Config Thép</value></data>
+  <data name="TS_ShowBotRebar" xml:space="preserve"><value>Hiển thị thép lớp dưới</value></data>
+  <data name="SelectStructure_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="TD_ComboULS" xml:space="preserve"><value>Tổ hợp TTGH1 (Bao ULS):</value></data>
+  <data name="TS_TabResult" xml:space="preserve"><value>Kết quả Tính toán - Kiểm tra (TCVN 5574)</value></data>
+  <data name="TS_TabReport" xml:space="preserve"><value>Thuyết minh tính toán</value></data>
+  <data name="TS_SteelMain" xml:space="preserve"><value>Nhóm thép d ≥ 10mm:</value></data>
+  <data name="Move3D_PathType" xml:space="preserve"><value>2. Loại đường dẫn</value></data>
+  <data name="Move3D_PathNote" xml:space="preserve"><value>Sau khi thiết lập, chọn các phần tử cần array rồi chọn một đường (Line/Arc/Spline) làm đường dẫn.</value></data>
+  <data name="ColorManager_SDngCcNtBmFooter_1" xml:space="preserve"><value>Sử dụng các nút bấm ở footer để:</value></data>
+  <data name="BB_StirrupGrade" xml:space="preserve"><value>Nhóm Cốt Đai:</value></data>
+  <data name="WL_PresetLabel" xml:space="preserve"><value>Chọn cấu tạo preset:</value></data>
+  <data name="ConvertToVaryingSetView_ThngTinThpChn_Duplicate[1]" xml:space="preserve"><value>Thông tin thép đã chọn</value></data>
+  <data name="ColorManager_DanhSchCategory" xml:space="preserve"><value>Danh sách Category</value></data>
+  <data name="ColorManager_SDngCcNtBmFooter" xml:space="preserve"><value>Sử dụng các nút bấm ở footer để:</value></data>
+  <data name="EE_MappingTitle" xml:space="preserve"><value>⇄ Mapping Vật liệu Revit → ETABS</value></data>
+  <data name="WL_ColBeamH" xml:space="preserve"><value>C.Cao Dầm (mm)</value></data>
+  <data name="CreateView_SaveNote" xml:space="preserve"><value>Nhấn 'Lưu Thiết Lập' để lưu cấu hình vào file. Lần sau sẽ tự động khôi phục.</value></data>
+  <data name="WL_ColLevel" xml:space="preserve"><value>Tên Tầng</value></data>
+  <data name="RC_Seismic" xml:space="preserve"><value>Cấu tạo kháng chấn</value></data>
+  <data name="AM_ColGrid" xml:space="preserve"><value>Cột ↔ Lưới:</value></data>
+  <data name="WL_ColWallH" xml:space="preserve"><value>C.Cao Tường (mm)</value></data>
+  <data name="RebarViewUnobscured_QutModelLyDanhSchNgKnhThpAngSD" xml:space="preserve"><value>Quét model để lấy danh sách đường kính thép đang sử dụng</value></data>
+  <data name="AssignPartitionFromHostMark_GnGiTrMarkCaHostVoPartitionCaT" xml:space="preserve"><value>Gán giá trị Mark của host vào Partition của thép</value></data>
+  <data name="AM_ResultDetailOther" xml:space="preserve"><value>... và {0} lỗi khác</value></data>
+  <data name="SheetCopy_CopySettings" xml:space="preserve"><value>Thiết lập sao chép</value></data>
+  <data name="WL_PickBeam" xml:space="preserve"><value>Chọn Dầm Mô Hình</value></data>
+  <data name="WL_PickNote" xml:space="preserve"><value>* Pick liên tục các dầm, nhấn ESC để kết thúc</value></data>
+  <data name="ConvertToVaryingSetView_ChiuDiMu_Duplicate[1]" xml:space="preserve"><value>Chiều dài mẫu:</value></data>
+  <data name="Purge_DeleteBtn" xml:space="preserve"><value>Xoá đối tượng đã chọn</value></data>
+  <data name="TC_FilterFail" xml:space="preserve"><value>Lọc FS &lt; 1</value></data>
+  <data name="LC_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="SelectStructure_StructuralFoundationsMng" xml:space="preserve"><value>Structural Foundations (Móng)</value></data>
+  <data name="FL_LiveLoadCaseTip" xml:space="preserve"><value>Load Case để gán Hoạt tải</value></data>
+  <data name="SheetNum_SequentialSetup" xml:space="preserve"><value>Thiết lập đánh số tuần tự</value></data>
+  <data name="ConfigManager_DinGiiChiTit" xml:space="preserve"><value>Diễn Giải Chi Tiết</value></data>
+  <data name="EE_ColCoordinate" xml:space="preserve"><value>Toạ độ (m)</value></data>
+  <data name="SheetNum_UseCustomParam" xml:space="preserve"><value>Sử dụng parameter tùy chọn</value></data>
+  <data name="SelectElement2D_ChnCcLoiITngCnQut" xml:space="preserve"><value>Chọn Các Loại Đối Tượng Cần Quét</value></data>
+  <data name="ElementNumbering_QuyTcNhS" xml:space="preserve"><value>Quy tắc đánh số</value></data>
+  <data name="WL_SelectAllTip" xml:space="preserve"><value>Chọn/Bỏ chọn tất cả</value></data>
+  <data name="AM_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="ColorManager_XaMu" xml:space="preserve"><value>Xóa màu</value></data>
+  <data name="ColorManager_GnMu" xml:space="preserve"><value>Gán màu</value></data>
+  <data name="ColorManager_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="TC_TextHeight" xml:space="preserve"><value>Chiều cao (mm):</value></data>
+  <data name="CountElementsByMark_SCk" xml:space="preserve"><value>Số CK</value></data>
+  <data name="LV_UncheckAll" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="EE_ColElevation" xml:space="preserve"><value>Cao độ (m)</value></data>
+  <data name="WL_BtnAssignEtabsTip" xml:space="preserve"><value>Gán tải trực tiếp sang các Dầm đang được chọn trong phần mềm ETABS</value></data>
+  <data name="BB_ManualPick" xml:space="preserve"><value>Pick mốc thủ công</value></data>
+  <data name="BB_LongGrade" xml:space="preserve"><value>Nhóm Cốt Dọc:</value></data>
+  <data name="RebarViewUnobscured_TMuTheoK" xml:space="preserve"><value>Tô màu theo ĐK</value></data>
+  <data name="TagMultiRebar_ChnCuHnhCSnHocNhpTnMiLu" xml:space="preserve"><value>Chọn cấu hình có sẵn hoặc nhập tên mới để lưu</value></data>
+  <data name="Align_Left" xml:space="preserve"><value>← Trái</value></data>
+  <data name="TS_PlanDisplay" xml:space="preserve"><value>Hiển thị Mặt Bằng</value></data>
+  <data name="TD_Section" xml:space="preserve"><value>Tiết diện (mm)</value></data>
+  <data name="WL_BeamHeight" xml:space="preserve"><value>Chiều cao dầm (mm):</value></data>
+  <data name="AM_DeleteExisting" xml:space="preserve"><value>Xoá Analytical model cũ trước khi tạo mới</value></data>
+  <data name="TD_EtabsName" xml:space="preserve"><value>Name ETABS:</value></data>
+  <data name="Move3D_ArrayMode" xml:space="preserve"><value>1. Chế độ array</value></data>
+  <data name="CountElementsByMark_ChnParameterCaThpGnSLngCuKin" xml:space="preserve"><value>Chọn parameter của thép để gán số lượng cấu kiện:</value></data>
+  <data name="TC_TextFormat" xml:space="preserve"><value>Định dạng Text:</value></data>
+  <data name="CT_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="WL_Subtitle" xml:space="preserve"><value>Công cụ tự động tính và gán tải phân bố đều lên sơ đồ tính</value></data>
+  <data name="TagMultiRebar_DchTagMm" xml:space="preserve"><value>Dịch Tag (mm):</value></data>
+  <data name="TS_ComboULS" xml:space="preserve"><value>Tổ hợp bao TTGHI:</value></data>
+  <data name="WD_Province" xml:space="preserve"><value>Tỉnh / TP:</value></data>
+  <data name="TS_ShowAddRebar" xml:space="preserve"><value>Hiển thị thép gia cường</value></data>
+  <data name="EE_CopyYGridsTip" xml:space="preserve"><value>Copy dữ liệu Y Grid (tab-separated) để dán vào ETABS Grid System Data</value></data>
+  <data name="TS_Title" xml:space="preserve"><value>Tính thép sàn Strip - Etabs API</value></data>
+  <data name="AM_ScopeByLevel" xml:space="preserve"><value>Theo tầng</value></data>
+  <data name="TagMultiRebar_VTrTSymbolBendingDetail" xml:space="preserve"><value>Vị trí đặt Symbol (Bending Detail):</value></data>
+  <data name="Create3D_PlaceOnSheet" xml:space="preserve"><value>Chèn View vào Sheet</value></data>
+  <data name="ShowFirstLast_KhiPhcHinThTtCCcThanhAi" xml:space="preserve"><value>Khôi phục hiển thị tất cả các thanh đai</value></data>
+  <data name="Purge_Loading" xml:space="preserve"><value>Đang tải dữ liệu...</value></data>
+  <data name="TS_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LV_Isolate" xml:space="preserve"><value>Cô lập</value></data>
+  <data name="SlabRebarVisibility_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="ConfigManager_ANhp_1" xml:space="preserve"><value>a Nhịp</value></data>
+  <data name="ConfigManager_QunLCuHnhHtStructural" xml:space="preserve"><value>Quản lý Cấu hình - HT Structural</value></data>
+  <data name="ColorManager_DanhSchITng" xml:space="preserve"><value>Danh sách đối tượng</value></data>
+  <data name="RC_TableStirrup" xml:space="preserve"><value>2. BẢNG CHỌN SỐ NHÁNH ĐAI</value></data>
+  <data name="TC_ShowLabel" xml:space="preserve"><value>Tên Nhãn (VD: C1)</value></data>
+  <data name="RebarViewUnobscured_NThp" xml:space="preserve"><value>Ẩn Thép</value></data>
+  <data name="TC_ShowRebar" xml:space="preserve"><value>Thép Chứa</value></data>
+  <data name="TC_ShowRatio" xml:space="preserve"><value>Mức Hàm lượng (%)</value></data>
+  <data name="RoundCrop_SearchView" xml:space="preserve"><value>Tìm kiếm view...</value></data>
+  <data name="AssignPartitionFromHostMark_MngStructuralFoundations" xml:space="preserve"><value>Móng (Structural Foundations)</value></data>
+  <data name="LV_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="SelectStructure_FloorsSn" xml:space="preserve"><value>Floors (Sàn)</value></data>
+  <data name="TC_ColSelect" xml:space="preserve"><value>Chọn</value></data>
+  <data name="EE_TabFrameSection" xml:space="preserve"><value>T.Diện Frame</value></data>
+  <data name="TC_ClearConfig" xml:space="preserve"><value>Xóa Cấu Hình Thép</value></data>
+  <data name="CT_BtnBuild" xml:space="preserve"><value>Dựng cầu thang</value></data>
+  <data name="TagMultiRebar_GiQutChnCThpDmTngXcNhChnhXcMpD" xml:space="preserve"><value>Gợi ý: Quét chọn cả Thép + Dầm + Tường để xác định chính xác mép Dim.</value></data>
+  <data name="SheetNum_ParamLevel2" xml:space="preserve"><value>Parameter Level 2 (tùy chọn):</value></data>
+  <data name="CE_ColComboName" xml:space="preserve"><value>Tên Tổ Hợp</value></data>
+  <data name="SheetCopy_CopyViews" xml:space="preserve"><value>Sao chép Views:</value></data>
+  <data name="EN_ApplyColNames" xml:space="preserve"><value>Áp Dụng Tên Cột</value></data>
+  <data name="FL_SaveConfigTip" xml:space="preserve"><value>Lưu/Cập nhật Config</value></data>
+  <data name="DC_HeaderTitle" xml:space="preserve"><value>TỔ HỢP ĐANG CÓ</value></data>
+  <data name="FL_PickNote" xml:space="preserve"><value>* Pick liên tục các Analytical Panel, nhấn ESC để kết thúc quá trình chọn</value></data>
+  <data name="Create3D_TopLimit" xml:space="preserve"><value>Giới hạn trên (mm):</value></data>
+  <data name="WL_RevitLoadCase" xml:space="preserve"><value>Tải Revit:</value></data>
+  <data name="Align_Instruction" xml:space="preserve"><value>Chọn viewport trong Revit rồi click nút căn chỉnh</value></data>
+  <data name="SheetCopy_CopyCount" xml:space="preserve"><value>Số lượng bản sao cho mỗi sheet:</value></data>
+  <data name="RoundCrop_Execute" xml:space="preserve"><value>Thực thi</value></data>
+  <data name="WD_CopyFkNote" xml:space="preserve"><value>Copy bảng tải tiêu chuẩn Fk (kN) theo từng phương:</value></data>
+  <data name="TagMultiRebar_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="TagMultiRebar_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="TagMultiRebar_U2" xml:space="preserve"><value>Đầu 2</value></data>
+  <data name="TagMultiRebar_U1" xml:space="preserve"><value>Đầu 1</value></data>
+  <data name="TagMultiRebar_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SelectStructure_StructuralStiffenersGn" xml:space="preserve"><value>Structural Stiffeners (Gân)</value></data>
+  <data name="ElementNumbering_TPhiQuaTriTDiLnTrn" xml:space="preserve"><value>Từ phải qua trái – từ dưới lên trên</value></data>
+  <data name="RebarViewUnobscured_ChnCategoryHostNhinThp" xml:space="preserve"><value>Chọn category host để Ẩn/Hiện thép:</value></data>
+  <data name="RoundCrop_ViewList" xml:space="preserve"><value>Danh sách View</value></data>
+  <data name="WL_ColStoryHmm" xml:space="preserve"><value>C.Cao Tầng (mm)</value></data>
+  <data name="EE_BrowseTip" xml:space="preserve"><value>Chọn đường dẫn ETABS.exe</value></data>
+  <data name="DC_Title" xml:space="preserve"><value>Xóa Tổ Hợp Tải Trọng</value></data>
+  <data name="TS_ComboSLS1" xml:space="preserve"><value>Tổ hợp TT + HT:</value></data>
+  <data name="TS_ComboSLS2" xml:space="preserve"><value>Tổ hợp TT + HTDH:</value></data>
+  <data name="RC_ColLegs" xml:space="preserve"><value>Số Nhánh</value></data>
+  <data name="SelectRebarByCategory_ChnCategoryHostLcThp" xml:space="preserve"><value>Chọn category host để lọc thép:</value></data>
+  <data name="ConfigManager_ThngTinChiTit" xml:space="preserve"><value>THÔNG TIN CHI TIẾT</value></data>
+  <data name="BB_RebarConfigTip" xml:space="preserve"><value>Chỉnh sửa chi tiết cách bố trí thép</value></data>
+  <data name="ViewFilter_DestView" xml:space="preserve"><value>View : Đích</value></data>
+  <data name="ColorManager_ChnMuVGnMuChoCategoryChn" xml:space="preserve"><value>Chọn màu và gán màu cho category đã chọn</value></data>
+  <data name="RebarViewUnobscured_CtStructuralColumns_1" xml:space="preserve"><value>Cột (Structural Columns)</value></data>
+  <data name="AssignPartitionFromHostMark_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="TS_WorkCoeff" xml:space="preserve"><value>Hệ số ĐK làm việc:</value></data>
+  <data name="TC_SuggestRebar" xml:space="preserve"><value>Tính - Đề Xuất Thép</value></data>
+  <data name="AssignPartitionFromHostMark_DmStructuralFraming" xml:space="preserve"><value>Dầm (Structural Framing)</value></data>
+  <data name="FloorLegend_HatchColor" xml:space="preserve"><value>Màu Hatch</value></data>
+  <data name="ConfigManager_NeoTri" xml:space="preserve"><value>Neo Trái</value></data>
+  <data name="ConfigManager_NeoPhi" xml:space="preserve"><value>Neo Phải</value></data>
+  <data name="TD_Export" xml:space="preserve"><value>📄 Xuất File</value></data>
+  <data name="BB_InsertBtnTip" xml:space="preserve"><value>Chèn TextNote gối-nhịp-gối theo phương dầm lên mặt bằng Revit</value></data>
+  <data name="EE_HeaderTitle" xml:space="preserve"><value>Xuất Analytical Model → ETABS v22</value></data>
+  <data name="BB_InsertRevit" xml:space="preserve"><value>Chèn lên Revit:</value></data>
+  <data name="TC_SaveConfig" xml:space="preserve"><value>Lưu Cấu Hình Thép (Tính lại)</value></data>
+  <data name="AM_StatusNoLevel" xml:space="preserve"><value>Chưa chọn tầng</value></data>
+  <data name="Align_PositiveDown" xml:space="preserve"><value>mm (dương = xuống)</value></data>
+  <data name="Create3D_CancelBtn" xml:space="preserve"><value>HUỶ BỎ</value></data>
+  <data name="RoundCrop_CurrentSheet" xml:space="preserve"><value>Sheet đang mở có chứa view</value></data>
+  <data name="TC_DiagramCanvas" xml:space="preserve"><value>BIỂU ĐỒ TƯƠNG TÁC N-M</value></data>
+  <data name="EN_ColStory" xml:space="preserve"><value>Tầng</value></data>
+  <data name="FL_LoadEtabsTip" xml:space="preserve"><value>Lấy danh sách các Sàn/Vách đang được chọn trong ETABS</value></data>
+  <data name="EN_ColGroup" xml:space="preserve"><value>Nhóm</value></data>
+  <data name="WD_WindZone" xml:space="preserve"><value>Vùng gió:</value></data>
+  <data name="WD_Windward" xml:space="preserve"><value>Đón gió:</value></data>
+  <data name="CopyLink_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="AssignPartitionFromHostMark_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="TagMultiRebar_ThitLpFamilyAmpDim" xml:space="preserve"><value>Thiết lập Family &amp;amp; Dim:</value></data>
+  <data name="RebarViewUnobscured_SnFloors_1" xml:space="preserve"><value>Sàn (Floors)</value></data>
+  <data name="FloorLegend_CreateLegendBtn" xml:space="preserve"><value>Tạo LEGEND</value></data>
+  <data name="WD_CalcCoeffs" xml:space="preserve"><value>Hệ Số Tính Toán</value></data>
+  <data name="BG_MultiStory" xml:space="preserve"><value>Nhóm nhiều tầng</value></data>
+  <data name="AM_Column" xml:space="preserve"><value>Cột (Column)</value></data>
+  <data name="BG_SingleBeam" xml:space="preserve"><value>Dầm đơn, mỗi line là 1 tên dầm riêng biệt</value></data>
+  <data name="EN_ColSection" xml:space="preserve"><value>Tiết Diện</value></data>
+  <data name="TC_ColResult" xml:space="preserve"><value>Kết Quả</value></data>
+  <data name="RoundCrop_CornerPosition" xml:space="preserve"><value>Vị trí góc bo</value></data>
+  <data name="TD_EtabsNameTip" xml:space="preserve"><value>Nhập Name (mã số nội bộ) của Frame Element trong ETABS</value></data>
+  <data name="WL_BrickDensity" xml:space="preserve"><value>TL riêng gạch (kN/m3):</value></data>
+  <data name="TC_TabAnnotation" xml:space="preserve"><value>Mặt Bằng - Text Annotation</value></data>
+  <data name="DirectionFilter_KhngLcTheoPhng_Duplicate[1]" xml:space="preserve"><value>Không lọc theo phương</value></data>
+  <data name="LC_DeleteOld" xml:space="preserve"><value>Xóa Tổ Hợp Cũ</value></data>
+  <data name="CopyLink_CloseBtn" xml:space="preserve"><value>Đóng</value></data>
+  <data name="EN_ColNewName" xml:space="preserve"><value>Tên Mới</value></data>
+  <data name="LC_ComboGroups" xml:space="preserve"><value>Tạo các nhóm tổ hợp</value></data>
+  <data name="AM_AssociatePhysical" xml:space="preserve"><value>Liên kết với Physical</value></data>
+  <data name="RoundCrop_ColSelect" xml:space="preserve"><value>Chọn</value></data>
+  <data name="CT_MaterialLabel" xml:space="preserve"><value>Vật liệu kết cấu:</value></data>
+  <data name="EN_ScanColumns" xml:space="preserve"><value>Quét Cột Đang Chọn</value></data>
+  <data name="FL_LiveLoadGroup" xml:space="preserve"><value>Hoạt tải (TCVN 2737-2023) - Trị số</value></data>
+  <data name="DirectionFilter_PhngX_Duplicate[1]" xml:space="preserve"><value>Phương X</value></data>
+  <data name="BB_RebarConfig" xml:space="preserve"><value>Cấu Hình Thép</value></data>
+  <data name="CountElementsByMark_XemTrcKtQuMCuKin" xml:space="preserve"><value>Xem trước kết quả đếm cấu kiện</value></data>
+  <data name="AM_ScopePick" xml:space="preserve"><value>Chọn (Pick)</value></data>
+  <data name="FloorLegend_Specification" xml:space="preserve"><value>Quy cách</value></data>
+  <data name="FL_LiveLoadTitle" xml:space="preserve"><value>Hoạt Tải (Live Load)</value></data>
+  <data name="LC_MappingGroup" xml:space="preserve"><value>Gán loại tải trọng cho Revit Load Cases</value></data>
+  <data name="EN_BaseName" xml:space="preserve"><value>Tên cơ sở:</value></data>
+  <data name="ConvertToVaryingSetView_GpThpSnVaryingRebarSet" xml:space="preserve"><value>Gộp Thép Sàn - Varying Rebar Set</value></data>
+  <data name="TD_Calculate" xml:space="preserve"><value>▶ Tính Toán</value></data>
+  <data name="WL_ManualNote" xml:space="preserve"><value>(dùng khi bỏ check tầng)</value></data>
+  <data name="FL_DeleteLayer" xml:space="preserve"><value>Xóa Lớp</value></data>
+  <data name="BG_ContinuousIgnore" xml:space="preserve"><value>Dầm liên tục, không kể đến tiết diện khác nhau</value></data>
+  <data name="EE_ColNumPoints" xml:space="preserve"><value>Số đỉnh</value></data>
+  <data name="EN_OnlySelTip" xml:space="preserve"><value>Chỉ quét và đánh tên các dầm đang được chọn trên ETABS</value></data>
+  <data name="ConfigManager_GhiCh_1" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="EE_CopyXGridsTip" xml:space="preserve"><value>Copy dữ liệu X Grid (tab-separated) để dán vào ETABS Grid System Data</value></data>
+  <data name="RebarViewUnobscured_HinThUnobscuredmu" xml:space="preserve"><value>Hiển thị Unobscured/Màu</value></data>
+  <data name="RebarViewUnobscured_DmStructuralFraming" xml:space="preserve"><value>Dầm (Structural Framing)</value></data>
+  <data name="AM_AnalyticalHeader" xml:space="preserve"><value>Sơ đồ tính</value></data>
+  <data name="ColorManager_QunLGnMuChoITng_1" xml:space="preserve"><value>Quản lý gán màu cho đối tượng</value></data>
+  <data name="Move3D_TabMoveAxis" xml:space="preserve"><value>Move/Copy theo trục</value></data>
+  <data name="ColorManager_XaMuGnHocCLpITng" xml:space="preserve"><value>Xóa màu đã gán hoặc cô lập đối tượng</value></data>
+  <data name="TagMultiRebar_GiChQutChnCThpMaximumSpacing" xml:space="preserve"><value>Gợi ý: Chỉ quét chọn được thép 'Maximum Spacing'.</value></data>
+  <data name="WD_IntermResult" xml:space="preserve"><value>Kết Quả Trung Gian</value></data>
+  <data name="RebarViewUnobscured_MngStructuralFoundations_1" xml:space="preserve"><value>Móng (Structural Foundations)</value></data>
+  <data name="FloorLegend_ActiveView" xml:space="preserve"><value>View đang mở</value></data>
+  <data name="RoundCrop_LineStyle" xml:space="preserve"><value>Chọn loại đường nét</value></data>
+  <data name="RebarViewUnobscured_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="ConfigManager_NgyLu_1" xml:space="preserve"><value>Ngày Lưu</value></data>
+  <data name="ConfigManager_NgyLu_2" xml:space="preserve"><value>Ngày Lưu</value></data>
+  <data name="TD_Boundary" xml:space="preserve"><value>Điều kiện biên</value></data>
+  <data name="WL_BrickThick" xml:space="preserve"><value>Dày gạch (mm):</value></data>
+  <data name="FloorLegend_CreateLegendGroup" xml:space="preserve"><value>Tạo Floor Legend</value></data>
+  <data name="CT_LandingThickness" xml:space="preserve"><value>Dày chiếu nghỉ:</value></data>
+  <data name="FloorLegend_CreateLegendCheck" xml:space="preserve"><value>Tạo bảng thống kê hatch sàn (Legend)</value></data>
+  <data name="FL_HeaderTitle" xml:space="preserve"><value>Cấu Tạo - Tải Trọng Sàn</value></data>
+  <data name="Purge_CategoryList" xml:space="preserve"><value>Danh sách Category</value></data>
+  <data name="RebarViewUnobscured_ResetMu" xml:space="preserve"><value>Reset Màu</value></data>
+  <data name="FL_SelectRoom" xml:space="preserve"><value>Chọn loại phòng/sàn:</value></data>
+  <data name="WL_BrickCoeff" xml:space="preserve"><value>Hệ số VT Gạch:</value></data>
+  <data name="EN_ConnNote" xml:space="preserve"><value>Đảm bảo ETABS đang mở với mô hình cần đặt tên</value></data>
+  <data name="ConfigManager_Ct" xml:space="preserve"><value>Cột: </value></data>
+  <data name="ConfigManager_Ai" xml:space="preserve"><value>Đai: </value></data>
+  <data name="ConfigManager_Dm" xml:space="preserve"><value>Dầm: </value></data>
+  <data name="ConfigManager_Lp" xml:space="preserve"><value>Lớp</value></data>
+  <data name="WD_SubRight" xml:space="preserve"><value>Nhà BTCT | Tải trọng gió tĩnh</value></data>
+  <data name="EE_ColStoryHeight" xml:space="preserve"><value>Chiều cao (m)</value></data>
+  <data name="TC_RebarConfig" xml:space="preserve"><value>Cấu Hình Thép</value></data>
+  <data name="SelectRebarByCategory_DmStructuralFraming" xml:space="preserve"><value>Dầm (Structural Framing)</value></data>
+  <data name="CreateView_DeleteRow" xml:space="preserve"><value>✖ Xóa Dòng</value></data>
+  <data name="CE_SelectCombos" xml:space="preserve"><value>Chọn các tổ hợp cấu thành:</value></data>
+  <data name="TS_SteelSub" xml:space="preserve"><value>Nhóm thép d &lt; 10mm:</value></data>
+  <data name="ViewFilter_SearchSource" xml:space="preserve"><value>Tìm kiếm View nguồn...</value></data>
+  <data name="TagMultiRebar_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="RebarViewUnobscured_CuThangStairs" xml:space="preserve"><value>Cầu thang (Stairs)</value></data>
+  <data name="TagMultiRebar_KcchMm" xml:space="preserve"><value>K.Cách (mm):</value></data>
+  <data name="ViewFilter_SourceView" xml:space="preserve"><value>View : Nguồn</value></data>
+  <data name="EE_LoadEtabsMat" xml:space="preserve"><value>📥 Tải VL từ ETABS Template</value></data>
+  <data name="TD_LoadCombos" xml:space="preserve"><value>Tải Danh Sách Combos</value></data>
+  <data name="AM_BeamCol" xml:space="preserve"><value>Dầm ↔ Cột:</value></data>
+  <data name="BG_GroupNameY" xml:space="preserve"><value>Tên nhóm theo phương y :</value></data>
+  <data name="BG_GroupNameX" xml:space="preserve"><value>Tên nhóm theo phương x :</value></data>
+  <data name="LC_HeaderTitle" xml:space="preserve"><value>TỔ HỢP TẢI TRỌNG</value></data>
+  <data name="BG_GroupRules" xml:space="preserve"><value>Quy tắc nhóm</value></data>
+  <data name="EN_Title" xml:space="preserve"><value>Đánh Số Cấu Kiện ETABS</value></data>
+  <data name="ConvertToVaryingSetView_SThanhChn_Duplicate[1]" xml:space="preserve"><value>Số thanh đã chọn:</value></data>
+  <data name="DirectionFilter_ChnPhngThp_Duplicate[1]" xml:space="preserve"><value>Chọn Phương Thép</value></data>
+  <data name="AM_ElementHeader" xml:space="preserve"><value>Cấu kiện</value></data>
+  <data name="TagMultiRebar_McNhMc" xml:space="preserve"><value>Mặc định Móc:</value></data>
+  <data name="ElementNumbering_ThcThi" xml:space="preserve"><value>✓ Thực thi</value></data>
+  <data name="ConvertToVaryingSetView_GpThpSn_Duplicate[1]" xml:space="preserve"><value>Gộp Thép Sàn</value></data>
+  <data name="FL_ColArea" xml:space="preserve"><value>Diện tích (m2)</value></data>
+  <data name="FL_ColElev" xml:space="preserve"><value>Cao Độ (m)</value></data>
+  <data name="FL_ColDead" xml:space="preserve"><value>Tĩnh Tải</value></data>
+  <data name="FL_ColHSVT" xml:space="preserve"><value>HSVT</value></data>
+  <data name="FL_ColNote" xml:space="preserve"><value>Ghi Chú (Tên Etabs)</value></data>
+  <data name="FL_ColLive" xml:space="preserve"><value>Hoạt Tải</value></data>
+  <data name="EE_ColLoadType" xml:space="preserve"><value>Kiểu tải</value></data>
+  <data name="DirectionFilter_ChnPhngThpLcKhiQut_Duplicate[1]" xml:space="preserve"><value>Chọn phương thép cần lọc khi quét:</value></data>
+  <data name="SheetNum_SheetName" xml:space="preserve"><value>Tên Sheet</value></data>
+  <data name="AM_FloorBeam" xml:space="preserve"><value>Sàn ↔ Dầm:</value></data>
+  <data name="TagMultiRebar_NhVThp" xml:space="preserve"><value>ĐỊNH VỊ THÉP</value></data>
+  <data name="SlabRebarVisibility_HtstructuralBtttHinThThpSn" xml:space="preserve"><value>HT-Structural: Bật/Tắt Hiển Thị Thép Sàn</value></data>
+  <data name="BB_Title" xml:space="preserve"><value>Tính toán thép Dầm - Etabs API</value></data>
+  <data name="FloorLegend_ApplyExistingLegend" xml:space="preserve"><value>Hoặc áp dụng cho View Legend có sẵn:</value></data>
+  <data name="TS_EtabsConn" xml:space="preserve"><value>Kết nối ETABS (File tính)</value></data>
+  <data name="WL_LevelList" xml:space="preserve"><value>📋 Danh sách tầng (Check tầng để tính chiều cao tường)</value></data>
+  <data name="CopyLink_SelectFileCategory" xml:space="preserve"><value>1. Chọn File Link &amp; Category</value></data>
+  <data name="RoundCrop_CurrentView" xml:space="preserve"><value>View đang mở</value></data>
+  <data name="TagMultiRebar_MTagMm" xml:space="preserve"><value>Đệm Tag (mm):</value></data>
+  <data name="CE_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="FL_ConfigGroup" xml:space="preserve"><value>Thiết lập Cấu tạo Sàn (Group)</value></data>
+  <data name="BG_StartNumY" xml:space="preserve"><value>Số hiệu bắt đầu theo phương y :</value></data>
+  <data name="BG_StartNumX" xml:space="preserve"><value>Số hiệu bắt đầu theo phương x :</value></data>
+  <data name="AutoFloorCreation_LoiMng" xml:space="preserve"><value>Loại Móng:</value></data>
+  <data name="CE_BtnCreate" xml:space="preserve"><value>Tạo</value></data>
+  <data name="SelectStructure_StructuralRebarThp" xml:space="preserve"><value>Structural Rebar (Thép)</value></data>
+  <data name="FL_LoadTable" xml:space="preserve"><value>Bảng gán tải sàn giải tích</value></data>
+  <data name="TagMultiRebar_LuCuHnhHinTi" xml:space="preserve"><value>Lưu cấu hình hiện tại</value></data>
+  <data name="Move3D_ByDistance" xml:space="preserve"><value>Theo khoảng cách</value></data>
+  <data name="ElementNumbering_TTriQuaPhiTTrnXung" xml:space="preserve"><value>Từ trái qua phải – từ trên xuống</value></data>
+  <data name="DC_ColComboName" xml:space="preserve"><value>Tên Tổ Hợp</value></data>
+  <data name="AM_ProcessBeamEnds" xml:space="preserve"><value>Xử lý đầu dầm thừa/hở (Dầm ↔ Dầm)</value></data>
+  <data name="FL_LoadEtabs" xml:space="preserve"><value>Load Sàn (Etabs)</value></data>
+  <data name="EE_Collect" xml:space="preserve"><value>Thu thập</value></data>
+  <data name="CopyLink_EnableFilter" xml:space="preserve"><value>Kích hoạt bộ lọc</value></data>
+  <data name="EE_ColType" xml:space="preserve"><value>Loại</value></data>
+  <data name="EE_ColName" xml:space="preserve"><value>Tên</value></data>
+  <data name="FL_OverloadCoeff" xml:space="preserve"><value>HS Vượt tải: </value></data>
+  <data name="DirectionFilter_ChnPhngThpLcKhiQut" xml:space="preserve"><value>Chọn phương thép để lọc khi quét:</value></data>
+  <data name="WL_NewTip" xml:space="preserve"><value>Tạo mới</value></data>
+  <data name="TC_RenameEtabs" xml:space="preserve"><value>Gán Thép Etabs</value></data>
+  <data name="SheetNum_AutoUpdate" xml:space="preserve"><value>Tự động cập nhật khi thay đổi.</value></data>
+  <data name="Align_Vertical" xml:space="preserve"><value>║║ Đứng</value></data>
+  <data name="AutoFloorCreation_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="AM_StatusErrorCount" xml:space="preserve"><value>{0} lỗi</value></data>
+  <data name="Move3D_CountLabel" xml:space="preserve"><value>Số lượng (≥ 2):</value></data>
+  <data name="TagMultiRebar_GiaTmCmThp" xml:space="preserve"><value>Giữa (Tâm cụm thép)</value></data>
+  <data name="TD_Reset" xml:space="preserve"><value>Đặt lại</value></data>
+  <data name="TD_Title" xml:space="preserve"><value>Tra cứu thông số TCVN 2737:2023</value></data>
+  <data name="AM_MaterialLabel" xml:space="preserve"><value>Vật liệu kết cấu:</value></data>
+  <data name="FL_ColUnitWeight" xml:space="preserve"><value>TLR (kN/m³)</value></data>
+  <data name="AM_StatusCompleted" xml:space="preserve"><value>Hoàn thành: {0} Analytical, {1} bỏ qua</value></data>
+  <data name="FloorLegend_LegendNameRule" xml:space="preserve"><value>Quy cách tên View Legend:</value></data>
+  <data name="WD_GroundToFound" xml:space="preserve"><value>Mặt đất→Móng (m):</value></data>
+  <data name="ColorManager_LuCcThaoTcSPDngChoCcCategoryCC" xml:space="preserve"><value>Lưu ý: Các thao tác sẽ áp dụng cho các category đã được chọn trong bảng bên trái.</value></data>
+  <data name="WD_LoadPatterns" xml:space="preserve"><value>Load Patterns:</value></data>
+  <data name="BB_MaterialConfig" xml:space="preserve"><value>CẤU HÌNH VẬT LIỆU</value></data>
+  <data name="Align_LabelRight" xml:space="preserve"><value>Phải →</value></data>
+  <data name="DirectionFilter_ChnPhngThp" xml:space="preserve"><value>Chọn Phương Thép</value></data>
+  <data name="TS_MaterialGrp" xml:space="preserve"><value>Vật liệu</value></data>
+  <data name="TagMultiRebar_TNgDim" xml:space="preserve"><value>Tự động Dim</value></data>
+  <data name="AM_ToleranceHeader" xml:space="preserve"><value>Khoảng cách nhận diện và xử lý (mm)</value></data>
+  <data name="LV_Title" xml:space="preserve"><value>Quản Lý Tải Trọng</value></data>
+  <data name="WD_Importance" xml:space="preserve"><value>γn (tầm quan trọng):</value></data>
+  <data name="ElementNumbering_GiTr" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="ElementNumbering_GnVo" xml:space="preserve"><value>Gán vào</value></data>
+  <data name="EN_ApplyBeamNames" xml:space="preserve"><value>Áp Dụng Tên Dầm</value></data>
+  <data name="ElementNumbering_TinT" xml:space="preserve"><value>Tiền tố</value></data>
+  <data name="TS_TheoryRebar" xml:space="preserve"><value>As lý thuyết</value></data>
+  <data name="TS_BotRebarGrp" xml:space="preserve"><value>Thông số thép lớp dưới</value></data>
+  <data name="LV_BtnClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SheetNum_FindReplace" xml:space="preserve"><value>Tìm và Thay thế</value></data>
+  <data name="RebarViewUnobscured_VchWalls" xml:space="preserve"><value>Vách (Walls)</value></data>
+  <data name="TagMultiRebar_VTrTag" xml:space="preserve"><value>Vị trí Tag:</value></data>
+  <data name="AM_Title" xml:space="preserve"><value>Chuyển Sơ Đồ Tính</value></data>
+  <data name="SheetCopy_SearchBtn" xml:space="preserve"><value>Tìm</value></data>
+  <data name="AM_Scope" xml:space="preserve"><value>Phạm vi</value></data>
+  <data name="Align_Top" xml:space="preserve"><value>↑ Căn Trên</value></data>
+  <data name="FL_RemoveMat" xml:space="preserve"><value>Xóa VL</value></data>
+  <data name="TC_LongTermCombo" xml:space="preserve"><value>Combo dài hạn (M_L1) nội suy k_b:</value></data>
+  <data name="AM_Floor" xml:space="preserve"><value>Sàn (Floor)</value></data>
+  <data name="LV_CheckAll" xml:space="preserve"><value>Chọn hết</value></data>
+  <data name="TS_ShowTopRebar" xml:space="preserve"><value>Hiển thị thép lớp trên</value></data>
+  <data name="FL_PickPanel" xml:space="preserve"><value>Chọn Panel Mô Hình</value></data>
+  <data name="AM_Wall" xml:space="preserve"><value>Vách (Wall)</value></data>
+  <data name="AM_Beam" xml:space="preserve"><value>Dầm (Beam)</value></data>
+  <data name="CountElementsByMark_XemTrc" xml:space="preserve"><value>Xem trước</value></data>
+  <data name="ColorManager_XaMuGn" xml:space="preserve"><value>Xóa màu đã gán</value></data>
+  <data name="CopyLink_RemoveFromList" xml:space="preserve"><value>Xóa khỏi danh sách</value></data>
+  <data name="SlabRebarVisibility_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="LV_ByLoadCase" xml:space="preserve"><value>Theo Load Case</value></data>
+  <data name="TS_StoryLabel" xml:space="preserve"><value>Tầng:</value></data>
+  <data name="DirectionFilter_LcThpTheoPhngYDc_Duplicate[1]" xml:space="preserve"><value>Lọc thép theo phương Y (Dọc)</value></data>
+  <data name="ColorManager_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ColorManager_Mu" xml:space="preserve"><value>Màu:</value></data>
+  <data name="TagMultiRebar_GnTagThp" xml:space="preserve"><value>GẮN TAG THÉP</value></data>
+  <data name="AutoFloorCreation_ToView" xml:space="preserve"><value>Tạo (View)</value></data>
+  <data name="ShowFirstLast_ChnDmPDngChHinThChoThpAiD6d8" xml:space="preserve"><value>Chọn dầm để áp dụng chế độ hiển thị cho thép đai.</value></data>
+  <data name="ColorManager_TheoITng" xml:space="preserve"><value>Theo đối tượng</value></data>
+  <data name="Purge_ColName" xml:space="preserve"><value>Tên</value></data>
+  <data name="Purge_ColType" xml:space="preserve"><value>Loại</value></data>
+  <data name="RoundCrop_TopRight" xml:space="preserve"><value>Trên phải</value></data>
+  <data name="EE_TickTip" xml:space="preserve"><value>Tick = tính gió cho tầng này</value></data>
+  <data name="ConvertToVaryingSetView_KhongCchGiaCcThanhLinK" xml:space="preserve"><value>Khoảng cách giữa các thanh liền kề:</value></data>
+  <data name="ConfigManager_CuHnhDmReviewedit" xml:space="preserve"><value>Cấu hình Dầm (Review/Edit)</value></data>
+  <data name="CopyLink_Thickness" xml:space="preserve"><value>Dày</value></data>
+  <data name="RebarViewUnobscured_TMuThpTheoBngNgKnhTrn" xml:space="preserve"><value>Tô màu thép theo bảng đường kính ở trên</value></data>
+  <data name="BB_LoadCombos" xml:space="preserve"><value>Tải Combos</value></data>
+  <data name="AutoFloorCreation_QutVng" xml:space="preserve"><value>Quét Vùng</value></data>
+  <data name="BG_GroupNameSection" xml:space="preserve"><value>Tên nhóm</value></data>
+  <data name="SheetCopy_CopyContent" xml:space="preserve"><value>Nội dung sao chép</value></data>
+  <data name="General_Error_Prefix" xml:space="preserve"><value>Lỗi: </value></data>
+  <data name="LC_Title" xml:space="preserve"><value>Tổ Hợp Tải Trọng (TCVN 2737:2023)</value></data>
+  <data name="AM_ResultTitle" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="FL_GroupName" xml:space="preserve"><value>Tên Group:</value></data>
+  <data name="BB_CalcAll" xml:space="preserve"><value>Tính Toán (Tất Cả)</value></data>
+  <data name="WL_BtnAssignEtabs" xml:space="preserve"><value>Gán (Etabs)</value></data>
+  <data name="TagMultiRebar_TNgTag2Lp" xml:space="preserve"><value>Tự động Tag (2 lớp)</value></data>
+  <data name="ConvertToVaryingSetView_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Move3D_CopyCount" xml:space="preserve"><value>Số lượng bản sao</value></data>
+  <data name="TS_ManualPick" xml:space="preserve"><value>Pick mốc thủ công</value></data>
+  <data name="BG_ContinuousConsider" xml:space="preserve"><value>Dầm liên tục, kể đến tiết diện khác nhau</value></data>
+  <data name="TS_DetailGrp" xml:space="preserve"><value>Cấu tạo</value></data>
+  <data name="SelectRebarByCategory_ChnThp" xml:space="preserve"><value>Chọn Thép</value></data>
+  <data name="SelectRebarByCategory_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="ColorManager_CLpHocResetView" xml:space="preserve"><value>Cô lập hoặc reset view</value></data>
+  <data name="ElementNumbering_GiTrBtU" xml:space="preserve"><value>Giá trị bắt đầu</value></data>
+  <data name="ElementNumbering_ThitLpNhS" xml:space="preserve"><value>Thiết lập đánh số</value></data>
+  <data name="CreateView_CloseBtn" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Align_Horizontal" xml:space="preserve"><value>══ Ngang</value></data>
+  <data name="RebarViewUnobscured_CuThangStairs_1" xml:space="preserve"><value>Cầu thang (Stairs)</value></data>
+  <data name="CountElementsByMark_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="TC_ManualPick" xml:space="preserve"><value>Pick điểm mốc (Origin 0,0 ETABS) thủ công trên Revit</value></data>
+  <data name="ConvertToVaryingSetView_NgnNht_Duplicate[1]" xml:space="preserve"><value>Ngắn nhất</value></data>
+  <data name="ViewFilter_Subtitle" xml:space="preserve"><value>Copy filter giữa các View</value></data>
+  <data name="Align_LabelLeft" xml:space="preserve"><value>← Trái</value></data>
+  <data name="CountElementsByMark_DmStructuralFraming" xml:space="preserve"><value>Dầm (Structural Framing)</value></data>
+  <data name="FL_PresetLabel" xml:space="preserve"><value>Chọn Preset (Group):</value></data>
+  <data name="CreateView_SaveConfig" xml:space="preserve"><value>💾 Lưu Thiết Lập</value></data>
+  <data name="CE_Title" xml:space="preserve"><value>Tạo Tổ Hợp Bao (Envelope)</value></data>
+  <data name="ConfigManager_CuHnhCtReviewedit" xml:space="preserve"><value>Cấu hình Cột (Review/Edit)</value></data>
+  <data name="SlabRebarVisibility_BtttThpSn" xml:space="preserve"><value>Bật/Tắt Thép Sàn</value></data>
+  <data name="AM_BeamShort" xml:space="preserve"><value>Dầm</value></data>
+  <data name="AssignPartitionFromHostMark_SLngThpTmThy" xml:space="preserve"><value>Số lượng thép tìm thấy:</value></data>
+  <data name="WD_CopyFkGroup" xml:space="preserve"><value>Copy Fk → Dán Vào ETABS</value></data>
+  <data name="SelectCrop_Cancel" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="TD_NumLegs" xml:space="preserve"><value>Số nhánh:</value></data>
+  <data name="AM_Subtitle" xml:space="preserve"><value>Physical → Analytical Model</value></data>
+  <data name="ConfigManager_ANhp" xml:space="preserve"><value>a Nhịp</value></data>
+  <data name="WD_Title" xml:space="preserve"><value>Tính Tải Trọng Gió — TCVN 2737:2023</value></data>
+  <data name="LV_HideSelected" xml:space="preserve"><value>Ẩn đã chọn</value></data>
+  <data name="CreateView_ClearAll" xml:space="preserve"><value>⇨ Xóa Tất Cả</value></data>
+  <data name="Align_ViewGroup" xml:space="preserve"><value>Căn chỉnh View</value></data>
+  <data name="SheetCopy_DuplicateSchedules" xml:space="preserve"><value>Tạo bản sao mới cho Schedules</value></data>
+  <data name="RebarViewUnobscured_ThpDinTchArea_1" xml:space="preserve"><value>Thép diện tích (Area)</value></data>
+  <data name="SelectElementByParameter_ChnITngTheoParameter_1" xml:space="preserve"><value>Chọn đối tượng theo Parameter</value></data>
+  <data name="CopyLink_FilterByParam" xml:space="preserve"><value>2. Lọc theo tham số (Optional)</value></data>
+  <data name="BB_ColPosition" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="ConvertToVaryingSetView_SThanhCTnh" xml:space="preserve"><value>Số thanh ước tính: </value></data>
+  <data name="CreateView_RemoveFromReview" xml:space="preserve"><value>← Xóa khỏi Review</value></data>
+  <data name="AM_StatusProcessing" xml:space="preserve"><value>Đang xử lý...</value></data>
+  <data name="TC_TextColor" xml:space="preserve"><value>Màu chữ:</value></data>
+  <data name="SelectStructure_StructuralColumnsCt" xml:space="preserve"><value>Structural Columns (Cột)</value></data>
+  <data name="Create3D_Prefix" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="CT_SelectLayout" xml:space="preserve"><value>Chọn dạng mặt bằng cầu thang</value></data>
+  <data name="RC_RebarDia" xml:space="preserve"><value>Đường kính thép</value></data>
+  <data name="AM_MsgTitle" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="CreateView_AddRow" xml:space="preserve"><value>＋ Thêm Dòng</value></data>
+  <data name="SheetCopy_NameSuffix" xml:space="preserve"><value>Hậu tố Tên:</value></data>
+  <data name="RC_Layout" xml:space="preserve"><value>Bố trí thép</value></data>
+  </root>

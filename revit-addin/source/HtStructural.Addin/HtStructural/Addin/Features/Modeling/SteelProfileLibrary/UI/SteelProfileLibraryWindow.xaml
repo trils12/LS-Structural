@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SteelProfileLibrary.UI.SteelProfileLibraryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Thư viện Cấu kiện Thép Kết Cấu" Width="1040" Height="720" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.SteelProfileLibrary.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBackgroundBrush}" Margin="12">
+    <TabControl>
+      <TabItem Header="Tạo và nạp cấu kiện">
+        <Grid Margin="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0">
+            <TextBlock Text="Tạo tiết diện và nạp Dầm/Cột vào Project" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Nhập kích thước một lần; tool tạo Type Dầm, Type Cột và Profile RFA theo lựa chọn." Margin="0,3,0,10" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <WrapPanel Margin="0,0,0,8">
+              <Button Name="BtnHBeam" Tag="H_BEAM" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,8" Width="90" Height="62" Padding="4" Click="zG7etzgwII7">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolProfileH}" Width="24" Height="24" Stretch="Uniform" StrokeThickness="1.5" HorizontalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="H / I Beam" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Name="BtnCChannel" Tag="C_CHANNEL" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,8" Width="90" Height="62" Padding="4" Click="zG7etzgwII7">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolProfileC}" Width="24" Height="24" Stretch="Uniform" StrokeThickness="1.5" HorizontalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Thép U / C" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Name="BtnBoxRect" Tag="BOX_RECT" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,8" Width="90" Height="62" Padding="4" Click="zG7etzgwII7">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolProfileBox}" Width="24" Height="24" Stretch="Uniform" StrokeThickness="1.5" HorizontalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Hộp RHS/SHS" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Name="BtnPipeRound" Tag="PIPE_ROUND" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,8" Width="90" Height="62" Padding="4" Click="zG7etzgwII7">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolProfilePipe}" Width="24" Height="24" Stretch="Uniform" StrokeThickness="1.5" HorizontalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Ống CHS" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Name="BtnLAngle" Tag="L_ANGLE" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,8,8" Width="90" Height="62" Padding="4" Click="zG7etzgwII7">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolProfileL}" Width="24" Height="24" Stretch="Uniform" StrokeThickness="1.5" HorizontalAlignment="Center" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="Thép Góc L" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Tag="DETAIL_LINE" Style="{DynamicResource DefaultButtonStyle}" Margin="8,0,0,8" Width="110" Height="62" Padding="4" Click="kGnezH1jrwk">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="{DynamicResource SymbolDetailCallout}" Width="24" Height="24" Stretch="Uniform" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" HorizontalAlignment="Center" />
+                  <TextBlock Text="Từ Detail Line" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </WrapPanel>
+          </StackPanel>
+          <Grid Row="1" Margin="0,4,0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="340" />
+              <ColumnDefinition Width="12" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Thông số hình học" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,8" />
+                <TextBlock Text="Tên Profile" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBox Name="NameBox" Text="H300x150x6.5x9" Margin="0,2,0,8" TextChanged="Aw0ezLVnlDB" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0">
+                    <TextBlock Text="Chiều cao h (mm)" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Name="HeightBox" Text="300" Margin="0,2,0,0" TextChanged="Aw0ezLVnlDB" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="Chiều rộng b (mm)" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Name="WidthBox" Text="150" Margin="0,2,0,0" TextChanged="Aw0ezLVnlDB" />
+                  </StackPanel>
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0">
+                    <TextBlock Text="Dày bụng tw (mm)" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Name="WebBox" Text="6.5" Margin="0,2,0,0" TextChanged="Aw0ezLVnlDB" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="Dày cánh tf (mm)" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Name="FlangeBox" Text="9.0" Margin="0,2,0,0" TextChanged="Aw0ezLVnlDB" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="Mác thép kết cấu" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBox Name="GradeBox" Text="SS400" Margin="0,2,0,12" />
+                <TextBlock Text="Đầu ra cần tạo" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                <CheckBox Name="CreateBeamCheckBox" Content="Type Dầm Structural Framing" IsChecked="True" Margin="0,0,0,5" />
+                <CheckBox Name="CreateColumnCheckBox" Content="Type Cột Structural Columns" IsChecked="True" Margin="0,0,0,5" />
+                <CheckBox Name="CreateProfileCheckBox" Content="Profile Family RFA 2D" IsChecked="True" Margin="0,0,0,10" />
+                <CheckBox Name="PlaceAfterCreateCheckBox" Content="Dựng cấu kiện ngay sau khi tạo Type" IsChecked="True" Margin="0,0,0,6" />
+                <DockPanel Margin="0,0,0,10">
+                  <TextBlock Text="Cấu kiện dựng:" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0" />
+                  <ComboBox Name="PlacementTargetComboBox" SelectedValuePath="Tag" SelectedIndex="0" MinWidth="180">
+                    <ComboBoxItem Content="Dầm Structural Framing" Tag="Beam" />
+                    <ComboBoxItem Content="Cột Structural Columns" Tag="Column" />
+                  </ComboBox>
+                </DockPanel>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,4,0,8">
+                  <StackPanel>
+                    <TextBlock Name="TrussCompatText" Text="✔ Tương thích với Tool Dàn Thép" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                    <TextBlock Text="Type Dầm/Cột được nạp ngay vào project; Profile RFA lưu tại %APPDATA%\HtStructural\Profiles." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+            <Border Grid.Column="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="4,2,4,6">
+                  <TextBlock Text="Xem trước tiết diện 2D" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                  <TextBlock Name="PreviewInfoText" DockPanel.Dock="Right" Text="Scale: Auto" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" />
+                </DockPanel>
+                <Border Grid.Row="1" Background="{DynamicResource WindowBackgroundBrush}" CornerRadius="4" ClipToBounds="True">
+                  <Canvas Name="ProfilePreviewCanvas" SizeChanged="iWvezCSdDNN" />
+                </Border>
+              </Grid>
+            </Border>
+          </Grid>
+          <DockPanel Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock Name="StatusText" DockPanel.Dock="Left" MaxWidth="760" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Text="Sẵn sàng tạo tiết diện." />
+            <Button Content="Tạo Type và dựng cấu kiện" Style="{StaticResource PrimaryButtonStyle}" Padding="20,6" HorizontalAlignment="Right" Click="CS4ezsk5MAu" />
+          </DockPanel>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Thư viện tiết diện">
+        <Grid Margin="16">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0">
+            <TextBlock Text="Quản lý Thư viện Tiết diện Thép" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Theo dõi Profile RFA và Type Dầm/Cột đã tạo từ cùng một định nghĩa tiết diện." Margin="0,4,0,12" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </StackPanel>
+          <DataGrid Name="ProfilesDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="{DynamicResource CardBackgroundBrush}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Tên Profile" Width="160" Binding="{Binding Name}" />
+              <DataGridTextColumn Header="Loại tiết diện" Width="120" Binding="{Binding Category}" />
+              <DataGridTextColumn Header="Kích thước h×b (mm)" Width="150" Binding="{Binding DimensionsText}" />
+              <DataGridTextColumn Header="Độ dày tw/tf (mm)" Width="140" Binding="{Binding ThicknessText}" />
+              <DataGridTextColumn Header="Phân loại" Width="130" Binding="{Binding ProfileCategoryText}" />
+              <DataGridTextColumn Header="Type Dầm" Width="170" Binding="{Binding BeamTypeText}" />
+              <DataGridTextColumn Header="Type Cột" Width="170" Binding="{Binding ColumnTypeText}" />
+              <DataGridTextColumn Header="File RFA" Width="*" Binding="{Binding RfaPath}" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <Border Grid.Row="2" Margin="0,12,0,0" Padding="12" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                <TextBlock Text="Thư mục lưu trữ Profile RFA" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="Các file .rfa được lưu tập trung tại %APPDATA%\HtStructural\Profiles." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{DynamicResource DefaultButtonStyle}" Padding="14,6" Margin="0,0,8,0" Click="dYwezlPepy4">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{DynamicResource SymbolFolderOpen}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Mở Thư mục RFA" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <Button Style="{DynamicResource PrimaryButtonStyle}" Padding="14,6" Click="URDezMBf6h2">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{DynamicResource SymbolRefresh}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Làm mới" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</local_core:BaseWindow>

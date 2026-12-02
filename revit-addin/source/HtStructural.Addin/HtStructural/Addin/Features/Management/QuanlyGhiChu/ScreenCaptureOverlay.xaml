@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="HtStructural.Addin.Features.Management.QuanlyGhiChu.ScreenCaptureOverlay" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" AllowsTransparency="True" Background="#52000000" ShowInTaskbar="False" Topmost="True" ShowActivated="True" Focusable="True" Cursor="Cross" xmlns:quanlyghichu="clr-namespace:HtStructural.Addin.Features.Management.QuanlyGhiChu" PreviewMouseLeftButtonDown="Xt2L3Q1HuEL" PreviewMouseMove="naLL36clqZg" PreviewMouseLeftButtonUp="gRGL3rGdrL4">
+  <Canvas Name="SelectionCanvas" Background="#00FFFFFF" IsHitTestVisible="True">
+    <Rectangle Name="SelectionRect" Stroke="#D85A2A" StrokeThickness="3" Fill="#22D85A2A" Visibility="Collapsed" />
+    <Border Background="#E60D626A" CornerRadius="4" Padding="10" Margin="12" IsHitTestVisible="False">
+      <TextBlock Text="Kéo để chọn vùng  •  Esc để hủy" Foreground="#FFFFFFFF" />
+    </Border>
+  </Canvas>
+</Window>

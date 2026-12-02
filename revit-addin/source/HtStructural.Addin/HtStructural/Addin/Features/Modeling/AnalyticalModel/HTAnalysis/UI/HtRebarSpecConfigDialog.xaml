@@ -1,0 +1,545 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui2:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtRebarSpecConfigDialog" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Quy cách đường kính &amp; khoảng cách thép" StandardText="TCVN 5574:2018" OkText="Lưu &amp; áp dụng" ShowList="False" ShowApply="False" Width="820" Height="600" MinWidth="720" MinHeight="500" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+      <Style x:Key="SpecNavButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#20222A" />
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="SpecCardStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#181920" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="8" />
+        <Setter Property="Border.Padding" Value="14,12" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="CardHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="SubSectionLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#E0E2EC" />
+        <Setter Property="Margin" Value="0,4,0,6" />
+      </Style>
+      <Style x:Key="FieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="180" />
+      </Style>
+      <Style x:Key="InputBoxStyle" TargetType="{x:Type TextBox}">
+        <Setter Property="Width" Value="75" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Background" Value="#14151B" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#3A3D4C" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontFamily" Value="Consolas, Segoe UI" />
+        <Setter Property="TextBox.TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui2:HtDialogShell.FooterLeftContent>
+    <Button Content="Mặc định TCVN" Style="{StaticResource Cad.Button}" Click="kNeNojvU7D4" />
+  </ui2:HtDialogShell.FooterLeftContent>
+  <ui2:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Visibility="Collapsed" Margin="0,0,0,10" Padding="2,0">
+        <DockPanel LastChildFill="False">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolRebarMesh}" Width="16" Height="16" Stretch="Uniform" Stroke="#CBD5E1" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock Text="CẤU THÀNH ĐƯỜNG KÍNH &amp; KHOẢNG CÁCH THÉP" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center" />
+            <TextBlock Text="TCVN 5574:2018" FontSize="11" Foreground="#CBD5E1" Margin="8,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Right" Text="HtStructural FEM" FontSize="11" Foreground="#6E7388" VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="165" />
+          <ColumnDefinition Width="8" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="6,8">
+          <StackPanel>
+            <TextBlock Text="LOẠI CẤU KIỆN" FontSize="10" FontWeight="Bold" Foreground="#6E7388" Margin="6,0,0,6" />
+            <Button CommandParameter="COLUMN_WALL" Content="1. Cột &amp; Vách" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="COLUMN_WALL" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="BEAM" Content="2. Dầm Khung" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="BEAM" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="SLAB" Content="3. Bản Sàn" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="SLAB" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="FOUNDATION_BEAM" Content="4. Dầm Móng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="FOUNDATION_BEAM" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="STRIP_SLAB" Content="5. Bản Móng Băng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="STRIP_SLAB" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+            <Button CommandParameter="PILE_CAP" Content="6. Đài Móng" Command="{Binding SelectElementCommand}">
+              <FrameworkElement.Style>
+                <Style BasedOn="{StaticResource SpecNavButtonStyle}" TargetType="{x:Type Button}">
+                  <Style.Triggers>
+                    <DataTrigger Value="PILE_CAP" Binding="{Binding SelectedElement}">
+                      <Setter Property="Background" Value="#4A5268" />
+                      <Setter Property="Foreground" Value="#FFFFFF" />
+                      <Setter Property="FontWeight" Value="Bold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </FrameworkElement.Style>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#14151B" BorderBrush="#282A34" BorderThickness="1" CornerRadius="8" Padding="14,12">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <StackPanel Visibility="{Binding IsColumnWallVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU THÀNH THÉP CỘT &amp; VÁCH" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Đường kính thép dọc chủ cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding ColumnLongitudinalDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Đường kính thép đai cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding ColumnStirrupDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách thép đai (bước a):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,10" ItemsSource="{Binding ColumnStirrupSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                      <TextBlock Text="Hàm lượng thép tối thiểu μ_min:" Style="{StaticResource FieldLabelStyle}" />
+                      <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding ColumnMinMu, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="%" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,16,0" />
+                      <TextBlock Text="Tối đa μ_max:" Style="{StaticResource FieldLabelStyle}" Width="90" />
+                      <TextBox Style="{StaticResource InputBoxStyle}" Text="{Binding ColumnMaxMu, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="%" Foreground="#6E7388" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsBeamVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU THÀNH THÉP DẦM KHUNG" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Đường kính thép dọc chủ (Gối &amp; Nhịp):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding BeamLongitudinalDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Đường kính thép đai dầm:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding BeamStirrupDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách đai (bước a gối &amp; nhịp):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,6" ItemsSource="{Binding BeamStirrupSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsSlabVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="THÉP LỚP DƯỚI BẢN SÀN (BOTTOM MESH)" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Đường kính Ø lớp dưới cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding SlabBotDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách a lớp dưới cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,10" ItemsSource="{Binding SlabBotSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox Content="Tự động tối ưu quy cách thép lớp dưới theo nội lực" Foreground="#CBD5E1" FontWeight="SemiBold" FontSize="11" Margin="0,2,0,0" Cursor="Hand" IsChecked="{Binding SlabAutoBotRebar, UpdateSourceTrigger=PropertyChanged}" />
+                  </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="THÉP LỚP TRÊN BẢN SÀN (TOP MESH / MŨ GỐI)" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Đường kính Ø lớp trên cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding SlabTopDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách a lớp trên cho phép chọn:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,10" ItemsSource="{Binding SlabTopSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <DockPanel LastChildFill="False">
+                      <CheckBox Content="Tự động tối ưu quy cách thép lớp trên theo nội lực" Foreground="#CBD5E1" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center" Cursor="Hand" IsChecked="{Binding SlabAutoTopRebar, UpdateSourceTrigger=PropertyChanged}" />
+                      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <TextBlock Text="Hệ số an toàn tối thiểu Fs:" Foreground="#A0A4B8" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox Style="{StaticResource InputBoxStyle}" Width="60" Text="{Binding SlabMinFs, UpdateSourceTrigger=PropertyChanged}" />
+                      </StackPanel>
+                    </DockPanel>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsFoundationBeamVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU THÀNH THÉP DẦM MÓNG" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Đường kính thép dọc chủ dầm móng:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding FoundationBeamLongitudinalDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Đường kính thép đai dầm móng:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,8" ItemsSource="{Binding FoundationBeamStirrupDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách đai dầm móng (bước a):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <ItemsControl Margin="0,2,0,6" ItemsSource="{Binding FoundationBeamStirrupSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsStripSlabVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU THÀNH THÉP BẢN MÓNG BĂNG" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Thép chịu lực phương ngắn (Cánh móng băng):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <TextBlock Text="Đường kính Ø:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding StripSlabShortDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách bước a:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,10" ItemsSource="{Binding StripSlabShortSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Thép phân bố cấu tạo phương dài:" Style="{StaticResource SubSectionLabelStyle}" />
+                    <TextBlock Text="Đường kính Ø:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding StripSlabLongDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách bước a:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding StripSlabLongSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsPileCapVisible, Converter={StaticResource BoolToVisConverter}}">
+                <Border Style="{StaticResource SpecCardStyle}">
+                  <StackPanel>
+                    <TextBlock Text="CẤU THÀNH THÉP ĐÀI MÓNG" Style="{StaticResource CardHeaderStyle}" />
+                    <TextBlock Text="Lưới thép đáy đài (chịu uốn 2 phương):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <TextBlock Text="Đường kính Ø:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding PileCapBottomDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách bước a:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,10" ItemsSource="{Binding PileCapBottomSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Lưới thép mặt trên đài (cấu tạo / chống nứt):" Style="{StaticResource SubSectionLabelStyle}" />
+                    <TextBlock Text="Đường kính Ø:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding PileCapTopDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Khoảng cách bước a:" FontSize="10.5" Foreground="#A0A4B8" Margin="0,0,0,4" />
+                    <ItemsControl Margin="0,0,0,6" ItemsSource="{Binding PileCapTopSpacings}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Foreground="#E0E2EC" FontSize="11.5" Margin="0,0,14,6" Cursor="Hand" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Content="{Binding Label}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" Visibility="Collapsed" Margin="0,10,0,0" Padding="0,4,0,0" BorderBrush="#282A34" BorderThickness="0,1,0,0">
+        <DockPanel LastChildFill="False">
+          <Button Style="{DynamicResource DefaultButtonStyle}" Content="Mặc định TCVN" Padding="14,6" Height="28" Click="kNeNojvU7D4" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Style="{DynamicResource DefaultButtonStyle}" Content="Hủy bỏ" Padding="16,6" Height="28" Margin="0,0,8,0" Click="zHkNomHLFGs" />
+            <Button Style="{DynamicResource PrimaryButtonStyle}" Content="Lưu &amp; Áp Dụng" Padding="18,6" Height="28" Click="q6qNoxLIw1Y" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ui2:HtDialogShell.FormContent>
+</ui2:HtDialogShell>

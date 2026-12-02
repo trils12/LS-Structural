@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtQuickModelDialog" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Tạo mô hình nhanh" OkText="Tạo mô hình" ShowList="False" ShowApply="False" Width="920" Height="700" MinWidth="860" MinHeight="640" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="SectionHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+      </Style>
+      <Style x:Key="FieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="InputTextBoxStyle" TargetType="{x:Type TextBox}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Background" Value="#070B12" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="6,2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="PresetButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui:HtDialogShell.FooterLeftContent>
+    <TextBlock Text="Có thể sửa trực tiếp trong bảng hoặc nhập chuỗi nhanh bên trái." Foreground="{StaticResource Cad.Text.Muted}" VerticalAlignment="Center" />
+  </ui:HtDialogShell.FooterLeftContent>
+  <ui:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="#1C1E26" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,0,0,10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Mẫu 1-Click:" FontSize="11" FontWeight="SemiBold" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="[1] Nhà phố 3 tầng" Style="{StaticResource PresetButtonStyle}" Click="Gi3cThUjqk9" />
+            <Button Content="[2] Khung 3D 3x2 nhịp (4 tầng)" Style="{StaticResource PresetButtonStyle}" Click="lXlcTwOWWoJ" />
+            <Button Content="[3] Văn phòng 4x3 nhịp (5 tầng)" Style="{StaticResource PresetButtonStyle}" Click="KXCcTQAT6Ar" />
+          </StackPanel>
+          <TextBlock Grid.Column="2" Text="* Chọn mẫu tự động điền các bảng bên dưới" FontSize="10" Foreground="#6E7388" VerticalAlignment="Center" FontStyle="Italic" />
+        </Grid>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="370" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,4,0">
+            <Border Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="12,10" Margin="0,0,0,10">
+              <StackPanel>
+                <Grid Margin="0,0,0,6">
+                  <TextBlock Text="1. NHẬP NHANH NHỊP &amp; TẦNG" Style="{StaticResource SectionHeaderStyle}" VerticalAlignment="Center" />
+                  <Button Content="Đồng bộ vào bảng &gt;" Style="{StaticResource SecondaryButtonStyle}" Height="22" Padding="8,1" FontSize="10" HorizontalAlignment="Right" Click="bOycTb37C9m" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Khoảng cách nhịp X (m):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtSpanX" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" ToolTip="Ví dụ: '3*6.0' hoặc '4.5, 5.0, 4.5' hoặc '6'" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Khoảng cách nhịp Y (m):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtSpanY" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" ToolTip="Ví dụ: '2*5.0' hoặc '5, 5' hoặc '5.0'" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Chiều cao từng tầng (m):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtStoryHeights" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" ToolTip="Ví dụ: '3.6, 2*3.3' hoặc '3.3'" />
+                </Grid>
+                <TextBlock Text="* Cú pháp N*L (vd: 3*6 = 3 nhịp 6m) hoặc liệt kê cách nhau dấu phẩy." FontSize="10" Foreground="#6E7388" Margin="0,2,0,0" />
+              </StackPanel>
+            </Border>
+            <Border Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="12,10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="2. TIẾT DIỆN CẤU KIỆN &amp; VẬT LIỆU" Style="{StaticResource SectionHeaderStyle}" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Dầm (b x h mm):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtBeamW" Grid.Column="1" Width="60" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="2" Text="x" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="5,0" />
+                  <TextBox Name="TxtBeamH" Grid.Column="3" Width="60" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="4" Text="mm" Foreground="#6E7388" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="10.5" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cột (b x h mm):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtColW" Grid.Column="1" Width="60" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="2" Text="x" Foreground="#A0A4B8" VerticalAlignment="Center" Margin="5,0" />
+                  <TextBox Name="TxtColH" Grid.Column="3" Width="60" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="4" Text="mm" Foreground="#6E7388" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="10.5" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Dày sàn (mm):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtSlabThick" Grid.Column="1" Width="50" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="2" Text="mm" Foreground="#6E7388" VerticalAlignment="Center" Margin="4,0,0,0" FontSize="10.5" />
+                  <TextBlock Grid.Column="4" Text="Mác BT:" Style="{StaticResource FieldLabelStyle}" Margin="0,0,6,0" />
+                  <ComboBox Name="CmbConcrete" Grid.Column="5" Height="24" Background="#070B12" Foreground="#FFFFFFFF" Width="65" HorizontalAlignment="Left">
+                    <ComboBoxItem Content="B20" Tag="B20" />
+                    <ComboBoxItem Content="B22.5" Tag="B22.5" />
+                    <ComboBoxItem Content="B25" Tag="B25" IsSelected="True" />
+                    <ComboBoxItem Content="B30" Tag="B30" />
+                    <ComboBoxItem Content="B35" Tag="B35" />
+                  </ComboBox>
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="12,10">
+              <StackPanel>
+                <TextBlock Text="3. TẢI TRỌNG TIÊU CHUẨN (DESIGN LOADS)" Style="{StaticResource SectionHeaderStyle}" />
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tải tường dầm (WALL):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtWallLoad" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="2" Text="kN/m" Foreground="#6E7388" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="10.5" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Hoàn thiện (SDL):" Style="{StaticResource FieldLabelStyle}" />
+                  <TextBox Name="TxtSlabSdl" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="2" Text="kN/m²" Foreground="#6E7388" VerticalAlignment="Center" Margin="4,0,0,0" FontSize="10.5" />
+                  <TextBlock Grid.Column="4" Text="LL:" Style="{StaticResource FieldLabelStyle}" Margin="0,0,4,0" />
+                  <TextBox Name="TxtSlabLl" Grid.Column="5" Style="{StaticResource InputTextBoxStyle}" />
+                  <TextBlock Grid.Column="6" Text="kN/m²" Foreground="#6E7388" VerticalAlignment="Center" Margin="4,0,0,0" FontSize="10.5" />
+                </Grid>
+                <StackPanel Margin="0,4,0,0">
+                  <CheckBox Name="ChkSelfWeight" Content="Tự động tính Tự trọng (Dead SW = 1.0)" IsChecked="True" Foreground="#E0E2EC" FontSize="10.5" Margin="0,0,0,4" />
+                  <CheckBox Name="ChkBaseSupports" Content="Tự động gán Ngàm chân cột đáy (Z=0)" IsChecked="True" Foreground="#E0E2EC" FontSize="10.5" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#1C1E26" BorderBrush="#4A5268" BorderThickness="1" CornerRadius="4" Padding="12,10" Margin="0,10,0,0">
+              <StackPanel>
+                <TextBlock Text="4. CHẾ ĐỘ MÔ HÌNH TRỐNG (VẼ THỦ CÔNG)" Style="{StaticResource SectionHeaderStyle}" Foreground="#CBD5E1" />
+                <CheckBox Name="ChkBlankModelOnly" Content="Chỉ tạo Lưới &amp; Cao độ (Mô hình trống)" IsChecked="False" Foreground="#E0E2EC" FontWeight="SemiBold" FontSize="10.5" Margin="0,4,0,3" Checked="fBQcTZe3Eww" Unchecked="fBQcTZe3Eww" />
+                <TextBlock Text="* Giữ nguyên hệ lưới và các tầng đã thiết lập, không sinh dầm, cột, sàn tự động để người dùng tự vẽ thủ công từ đầu." FontSize="10" Foreground="#A0A4B8" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Column="2" Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Row="0" Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Orientation="Horizontal">
+                <RadioButton Name="RbTabGridX" Content="Bảng Trục X" IsChecked="True" Style="{StaticResource {x:Type ToggleButton}}" Height="26" Padding="10,2" FontSize="11" Margin="0,0,4,0" Click="SBxcTRgP8Yb" />
+                <RadioButton Name="RbTabGridY" Content="Bảng Trục Y" Style="{StaticResource {x:Type ToggleButton}}" Height="26" Padding="10,2" FontSize="11" Margin="0,0,4,0" Click="kbBcTJJSsuh" />
+                <RadioButton Name="RbTabStory" Content="Bảng Tầng &amp; Cao Độ" Style="{StaticResource {x:Type ToggleButton}}" Height="26" Padding="10,2" FontSize="11" Click="BeRcTDqbM5P" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="+ Thêm dòng" Style="{StaticResource SecondaryButtonStyle}" Height="24" Padding="8,2" FontSize="10.5" Margin="0,0,4,0" Click="epVcTvubRAh" />
+                <Button Content="- Xóa dòng" Style="{StaticResource SecondaryButtonStyle}" Height="24" Padding="8,2" FontSize="10.5" Click="gNUcTBW5jy6" />
+              </StackPanel>
+            </Grid>
+            <Grid Row="1">
+              <DataGrid Name="DgGridsX" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" Background="#070B12" RowBackground="#14151B" AlternatingRowBackground="#14151B" BorderBrush="#282A34" BorderThickness="1" CellEditEnding="nmTcTGUxb7e">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Tên Trục" Width="100" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Khoảng cách (m)" Width="140" Binding="{Binding Spacing, StringFormat='{}{0:0.##}', UpdateSourceTrigger=LostFocus}" />
+                  <DataGridTextColumn Header="Tọa độ X (m)" Width="*" IsReadOnly="True" Binding="{Binding Ordinate, StringFormat='{}{0:0.00}'}" />
+                </DataGrid.Columns>
+              </DataGrid>
+              <DataGrid Name="DgGridsY" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" Visibility="Collapsed" Background="#070B12" RowBackground="#14151B" AlternatingRowBackground="#14151B" BorderBrush="#282A34" BorderThickness="1" CellEditEnding="nmTcTGUxb7e">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Tên Trục" Width="100" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Khoảng cách (m)" Width="140" Binding="{Binding Spacing, StringFormat='{}{0:0.##}', UpdateSourceTrigger=LostFocus}" />
+                  <DataGridTextColumn Header="Tọa độ Y (m)" Width="*" IsReadOnly="True" Binding="{Binding Ordinate, StringFormat='{}{0:0.00}'}" />
+                </DataGrid.Columns>
+              </DataGrid>
+              <DataGrid Name="DgStories" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" Visibility="Collapsed" Background="#070B12" RowBackground="#14151B" AlternatingRowBackground="#14151B" BorderBrush="#282A34" BorderThickness="1" CellEditEnding="nmTcTGUxb7e">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Tên Tầng" Width="120" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Chiều cao h (m)" Width="140" Binding="{Binding Height, StringFormat='{}{0:0.##}', UpdateSourceTrigger=LostFocus}" />
+                  <DataGridTextColumn Header="Cao độ Z (m)" Width="*" IsReadOnly="True" Binding="{Binding Elevation, StringFormat='{}{0:0.00}'}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+            <Border Grid.Row="2" Visibility="Collapsed" Background="#1C1E26" BorderBrush="#282A34" BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,8,0,0">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Dự kiến mô hình:" FontSize="11" FontWeight="SemiBold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Name="TxtStatsSummary" Grid.Column="1" Text="Đang cập nhật..." FontSize="11" Foreground="#E0E2EC" FontFamily="Consolas" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" BorderBrush="#282A34" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
+        <Grid>
+          <TextBlock Text="Kỹ sư có thể sửa trực tiếp trong bảng hoặc nhập chuỗi nhanh bên trái." FontSize="11" Foreground="#6E7388" VerticalAlignment="Center" FontStyle="Italic" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Tạo Mô Hình" Style="{DynamicResource PrimaryButtonStyle}" Height="28" Padding="18,4" Margin="0,0,10,0" IsDefault="True" Click="yxdcTr86Gq8" />
+            <Button Content="Hủy Bỏ" Style="{DynamicResource DefaultButtonStyle}" Height="28" Padding="14,4" IsCancel="True" Click="bamcTXx64JD" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </ui:HtDialogShell.FormContent>
+</ui:HtDialogShell>

@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.ThuyetMinhKetCau.ThuyetMinhKetCauWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" Title="Thuyết Minh Kết Cấu" Width="720" Height="580" MinWidth="720" MinHeight="480" WindowStartupLocation="CenterScreen" xmlns:thuyetminhketcau="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.ThuyetMinhKetCau">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <DockPanel>
+    <ctrl:StatusFooter DockPanel.Dock="Bottom" StatusText="{Binding StatusText}">
+      <ctrl:StatusFooter.FooterContent>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Lưu cấu hình" Margin="0,0,8,0" MinWidth="90" Command="{Binding SaveConfigCommand}" />
+          <Button Content="Đóng" Margin="0,0,8,0" MinWidth="70" Click="oWPmIIONkih" />
+          <Button Content="Xuất thuyết minh" Style="{StaticResource PrimaryButtonStyle}" MinWidth="120" Command="{Binding ExportCommand}" />
+        </StackPanel>
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+    <TabControl Margin="8,8,8,4">
+      <TabItem Header="Dự án">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,8">
+          <StackPanel>
+            <GroupBox Header="Thông tin công trình" Margin="0,0,0,8">
+              <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="130" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="130" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Tên công trình:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+                <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.TenCongTrinh, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Địa điểm:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+                <TextBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.DiaDiem, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Ngày tháng:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="16,4,8,4" />
+                <DatePicker Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" SelectedDate="{Binding ProjectInfo.NgayThang}" />
+                <TextBlock Text="Chủ đầu tư:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+                <TextBox Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.ChuDauTu, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Đơn vị thiết kế:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="16,4,8,4" />
+                <TextBox Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.DonViThietKe, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Người lập:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+                <TextBox Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.NguoiLap, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Người kiểm tra:" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Margin="16,4,8,4" />
+                <TextBox Grid.Row="3" Grid.Column="3" VerticalAlignment="Center" Margin="0,4,0,4" Height="26" Text="{Binding ProjectInfo.NguoiKiemTra, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Logo công ty:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+                <Grid Row="4" Column="1" ColumnSpan="3" Margin="0,4,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBox IsReadOnly="True" VerticalAlignment="Center" Height="26" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding ProjectInfo.LogoPath, UpdateSourceTrigger=PropertyChanged}" />
+                  <Button Grid.Column="1" Content="Browse..." Margin="4,0,0,0" Padding="10,2" Height="26" Command="{Binding BrowseLogoCommand}" />
+                </Grid>
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Thư mục xuất file">
+              <Grid Margin="8,4,8,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="130" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Thư mục xuất:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox Grid.Column="1" IsReadOnly="True" VerticalAlignment="Center" Height="26" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding ProjectInfo.OutputFolder, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="2" Content="Browse..." Margin="4,0,0,0" Padding="10,2" Height="26" Command="{Binding BrowseOutputFolderCommand}" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Căn lề trang in PDF (mm)" Margin="0,8,0,0">
+              <Grid Margin="8,4,8,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Lề Trên:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Column="0" />
+                <TextBox Grid.Column="1" VerticalAlignment="Center" Height="26" Margin="0,0,16,0" TextAlignment="Center" Text="{Binding ProjectInfo.MarginTop, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Dưới:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Column="2" />
+                <TextBox Grid.Column="3" VerticalAlignment="Center" Height="26" Margin="0,0,16,0" TextAlignment="Center" Text="{Binding ProjectInfo.MarginBottom, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Trái:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Column="4" />
+                <TextBox Grid.Column="5" VerticalAlignment="Center" Height="26" Margin="0,0,16,0" TextAlignment="Center" Text="{Binding ProjectInfo.MarginLeft, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Phải:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Column="6" />
+                <TextBox Grid.Column="7" VerticalAlignment="Center" Height="26" Margin="0,0,0,0" TextAlignment="Center" Text="{Binding ProjectInfo.MarginRight, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Mục lục">
+        <Grid Margin="16">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Cấu hình xuất Mục Lục" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8" />
+          <GroupBox Grid.Row="1" Header="Phương thức tạo" Margin="0,0,0,12">
+            <StackPanel Margin="12,8">
+              <RadioButton Content="Tạo mục lục tự động (Quét các phần 1,2,3,4,5,6 khi xuất)" Margin="0,0,0,8" GroupName="TOC_Mode" IsChecked="{Binding ProjectInfo.UseCustomTOC, Converter={StaticResource InverseBoolConverter}}" />
+              <RadioButton Content="Tùy chỉnh mục lục thủ công (Sử dụng danh sách bên dưới)" GroupName="TOC_Mode" IsChecked="{Binding ProjectInfo.UseCustomTOC}" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Grid.Row="2" Header="Danh sách Mục lục tùy chỉnh" IsEnabled="{Binding ProjectInfo.UseCustomTOC}">
+            <Grid Margin="8">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button Content="➕ Thêm dòng" Margin="0,0,8,0" Padding="12,4" Command="{Binding AddTocRowCommand}" />
+                <Button Content="❌ Xóa dòng" Margin="0,0,16,0" Padding="12,4" Style="{StaticResource DangerButtonStyle}" Command="{Binding RemoveTocRowCommand}" />
+                <Button Content="🔼 Lên" Margin="0,0,4,0" Padding="12,4" ToolTip="Đẩy dòng được chọn lên trên" Command="{Binding MoveTocRowUpCommand}" />
+                <Button Content="🔽 Xuống" Margin="0,0,16,0" Padding="12,4" ToolTip="Đẩy dòng được chọn xuống dưới" Command="{Binding MoveTocRowDownCommand}" />
+                <Button Content="🧹 Làm sạch" Margin="0,0,16,0" Padding="12,4" Command="{Binding ClearTocCommand}" />
+                <Button Content="Phát sinh từ danh sách tự động" Padding="12,4" Style="{StaticResource AccentButtonStyle}" Command="{Binding InitAutoTocCommand}" />
+              </StackPanel>
+              <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Single" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderBrush}" RowHeight="32" AlternatingRowBackground="{StaticResource PanelBgBrush}" ItemsSource="{Binding ProjectInfo.CustomTOC}" SelectedItem="{Binding SelectedTocItem, Mode=TwoWay}">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Cấp" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <ComboBox SelectedValuePath="Content" Margin="2" SelectedValue="{Binding Level, UpdateSourceTrigger=PropertyChanged}">
+                          <ComboBoxItem Content="H2" />
+                          <ComboBoxItem Content="H3" />
+                        </ComboBox>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Tiêu đề hiển thị" Width="*" Binding="{Binding Title, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridBoundColumn.ElementStyle>
+                      <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="TextBlock.Padding" Value="8,0" />
+                        <Style.Triggers>
+                          <DataTrigger Value="H3" Binding="{Binding Level}">
+                            <Setter Property="Margin" Value="24,0,0,0" />
+                            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                          </DataTrigger>
+                          <DataTrigger Value="H2" Binding="{Binding Level}">
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </DataGridBoundColumn.ElementStyle>
+                    <DataGridBoundColumn.EditingElementStyle>
+                      <Style TargetType="{x:Type TextBox}">
+                        <Setter Property="Padding" Value="4,0" />
+                        <Setter Property="VerticalContentAlignment" Value="Center" />
+                        <Style.Triggers>
+                          <DataTrigger Value="H3" Binding="{Binding Level}">
+                            <Setter Property="Margin" Value="24,0,0,0" />
+                          </DataTrigger>
+                          <DataTrigger Value="H2" Binding="{Binding Level}">
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </DataGridBoundColumn.EditingElementStyle>
+                  </DataGridTextColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Thuyết minh chung">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="16">
+            <Expander Header="1. Căn cứ pháp lý" IsExpanded="True" Margin="0,0,0,8">
+              <TextBox TextWrapping="Wrap" AcceptsReturn="True" MinHeight="100" Margin="8" FontFamily="Consolas" Text="{Binding P2Data.CanCuPhapLy, UpdateSourceTrigger=PropertyChanged}" />
+            </Expander>
+            <Expander Header="2. Vật liệu sử dụng" IsExpanded="True" Margin="0,0,0,8">
+              <TextBox TextWrapping="Wrap" AcceptsReturn="True" MinHeight="200" Margin="8" FontFamily="Consolas" Text="{Binding P2Data.VatLieuSuDung, UpdateSourceTrigger=PropertyChanged}" />
+            </Expander>
+            <Expander Header="3. Phần mềm ứng dụng" IsExpanded="False" Margin="0,0,0,8">
+              <TextBox TextWrapping="Wrap" AcceptsReturn="True" MinHeight="120" Margin="8" FontFamily="Consolas" Text="{Binding P2Data.PhanMemUngDung, UpdateSourceTrigger=PropertyChanged}" />
+            </Expander>
+            <Expander Header="4. Tài liệu tham khảo khác &amp; Giải pháp" IsExpanded="False" Margin="0,0,0,8">
+              <TextBox TextWrapping="Wrap" AcceptsReturn="True" MinHeight="80" Margin="8" FontFamily="Consolas" Text="{Binding P2Data.TaiLieuThamKhaoKhac, UpdateSourceTrigger=PropertyChanged}" />
+            </Expander>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Kết nối ETABS">
+        <StackPanel Margin="16">
+          <GroupBox Header="Trạng thái kết nối" Margin="0,0,0,12">
+            <Grid Margin="8">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Trạng thái:" Grid.Row="0" VerticalAlignment="Center" Margin="0,4,8,4" />
+              <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,4" FontWeight="SemiBold" Text="{Binding EtabsStatusText}" />
+              <TextBlock Text="Thông tin model:" Grid.Row="1" VerticalAlignment="Center" Margin="0,4,8,4" />
+              <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,4" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding EtabsModelInfo}" />
+              <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,12,0,4">
+                <Button Content="Kết nối ETABS" Style="{StaticResource PrimaryButtonStyle}" MinWidth="130" Margin="0,0,8,0" Command="{Binding ConnectEtabsCommand}" />
+                <Button Content="Ngắt kết nối" MinWidth="100" Command="{Binding DisconnectEtabsCommand}" />
+              </StackPanel>
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="Hướng dẫn">
+            <StackPanel Margin="8">
+              <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}">
+                <Run>1. Mở ETABS và load file model (.edb) cần xuất thuyết minh.</Run>
+                <LineBreak />
+                <Run>2. Đảm bảo đã chạy phân tích (Run Analysis) nếu cần xuất kết quả nội lực.</Run>
+                <LineBreak />
+                <Run>3. Nhấn "Kết nối ETABS" để kết nối với instance đang chạy.</Run>
+                <LineBreak />
+                <Run>4. Yêu cầu: ETABS v18 trở lên có cài đặt CSiAPIv1.dll.</Run>
+              </TextBlock>
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="Modules">
+        <Grid Margin="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Chọn các phần sẽ xuất trong thuyết minh:" Margin="0,0,0,8" Foreground="{StaticResource TextSecondaryBrush}" />
+          <ListView Grid.Row="1" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding Modules}">
+            <ItemsControl.ItemContainerStyle>
+              <Style TargetType="{x:Type ListViewItem}">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="8,6" />
+              </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="100" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox VerticalAlignment="Center" Grid.Column="0" IsChecked="{Binding IsEnabled}" />
+                  <TextBlock Grid.Column="1" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding Id}" />
+                  <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold" Text="{Binding TenHienThi}" />
+                    <TextBlock FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding MoTa}" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Text="{Binding StatusText}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListView>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Chụp ETABS">
+        <Grid Margin="16">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Bản vẽ Mô hình &amp; Nội lực từ ETABS" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8" />
+          <Border Grid.Row="1" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="12" Margin="0,0,0,12" CornerRadius="4">
+            <StackPanel Orientation="Horizontal">
+              <Button Content="📸 BẬT KHUNG CHỤP MÀN HÌNH ETABS" Style="{StaticResource PrimaryButtonStyle}" Padding="16,8" FontWeight="Bold" Command="{Binding OpenCaptureWindowCommand}" />
+              <TextBlock Text="- Mở khung chụp mờ đè lên Etabs, Căn góc và Bấm nút chụp." Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+          </Border>
+          <GroupBox Grid.Row="2" Header="Cấu hình Lưu trữ &amp; Nguồn ảnh" Margin="0,0,0,8">
+            <Grid Margin="8,4,8,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Thư mục xuất ảnh P4:" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Column="1" IsReadOnly="True" VerticalAlignment="Center" Height="26" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding ProjectInfo.ImageFolder, UpdateSourceTrigger=PropertyChanged}" />
+              <Button Grid.Column="2" Content="Browse..." Margin="4,0,8,0" Padding="10,2" Height="26" Command="{Binding BrowseImageFolderCommand}" />
+              <Button Grid.Column="3" Content="Import Ảnh Ngoài" Style="{StaticResource AccentButtonStyle}" Padding="10,0" Height="26" FontWeight="SemiBold" Command="{Binding ImportExternalImageCommand}" />
+            </Grid>
+          </GroupBox>
+          <GroupBox Grid.Row="3" Header="Danh sách ảnh đã chụp (Sẽ đưa vào thuyết minh P4)">
+            <Grid Margin="4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <DataGrid Grid.Column="0" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding P4Data.DanhSachAnhDaChup}" SelectedItem="{Binding SelectedCapturedImage, Mode=TwoWay}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Danh mục / Tên Bản vẽ" Width="250" Binding="{Binding TenHienThi, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Đường dẫn file PNG" Width="*" IsReadOnly="True" Binding="{Binding ImagePath}" />
+                </DataGrid.Columns>
+              </DataGrid>
+              <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                <Button Content="▲" Width="40" Height="40" Margin="0,0,0,8" ToolTip="Di chuyển ảnh lên trên" Command="{Binding MoveImageUpCommand}" />
+                <Button Content="▼" Width="40" Height="40" ToolTip="Di chuyển ảnh xuống dưới" Command="{Binding MoveImageDownCommand}" />
+              </StackPanel>
+            </Grid>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Tổ hợp tải trọng">
+        <Grid Margin="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.Row="0">
+            <Button Content="Tải bảng mẫu TCVN" Style="{StaticResource AccentButtonStyle}" Padding="16,6" Margin="0,0,12,0" FontWeight="SemiBold" Command="{Binding LoadComboTemplateCommand}" />
+            <TextBlock VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding ComboDataStatus}" />
+          </StackPanel>
+          <GroupBox Header="Danh sách trường hợp tải (LoadCase)" Grid.Row="1" Margin="0,0,0,8">
+            <DataGrid AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" Height="150" Margin="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding P6Data.ComboData.LoadCases}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Type" Width="60" Binding="{Binding Type, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Case" Width="80" Binding="{Binding CaseName, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Mô tả" Width="*" Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Ghi chú" Width="200" Binding="{Binding Note, UpdateSourceTrigger=PropertyChanged}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </GroupBox>
+          <GroupBox Header="Tổ hợp ULS (TTGH1)" Grid.Row="2" Margin="0,0,0,8">
+            <DataGrid AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True" Margin="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding P6Data.ComboData.UlsTable}" />
+          </GroupBox>
+          <GroupBox Header="Tổ hợp SLS (TTGH2)" Grid.Row="3" Margin="0,0,0,8">
+            <DataGrid AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True" Margin="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding P6Data.ComboData.SlsTable}" />
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Xuất">
+        <Grid Margin="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <GroupBox Header="Cấu hình xuất" Grid.Row="1" Margin="0,0,0,8">
+            <StackPanel Margin="8,4,8,4">
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="140" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Thư mục xuất Report:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox Grid.Column="1" IsReadOnly="True" VerticalAlignment="Center" Height="26" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding ProjectInfo.OutputFolder, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="2" Content="Browse..." Margin="4,0,0,0" Padding="10,2" Height="26" MinWidth="70" Command="{Binding BrowseOutputFolderCommand}" />
+              </Grid>
+              <TextBlock Text="Cấu hình Gán File Báo cáo (HTML) &amp; Xoay ngang (Landscape):" Margin="140,12,0,4" Foreground="{StaticResource TextSecondaryBrush}" />
+              <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="170" Margin="140,0,0,4" Background="#00FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding ProjectInfo.HtmlMappings}">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Phụ Lục" Width="160" IsReadOnly="True" Binding="{Binding SectionName}" />
+                  <DataGridTextColumn Header="Đường dẫn File Nguồn (HTML)" Width="*" IsReadOnly="True" Binding="{Binding FilePath}" />
+                  <DataGridTemplateColumn Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Button Content="..." Padding="0,2" Command="{Binding DataContext.BrowseHtmlMappingCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridCheckBoxColumn Header="In Khổ Ngang" Width="100" Binding="{Binding IsLandscape, UpdateSourceTrigger=PropertyChanged}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Tiến trình" Grid.Row="2" Margin="0,0,0,8">
+            <StackPanel Margin="8,4,8,4">
+              <ProgressBar Maximum="100" Height="20" Margin="0,0,0,4" Value="{Binding ExportProgress}" />
+              <TextBlock Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" HorizontalAlignment="Right" Text="{Binding StatusText}" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Log" Grid.Row="3">
+            <TextBox IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11" Margin="4" Background="#00FFFFFF" Text="{Binding ExportLog, Mode=OneWay}" />
+          </GroupBox>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</local:BaseWindow>

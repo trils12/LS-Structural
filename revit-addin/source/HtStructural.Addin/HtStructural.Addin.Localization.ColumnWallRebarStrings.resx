@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="CircularColumnDetailing_CaoMngMm" xml:space="preserve"><value>Cao móng (mm)</value></data>
+  <data name="ColumnSectionDetail_ChToCtCThp" xml:space="preserve"><value>Chỉ tạo cột có thép</value></data>
+  <data name="CircularColumnDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="CircularColumnDetailing_Gi" xml:space="preserve"><value>@Gối</value></data>
+  <data name="CircularColumnDetailing_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AutoDimRebarMcdColumn_GinCchX" xml:space="preserve"><value>Giãn cách X:</value></data>
+  <data name="ColumnSectionDetail_QuyTcTTn" xml:space="preserve"><value>Quy tắc đặt tên:</value></data>
+  <data name="AutoDimRebarMcdColumn_ToBdChoThpChKoRaPhi" xml:space="preserve"><value>Tạo BD cho thép chủ (kéo ra phải)</value></data>
+  <data name="ColumnDetailing_NiSoLe" xml:space="preserve"><value>Nối so le</value></data>
+  <data name="ColumnDetailing_NiCtXD" xml:space="preserve"><value>Nối cắt (x d)</value></data>
+  <data name="AssignColumnMarks_TMuPhnBit" xml:space="preserve"><value>Tô màu phân biệt</value></data>
+  <data name="BasementWallDetailing_QunL" xml:space="preserve"><value>QUẢN LÝ</value></data>
+  <data name="BasementWallDetailing_Ke_1" xml:space="preserve"><value>Ke ↓</value></data>
+  <data name="BasementWallDetailing_Ng_1" xml:space="preserve"><value>Đóng</value></data>
+  <data name="BasementWallDetailing_OHng" xml:space="preserve"><value>Đảo hướng</value></data>
+  <data name="BasementWallDetailing_PDngCuHnhLu" xml:space="preserve"><value>Áp dụng cấu hình đã lưu...</value></data>
+  <data name="WallDetailing_CiTChung_1" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="ColumnWallStirrup_ITngChnhSa" xml:space="preserve"><value>Đối tượng chỉnh sửa:</value></data>
+  <data name="AutoDimRebarMcdColumn_Xut" xml:space="preserve"><value>Xuất</value></data>
+  <data name="AutoDimRebarMcdColumn_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="AutoDimRebarMcnColumn_KchThcDimension" xml:space="preserve"><value>Kích thước (Dimension)</value></data>
+  <data name="AutoDimRebarMcnColumn_LuCiTHinTi" xml:space="preserve"><value>Lưu cài đặt hiện tại</value></data>
+  <data name="ColumnWallStirrup_GiaU" xml:space="preserve"><value>@ Giữa (Đều)</value></data>
+  <data name="ColumnWallStirrup_LGia" xml:space="preserve"><value>L giữa</value></data>
+  <data name="ColumnWallStirrup_LChn" xml:space="preserve"><value>L chân</value></data>
+  <data name="CircularColumnDetailing_Click2ThanhTrnMtCtToAiCNi" xml:space="preserve"><value>  Click 2 thanh trên mặt cắt để tạo đai C nối</value></data>
+  <data name="ColumnDetailing_HMngMm" xml:space="preserve"><value>H. Móng (mm)</value></data>
+  <data name="ColumnSectionDetail_ToMtCtDc" xml:space="preserve"><value>Tạo mặt cắt dọc</value></data>
+  <data name="ColumnDetailing_Ke_1" xml:space="preserve"><value>Ke↓</value></data>
+  <data name="ColumnDetailing_AiKn" xml:space="preserve"><value>Đai kín</value></data>
+  <data name="ColumnDetailing_BTrU" xml:space="preserve"><value>Bố trí đều</value></data>
+  <data name="ColumnDetailing_HngNhn" xml:space="preserve"><value>Hướng nhìn</value></data>
+  <data name="AutoDimRebarMcnColumn_Bt_1" xml:space="preserve"><value>Bật</value></data>
+  <data name="AutoDimRebarMcnColumn_Bt_2" xml:space="preserve"><value>Bật</value></data>
+  <data name="AutoDimRebarMcnColumn_TiVo" xml:space="preserve"><value>Tải vào</value></data>
+  <data name="WallDetailing_DanhSchAiTheoTng" xml:space="preserve"><value>Danh sách đai theo tầng</value></data>
+  <data name="WallDetailing_OffsetAiMm" xml:space="preserve"><value>Offset đai (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_XaTemplateAngChn" xml:space="preserve"><value>Xóa template đang chọn</value></data>
+  <data name="AutoDimRebarMcnColumn_XaTrcKhiChyCleanup" xml:space="preserve"><value>Xóa trước khi chạy (Cleanup)</value></data>
+  <data name="WallDetailing_NuKhngChnParameterThngTinSKhng" xml:space="preserve"><value>- Nếu không chọn parameter, thông tin đó sẽ không được gán.</value></data>
+  <data name="ColumnDetailing_QuyTcTTn_1" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="AssignColumnMarks_TitDin" xml:space="preserve"><value>Tiết Diện</value></data>
+  <data name="ColumnDetailing_DanhMc" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="ColumnSectionDetail_MRngVngNhnMm_1" xml:space="preserve"><value>Mở rộng vùng nhìn (mm)</value></data>
+  <data name="ShearWallDetailing_ThpAi" xml:space="preserve"><value>Thép Đai</value></data>
+  <data name="ShearWallDetailing_ThpCh" xml:space="preserve"><value>Thép Chủ</value></data>
+  <data name="WallDetailing_LoiAi_1" xml:space="preserve"><value>Loại đai:</value></data>
+  <data name="AutoDimRebarMcdColumn_VNtDuDmsnGiaoCt" xml:space="preserve"><value>Vẽ nét dấu dầm/sàn giao cột</value></data>
+  <data name="AssignColumnMarks_XemTrcKtQu" xml:space="preserve"><value>Xem trước kết quả:</value></data>
+  <data name="ColumnSectionDetail_SuVngNhnMcnMm" xml:space="preserve"><value>Độ sâu vùng nhìn MCN (mm)</value></data>
+  <data name="ColumnSectionDetail_SuVngNhnMcdMm" xml:space="preserve"><value>Độ sâu vùng nhìn MCD (mm)</value></data>
+  <data name="AssignColumnMarks_NhTnCtMark" xml:space="preserve"><value>Đánh Tên Cột (Mark)</value></data>
+  <data name="ColumnDetailing_SaoChpLnCcTngKoCngTitDin_2" xml:space="preserve"><value>Sao chép lên các tầng ko cùng tiết diện</value></data>
+  <data name="ColumnDetailing_SaoChpLnCcTngKoCngTitDin_1" xml:space="preserve"><value>Sao chép lên các tầng ko cùng tiết diện</value></data>
+  <data name="ShearWallDetailing_VThp" xml:space="preserve"><value>Vẽ Thép</value></data>
+  <data name="AutoDimRebarMcnColumn_AutoMcnCtDetail" xml:space="preserve"><value>Auto MCN Cột (Detail)</value></data>
+  <data name="WallDetailing_NgngGitMm" xml:space="preserve"><value>Ngưỡng giật (mm)</value></data>
+  <data name="WallDetailing_LchThngMm" xml:space="preserve"><value>Lệch thẳng (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_ImportTFileJson" xml:space="preserve"><value>Import từ file .json</value></data>
+  <data name="WallDetailing_SaoChpLnCcTngCngTitDin_1" xml:space="preserve"><value>Sao chép lên các tầng cùng tiết diện</value></data>
+  <data name="WallDetailing_NiCtXd" xml:space="preserve"><value>Nối cắt (xd)</value></data>
+  <data name="BasementWallDetailing_DanhSchVchChn" xml:space="preserve"><value>DANH SÁCH VÁCH CHỌN</value></data>
+  <data name="AutoDimRebarMcnColumn_TchCtAiCuToRingBit" xml:space="preserve"><value>Tách cột Đai Cấu Tạo (riêng biệt)</value></data>
+  <data name="AutoDimRebarMcnColumn_TBnTrnCt" xml:space="preserve"><value>Đặt bên trên cột</value></data>
+  <data name="ColumnDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="WallDetailing_GnGiTrMarkCaVchVoBinPartitionC" xml:space="preserve"><value>Gán giá trị Mark của vách vào biến Partition của thép</value></data>
+  <data name="BasementWallDetailing_ToThpChoTtC" xml:space="preserve"><value>Tạo thép cho tất cả</value></data>
+  <data name="WallDetailing_BKeMngMm" xml:space="preserve"><value>Bẻ ke móng (mm)</value></data>
+  <data name="AutoDimRebarMcdColumn_ThcHin" xml:space="preserve"><value>⚡ Thực hiện</value></data>
+  <data name="WallDetailing_GiTrGnTnLevelCaVchVDTng1Level2" xml:space="preserve"><value>Giá trị gán = Tên Level của vách (ví dụ: 'Tầng 1', 'Level 2')</value></data>
+  <data name="ColumnSectionDetail_ThitLpChung" xml:space="preserve"><value>Thiết lập chung</value></data>
+  <data name="ColumnDetailing_LmMiBngTngHpReloadConfig" xml:space="preserve"><value>Làm mới bảng tổng hợp (Reload Config)</value></data>
+  <data name="CircularColumnDetailing_Nhp" xml:space="preserve"><value>@Nhịp</value></data>
+  <data name="CircularColumnDetailing_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="CircularColumnDetailing_GnThngTinGingCtChNht" xml:space="preserve"><value>Gán thông tin (Giống cột chữ nhật)</value></data>
+  <data name="AutoDimRebarMcnColumn_TnTemplate" xml:space="preserve"><value>Tên template</value></data>
+  <data name="ColumnDetailing_DanhSchAiCuTo" xml:space="preserve"><value>Danh sách đai cấu tạo</value></data>
+  <data name="ColumnDetailing_CcMtCtSCTNgDnTrangTrnSheetChn" xml:space="preserve"><value>Các mặt cắt sẽ được tự động dàn trang trên Sheet đã chọn.</value></data>
+  <data name="ColumnSectionDetail_TLViewVd20120" xml:space="preserve"><value>Tỷ lệ view (VD: 20 = 1:20)</value></data>
+  <data name="ColumnSectionDetail_TLViewVd25125" xml:space="preserve"><value>Tỷ lệ view (VD: 25 = 1:25)</value></data>
+  <data name="WallDetailing_VTr" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="WallDetailing_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="WallDetailing_Loi" xml:space="preserve"><value>Loại</value></data>
+  <data name="ColumnDetailing_T" xml:space="preserve"><value>TĐ</value></data>
+  <data name="ColumnDetailing_H" xml:space="preserve"><value>Φh</value></data>
+  <data name="ColumnDetailing_B" xml:space="preserve"><value>Φb</value></data>
+  <data name="ColumnDetailing_XaCuHnhC" xml:space="preserve"><value>Xóa cấu hình cũ</value></data>
+  <data name="ColumnWallStirrup_Chn" xml:space="preserve"><value>@ Chân</value></data>
+  <data name="ColumnWallStirrup_LOn" xml:space="preserve"><value>L đoạn</value></data>
+  <data name="ColumnWallStirrup_LNh" xml:space="preserve"><value>L đỉnh</value></data>
+  <data name="WallDetailing_BKeNhMm" xml:space="preserve"><value>Bẻ ke đỉnh (mm)</value></data>
+  <data name="WallDetailing_GnTngSThanhMtCt" xml:space="preserve"><value>③ Gán Tổng số thanh mặt cắt</value></data>
+  <data name="WallDetailing_DanhMc" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="AutoDimRebarMcnColumn_TagAiMcM01" xml:space="preserve"><value>Tag Đai Móc (M_01)</value></data>
+  <data name="WallDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="BasementWallDetailing_ThpNg" xml:space="preserve"><value>THÉP ĐỨNG</value></data>
+  <data name="BasementWallDetailing_Text_" xml:space="preserve"><value>Ø</value></data>
+  <data name="BasementWallDetailing_SaoChpCuHnhChoVchCngKchThc" xml:space="preserve"><value>Sao chép cấu hình cho vách cùng kích thước</value></data>
+  <data name="BasementWallDetailing_CuHnh" xml:space="preserve"><value>Cấu hình</value></data>
+  <data name="BasementWallDetailing_AiC_1" xml:space="preserve"><value>Đai C</value></data>
+  <data name="StorySelection_ChnCcTngMunPDng" xml:space="preserve"><value>Chọn các tầng muốn áp dụng:</value></data>
+  <data name="ColumnSectionDetail_ToMtCtCtHngLot" xml:space="preserve"><value>Tạo Mặt Cắt Cột Hàng Loạt</value></data>
+  <data name="WallDetailing_BKeCtX" xml:space="preserve"><value>Bẻ ke cắt (xØ)</value></data>
+  <data name="ColumnSectionDetail_KhongCchTNhCtXungVTrCt" xml:space="preserve"><value>Khoảng cách từ đỉnh cột xuống vị trí cắt</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuText" xml:space="preserve"><value>Kiểu Text:</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuLine" xml:space="preserve"><value>Kiểu Line:</value></data>
+  <data name="ColumnSectionDetail_KiuView_1" xml:space="preserve"><value>Kiểu View:</value></data>
+  <data name="WallDetailing_ClickVo2ImThpTrnMtCtBnDiTnhKho" xml:space="preserve"><value>Click vào 2 điểm thép trên mặt cắt bên dưới để tính khoảng cách</value></data>
+  <data name="WallDetailing_AiCuTo" xml:space="preserve"><value>③ Đai Cấu Tạo</value></data>
+  <data name="WallDetailing_AiChnh" xml:space="preserve"><value>① Đai Chính</value></data>
+  <data name="ColumnDetailing_LpBoVMm" xml:space="preserve"><value>Lớp bảo vệ (mm)</value></data>
+  <data name="ColumnDetailing_XoPickIm" xml:space="preserve"><value>Xoá Pick điểm</value></data>
+  <data name="WallDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="WallDetailing_LU" xml:space="preserve"><value>L đầu</value></data>
+  <data name="WallDetailing_Ch" xml:space="preserve"><value>Chờ</value></data>
+  <data name="WallDetailing_2u" xml:space="preserve"><value>2đầu</value></data>
+  <data name="CircularColumnDetailing_AiCuToChn2ThanhTrnMtCtToCp" xml:space="preserve"><value>Đai cấu tạo (Chọn 2 thanh trên mặt cắt để tạo cặp)</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuText_1" xml:space="preserve"><value>Kiểu Text:</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuText_2" xml:space="preserve"><value>Kiểu Text:</value></data>
+  <data name="ColumnDetailing_OffsetAiMm" xml:space="preserve"><value>Offset đai (mm)</value></data>
+  <data name="StorySelection_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="WallDetailing_ParameterGnTng" xml:space="preserve"><value>Parameter gán Tầng:</value></data>
+  <data name="ColumnDetailing_KiuView_1" xml:space="preserve"><value>Kiểu View</value></data>
+  <data name="CircularColumnDetailing_OffsetAiMm" xml:space="preserve"><value>Offset đai (mm)</value></data>
+  <data name="BasementWallDetailing_ThpNg_1" xml:space="preserve"><value>Thép Đứng</value></data>
+  <data name="BasementWallDetailing_ChnVchXemPreviewBnPhi" xml:space="preserve"><value>* Chọn vách để xem Preview bên phải</value></data>
+  <data name="CircularColumnDetailing_SaoChpLnCcTngKhc" xml:space="preserve"><value>Sao chép lên các tầng khác</value></data>
+  <data name="CircularColumnDetailing_CiTChung_1" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="ColumnDetailing_ChnSheet" xml:space="preserve"><value>Chọn Sheet</value></data>
+  <data name="ColumnDetailing_10d" xml:space="preserve"><value>10×D</value></data>
+  <data name="ColumnDetailing_Thp" xml:space="preserve"><value>Thép</value></data>
+  <data name="ColumnDetailing_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ColumnDetailing_Nhp" xml:space="preserve"><value>@Nhịp</value></data>
+  <data name="AutoDimRebarMcdColumn_CuHnhTemplate" xml:space="preserve"><value>Cấu hình Template</value></data>
+  <data name="CircularColumnDetailing_ParamSLng" xml:space="preserve"><value>Param Số Lượng:</value></data>
+  <data name="ColumnSectionDetail_KhongCchGiaCcNhmMcdMm" xml:space="preserve"><value>Khoảng cách giữa các nhóm MCD (mm)</value></data>
+  <data name="BasementWallDetailing_Text__2" xml:space="preserve"><value>Ø</value></data>
+  <data name="BasementWallDetailing_Text__1" xml:space="preserve"><value>Ø</value></data>
+  <data name="AutoDimRebarMcnColumn_ChiTitAiBendingDetail" xml:space="preserve"><value>Chi tiết Đai (Bending Detail)</value></data>
+  <data name="ColumnSectionDetail_ToMtCt" xml:space="preserve"><value>TẠO MẶT CẮT</value></data>
+  <data name="AutoDimRebarMcdColumn_TagVngAiTriCt" xml:space="preserve"><value>Tag vùng đai (trái cột)</value></data>
+  <data name="WallDetailing_SaoChpLnCcTngCngTitDin" xml:space="preserve"><value>Sao chép lên các tầng cùng tiết diện</value></data>
+  <data name="AutoDimRebarMcnColumn_CiTTemplate" xml:space="preserve"><value>Cài đặt template</value></data>
+  <data name="BasementWallDetailing_PDngCuHnhCaVchHinTiChoTtCVchCC" xml:space="preserve"><value>Áp dụng cấu hình của vách hiện tại cho tất cả vách có cùng chiều cao và chiều dày</value></data>
+  <data name="ColumnSectionDetail_MRngVngNhnMm" xml:space="preserve"><value>Mở rộng vùng nhìn (mm)</value></data>
+  <data name="WallDetailing_GnThngTin" xml:space="preserve"><value>Gán thông tin</value></data>
+  <data name="ColumnDetailing_KiuView" xml:space="preserve"><value>Kiểu View</value></data>
+  <data name="ColumnSectionDetail_TnNhm" xml:space="preserve"><value>Tên Nhóm</value></data>
+  <data name="ColumnSectionDetail_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="WallDetailing_ChiuDiNiThpKhiCtNXD" xml:space="preserve"><value>Chiều dài nối thép khi cắt = n x d</value></data>
+  <data name="BasementWallDetailing_OLp" xml:space="preserve"><value>Đảo lớp</value></data>
+  <data name="BasementWallDetailing_BKe" xml:space="preserve"><value>Bẻ ke</value></data>
+  <data name="BasementWallDetailing_BoV" xml:space="preserve"><value>Bảo vệ</value></data>
+  <data name="BasementWallDetailing_AiC" xml:space="preserve"><value>ĐAI C</value></data>
+  <data name="WallDetailing_NeoNhMm" xml:space="preserve"><value>Neo đỉnh (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuDetail" xml:space="preserve"><value>Kiểu Detail:</value></data>
+  <data name="ColumnWallStirrup_HtStructuralBTrAiCtvch" xml:space="preserve"><value>HT Structural - Bố trí Đai Cột/Vách</value></data>
+  <data name="AutoDimRebarMcdColumn_Text__1" xml:space="preserve"><value>▼</value></data>
+  <data name="AutoDimRebarMcnColumn_Bt" xml:space="preserve"><value>Bật</value></data>
+  <data name="AutoDimRebarMcnColumn_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AutoDimRebarMcnColumn_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="WallDetailing_NgKnh_2" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="WallDetailing_NgKnh_1" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="ColumnDetailing_GnTngVo" xml:space="preserve"><value>Gán Tầng vào:</value></data>
+  <data name="AutoDimRebarMcnColumn_RngCtCt" xml:space="preserve"><value>Rộng cột CT:</value></data>
+  <data name="ColumnSectionDetail_MtCtDcMcd" xml:space="preserve"><value>Mặt Cắt Dọc (MCD)</value></data>
+  <data name="ColumnDetailing_HtStructuralBTrThpCt" xml:space="preserve"><value>HT Structural - Bố trí Thép Cột</value></data>
+  <data name="ColumnSectionDetail_SuMm_1" xml:space="preserve"><value>Độ sâu (mm):</value></data>
+  <data name="WallDetailing_NhnNiXD" xml:space="preserve"><value>Nhân nối (x d)</value></data>
+  <data name="AutoDimRebarMcdColumn_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AutoDimRebarMcdColumn_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="AutoDimRebarMcdColumn_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="AssignColumnMarks_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="AssignColumnMarks_MT" xml:space="preserve"><value>Mô Tả</value></data>
+  <data name="CircularColumnDetailing_GnThngTin" xml:space="preserve"><value>Gán thông tin</value></data>
+  <data name="ColumnDetailing_ChiaVngGi" xml:space="preserve"><value>Chia vùng gối</value></data>
+  <data name="BasementWallDetailing_HtStructuralThpVchHm" xml:space="preserve"><value>HT Structural - Thép Vách Hầm</value></data>
+  <data name="AutoDimRebarMcnColumn_CiTGhiChTitDinCt" xml:space="preserve"><value>Cài đặt Ghi chú tiết diện Cột</value></data>
+  <data name="ColumnDetailing_MtCtDcNg" xml:space="preserve"><value>Mặt cắt dọc (Đứng)</value></data>
+  <data name="WallDetailing_GnThngTinChoThp" xml:space="preserve"><value>Gán thông tin cho thép</value></data>
+  <data name="ColumnWallStirrup_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="ShearWallDetailing_HtStructuralBTrThpVchLi" xml:space="preserve"><value>HT Structural - Bố trí Thép Vách Lõi</value></data>
+  <data name="AssignColumnMarks_SVTr" xml:space="preserve"><value>Số Vị Trí</value></data>
+  <data name="AssignColumnMarks_SBtU" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="ColumnDetailing_BKeMngMm" xml:space="preserve"><value>Bẻ ke móng (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_GhiKTheoCnh" xml:space="preserve"><value>Ghi ĐK theo cạnh</value></data>
+  <data name="AutoDimRebarMcnColumn_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="AutoDimRebarMcnColumn_Xut" xml:space="preserve"><value>Xuất</value></data>
+  <data name="CircularColumnDetailing_ParamTng" xml:space="preserve"><value>Param Tầng:</value></data>
+  <data name="BasementWallDetailing_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="BasementWallDetailing_Ke" xml:space="preserve"><value>Ke ↑</value></data>
+  <data name="BasementWallDetailing_Ng" xml:space="preserve"><value>@ Đứng</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuLine_1" xml:space="preserve"><value>Kiểu Line:</value></data>
+  <data name="ColumnSectionDetail_CchNhCtMm" xml:space="preserve"><value>Cách đỉnh cột (mm):</value></data>
+  <data name="AssignColumnMarks_TinTPrefix" xml:space="preserve"><value>Tiền tố (Prefix):</value></data>
+  <data name="CircularColumnDetailing_ThpCuTo" xml:space="preserve"><value>Thép Cấu Tạo</value></data>
+  <data name="CircularColumnDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="AutoDimRebarMcnColumn_ToBngGhiCh" xml:space="preserve"><value>Tạo bảng ghi chú</value></data>
+  <data name="ColumnDetailing_BNgangCtX" xml:space="preserve"><value>Bẻ ngang cắt (x Ø)</value></data>
+  <data name="AutoDimRebarMcdColumn_NtCt" xml:space="preserve"><value>Nét cắt</value></data>
+  <data name="AutoDimRebarMcdColumn_TiVo" xml:space="preserve"><value>Tải vào</value></data>
+  <data name="ColumnWallStirrup_KiuPhnB" xml:space="preserve"><value>Kiểu phân bố</value></data>
+  <data name="CircularColumnDetailing_LpBoVMm" xml:space="preserve"><value>Lớp bảo vệ (mm)</value></data>
+  <data name="ColumnSectionDetail_GpCtGingNhau" xml:space="preserve"><value>Gộp cột giống nhau</value></data>
+  <data name="ColumnDetailing_VTrAi" xml:space="preserve"><value>Vị trí đai</value></data>
+  <data name="ColumnDetailing_ThpAi" xml:space="preserve"><value>Thép Đai</value></data>
+  <data name="ColumnDetailing_ThpCh" xml:space="preserve"><value>Thép Chủ</value></data>
+  <data name="ColumnDetailing_Tng_3" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ColumnDetailing_Tng_2" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ColumnDetailing_Tng_1" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ColumnDetailing_ToBnV" xml:space="preserve"><value>Tạo bản vẽ</value></data>
+  <data name="ColumnDetailing_ToThp" xml:space="preserve"><value>Tạo Thép</value></data>
+  <data name="ColumnDetailing_Text_" xml:space="preserve"><value>Φ</value></data>
+  <data name="ColumnDetailing_NeoNh" xml:space="preserve"><value>Neo đỉnh</value></data>
+  <data name="ColumnDetailing_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="ColumnWallStirrup_HSChiaVngLx" xml:space="preserve"><value>Hệ số chia vùng (L/x):</value></data>
+  <data name="ColumnDetailing_GhiCh" xml:space="preserve"><value>💡 Ghi chú:</value></data>
+  <data name="ColumnDetailing_ChMng" xml:space="preserve"><value>Chờ Móng</value></data>
+  <data name="AutoDimRebarMcdColumn_DnDpTrcKhiChy" xml:space="preserve"><value>Dọn dẹp trước khi chạy</value></data>
+  <data name="WallDetailing_GnThngTinTng" xml:space="preserve"><value>② Gán thông tin Tầng</value></data>
+  <data name="BasementWallDetailing_MtCtNgang" xml:space="preserve"><value>MẶT CẮT NGANG</value></data>
+  <data name="ColumnSectionDetail_BtChToViewChoCtVThpTtToViewCho" xml:space="preserve"><value>Bật: Chỉ tạo view cho cột đã vẽ thép. Tắt: Tạo view cho tất cả cột.</value></data>
+  <data name="ShearWallDetailing_CunChutPhngTothuNhGiChutGiaKoP" xml:space="preserve"><value>Cuộn chuột để Phóng to/Thu nhỏ, Giữ chuột giữa để Kéo (Pan)</value></data>
+  <data name="ColumnDetailing_ThMcLuCuHnhColumncfg" xml:space="preserve"><value>Thư mục lưu cấu hình (.columncfg)</value></data>
+  <data name="CircularColumnDetailing_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="CircularColumnDetailing_NeoNh" xml:space="preserve"><value>Neo đỉnh</value></data>
+  <data name="ColumnDetailing_CuToBnV" xml:space="preserve"><value>Cấu tạo bản vẽ</value></data>
+  <data name="CircularColumnDetailing_ChMng" xml:space="preserve"><value>Chờ Móng</value></data>
+  <data name="CircularColumnDetailing_ThpAi" xml:space="preserve"><value>Thép Đai</value></data>
+  <data name="CircularColumnDetailing_ThpCh" xml:space="preserve"><value>Thép Chủ</value></data>
+  <data name="CircularColumnDetailing_ToThp" xml:space="preserve"><value>Tạo Thép</value></data>
+  <data name="CircularColumnDetailing_Tng_2" xml:space="preserve"><value>Tầng</value></data>
+  <data name="CircularColumnDetailing_Tng_1" xml:space="preserve"><value>Tầng</value></data>
+  <data name="CircularColumnDetailing_Text_" xml:space="preserve"><value>Φ</value></data>
+  <data name="WallDetailing_XaPickImAiCuTo" xml:space="preserve"><value>Xóa pick điểm đai cấu tạo</value></data>
+  <data name="CircularColumnDetailing_ChiaVngGi" xml:space="preserve"><value>Chia vùng gối</value></data>
+  <data name="CircularColumnDetailing_GnThngTinRebar" xml:space="preserve"><value>Gán thông tin Rebar</value></data>
+  <data name="ColumnWallStirrup_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ColumnWallStirrup_Nh" xml:space="preserve"><value>@ Đỉnh</value></data>
+  <data name="WallDetailing_U" xml:space="preserve"><value>Đều</value></data>
+  <data name="WallDetailing_N" xml:space="preserve"><value>nĐ</value></data>
+  <data name="WallDetailing_1" xml:space="preserve"><value>Φ1</value></data>
+  <data name="WallDetailing_2" xml:space="preserve"><value>Φ2</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuTag_2" xml:space="preserve"><value>Kiểu Tag:</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuTag_1" xml:space="preserve"><value>Kiểu Tag:</value></data>
+  <data name="ColumnWallStirrup_TnCuKin" xml:space="preserve"><value>Tên Cấu Kiện</value></data>
+  <data name="WallDetailing_Text__1" xml:space="preserve"><value>Φ</value></data>
+  <data name="WallDetailing_Text__2" xml:space="preserve"><value>Φ</value></data>
+  <data name="ColumnSectionDetail_KiuViewportTrnSheet" xml:space="preserve"><value>Kiểu Viewport (Trên Sheet):</value></data>
+  <data name="BasementWallDetailing_LuCuHnh" xml:space="preserve"><value>Lưu cấu hình</value></data>
+  <data name="AutoDimRebarMcdColumn_TnTemplate" xml:space="preserve"><value>Tên template</value></data>
+  <data name="WallDetailing_Lu_1" xml:space="preserve"><value>Lưu ý:</value></data>
+  <data name="WallDetailing_DanhSchThpCh" xml:space="preserve"><value>Danh sách thép chủ</value></data>
+  <data name="AutoDimRebarMcdColumn_BendingDetailTagThpCh" xml:space="preserve"><value>Bending Detail + Tag thép chủ</value></data>
+  <data name="ShearWallDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ColumnDetailing_SaoChpLnCcTngCngTitDin" xml:space="preserve"><value>Sao chép lên các tầng cùng tiết diện</value></data>
+  <data name="AutoDimRebarMcnColumn_GhiNgKnhQuanhMpCt" xml:space="preserve"><value>Ghi đường kính quanh mép cột</value></data>
+  <data name="ColumnSectionDetail_TLnSheet_1" xml:space="preserve"><value>Đặt lên Sheet:</value></data>
+  <data name="BasementWallDetailing_Offset" xml:space="preserve"><value>Offset ↑</value></data>
+  <data name="AutoDimRebarMcnColumn_CaoDng" xml:space="preserve"><value>Cao dòng:</value></data>
+  <data name="ColumnDetailing_SaoChpLnCcTngKoCngTitDin" xml:space="preserve"><value>Sao chép lên các tầng ko cùng tiết diện</value></data>
+  <data name="AssignColumnMarks_MarkDKin" xml:space="preserve"><value>Mark Dự Kiến</value></data>
+  <data name="ColumnWallStirrup_CuHnhBTrThpAiCtVch" xml:space="preserve"><value>Cấu hình bố trí thép đai Cột - Vách</value></data>
+  <data name="ColumnDetailing_GnSThanh" xml:space="preserve"><value>Gán Số thanh:</value></data>
+  <data name="ColumnSectionDetail_KhongCchGiaCcMcnMm" xml:space="preserve"><value>Khoảng cách giữa các MCN (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_OffsetYAiMcMm" xml:space="preserve"><value>Offset Y đai móc (mm):</value></data>
+  <data name="CircularColumnDetailing_VTrCcCp" xml:space="preserve"><value>Vị trí các cặp</value></data>
+  <data name="ColumnDetailing_ChVIDin" xml:space="preserve"><value>Chỉ vẽ đại diện</value></data>
+  <data name="ColumnSectionDetail_ToMtCtNgang" xml:space="preserve"><value>Tạo mặt cắt ngang</value></data>
+  <data name="WallDetailing_ThpAiBin" xml:space="preserve"><value>Thép đai biên</value></data>
+  <data name="AutoDimRebarMcdColumn_KiuBd" xml:space="preserve"><value>Kiểu BD:</value></data>
+  <data name="AutoDimRebarMcdColumn_McdCt" xml:space="preserve"><value>MCD Cột</value></data>
+  <data name="AutoDimRebarMcdColumn_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="StorySelection_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="AutoDimRebarMcdColumn_TagAi" xml:space="preserve"><value>Tag Đai</value></data>
+  <data name="AutoDimRebarMcdColumn_Text_" xml:space="preserve"><value>▲</value></data>
+  <data name="AutoDimRebarMcdColumn_DimDcLinTcPhiCt" xml:space="preserve"><value>Dim dọc liên tục (phải cột)</value></data>
+  <data name="ColumnDetailing_KhongCch" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="ColumnDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="ColumnDetailing_Ke" xml:space="preserve"><value>Ke↑</value></data>
+  <data name="ColumnDetailing_Ai" xml:space="preserve"><value>Đai</value></data>
+  <data name="ColumnDetailing_Gi" xml:space="preserve"><value>@Gối</value></data>
+  <data name="AutoDimRebarMcnColumn_ThitLp" xml:space="preserve"><value>Thiết lập</value></data>
+  <data name="AutoDimRebarMcnColumn_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="AutoDimRebarMcnColumn_TiuHng" xml:space="preserve"><value>Tiêu đề hàng:</value></data>
+  <data name="WallDetailing_ChiuDiOnBNgangNeoNhVch" xml:space="preserve"><value>Chiều dài đoạn bẻ ngang ở neo đỉnh vách</value></data>
+  <data name="ColumnSectionDetail_DanhSchNhmCtGroupPreview" xml:space="preserve"><value>Danh sách Nhóm Cột (Group Preview)</value></data>
+  <data name="AutoDimRebarMcnColumn_McnCt" xml:space="preserve"><value>MCN Cột</value></data>
+  <data name="AutoDimRebarMcnColumn_CtPhi" xml:space="preserve"><value>Cột phải:</value></data>
+  <data name="AutoDimRebarMcnColumn_CtTri" xml:space="preserve"><value>Cột trái:</value></data>
+  <data name="AutoDimRebarMcnColumn_CpNht" xml:space="preserve"><value>Cập Nhật</value></data>
+  <data name="StorySelection_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="AutoDimRebarMcnColumn_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="CircularColumnDetailing_Text__1" xml:space="preserve"><value>Φ</value></data>
+  <data name="BasementWallDetailing_ThpNgang" xml:space="preserve"><value>THÉP NGANG</value></data>
+  <data name="WallDetailing_KhongRi_1" xml:space="preserve"><value>Khoảng rải:</value></data>
+  <data name="WallDetailing_KhongRi_2" xml:space="preserve"><value>Khoảng rải:</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuTag" xml:space="preserve"><value>Kiểu Tag:</value></data>
+  <data name="AutoDimRebarMcnColumn_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="ColumnDetailing_TNgGnPartitionTheoHostMark" xml:space="preserve"><value>Tự động gán Partition theo Host Mark</value></data>
+  <data name="AutoDimRebarMcnColumn_ToChiTitUn" xml:space="preserve"><value>Tạo chi tiết uốn</value></data>
+  <data name="AutoDimRebarMcnColumn_BngGhiChTitDin" xml:space="preserve"><value>Bảng ghi chú tiết diện</value></data>
+  <data name="ColumnSectionDetail_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="ColumnDetailing_QuyTcTTn" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="WallDetailing_HtStructuralBTrThpVch" xml:space="preserve"><value>HT Structural - Bố trí Thép Vách</value></data>
+  <data name="AutoDimRebarMcnColumn_ToTemplateMi" xml:space="preserve"><value>Tạo template mới</value></data>
+  <data name="ColumnSectionDetail_TLnSheet" xml:space="preserve"><value>Đặt lên Sheet</value></data>
+  <data name="ColumnDetailing_GnThngTinThp" xml:space="preserve"><value>Gán thông tin thép</value></data>
+  <data name="ColumnDetailing_TheoAiChnh" xml:space="preserve"><value>Theo đai chính</value></data>
+  <data name="StorySelection_ChnTngSaoChp" xml:space="preserve"><value>Chọn tầng để sao chép</value></data>
+  <data name="ColumnWallStirrup_ChnLoiAiThitLpKhongCchRing" xml:space="preserve"><value>(Chọn loại đai để thiết lập khoảng cách riêng)</value></data>
+  <data name="ColumnDetailing_DanhSchAi" xml:space="preserve"><value>Danh sách đai</value></data>
+  <data name="ColumnDetailing_DanhSchCt" xml:space="preserve"><value>Danh sách Cột</value></data>
+  <data name="CircularColumnDetailing_TchThpChMng" xml:space="preserve"><value>Tách thép chờ móng</value></data>
+  <data name="ColumnSectionDetail_ChiuDyLpBTngBoV" xml:space="preserve"><value>Chiều dày lớp bê tông bảo vệ</value></data>
+  <data name="CircularColumnDetailing_HtStructuralBTrThpCtTrn" xml:space="preserve"><value>HT Structural - Bố trí Thép Cột Tròn</value></data>
+  <data name="WallDetailing_ChGnIdThamSGiTrSCInKhiToThp" xml:space="preserve"><value>- Chỉ gán ID tham số, giá trị sẽ được điền khi tạo thép.</value></data>
+  <data name="AssignColumnMarks_TngCt" xml:space="preserve"><value>Tổng Cột</value></data>
+  <data name="WallDetailing_PickImTrnMtCt" xml:space="preserve"><value>Pick điểm trên Mặt cắt</value></data>
+  <data name="BasementWallDetailing_ThpNgang_1" xml:space="preserve"><value>Thép Ngang</value></data>
+  <data name="CircularColumnDetailing_KhongCch" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="AssignColumnMarks_PDngAmpNg" xml:space="preserve"><value>Áp Dụng &amp; Đóng</value></data>
+  <data name="ColumnSectionDetail_TL" xml:space="preserve"><value>Tỷ lệ:</value></data>
+  <data name="ColumnSectionDetail_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="WallDetailing_ParameterGnSThanh" xml:space="preserve"><value>Parameter gán Số thanh:</value></data>
+  <data name="WallDetailing_BtGnPartitionTNgKhiToThp" xml:space="preserve"><value>Bật gán Partition tự động khi tạo thép</value></data>
+  <data name="CircularColumnDetailing_TNgGnPartitionTheoHostMark" xml:space="preserve"><value>Tự động gán Partition theo Host Mark</value></data>
+  <data name="AutoDimRebarMcdColumn_KchThcDimension" xml:space="preserve"><value>Kích thước (Dimension)</value></data>
+  <data name="CircularColumnDetailing_BNgangCtX" xml:space="preserve"><value>Bẻ ngang cắt (x Ø)</value></data>
+  <data name="ColumnDetailing_NgngNhnMm" xml:space="preserve"><value>Ngưỡng nhấn (mm)</value></data>
+  <data name="ColumnDetailing_TngHpThp" xml:space="preserve"><value>Tổng hợp thép</value></data>
+  <data name="ColumnDetailing_CiTChung_1" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="ColumnWallStirrup_OffsetUcuiMm" xml:space="preserve"><value>Offset đầu/cuối (mm):</value></data>
+  <data name="WallDetailing_ChiuCaoDmMcNhKhiKhngQutThyDm" xml:space="preserve"><value>Chiều cao dầm mặc định khi không quét thấy dầm</value></data>
+  <data name="WallDetailing_LpBoVMm" xml:space="preserve"><value>Lớp bảo vệ (mm)</value></data>
+  <data name="AutoDimRebarMcdColumn_KiuTagThpCh" xml:space="preserve"><value>Kiểu Tag thép chủ:</value></data>
+  <data name="ColumnDetailing_NeoNhMm" xml:space="preserve"><value>Neo đỉnh (mm)</value></data>
+  <data name="AutoDimRebarMcnColumn_TagAiChnhMt1" xml:space="preserve"><value>Tag Đai Chính (M_T1)</value></data>
+  <data name="CircularColumnDetailing_NiCtXD" xml:space="preserve"><value>Nối cắt (x d)</value></data>
+  <data name="ColumnDetailing_SaoChpAiLnCcTngCngTitDin" xml:space="preserve"><value>Sao chép đai lên các tầng cùng tiết diện</value></data>
+  <data name="WallDetailing_ChnhLchCnh51mmThCtThp51mmThNhn" xml:space="preserve"><value>Chênh lệch cạnh &gt;51mm thì cắt thép, ≤51mm thì nhấn xiên</value></data>
+  <data name="WallDetailing_GiTrTngSThanhTrongMtCtTngTngCh" xml:space="preserve"><value>Giá trị = Tổng số thanh trong mặt cắt từng tầng (cho thép chủ)</value></data>
+  <data name="ColumnSectionDetail_MtCtNgangMcn" xml:space="preserve"><value>Mặt Cắt Ngang (MCN)</value></data>
+  <data name="ColumnSectionDetail_QuyTcTTn_1" xml:space="preserve"><value>Quy tắc đặt tên:</value></data>
+  <data name="AutoDimRebarMcnColumn_TagThpChnh" xml:space="preserve"><value>Tag Thép chính</value></data>
+  <data name="WallDetailing_KhiVchThngHngLchVTrThpNgngNyTh" xml:space="preserve"><value>Khi vách thẳng hàng: lệch vị trí thép &gt; ngưỡng này thì tạo thép nối</value></data>
+  <data name="ColumnWallStirrup_PhnOn" xml:space="preserve"><value>Phân Đoạn</value></data>
+  <data name="WallDetailing_GnPartitionTheoHostMark" xml:space="preserve"><value>① Gán Partition theo Host Mark</value></data>
+  <data name="CircularColumnDetailing_NhnNiXD" xml:space="preserve"><value>Nhân nối (x d)</value></data>
+  <data name="WallDetailing_ChiuDiBNgangKhiCtThpNX" xml:space="preserve"><value>Chiều dài bẻ ngang khi cắt thép = n x Ø</value></data>
+  <data name="CircularColumnDetailing_XaCp" xml:space="preserve"><value>Xóa cặp</value></data>
+  <data name="CircularColumnDetailing_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="ColumnWallStirrup_PickLiReset" xml:space="preserve"><value>Pick lại (Reset)</value></data>
+  <data name="ColumnDetailing_CuToBnV_1" xml:space="preserve"><value>Cấu tạo bản vẽ</value></data>
+  <data name="AssignColumnMarks_ThitLpQuyTc" xml:space="preserve"><value>Thiết lập quy tắc</value></data>
+  <data name="AutoDimRebarMcdColumn_KiuTagAi" xml:space="preserve"><value>Kiểu Tag Đai:</value></data>
+  <data name="CircularColumnDetailing_NeoNhMm" xml:space="preserve"><value>Neo đỉnh (mm)</value></data>
+  <data name="BasementWallDetailing_ChnCuHnhPDng" xml:space="preserve"><value>Chọn cấu hình để áp dụng</value></data>
+  <data name="BasementWallDetailing_Offset_1" xml:space="preserve"><value>Offset ↓</value></data>
+  <data name="ColumnSectionDetail_TL_1" xml:space="preserve"><value>Tỷ lệ:</value></data>
+  <data name="ColumnSectionDetail_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="ColumnSectionDetail_SuMm" xml:space="preserve"><value>Độ sâu (mm):</value></data>
+  <data name="WallDetailing_ThpAiCuTo" xml:space="preserve"><value>Thép đai cấu tạo</value></data>
+  <data name="WallDetailing_ThpAiChnh" xml:space="preserve"><value>Thép đai chính</value></data>
+  <data name="ColumnDetailing_NhpKcMm" xml:space="preserve"><value>Nhập KC (mm):</value></data>
+  <data name="AutoDimRebarMcdColumn_DimVngAiTriCt" xml:space="preserve"><value>Dim vùng đai (trái cột)</value></data>
+  <data name="CircularColumnDetailing_DanhSchThpChCtTrn" xml:space="preserve"><value>Danh sách thép chủ (Cột tròn)</value></data>
+  <data name="ColumnDetailing_NhnNiXD" xml:space="preserve"><value>Nhân nối (x d)</value></data>
+  <data name="CircularColumnDetailing_DanhMc" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="WallDetailing_KhongRi" xml:space="preserve"><value>Khoảng rải:</value></data>
+  <data name="AutoDimRebarMcdColumn_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="WallDetailing_CaoDmMMm" xml:space="preserve"><value>Cao dầm MĐ (mm)</value></data>
+  <data name="WallDetailing_CaoMngMm" xml:space="preserve"><value>Cao móng (mm)</value></data>
+  <data name="AutoDimRebarMcdColumn_AutoDimtagMcdCtMtCtDc" xml:space="preserve"><value>Auto Dim/Tag MCD Cột (Mặt cắt dọc)</value></data>
+  <data name="ColumnWallStirrup_LmTrnChiuDiGiMm" xml:space="preserve"><value>Làm tròn chiều dài gối (mm):</value></data>
+  <data name="ColumnDetailing_MtCtNgangTitDin" xml:space="preserve"><value>Mặt cắt ngang (Tiết diện)</value></data>
+  <data name="ColumnDetailing_DanhSchThpCh" xml:space="preserve"><value>Danh sách thép chủ</value></data>
+  <data name="ColumnSectionDetail_KiuView" xml:space="preserve"><value>Kiểu View:</value></data>
+  <data name="CircularColumnDetailing_BKeMngMm" xml:space="preserve"><value>Bẻ ke móng (mm)</value></data>
+  <data name="AutoDimRebarMcdColumn_NtDuDmsn" xml:space="preserve"><value>Nét dấu dầm/sàn</value></data>
+  <data name="ColumnDetailing_ThpAiCuTo" xml:space="preserve"><value>Thép Đai cấu tạo</value></data>
+  <data name="WallDetailing_ThpAi" xml:space="preserve"><value>Thép Đai</value></data>
+  <data name="WallDetailing_ThpCh" xml:space="preserve"><value>Thép Chủ</value></data>
+  <data name="WallDetailing_Tng_1" xml:space="preserve"><value>Tầng</value></data>
+  <data name="WallDetailing_ToThp" xml:space="preserve"><value>Tạo Thép</value></data>
+  <data name="WallDetailing_Text_" xml:space="preserve"><value>Φ</value></data>
+  <data name="WallDetailing_NgKnh" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="WallDetailing_TchThpMng" xml:space="preserve"><value>Tách thép móng</value></data>
+  <data name="WallDetailing_Loi_1" xml:space="preserve"><value>Loại</value></data>
+  <data name="WallDetailing_LoiAi" xml:space="preserve"><value>Loại đai:</value></data>
+  <data name="WallDetailing_AiBin" xml:space="preserve"><value>② Đai Biên</value></data>
+  <data name="CircularColumnDetailing_SaoChpLnCcTngKhc_2" xml:space="preserve"><value>Sao chép lên các tầng khác</value></data>
+  <data name="CircularColumnDetailing_SaoChpLnCcTngKhc_1" xml:space="preserve"><value>Sao chép lên các tầng khác</value></data>
+  <data name="ColumnDetailing_TchThpChMng" xml:space="preserve"><value>Tách thép chờ móng</value></data>
+  <data name="ColumnDetailing_SaoChpLnCcTngCngTitDin_1" xml:space="preserve"><value>Sao chép lên các tầng cùng tiết diện</value></data>
+  <data name="CircularColumnDetailing_DanhSchAi" xml:space="preserve"><value>Danh sách đai</value></data>
+  <data name="CircularColumnDetailing_DanhSchCt" xml:space="preserve"><value>Danh sách cột</value></data>
+  <data name="WallDetailing_TchThpChMngThnh2On1ThpChTMngNi" xml:space="preserve"><value>Tách thép chờ móng thành 2 đoạn: (1) Thép chờ từ móng + nối, (2) Thép chính từ chân vách</value></data>
+  <data name="ColumnDetailing_Text__1" xml:space="preserve"><value>Φ</value></data>
+  <data name="ColumnDetailing_Text__2" xml:space="preserve"><value>↻</value></data>
+  <data name="ColumnDetailing_Text__3" xml:space="preserve"><value>✓</value></data>
+  </root>

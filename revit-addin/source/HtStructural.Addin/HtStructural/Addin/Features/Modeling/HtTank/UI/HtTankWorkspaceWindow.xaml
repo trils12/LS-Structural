@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.HtTank.UI.HtTankWorkspaceWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctl="clr-namespace:HtStructural.Addin.Features.Modeling.HtTank.UI.Controls" Title="HT Tank - Bể nước ngầm và bể tự hoại" Height="860" Width="1420" MinWidth="1100" MinHeight="640" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.HtTank.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="TankRowLabel" TargetType="{x:Type TextBlock}">
+        <Setter Property="Width" Value="140" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      </Style>
+      <Style x:Key="TankHeader" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,10,0,4" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="26" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" Padding="8,4">
+      <StackPanel Orientation="Horizontal">
+        <Button Name="BtnOpen" Content="Mở file" Width="80" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" Click="erQe2W6EsPS" />
+        <Button Name="BtnSave" Content="Lưu file" Width="80" Height="26" Margin="0,0,16,0" Style="{DynamicResource DefaultButtonStyle}" Click="ASXe28jAwWF" />
+        <Button Name="BtnRevit" Content="Xuất Revit (View + Sheet)" Width="170" Height="26" Margin="0,0,6,0" Style="{DynamicResource PrimaryButtonStyle}" Click="Gtie25OQQON" />
+        <Button Name="BtnRevitViews" Content="Chỉ Drafting View" Width="130" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" Click="whBe2ufvw4V" />
+        <Button Name="BtnBuild3D" Content="Dựng 3D vào Revit" Width="140" Height="26" Margin="0,0,16,0" Style="{DynamicResource PrimaryButtonStyle}" Click="ebMe27tyf0h" />
+        <Button Name="BtnDxf" Content="Xuất DXF" Width="90" Height="26" Margin="0,0,6,0" Style="{DynamicResource DefaultButtonStyle}" Click="B2Qe2qPchCe" />
+        <Button Name="BtnCsv" Content="Xuất bảng (CSV)" Width="120" Height="26" Margin="0,0,16,0" Style="{DynamicResource DefaultButtonStyle}" Click="N17e2gw5LSZ" />
+        <Button Name="BtnFit" Content="Vừa khung" Width="90" Height="26" Style="{DynamicResource DefaultButtonStyle}" Click="nQwe2S66KaL" />
+      </StackPanel>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="290" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="330" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10,4,10,10">
+            <TextBlock Text="MẪU BỂ &amp; PHÂN LOẠI" Style="{StaticResource TankHeader}" />
+            <ComboBox Height="24" Margin="0,2" ItemsSource="{Binding PresetDisplayItems}" SelectedIndex="{Binding PresetIndex, Mode=TwoWay}" />
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Loại bể" Style="{StaticResource TankRowLabel}" />
+              <ComboBox Height="24" ItemsSource="{Binding TankKindNames}" SelectedIndex="{Binding TankKindIndex, Mode=TwoWay}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Số ngăn" Style="{StaticResource TankRowLabel}" />
+              <ComboBox Height="24" ItemsSource="{Binding CompartmentCountNames}" SelectedIndex="{Binding CompartmentCountIndex, Mode=TwoWay}" />
+            </DockPanel>
+            <TextBlock Text="LÒNG BỂ (mm)" Style="{StaticResource TankHeader}" />
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Dài" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding InnerLength, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding DimensionsEditable}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Rộng" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding InnerWidth, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding DimensionsEditable}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Cao thông thủy" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding InnerHeight, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding DimensionsEditable}" />
+            </DockPanel>
+            <StackPanel Visibility="{Binding SepticVisibility}">
+              <TextBlock Text="BỂ TỰ HOẠI" Style="{StaticResource TankHeader}" />
+              <DockPanel Margin="0,2">
+                <TextBlock Text="Số người" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding Persons, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <CheckBox Content="Khóa kích thước (nhập tay)" Margin="0,4" IsChecked="{Binding LockDimensions}" />
+              <DockPanel Margin="0,2">
+                <TextBlock Text="Sâu nước (mm)" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding WaterDepth, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <DockPanel Margin="0,2">
+                <TextBlock Text="K (ngày)" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding KDays, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <DockPanel Margin="0,2">
+                <TextBlock Text="Cách nhà (mm)" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding DistanceToHouse, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <CheckBox Content="Gần giếng / bể nước" Margin="0,4" IsChecked="{Binding NearWaterSource}" />
+            </StackPanel>
+            <StackPanel Visibility="{Binding WaterVisibility}">
+              <TextBlock Text="BỂ NƯỚC NGẦM" Style="{StaticResource TankHeader}" />
+              <DockPanel Margin="0,2">
+                <TextBlock Text="Rốn bể (mm)" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding SumpSize, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <DockPanel Margin="0,2">
+                <TextBlock Text="Sâu rốn (mm)" Style="{StaticResource TankRowLabel}" />
+                <TextBox Text="{Binding SumpDepth, UpdateSourceTrigger=LostFocus}" />
+              </DockPanel>
+              <CheckBox Content="Gần bể tự hoại" Margin="0,4" IsChecked="{Binding NearSepticTank}" />
+              <CheckBox Content="Chung khoang móng" Margin="0,4" IsChecked="{Binding SharedFoundationPit}" />
+            </StackPanel>
+            <TextBlock Text="CẤU KIỆN (mm)" Style="{StaticResource TankHeader}" />
+            <ComboBox Height="24" Margin="0,2" ItemsSource="{Binding WallMaterialNames}" SelectedIndex="{Binding WallMaterialIndex, Mode=TwoWay}" />
+            <ComboBox Height="24" Margin="0,2" ItemsSource="{Binding RoofTypeNames}" SelectedIndex="{Binding RoofTypeIndex, Mode=TwoWay}" />
+            <DockPanel Margin="0,2" Visibility="{Binding PrecastVisibility}">
+              <TextBlock Text="Rộng tấm đan" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding SlabWidth, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2" Visibility="{Binding BrickVisibility}">
+              <TextBlock Text="Cao giằng đỉnh" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding TopBeamHeight, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2" Visibility="{Binding BrickVisibility}">
+              <TextBlock Text="Cao giằng chân" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding BottomBeamHeight, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Mác bê tông" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding ConcreteGrade, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Dày đáy" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding BaseThk, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Dày thành" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding WallThk, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Dày nắp" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding RoofThk, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Đáy vươn" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding BaseProjection, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Nách đáy-thành" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding HaunchSize, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="BV tiếp xúc đất" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding CoverSoil, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="BV mặt trong" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding CoverInner, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Số lỗ thăm" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding ManholeCount, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Cạnh lỗ thăm" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding ManholeSize, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <DockPanel Margin="0,2">
+              <TextBlock Text="Đất phủ nắp" Style="{StaticResource TankRowLabel}" />
+              <TextBox Text="{Binding GroundToRoof, UpdateSourceTrigger=LostFocus}" />
+            </DockPanel>
+            <TextBlock Text="THÉP (Ø mm / a mm)" Style="{StaticResource TankHeader}" />
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Text="Đáy (2 lớp)" Style="{StaticResource TankRowLabel}" />
+              <TextBox Grid.Row="0" Grid.Column="1" Margin="0,2,3,2" Text="{Binding BaseDia, UpdateSourceTrigger=LostFocus}" />
+              <TextBox Grid.Row="0" Grid.Column="2" Margin="3,2,0,2" Text="{Binding BaseSpacing, UpdateSourceTrigger=LostFocus}" />
+              <TextBlock Grid.Row="1" Text="Thành đứng" Style="{StaticResource TankRowLabel}" />
+              <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2,3,2" Text="{Binding WallVDia, UpdateSourceTrigger=LostFocus}" />
+              <TextBox Grid.Row="1" Grid.Column="2" Margin="3,2,0,2" Text="{Binding WallVSpacing, UpdateSourceTrigger=LostFocus}" />
+              <TextBlock Grid.Row="2" Text="Thành ngang" Style="{StaticResource TankRowLabel}" />
+              <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2,3,2" Text="{Binding WallHDia, UpdateSourceTrigger=LostFocus}" />
+              <TextBox Grid.Row="2" Grid.Column="2" Margin="3,2,0,2" Text="{Binding WallHSpacing, UpdateSourceTrigger=LostFocus}" />
+              <TextBlock Grid.Row="3" Text="Nắp (2 lớp)" Style="{StaticResource TankRowLabel}" />
+              <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2,3,2" Text="{Binding RoofDia, UpdateSourceTrigger=LostFocus}" />
+              <TextBox Grid.Row="3" Grid.Column="2" Margin="3,2,0,2" Text="{Binding RoofSpacing, UpdateSourceTrigger=LostFocus}" />
+              <TextBlock Grid.Row="4" Text="Vách ngăn" Style="{StaticResource TankRowLabel}" Visibility="{Binding DividerVisibility}" />
+              <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2,3,2" Text="{Binding DividerDia, UpdateSourceTrigger=LostFocus}" Visibility="{Binding DividerVisibility}" />
+              <TextBox Grid.Row="4" Grid.Column="2" Margin="3,2,0,2" Text="{Binding DividerSpacing, UpdateSourceTrigger=LostFocus}" Visibility="{Binding DividerVisibility}" />
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <TabControl Name="MainTabs" Grid.Column="1" SelectionChanged="xJ8e2yF6xVF">
+        <TabItem Header="Mặt bằng" Style="{DynamicResource HtTabItemStyle}">
+          <ui2:DrawingScenePreviewCanvas xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" x:Name="PlanViewport" />
+        </TabItem>
+        <TabItem Header="Mặt cắt 1-1" Style="{DynamicResource HtTabItemStyle}">
+          <ui2:DrawingScenePreviewCanvas x:Name="SectionViewport" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" />
+        </TabItem>
+        <TabItem Header="Mặt cắt 2-2" Style="{DynamicResource HtTabItemStyle}">
+          <ui2:DrawingScenePreviewCanvas x:Name="RebarSectionViewport" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" />
+        </TabItem>
+        <TabItem Header="Thép đáy" Style="{DynamicResource HtTabItemStyle}">
+          <ui2:DrawingScenePreviewCanvas x:Name="RebarPlanViewport" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" />
+        </TabItem>
+        <TabItem Style="{DynamicResource HtTabItemStyle}" Header="{Binding RoofTabHeader}">
+          <ui2:DrawingScenePreviewCanvas x:Name="RoofPlanViewport" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" />
+        </TabItem>
+        <TabItem Header="Chi tiết" Style="{DynamicResource HtTabItemStyle}">
+          <ui2:DrawingScenePreviewCanvas x:Name="DetailViewport" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.StairFamily.UI" />
+        </TabItem>
+        <TabItem Header="Mô hình 3D" Style="{DynamicResource HtTabItemStyle}">
+          <httank:Tank3DViewport xmlns:httank="clr-namespace:HtStructural.Addin.Features.Modeling.HtTank" x:Name="Preview3D" />
+        </TabItem>
+        <TabItem Header="Bảng thép" Style="{DynamicResource HtTabItemStyle}">
+          <DataGrid AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" ItemsSource="{Binding RebarItems}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Số hiệu" Width="60" Binding="{Binding Mark}" />
+              <DataGridTextColumn Header="Cấu kiện" Width="130" Binding="{Binding Element}" />
+              <DataGridTextColumn Header="Mô tả" Width="*" Binding="{Binding Description}" />
+              <DataGridTextColumn Header="Hình dạng" Width="100" Binding="{Binding ShapeKind}" />
+              <DataGridTextColumn Header="SL 1 CK" Width="60" Binding="{Binding CountPerUnit}" />
+              <DataGridTextColumn Header="Số CK" Width="50" Binding="{Binding Units}" />
+              <DataGridTextColumn Header="Ø" Width="40" Binding="{Binding Dia}" />
+              <DataGridTextColumn Header="a (mm)" Width="60" Binding="{Binding Spacing, StringFormat=0}" />
+              <DataGridTextColumn Header="SL" Width="50" Binding="{Binding Count}" />
+              <DataGridTextColumn Header="L (mm)" Width="70" Binding="{Binding LengthEach, StringFormat=0}" />
+              <DataGridTextColumn Header="Tổng L (m)" Width="80" Binding="{Binding TotalLength, StringFormat=0.0}" />
+              <DataGridTextColumn Header="KL (kg)" Width="80" Binding="{Binding Weight, StringFormat=0.0}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </TabItem>
+        <TabItem Header="Khối lượng" Style="{DynamicResource HtTabItemStyle}">
+          <DataGrid AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" ItemsSource="{Binding QuantityLines}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Nhóm" Width="100" Binding="{Binding Category}" />
+              <DataGridTextColumn Header="Hạng mục" Width="*" Binding="{Binding Name}" />
+              <DataGridTextColumn Header="ĐV" Width="60" Binding="{Binding Unit}" />
+              <DataGridTextColumn Header="Khối lượng" Width="100" Binding="{Binding Quantity, StringFormat=0.00}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </TabItem>
+      </TabControl>
+      <Border Grid.Column="2" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10,4,10,10">
+            <TextBlock Text="KẾT QUẢ" Style="{StaticResource TankHeader}" />
+            <TextBlock TextWrapping="Wrap" FontFamily="Consolas" Text="{Binding SummaryText}" />
+            <TextBlock Text="CẢNH BÁO" Style="{StaticResource TankHeader}" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Text="{Binding WarningsText}" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource FooterBgBrush}" Padding="10,0">
+      <TextBlock Name="StatusText" VerticalAlignment="Center" Text="Sẵn sàng." />
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

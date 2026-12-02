@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.SelectByCategory.SelectRebarByCategoryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Chọn Thép Theo Bộ Lọc Chi Tiết" SizeToContent="Height" Width="440" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" xmlns:selectbycategory="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.SelectByCategory">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" MaxHeight="600" Margin="0,0,0,15">
+      <StackPanel>
+        <GroupBox Header="1. PHẠM VI &amp; BỘ LỌC CẤU KIỆN CHỨA (HOST)" Margin="0,0,0,10">
+          <StackPanel Margin="5">
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Phạm vi quét:" VerticalAlignment="Center" />
+              <ComboBox Name="ScopeComboBox" Grid.Column="1" Height="26" SelectedIndex="1">
+                <ComboBoxItem Content="Toàn bộ dự án (Active Doc)" />
+                <ComboBoxItem Content="Trong View hiện tại (Active View)" />
+                <ComboBoxItem Content="Quét chọn vùng (Pick Rectangle)" />
+                <ComboBoxItem Content="Vùng chọn hiện tại (Current Selection)" />
+              </ComboBox>
+            </Grid>
+            <TextBlock Text="Category Host lọc thép:" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <UniformGrid Columns="2" Margin="0,0,0,4">
+              <CheckBox Name="ColumnsCheckBox" Content="Cột (Structural Columns)" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+              <CheckBox Name="WallsCheckBox" Content="Vách (Walls)" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+              <CheckBox Name="FramingCheckBox" Content="Dầm (Structural Framing)" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+              <CheckBox Name="FloorsCheckBox" Content="Sàn (Floors)" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+              <CheckBox Name="FoundationsCheckBox" Content="Móng (Structural Foundations)" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+              <CheckBox Name="GenericCheckBox" Content="Generic Models" Margin="2" VerticalContentAlignment="Center" Checked="PMlSaAvGKQ" Unchecked="PMlSaAvGKQ" />
+            </UniformGrid>
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Button Content="Chọn tất cả" Margin="0,0,5,0" Height="24" Click="JXmSKw6YgZ" />
+              <Button Content="Bỏ chọn tất cả" Grid.Column="1" Margin="5,0,0,0" Height="24" Click="nH8SES3XTT" />
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Ký hiệu Host (Mark):" VerticalAlignment="Center" />
+              <TextBox Name="HostMarkTextBox" Grid.Column="1" Height="26" VerticalContentAlignment="Center" ToolTip="Hỗ trợ ký tự đại diện *, ví dụ: C1*, B2*" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Margin="0,0,0,10">
+          <HeaderedContentControl.Header>
+            <CheckBox Name="EnableAdvancedFilterCheckBox" Content="2. BỘ LỌC THÉP NÂNG CAO (REBAR)" Foreground="#FFFFFFFF" FontWeight="Bold" VerticalContentAlignment="Center" />
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="5" IsEnabled="{Binding IsChecked, ElementName=EnableAdvancedFilterCheckBox}">
+            <TextBlock Text="Đường kính (Diameter):" Margin="0,0,0,3" FontWeight="SemiBold" />
+            <Border BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="3" Margin="0,0,0,8" Background="{DynamicResource InputBgBrush}">
+              <ListBox Name="DiameterListBox" MaxHeight="100" ScrollViewer.VerticalScrollBarVisibility="Auto" Background="#00FFFFFF" BorderThickness="0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <CheckBox Margin="2" VerticalContentAlignment="Center" Content="{Binding Name}" IsChecked="{Binding IsSelected}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ListBox>
+            </Border>
+            <TextBlock Text="Hình dạng (Rebar Shape):" Margin="0,0,0,3" FontWeight="SemiBold" />
+            <Border BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="3" Margin="0,0,0,8" Background="{DynamicResource InputBgBrush}">
+              <ListBox Name="ShapeListBox" MaxHeight="100" ScrollViewer.VerticalScrollBarVisibility="Auto" Background="#00FFFFFF" BorderThickness="0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <CheckBox Margin="2" VerticalContentAlignment="Center" Content="{Binding Name}" IsChecked="{Binding IsSelected}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ListBox>
+            </Border>
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Phân nhóm (Partition):" VerticalAlignment="Center" />
+              <ComboBox Name="PartitionComboBox" Grid.Column="1" IsEditable="True" Height="26" ToolTip="Nhập wildcard, ví dụ: Phân khu 1*" />
+            </Grid>
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Số hiệu thép (Number):" VerticalAlignment="Center" />
+              <TextBox Name="RebarNumberTextBox" Grid.Column="1" Height="26" VerticalContentAlignment="Center" ToolTip="Ví dụ: 1, 3, 5-8" />
+            </Grid>
+            <CheckBox Name="EnableLengthCheckBox" Content="Lọc theo chiều dài thanh thép" Margin="0,0,0,4" VerticalContentAlignment="Center" />
+            <Grid IsEnabled="{Binding IsChecked, ElementName=EnableLengthCheckBox}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="35" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="35" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Min:" VerticalAlignment="Center" />
+              <TextBox Name="MinLengthTextBox" Grid.Column="1" Height="26" VerticalContentAlignment="Center" Text="0" />
+              <TextBlock Text="mm" VerticalAlignment="Center" Margin="3,0,0,0" Grid.Column="2" />
+              <TextBlock Text="Max:" VerticalAlignment="Center" Grid.Column="3" Margin="5,0,0,0" />
+              <TextBox Name="MaxLengthTextBox" Grid.Column="4" Height="26" VerticalContentAlignment="Center" Text="11700" />
+              <TextBlock Text="mm" VerticalAlignment="Center" Margin="3,0,0,0" Grid.Column="5" />
+            </Grid>
+            <Grid Margin="0,8,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="85" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="45" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Tên Parameter:" VerticalAlignment="Center" ToolTip="Chọn hoặc nhập tên tham số cần lọc, ví dụ: Comments" />
+              <ComboBox Name="ParamNameComboBox" Grid.Column="1" IsEditable="True" Height="26" ToolTip="Chọn hoặc nhập tên tham số" SelectionChanged="xGBS7A10Rb" TextBoxBase.TextChanged="otmSO4QvoU" />
+              <TextBlock Text="Giá trị:" VerticalAlignment="Center" Grid.Column="2" Margin="5,0,0,0" ToolTip="Chọn, gõ tìm kiếm hoặc nhập giá trị cần lọc (hỗ trợ wildcard *)" />
+              <ComboBox Name="ParamValueComboBox" Grid.Column="3" IsEditable="True" Height="26" ToolTip="Chọn, gõ tìm kiếm hoặc nhập giá trị" TextBoxBase.TextChanged="BA3SgVYpLb" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Margin="0,0,0,0">
+          <HeaderedContentControl.Header>
+            <CheckBox Name="EnableDisplayActionCheckBox" Content="3. TÁC VỤ &amp; HIỂN THỊ (POST-SELECTION)" Foreground="#FFFFFFFF" FontWeight="Bold" VerticalContentAlignment="Center" />
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="5" IsEnabled="{Binding IsChecked, ElementName=EnableDisplayActionCheckBox}">
+            <CheckBox Name="IsolateCheckBox" Content="Cô lập thép được chọn trong View hiện tại (Isolate)" Margin="0,0,0,6" VerticalContentAlignment="Center" />
+            <CheckBox Name="ShowSolid3DCheckBox" Content="Hiển thị 3D dạng Solid &amp; Unobscured (Chỉ View 3D)" Margin="0,0,0,6" VerticalContentAlignment="Center" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Name="ColorOverrideCheckBox" Content="Tô màu nổi bật:" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+              <ComboBox Name="ColorComboBox" Grid.Column="1" Height="26" IsEnabled="{Binding IsChecked, ElementName=ColorOverrideCheckBox}">
+                <ComboBoxItem Content="Đỏ (Red)" />
+                <ComboBoxItem Content="Xanh lá (Green)" />
+                <ComboBoxItem Content="Xanh dương (Blue)" />
+                <ComboBoxItem Content="Vàng (Yellow)" />
+                <ComboBoxItem Content="Cam (Orange)" />
+                <ComboBoxItem Content="Tím (Purple)" />
+              </ComboBox>
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Name="StatusTextBlock" Text="Sẵn sàng" VerticalAlignment="Center" Foreground="#FF808080" Margin="5,0,10,0" TextTrimming="CharacterEllipsis" />
+      <Button Content="Reset màu" Grid.Column="1" Width="90" Margin="0,0,10,0" ToolTip="Xoá đè màu tất cả thép trong View hiện tại" Click="JVESkc1FPF" />
+      <Button Content="Chọn Thép" Style="{DynamicResource PrimaryButtonStyle}" Grid.Column="2" Width="110" Margin="0,0,10,0" IsDefault="True" Click="DUKSoMhwuo" />
+      <Button Content="Đóng" Grid.Column="3" Width="70" IsCancel="True" />
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

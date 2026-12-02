@@ -1,0 +1,1422 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls.HtSteelToolOptionsPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls" xmlns:controls="clr-namespace:HtStructural.Addin.Features.Modeling.HtSteel.UI.Controls">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/Features/Modeling/HtSteel/UI/Styles/HtSteelStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Background="{DynamicResource BodyBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="7,7,7,0">
+      <StackPanel>
+        <StackPanel Visibility="{Binding IsModeFrame, Converter={StaticResource BoolToVisibility}}">
+          <UniformGrid Rows="1" Margin="-2,0,-2,6">
+            <RadioButton Name="BtnSubModeTemplate" GroupName="HtFrameSubMode" CommandParameter="template" Style="{StaticResource HtSegment}" Content="Theo mẫu PEB" ToolTip="Sinh nhanh toàn bộ nhà xưởng theo các mẫu khung chuẩn K01..K08" IsChecked="{Binding IsFrameTemplateMode, Mode=TwoWay}" Command="{Binding SetFrameSubModeCommand}" />
+            <RadioButton Name="BtnSubModeManual" GroupName="HtFrameSubMode" CommandParameter="manual" Style="{StaticResource HtSegment}" Content="Dựng thủ công Tekla" ToolTip="Định nghĩa Hệ lưới (X/Y), Cao trình (Z) và dựng thủ công từng Cột, Dầm, Kèo, Xà gồ, Giằng chính xác như Tekla" IsChecked="{Binding IsFrameManualMode, Mode=TwoWay}" Command="{Binding SetFrameSubModeCommand}" />
+          </UniformGrid>
+          <StackPanel Visibility="{Binding IsFrameTemplateMode, Converter={StaticResource BoolToVisibility}}">
+            <GroupBox Header="Thông số khung nhà" Style="{StaticResource HtGroupBox}">
+              <StackPanel>
+                <Grid Height="26" Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mẫu khung" Style="{StaticResource HtLabel}" />
+                  <ComboBox Name="CmbPreset" Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" AutomationProperties.Name="Mẫu khung" ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}" />
+                </Grid>
+                <Grid Height="26" Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="LK đỉnh cột" Style="{StaticResource HtLabel}" ToolTip="Phương án liên kết đỉnh cột và dầm kèo mái" />
+                  <ComboBox Name="CmbEaveVariant" Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ToolTip="Chọn phương án liên kết đỉnh cột - kèo mái (Bích đứng, Bích ngang, Bích chéo, Liên kết khớp)" AutomationProperties.Name="Phương án liên kết nách" ItemsSource="{Binding EaveVariants}" SelectedItem="{Binding SelectedEaveVariant}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="42" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="44" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="26" />
+                    <RowDefinition Height="26" />
+                    <RowDefinition Height="26" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="Nhịp" Style="{StaticResource HtLabel}" />
+                  <Grid Row="0" Column="1">
+                    <TextBox Name="TxtSpan" Style="{StaticResource HtNumber}" AutomationProperties.Name="Khẩu độ" Text="{Binding SpanMm, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <TextBlock Grid.Row="0" Grid.Column="3" Text="Cao vai" Style="{StaticResource HtLabel}" />
+                  <Grid Row="0" Column="4">
+                    <TextBox Name="TxtEave" Style="{StaticResource HtNumber}" AutomationProperties.Name="Cao vai" Text="{Binding EaveHeightMm, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="Bước" Style="{StaticResource HtLabel}" />
+                  <Grid Row="1" Column="1">
+                    <TextBox Name="TxtSpacing" Style="{StaticResource HtNumber}" AutomationProperties.Name="Bước khung" Text="{Binding FrameSpacingMm, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <TextBlock Grid.Row="1" Grid.Column="3" Text="Số KH" Style="{StaticResource HtLabel}" />
+                  <Grid Row="1" Column="4">
+                    <TextBox Name="TxtFrameCount" Style="{StaticResource HtNumber}" AutomationProperties.Name="Số khung" Text="{Binding FrameCount, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="kh" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <TextBlock Grid.Row="2" Grid.Column="0" Text="Độ dốc" Style="{StaticResource HtLabel}" />
+                  <Grid Row="2" Column="1">
+                    <TextBox Name="TxtPitch" Style="{StaticResource HtNumber}" AutomationProperties.Name="Độ dốc mái" Text="{Binding RoofPitchPercent, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Hệ phụ &amp; Liên kết" Style="{StaticResource HtGroupBox}">
+              <UniformGrid Columns="2">
+                <CheckBox Name="ChkSecondary" Content="Xà gồ, giằng" Style="{StaticResource HtSwitch}" Margin="0,2,10,2" AutomationProperties.Name="Xà gồ và giằng" IsChecked="{Binding IncludeSecondary}" />
+                <CheckBox Name="ChkConnections" Content="Liên kết 3D" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" AutomationProperties.Name="Liên kết 3D" IsChecked="{Binding IncludeConnections}" />
+                <CheckBox Name="ChkCrane" Content="Cầu trục" Style="{StaticResource HtSwitch}" Margin="0,2,10,2" AutomationProperties.Name="Cầu trục" IsChecked="{Binding IncludeCrane}" />
+                <CheckBox Name="ChkMezzanine" Content="Sàn lửng" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" AutomationProperties.Name="Sàn lửng" IsChecked="{Binding IncludeMezzanine}" />
+                <CheckBox Name="ChkLeanTo" Content="Mái phụ" Style="{StaticResource HtSwitch}" Margin="0,2,10,2" AutomationProperties.Name="Mái phụ" IsChecked="{Binding IncludeLeanTo}" />
+                <CheckBox Name="ChkSkylight" Content="Cửa trời" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" AutomationProperties.Name="Cửa trời" IsChecked="{Binding IncludeSkylight}" />
+              </UniformGrid>
+            </GroupBox>
+          </StackPanel>
+          <StackPanel Visibility="{Binding IsFrameManualMode, Converter={StaticResource BoolToVisibility}}">
+            <GroupBox Header="Hệ lưới &amp; Cao trình Tekla (X / Y / Z)" Style="{StaticResource HtGroupBox}">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="42" />
+                    <ColumnDefinition Width="72" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="26" />
+                    <RowDefinition Height="26" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="Lưới X" Style="{StaticResource HtLabel}" ToolTip="Khoảng cách cộng dồn theo phương ngang nhà X (vd: 0 2*12000 hoặc 0 15000 18000)" />
+                  <TextBox Name="TxtGridXSpacings" Grid.Row="0" Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Cú pháp Tekla: 0 2*12000 hoặc 0 12000 15000 (mm)" Text="{Binding GridXSpacings, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Row="0" Grid.Column="3" Text="Nhãn X" Style="{StaticResource HtLabel}" />
+                  <TextBox Name="TxtGridXLabels" Grid.Row="0" Grid.Column="4" Style="{StaticResource HtInput}" ToolTip="Nhãn trục X cách nhau khoảng trắng (vd: A B C)" Text="{Binding GridXLabels, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="Lưới Y" Style="{StaticResource HtLabel}" ToolTip="Khoảng cách bước khung theo phương dọc nhà Y (vd: 0 5*8000)" />
+                  <TextBox Name="TxtGridYSpacings" Grid.Row="1" Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Cú pháp Tekla: 0 5*8000 hoặc 0 6000 3*8000 6000 (mm)" Text="{Binding GridYSpacings, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Row="1" Grid.Column="3" Text="Nhãn Y" Style="{StaticResource HtLabel}" />
+                  <TextBox Name="TxtGridYLabels" Grid.Row="1" Grid.Column="4" Style="{StaticResource HtInput}" ToolTip="Nhãn trục Y cách nhau khoảng trắng (vd: 1 2 3 4 5 6)" Text="{Binding GridYLabels, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Height="26" Margin="0,2,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Cao độ Z" Style="{StaticResource HtLabel}" ToolTip="Danh sách cao trình tầng Z tính bằng mm (vd: 0 4200 8000 9650)" />
+                  <TextBox Name="TxtLevelElevations" Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Nhập các cao trình Z (mm) cách nhau khoảng trắng (vd: -600 0 4200 8000 9650)" Text="{Binding LevelElevations, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Height="26" Margin="0,2,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tên tầng" Style="{StaticResource HtLabel}" ToolTip="Tên các cao trình phân cách bởi dấu |" />
+                  <TextBox Name="TxtLevelTitles" Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Tên từng cao trình phân cách bằng dấu |" Text="{Binding LevelTitles, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Height="26" Margin="0,0,0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="62" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="MP làm việc" Style="{StaticResource HtLabel}" ToolTip="Cao trình Mặt phẳng làm việc (Work Plane Z) để bắt điểm giao lưới 3D và vẽ dầm ngang" />
+                  <Grid Column="1">
+                    <TextBox Name="TxtWorkPlaneZ" Style="{StaticResource HtNumber}" ToolTip="Cao độ Z_work hiện hành (mm)" Text="{Binding WorkPlaneZText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <CheckBox Grid.Column="3" Content="Tự gắn LK" Style="{StaticResource HtSwitch}" VerticalAlignment="Center" ToolTip="Tự động gắn Bản đế chân cột / Liên kết nách &amp; đỉnh khi dựng Cột hoặc Kèo 2 mái" IsChecked="{Binding IncludeConnections}" />
+                </Grid>
+                <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                  <Button Name="BtnApplyTeklaGrids" Style="{StaticResource HtSubPrimary}" Content="Cập nhật Lưới" ToolTip="Cập nhật hệ lưới X/Y và cao trình Z (Giữ nguyên các cấu kiện đang có)" Command="{Binding ApplyGridsCommand}" />
+                  <Button Name="BtnNewBlankManual" Style="{StaticResource HtSubButton}" Content="Tạo mới Rỗng" ToolTip="Xoá sạch mô hình mẫu và tạo hệ lưới + cao trình Tekla rỗng (0 cấu kiện) để dựng thủ công từ đầu" Command="{Binding NewBlankManualModelCommand}" />
+                </UniformGrid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Dựng cấu kiện thủ công" Style="{StaticResource HtGroupBox}">
+              <StackPanel>
+                <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="Cột" ToolTip="Cột chính / cột đầu hồi / cột sàn lửng" IsChecked="{Binding IsFamilyColumn, Mode=TwoWay}" />
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="Dầm" ToolTip="Dầm khung / dầm cầu trục / dầm sàn lửng" IsChecked="{Binding IsFamilyBeam, Mode=TwoWay}" />
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="Kèo" ToolTip="Kèo mái 2 mái / 1 mái / thẳng" IsChecked="{Binding IsFamilyRafter, Mode=TwoWay}" />
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="Xà gồ" ToolTip="Xà gồ mái Z / xà gồ tường C" IsChecked="{Binding IsFamilyPurlin, Mode=TwoWay}" />
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="Giằng" ToolTip="Giằng X / thanh chống / ty giằng" IsChecked="{Binding IsFamilyBrace, Mode=TwoWay}" />
+                  <RadioButton GroupName="HtManualFamily" Style="{StaticResource HtSegment}" Content="B.mã" ToolTip="Bản mã rời" IsChecked="{Binding IsFamilyPlate, Mode=TwoWay}" />
+                </UniformGrid>
+                <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,2,5" Text="{Binding FamilyHint}" />
+                <Grid Height="26" Margin="0,0,0,3" Visibility="{Binding IsFamilyMember, Converter={StaticResource BoolToVisibility}}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Loại" Style="{StaticResource HtLabel}" />
+                  <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ToolTip="Vai trò cấu kiện trong nhóm đang chọn (tự gợi ý Mark, tiết diện)" ItemsSource="{Binding FamilyRoleOptions}" SelectedItem="{Binding SelectedManualRoleOption}" />
+                </Grid>
+                <Grid Height="26" Margin="0,0,0,3">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="46" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Mark" Style="{StaticResource HtLabel}" />
+                  <TextBox Grid.Column="1" Style="{StaticResource HtInput}" Text="{Binding ManualMark, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Vật liệu" Style="{StaticResource HtLabel}" />
+                  <TextBox Grid.Column="4" Style="{StaticResource HtInput}" ToolTip="Mác thép (Q355, Q235, SS400...)" Text="{Binding ManualMaterial, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <StackPanel Visibility="{Binding IsFamilyMember, Converter={StaticResource BoolToVisibility}}">
+                  <TextBlock Text="TIẾT DIỆN" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,4,0,2" />
+                  <Grid Height="26" Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="4" />
+                      <ColumnDefinition Width="74" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ToolTip="Tiết diện phù hợp với nhóm cấu kiện (★ = tiết diện tự định nghĩa)" ItemsSource="{Binding FamilySections}" SelectedItem="{Binding SelectedManualSectionPreset}" />
+                    <ToggleButton Grid.Column="2" Style="{StaticResource HtSubToggle}" Content="Định nghĩa…" ToolTip="Mở bảng định nghĩa / sửa tiết diện" IsChecked="{Binding IsSectionEditorOpen, Mode=TwoWay}" />
+                  </Grid>
+                  <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,0,2,4" Text="{Binding SectionSummary}" />
+                  <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,0,0,6" Visibility="{Binding IsSectionEditorOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                      <Grid Height="26" Margin="0,0,0,3">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Dạng" Style="{StaticResource HtLabel}" />
+                        <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ItemsSource="{Binding SectionKindOptions}" SelectedItem="{Binding SelectedSectionKindOption}" />
+                      </Grid>
+                      <models:SectionOutlinePreview Height="118" Margin="0,0,0,4" Points="{Binding SectionPreviewPoints}" SectionH="{Binding PreviewH}" SectionB="{Binding PreviewB}" xmlns:models="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+                      <Grid Visibility="{Binding IsSecKindI, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="6" />
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="26" />
+                          <RowDefinition Height="26" />
+                          <RowDefinition Height="26" />
+                          <RowDefinition Height="26" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="H đầu" Style="{StaticResource HtLabel}" />
+                        <Grid Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualHStart, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Column="3" Text="H cuối" Style="{StaticResource HtLabel}" Visibility="{Binding IsSecKindTapered, Converter={StaticResource BoolToVisibility}}" />
+                        <Grid Column="4" Visibility="{Binding IsSecKindTapered, Converter={StaticResource BoolToVisibility}}">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualHEnd, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="B trên" Style="{StaticResource HtLabel}" />
+                        <Grid Row="1" Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualWidth, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="tf trên" Style="{StaticResource HtLabel}" />
+                        <Grid Row="1" Column="4">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualTf, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="2" Text="B dưới" Style="{StaticResource HtLabel}" />
+                        <Grid Row="2" Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualBBottom, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="tf dưới" Style="{StaticResource HtLabel}" />
+                        <Grid Row="2" Column="4">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualTfBottom, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="3" Text="tw bụng" Style="{StaticResource HtLabel}" />
+                        <Grid Row="3" Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualTw, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                      </Grid>
+                      <Grid Visibility="{Binding IsSecKindThin, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="6" />
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="26" />
+                          <RowDefinition Height="26" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="H" Style="{StaticResource HtLabel}" />
+                        <Grid Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualHStart, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Column="3" Text="B" Style="{StaticResource HtLabel}" />
+                        <Grid Column="4">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualWidth, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="Dày t" Style="{StaticResource HtLabel}" />
+                        <Grid Row="1" Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualTw, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                      </Grid>
+                      <Grid Height="26" Visibility="{Binding IsSecKindRod, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="6" />
+                          <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Đ.kính" Style="{StaticResource HtLabel}" />
+                        <Grid Column="1">
+                          <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualHStart, UpdateSourceTrigger=PropertyChanged}" />
+                          <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                        </Grid>
+                      </Grid>
+                      <Grid Height="26" Margin="0,3,0,3">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="46" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="4" />
+                          <ColumnDefinition Width="44" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Tên" Style="{StaticResource HtLabel}" />
+                        <TextBox Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Tự sinh theo kích thước; có thể gõ tên riêng (tên phải giữ tiền tố loại: I-, C, Z, L, BOX-, D)" Text="{Binding ManualSectionName, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="3" Style="{StaticResource HtSubButton}" Margin="0" Content="Tự đặt" ToolTip="Đặt lại tên tự động theo kích thước" Command="{Binding ResetSectionNameCommand}" />
+                      </Grid>
+                      <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                        <Button Style="{StaticResource HtSubPrimary}" Content="Lưu vào thư viện" ToolTip="Lưu tiết diện để dùng lại ở mọi mô hình (★)" Command="{Binding SaveUserSectionCommand}" />
+                        <Button Style="{StaticResource HtSubButton}" Content="Xoá ★ đang chọn" Command="{Binding DeleteUserSectionCommand}" />
+                      </UniformGrid>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+                <StackPanel Visibility="{Binding IsFamilyColumn, Converter={StaticResource BoolToVisibility}}">
+                  <TextBlock Text="VỊ TRÍ TRÊN LƯỚI" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,4,0,2" />
+                  <Grid Height="26" Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="6" />
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Trục X" Style="{StaticResource HtLabel}" ToolTip="Trục lưới chạy theo phương Y (toạ độ X cố định)" />
+                    <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridXNames}" SelectedItem="{Binding SelectedGridXName}" />
+                    <TextBlock Grid.Column="3" Text="Trục Y" Style="{StaticResource HtLabel}" ToolTip="Trục lưới chạy theo phương X (toạ độ Y cố định)" />
+                    <ComboBox Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridYNames}" SelectedItem="{Binding SelectedGridYName}" />
+                  </Grid>
+                  <TextBlock FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,2,3" Text="{Binding ColumnLocationText}" />
+                  <models2:ColumnPlacementPreview Height="190" Margin="0,0,0,3" Points="{Binding SectionPreviewPoints}" RefIndex="{Binding ColumnRefIndex, Mode=TwoWay}" Rotation="{Binding PreviewRot}" Ex="{Binding PreviewEx}" Ey="{Binding PreviewEy}" SectionH="{Binding PreviewH}" SectionB="{Binding PreviewB}" GridXName="{Binding SelectedGridXName}" GridYName="{Binding SelectedGridYName}" AutoOrient="{Binding ManualAutoOrient}" xmlns:models2="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+                  <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,2,4" Text="{Binding ColumnRefText}" />
+                  <Grid Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="6" />
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="26" />
+                      <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Lệch eX" Style="{StaticResource HtLabel}" ToolTip="Lệch tâm theo phương X toàn cục, tính từ giao lưới tới điểm định vị" />
+                    <Grid Column="1">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualOffsetX, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Column="3" Text="Lệch eY" Style="{StaticResource HtLabel}" ToolTip="Lệch tâm theo phương Y toàn cục" />
+                    <Grid Column="4">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="Xoay" Style="{StaticResource HtLabel}" ToolTip="Góc xoay tiết diện quanh trục cột (0° = cánh song song trục X)" />
+                    <Grid Row="1" Column="1">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualRotDeg, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="độ" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <UniformGrid Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" Rows="1" Margin="0,0,-2,0">
+                      <Button CommandParameter="0" Style="{StaticResource HtSubButton}" Margin="1,2" Content="0°" Command="{Binding SetRotationPresetCommand}" />
+                      <Button CommandParameter="90" Style="{StaticResource HtSubButton}" Margin="1,2" Content="90°" Command="{Binding SetRotationPresetCommand}" />
+                      <Button CommandParameter="180" Style="{StaticResource HtSubButton}" Margin="1,2" Content="180°" Command="{Binding SetRotationPresetCommand}" />
+                      <Button CommandParameter="-90" Style="{StaticResource HtSubButton}" Margin="1,2" Content="-90°" Command="{Binding SetRotationPresetCommand}" />
+                    </UniformGrid>
+                  </Grid>
+                  <TextBlock Text="CAO ĐỘ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,4,0,2" />
+                  <Grid Margin="0,0,0,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="4" />
+                      <ColumnDefinition Width="86" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="26" />
+                      <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Z chân" Style="{StaticResource HtLabel}" />
+                    <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ToolTip="Lấy nhanh theo cao trình đã định nghĩa" ItemsSource="{Binding LevelOptions}" SelectedItem="{Binding SelectedBaseLevel}" />
+                    <Grid Column="3">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualColBotZ, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="Z đỉnh" Style="{StaticResource HtLabel}" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ItemsSource="{Binding LevelOptions}" SelectedItem="{Binding SelectedTopLevel}" />
+                    <Grid Row="1" Column="3">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualColTopZ, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                  </Grid>
+                  <TextBlock FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,2,4" Text="{Binding ColumnHeightText}" />
+                  <CheckBox Content="Tự chỉnh trục khoẻ theo khung (bỏ qua góc xoay &amp; điểm định vị)" Style="{StaticResource HtSwitch}" Margin="0,0,0,5" IsChecked="{Binding ManualAutoOrient}" />
+                  <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                    <Button Style="{StaticResource HtSubPrimary}" Content="Đặt tại giao lưới" ToolTip="Dựng cột tại giao lưới đã chọn với điểm định vị / lệch tâm / góc xoay / cao độ ở trên" Command="{Binding PlaceColumnAtGridCommand}" />
+                    <Button Style="{StaticResource HtSubButton}" Content="Click trên 3D (B)" ToolTip="Click điểm trên 3D (bắt điểm giao lưới); cao độ vẫn lấy theo Z chân / Z đỉnh" Command="{Binding DrawColumnToolCommand}" />
+                    <Button Style="{StaticResource HtSubButton}" Content="Rải lưới biên" ToolTip="Rải cột tại mọi giao lưới biên chưa có cột" Command="{Binding BatchColumnsOnGridCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+                <StackPanel Visibility="{Binding IsFamilyLinear, Converter={StaticResource BoolToVisibility}}">
+                  <TextBlock Text="ĐẶT THANH" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,4,0,2" />
+                  <Grid Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="6" />
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="26" />
+                      <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Neo" Style="{StaticResource HtLabel}" ToolTip="Mép tiết diện nằm trên đường vẽ (Mép trên = mặt trên cánh trùng đường vẽ)" />
+                    <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding AnchorOptions}" SelectedItem="{Binding ManualAnchor}" />
+                    <TextBlock Grid.Column="3" Text="Xoay" Style="{StaticResource HtLabel}" />
+                    <Grid Column="4">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualRotDeg, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="độ" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="Dời X/Y/Z" Style="{StaticResource HtLabel}" ToolTip="Dời toàn thanh theo X, Y, Z toàn cục sau khi vẽ (mm)" />
+                    <UniformGrid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Rows="1">
+                      <TextBox Style="{StaticResource HtNumber}" Padding="4,0" Margin="0,2,2,2" ToolTip="dX (mm)" Text="{Binding ManualOffsetX, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBox Style="{StaticResource HtNumber}" Padding="4,0" Margin="2,2" ToolTip="dY (mm)" Text="{Binding ManualOffsetY, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBox Style="{StaticResource HtNumber}" Padding="4,0" Margin="2,2,0,2" ToolTip="dZ (mm)" Text="{Binding ManualOffsetZ, UpdateSourceTrigger=PropertyChanged}" />
+                    </UniformGrid>
+                  </Grid>
+                </StackPanel>
+                <UniformGrid Rows="1" Margin="-2,2,-2,4" Visibility="{Binding IsFamilyBeam, Converter={StaticResource BoolToVisibility}}">
+                  <Button Style="{StaticResource HtSubPrimary}" Content="Vẽ dầm 2 điểm (G)" Command="{Binding DrawBeamToolCommand}" />
+                  <Button Style="{StaticResource HtSubButton}" Content="Vai &amp; Dầm cầu trục" Command="{Binding AutoCraneBracketsCommand}" />
+                </UniformGrid>
+                <StackPanel Visibility="{Binding IsFamilyRafter, Converter={StaticResource BoolToVisibility}}">
+                  <Grid Height="26" Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kiểu kèo" Style="{StaticResource HtLabel}" />
+                    <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ItemsSource="{Binding ManualRafterStyleOptions}" SelectedItem="{Binding SelectedManualRafterStyle}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="6" />
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="26" />
+                      <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Số đoạn" Style="{StaticResource HtLabel}" />
+                    <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding ManualRafterSegmentOptions}" SelectedItem="{Binding ManualRafterSegments}" />
+                    <TextBlock Grid.Column="3" Text="Dốc mái" Style="{StaticResource HtLabel}" />
+                    <Grid Column="4">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofPitchPercent, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="Tỷ lệ K1" Style="{StaticResource HtLabel}" ToolTip="Chiều dài đoạn vát nách K1 / nửa nhịp" />
+                    <Grid Row="1" Column="1">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualSpliceRatioPercent, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="H đỉnh" Style="{StaticResource HtLabel}" />
+                    <Grid Row="1" Column="4">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualHApex, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                  </Grid>
+                  <UniformGrid Rows="1" Margin="-2,2,-2,4">
+                    <Button Style="{StaticResource HtSubPrimary}" Content="Kèo 2 mái qua 2 cột (R)" Command="{Binding DrawPortalRafterToolCommand}" />
+                    <Button Style="{StaticResource HtSubButton}" Content="Kèo thẳng 2 điểm (G)" Command="{Binding DrawBeamToolCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+                <StackPanel Visibility="{Binding IsFamilyPurlin, Converter={StaticResource BoolToVisibility}}">
+                  <Grid Height="26" Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Bước XG" Style="{StaticResource HtLabel}" />
+                    <Grid Column="1">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualPurlinSpacing, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                  </Grid>
+                  <UniformGrid Rows="1" Margin="-2,2,-2,4">
+                    <Button Style="{StaticResource HtSubPrimary}" Content="Rải dãy xà gồ (U)" Command="{Binding DrawPurlinArrayToolCommand}" />
+                    <Button Style="{StaticResource HtSubButton}" Content="1 thanh 2 điểm (G)" Command="{Binding DrawBeamToolCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+                <UniformGrid Rows="1" Margin="-2,2,-2,4" Visibility="{Binding IsFamilyBrace, Converter={StaticResource BoolToVisibility}}">
+                  <Button Style="{StaticResource HtSubPrimary}" Content="Giằng X (D)" Command="{Binding DrawXBracingToolCommand}" />
+                  <Button Style="{StaticResource HtSubButton}" Content="1 thanh (G)" Command="{Binding DrawBeamToolCommand}" />
+                  <Button Style="{StaticResource HtSubButton}" Content="Chống &amp; Ty" Command="{Binding AutoTieStrutsAndSagRodsCommand}" />
+                </UniformGrid>
+                <StackPanel Visibility="{Binding IsFamilyPlate, Converter={StaticResource BoolToVisibility}}">
+                  <Grid Height="26" Margin="0,0,0,3">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="6" />
+                      <ColumnDefinition Width="46" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Rộng" Style="{StaticResource HtLabel}" />
+                    <Grid Column="1">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualPlateWidth, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                    <TextBlock Grid.Column="3" Text="Dày" Style="{StaticResource HtLabel}" />
+                    <Grid Column="4">
+                      <TextBox Style="{StaticResource HtNumber}" Text="{Binding ManualPlateThickness, UpdateSourceTrigger=PropertyChanged}" />
+                      <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                    </Grid>
+                  </Grid>
+                  <UniformGrid Rows="1" Margin="-2,2,-2,4">
+                    <Button Style="{StaticResource HtSubPrimary}" Content="Vẽ bản mã 2 điểm (P)" Command="{Binding DrawPlateToolCommand}" />
+                  </UniformGrid>
+                </StackPanel>
+                <UniformGrid Rows="1" Margin="-2,2,-2,4" Visibility="{Binding IsFamilyMember, Converter={StaticResource BoolToVisibility}}">
+                  <Button Style="{StaticResource HtSubButton}" Content="Áp vào CK đang chọn" ToolTip="Áp tiết diện / góc xoay / neo đang nhập cho các cấu kiện đang chọn" Command="{Binding ApplyManualPanelToSelectionCommand}" />
+                  <Button Style="{StaticResource HtSubButton}" Content="Xoay CK chọn 90°" Command="{Binding RotateSelected90Command}" />
+                </UniformGrid>
+                <Grid Height="26">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="46" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="4" />
+                    <ColumnDefinition Width="58" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Tọa độ" Style="{StaticResource HtLabel}" ToolTip="Khi đang dựng: nhập X,Y,Z tuyệt đối hoặc @dX,dY,dZ tương đối rồi Enter" />
+                  <TextBox Name="TxtCoordInputPanel" Grid.Column="1" Style="{StaticResource HtInput}" FontFamily="Consolas" Text="{Binding CoordInputText, UpdateSourceTrigger=PropertyChanged}">
+                    <UIElement.InputBindings>
+                      <KeyBinding Key="Return" Command="{Binding SubmitCoordInputCommand}" />
+                    </UIElement.InputBindings>
+                  </TextBox>
+                  <Button Grid.Column="3" Style="{StaticResource HtSubButton}" Margin="0" Content="Nhập" Command="{Binding SubmitCoordInputCommand}" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Đường tham chiếu vẽ tạm (Tekla Construction)" Style="{StaticResource HtGroupBox}">
+              <StackPanel>
+                <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                  <Button Name="BtnDrawConstLine" Style="{StaticResource HtSubPrimary}" Content="+ Đường TC (Q)" ToolTip="Vẽ Đường tham chiếu tạm qua 2 điểm (nét đứt Cyan #00E5FF) hỗ trợ bắt điểm Giao / Vuông góc / Trên cạnh (Phím Q)" Command="{Binding DrawConstructionLineCommand}" />
+                  <Button Name="BtnDrawParallelConst" Style="{StaticResource HtSubButton}" Content="TC Song song" ToolTip="Tạo Đường tham chiếu song song (Offset): Click vào Trục lưới / Cao trình / Thanh thép / Đường TC -&gt; Click phía cần tạo đường song song" Command="{Binding DrawParallelConstructionLineCommand}" />
+                  <Button Name="BtnDrawCircleConst" Style="{StaticResource HtSubButton}" Content="Vòng tròn TC" ToolTip="Vẽ Vòng tròn tham chiếu tạm: Chấm Tâm -&gt; Chấm điểm bán kính R" Command="{Binding DrawConstructionCircleCommand}" />
+                </UniformGrid>
+                <Grid Height="26">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="48" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="4" />
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="2" />
+                    <ColumnDefinition Width="64" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Offset TC" Style="{StaticResource HtLabel}" ToolTip="Khoảng cách Offset đường tham chiếu song song (mm) · Nhập 0 để đi qua điểm click" />
+                  <Grid Column="1">
+                    <TextBox Name="TxtConstOffset" Style="{StaticResource HtNumber}" ToolTip="Khoảng cách Offset (mm) cho lệnh TC Song song" Text="{Binding ConstructionOffsetMm, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <Button Name="BtnDelOneConst" Grid.Column="3" Style="{StaticResource HtSubButton}" Margin="0" Content="Xoá 1 TC" ToolTip="Click trực tiếp vào từng Đường / Vòng tròn tham chiếu vẽ tạm trên màn hình để xoá" Command="{Binding DeleteConstructionLineCommand}" />
+                  <Button Name="BtnClearAllConst" Grid.Column="5" Style="{StaticResource HtSubButton}" Margin="0" Content="Xoá hết" ToolTip="Xoá sạch toàn bộ các Đường &amp; Vòng tròn tham chiếu vẽ tạm trong 1 click" Command="{Binding ClearConstructionLinesCommand}" />
+                </Grid>
+              </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Dựng nhanh Tekla &amp; Advance Steel (Macros)" Style="{StaticResource HtGroupBox}">
+              <StackPanel>
+                <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                  <Button Name="BtnBatchCols" Style="{StaticResource HtSubButton}" Content="Cột Giao lưới" ToolTip="Dựng hàng loạt Cột theo giao điểm hệ lưới X-Y từ Z đáy -&gt; Z đỉnh kèm Bản đế chân cột" Command="{Binding BatchColumnsOnGridCommand}" />
+                  <Button Name="BtnReplicateY" Style="{StaticResource HtSubPrimary}" Content="Rải Khung Y" ToolTip="Nhân bản Khung ngang đang chọn (hoặc khung đầu tiên) dọc theo toàn bộ các trục Y kèm 100% Liên kết 3D" Command="{Binding ReplicateAlongYGridsCommand}" />
+                  <Button Name="BtnAutoGableCols" Style="{StaticResource HtSubButton}" Content="Cột Đầu hồi" ToolTip="Tự động chia Cột đầu hồi (CDH1 xoay 90°) tại 2 trục biên Y đầu/cuối vươn lên đáy kèo kèm Bản đế &amp; Liên kết khớp đỉnh" Command="{Binding AutoGableColumnsCommand}" />
+                </UniformGrid>
+                <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                  <Button Name="BtnAutoTieSag" Style="{StaticResource HtSubButton}" Content="Chống &amp; Ty" ToolTip="Tự động rải Thanh chống dọc (TC1/TC2) tại diềm mái &amp; đỉnh mái kèm Ty giằng xà gồ (TG-D12 tại L/3 &amp; 2L/3)" Command="{Binding AutoTieStrutsAndSagRodsCommand}" />
+                  <Button Name="BtnAutoCrane" Style="{StaticResource HtSubButton}" Content="Vai &amp; Dầm CT" ToolTip="Tự động gắn Vai cột cầu trục (VC1) và Dầm cầu trục (DCT1) dọc 2 biên cột tại cao trình Vai cầu trục" Command="{Binding AutoCraneBracketsCommand}" />
+                  <Button Name="BtnMirrorSel" Style="{StaticResource HtSubButton}" Content="Đối xứng X" ToolTip="Lấy đối xứng các cấu kiện đang chọn qua mặt phẳng tim nhà X = L/2 kèm tự động gắn Liên kết 3D" Command="{Binding MirrorSelectionCommand}" />
+                </UniformGrid>
+                <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                  <Button Name="BtnTrimMember" Style="{StaticResource HtSubButton}" Content="Kéo khớp thanh (W)" ToolTip="Chuẩn Tekla Fit/Trim to Member: Click Thanh cần kéo/cắt -&gt; Click Thanh biên giới hạn (Phím W)" Command="{Binding TrimToMemberToolCommand}" />
+                  <Button Name="BtnFlipMember" Style="{StaticResource HtSubButton}" Content="Đảo đầu vát" ToolTip="Đảo chiều đầu-cuối (H đầu &lt;-&gt; H cuối) cho cấu kiện vát đang chọn" Command="{Binding FlipMemberDirectionCommand}" />
+                </UniformGrid>
+              </StackPanel>
+            </GroupBox>
+          </StackPanel>
+          <GroupBox Header="Hệ xà gồ mái &amp; nóc gió (theo mặt)" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <Grid Height="26" Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="46" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Mặt" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ToolTip="Mặt mái áp dụng. 'Cả 2 mái' = 2 hệ đối xứng cùng thông số" ItemsSource="{Binding RoofSideOptions}" SelectedItem="{Binding RoofSide}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="46" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="30" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Từ trục" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridYNames}" SelectedItem="{Binding RoofGridFrom}" />
+                <TextBlock Grid.Column="3" Text="đến" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridYNames}" SelectedItem="{Binding RoofGridTo}" />
+              </Grid>
+              <models3:RoofPurlinPreviewCanvas Height="250" Margin="0,2,0,3" Preview="{Binding RoofPreview}" SelectedRow="{Binding RoofSelectedRow, Mode=TwoWay}" xmlns:models3="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+              <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,0,2,4" Text="{Binding RoofStatus}" />
+              <TextBlock Text="RẢI THEO DỐC MÁI" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="e1 nách" Style="{StaticResource HtLabel}" ToolTip="Từ mép ngoài cánh cột tới hàng xà gồ đầu, đo theo dốc mái. 0 = tự động (qua mép trong cột 150 mm để con bọ nằm trên kèo)" />
+                <Grid Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofE1, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Column="3" Text="e2 đỉnh" Style="{StaticResource HtLabel}" ToolTip="Từ hàng cuối tới đỉnh mái (hoặc tới mép họng nóc gió)" />
+                <Grid Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofE2, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="Bước max" Style="{StaticResource HtLabel}" ToolTip="Tự tính số hàng để các bước bằng nhau và không vượt giá trị này" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofMaxSpacing, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Tiết diện" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="1" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofPurlinSections}" SelectedItem="{Binding RoofSectionOption}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Các bước" Style="{StaticResource HtLabel}" ToolTip="Danh sách bước kiểu Tekla sau hàng đầu, vd: 1350 6*1400 1200. Để trống = tự chia theo bước max" />
+                <TextBox Grid.Column="1" Style="{StaticResource HtInput}" FontFamily="Consolas" Text="{Binding RoofSpacingList, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="64" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="40" />
+                  <ColumnDefinition Width="2" />
+                  <ColumnDefinition Width="44" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Text="{Binding RoofSelectedRowText}" />
+                <Grid Column="2">
+                  <TextBox Style="{StaticResource HtNumber}" ToolTip="Dịch hàng đang chọn theo dốc mái (+ về phía đỉnh)" Text="{Binding RoofRowShift, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <Button Grid.Column="4" Style="{StaticResource HtSubButton}" Margin="0" Content="Dịch" Command="{Binding ApplyRoofRowShiftCommand}" />
+                <Button Grid.Column="6" Style="{StaticResource HtSubButton}" Margin="0" Content="Bỏ hết" ToolTip="Bỏ mọi ghi đè hàng" Command="{Binding ClearRoofRowShiftsCommand}" />
+              </Grid>
+              <TextBlock Text="DỌC NHÀ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,4,0,2" />
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <CheckBox Grid.ColumnSpan="2" Content="Nối chồng qua kèo" Style="{StaticResource HtSwitch}" VerticalAlignment="Center" ToolTip="Tắt = đơn nhịp (mỗi thanh 1 bước khung)" IsChecked="{Binding RoofLapped}" />
+                <TextBlock Grid.Column="3" Text="Chồng" Style="{StaticResource HtLabel}" ToolTip="Đoạn vươn qua mỗi kèo trung gian, % bước khung" />
+                <Grid Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofLapPct, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="Console đầu" Style="{StaticResource HtLabel}" ToolTip="Vươn xà gồ ra ngoài khung đầu (mm)" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofOverStart, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Console cuối" Style="{StaticResource HtLabel}" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofOverEnd, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Ty giằng" Style="{StaticResource HtLabel}" ToolTip="Số đường ty giằng mỗi nhịp. Tự động: 1 đường nếu bước khung ≤ 6 m, 2 đường nếu lớn hơn" />
+                <ComboBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofSagOptions}" SelectedItem="{Binding RoofSag}" />
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="ĐK ty" Style="{StaticResource HtLabel}" />
+                <Grid Row="2" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding RoofSagDia, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,0,0,4">
+                <CheckBox Content="Con bọ xà gồ" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" IsChecked="{Binding RoofCleats}" />
+                <CheckBox Content="Lật xà gồ" Style="{StaticResource HtSwitch}" Margin="4,1,0,1" ToolTip="Đảo hướng cánh / mép xà gồ C, Z" IsChecked="{Binding RoofFlipLip}" />
+                <CheckBox Content="Thay xà gồ cũ" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" ToolTip="Xoá xà gồ và ty giằng mái cũ (sinh theo mẫu / vẽ tay) trên mặt và khoảng trục đã chọn" IsChecked="{Binding RoofReplaceOld}" />
+              </UniformGrid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,6">
+                <Button Style="{StaticResource HtSubPrimary}" Content="Tạo / Cập nhật hệ xà gồ" ToolTip="Dựng (hoặc dựng lại) toàn bộ xà gồ, ty giằng, con bọ của hệ theo thông số trên" Command="{Binding ApplyRoofSystemCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="Xoá hệ" Command="{Binding DeleteRoofSystemCommand}" />
+              </UniformGrid>
+              <TextBlock Text="KHUNG NÓC GIÓ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Từ trục" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridYNames}" SelectedItem="{Binding MonGridFrom}" />
+                <TextBlock Grid.Column="3" Text="đến trục" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding GridYNames}" SelectedItem="{Binding MonGridTo}" />
+                <TextBlock Grid.Row="1" Text="Họng W" Style="{StaticResource HtLabel}" ToolTip="Khoảng cách tim 2 cột nóc (bề rộng họng thông gió)" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonThroat, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Cao cổ H" Style="{StaticResource HtLabel}" ToolTip="Từ mặt mái chính tới mặt mái nóc tại tim cột nóc" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonNeck, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Vươn mái" Style="{StaticResource HtLabel}" ToolTip="Độ vươn mái nóc ra ngoài tim cột nóc" />
+                <Grid Row="2" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonOverhang, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Dốc nóc" Style="{StaticResource HtLabel}" ToolTip="Độ dốc mái nóc (%). Để trống = theo mái chính" />
+                <Grid Row="2" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonSlope, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="3" Text="Cột nóc" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="3" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofFrameSections}" SelectedItem="{Binding MonPostSection}" />
+                <TextBlock Grid.Row="3" Grid.Column="3" Text="Kèo nóc" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="3" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofFrameSections}" SelectedItem="{Binding MonRafterSection}" />
+                <TextBlock Grid.Row="4" Text="XG nóc" Style="{StaticResource HtLabel}" ToolTip="Số hàng xà gồ mỗi bên mái nóc" />
+                <Grid Row="4" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonPurlinRows, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="hg" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="4" Grid.Column="3" Text="Đố cổ" Style="{StaticResource HtLabel}" ToolTip="Số hàng xà gồ tường ở cổ nóc mỗi bên (đỡ lá chớp / lưới)" />
+                <Grid Row="4" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding MonGirtRows, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="hg" Style="{StaticResource HtUnit}" />
+                </Grid>
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Tiết diện XG" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofPurlinSections}" SelectedItem="{Binding MonPurlinSection}" />
+              </Grid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,2">
+                <Button Style="{StaticResource HtSubPrimary}" Content="Tạo / Cập nhật nóc gió" ToolTip="Dựng khung nóc gió; xà gồ mái chính trong vùng nóc tự dừng ở mép họng" Command="{Binding ApplyMonitorCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="Xoá nóc gió" Command="{Binding DeleteMonitorCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Hệ xà gồ tường &amp; cửa (theo mặt)" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <Grid Height="26" Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="46" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Mặt" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ToolTip="Mặt tường áp dụng. 'Cả 2 tường dọc' dùng chung thông số (cửa phải thêm theo từng mặt)" ItemsSource="{Binding WallChoiceOptions}" SelectedItem="{Binding WallChoice}" />
+              </Grid>
+              <models6:WallElevationPreviewCanvas Height="240" Margin="0,2,0,3" Preview="{Binding WallPreview}" SelectedRow="{Binding WallSelectedRow, Mode=TwoWay}" SelectedOpening="{Binding SelectedOpeningIndex, Mode=TwoWay}" xmlns:models6="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+              <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,0,2,4" Text="{Binding WallStatus}" />
+              <TextBlock Text="RẢI THEO CAO ĐỘ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Cao độ nền" Style="{StaticResource HtLabel}" ToolTip="Mốc tính e1 (cao độ nền / đỉnh tường xây), mm" />
+                <Grid Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding WallBaseZ, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Column="3" Text="Tiết diện" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofPurlinSections}" SelectedItem="{Binding WallSectionOption}" />
+                <TextBlock Grid.Row="1" Text="e1 nền" Style="{StaticResource HtLabel}" ToolTip="Từ cao độ nền tới hàng xà gồ đầu. 0 = tự động 1200 mm (trên tường xây)" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding WallE1, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="e2 đỉnh" Style="{StaticResource HtLabel}" ToolTip="Từ hàng cuối tới đỉnh cột (tường dọc) / đáy kèo cao nhất (đầu hồi)" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding WallE2, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Bước max" Style="{StaticResource HtLabel}" />
+                <Grid Row="2" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding WallMaxSpacing, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Ty giằng" Style="{StaticResource HtLabel}" ToolTip="Ty giằng tường dọc mỗi khoang (tự động: 1 nếu ≤ 6 m, 2 nếu lớn hơn)" />
+                <ComboBox Grid.Row="2" Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding RoofSagOptions}" SelectedItem="{Binding WallSag}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Các bước" Style="{StaticResource HtLabel}" ToolTip="Danh sách bước kiểu Tekla sau hàng đầu, vd: 1300 4*1500. Trống = chia đều theo bước max" />
+                <TextBox Grid.Column="1" Style="{StaticResource HtInput}" FontFamily="Consolas" Text="{Binding WallSpacingList, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="64" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="40" />
+                  <ColumnDefinition Width="2" />
+                  <ColumnDefinition Width="44" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Text="{Binding WallSelectedRowText}" />
+                <Grid Column="2">
+                  <TextBox Style="{StaticResource HtNumber}" ToolTip="Dịch hàng đang chọn theo cao độ (+ lên)" Text="{Binding WallRowShift, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <Button Grid.Column="4" Style="{StaticResource HtSubButton}" Margin="0" Content="Dịch" Command="{Binding ApplyWallRowShiftCommand}" />
+                <Button Grid.Column="6" Style="{StaticResource HtSubButton}" Margin="0" Content="Bỏ hết" Command="{Binding ClearWallRowShiftsCommand}" />
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,0,0,4">
+                <CheckBox Content="Con bọ xà gồ" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" IsChecked="{Binding WallCleats}" />
+                <CheckBox Content="Lật xà gồ" Style="{StaticResource HtSwitch}" Margin="4,1,0,1" ToolTip="Mặc định mỏ C quay xuống; bật để quay lên" IsChecked="{Binding WallFlipLip}" />
+                <CheckBox Content="Thay xà gồ cũ" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" ToolTip="Xoá xà gồ tường + ty giằng tường cũ trên mặt này" IsChecked="{Binding WallReplaceOld}" />
+              </UniformGrid>
+              <TextBlock Text="CỬA TRÊN MẶT TƯỜNG" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Height="26" Margin="0,0,0,3" IsEnabled="{Binding CanEditOpenings}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="56" />
+                  <ColumnDefinition Width="2" />
+                  <ColumnDefinition Width="38" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Style="{StaticResource HtCombo}" ItemsSource="{Binding WallOpeningNames}" SelectedIndex="{Binding SelectedOpeningIndex}" />
+                <Button Grid.Column="2" Style="{StaticResource HtSubPrimary}" Margin="0" Content="+ Cửa" ToolTip="Thêm cửa cuốn mới vào mặt tường này" Command="{Binding AddOpeningCommand}" />
+                <Button Grid.Column="4" Style="{StaticResource HtSubButton}" Margin="0" Content="Xoá" Command="{Binding DeleteOpeningCommand}" />
+              </Grid>
+              <Grid Margin="0,0,0,4" Visibility="{Binding HasSelectedOpening, Converter={StaticResource BoolToVisibility}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Loại" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding OpKindOptions}" SelectedItem="{Binding OpKind}" />
+                <TextBlock Grid.Column="3" Text="Trục mốc" Style="{StaticResource HtLabel}" ToolTip="Trục dọc theo tường làm mốc đo khoảng lệch" />
+                <ComboBox Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding WallGridNames}" SelectedItem="{Binding OpGrid}" />
+                <TextBlock Grid.Row="1" Text="Lệch trục" Style="{StaticResource HtLabel}" ToolTip="Từ trục mốc tới mép lỗ cửa (theo chiều tăng toạ độ dọc tường), mm" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding OpOffset, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Rộng" Style="{StaticResource HtLabel}" ToolTip="Bề rộng thông thuỷ lỗ cửa" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding OpWidth, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Cao" Style="{StaticResource HtLabel}" ToolTip="Chiều cao thông thuỷ lỗ cửa" />
+                <Grid Row="2" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding OpHeight, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Hộp cuốn" Style="{StaticResource HtLabel}" ToolTip="Khoảng trên đỉnh lỗ dành cho hộp cuốn / ray treo; dầm đầu cửa đặt trên khoảng này" />
+                <Grid Row="2" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding OpHood, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="3" Text="Bậu" Style="{StaticResource HtLabel}" ToolTip="Cao độ đáy lỗ so với nền (0 với cửa đi / cửa cuốn)" />
+                <Grid Row="3" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding OpSill, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="4" Text="Cột biên" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="4" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding WallMemberSections}" SelectedItem="{Binding OpJambSection}" />
+                <TextBlock Grid.Row="4" Grid.Column="3" Text="Dầm đầu" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="4" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding WallMemberSections}" SelectedItem="{Binding OpHeaderSection}" />
+              </Grid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,2">
+                <Button Style="{StaticResource HtSubPrimary}" Content="Tạo / Cập nhật hệ tường" ToolTip="Dựng lại xà gồ tường, cửa (cột biên, dầm đầu, bậu), ty giằng, con bọ của mặt này" Command="{Binding ApplyWallSystemCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="Xoá hệ" Command="{Binding DeleteWallSystemCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Mái phụ &amp; mái che canopy (theo mặt)" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <Grid Margin="0,0,0,3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="46" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Loại" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpKindOptions}" SelectedItem="{Binding CnpKind}" />
+                <ComboBox Grid.Column="3" Style="{StaticResource HtCombo}" ToolTip="Mái phụ: bên trái / phải. Canopy: tường dọc hoặc đầu hồi" ItemsSource="{Binding CnpWallOptions}" SelectedItem="{Binding CnpWall}" />
+                <TextBlock Grid.Row="1" Text="Trục" Style="{StaticResource HtLabel}" ToolTip="Khoảng trục dọc theo tường được dựng" />
+                <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HtCombo}" ToolTip="Từ trục" ItemsSource="{Binding CnpGridNames}" SelectedItem="{Binding CnpGridFrom}" />
+                <ComboBox Grid.Row="1" Grid.Column="3" Style="{StaticResource HtCombo}" ToolTip="Tới trục" ItemsSource="{Binding CnpGridNames}" SelectedItem="{Binding CnpGridTo}" />
+              </Grid>
+              <models4:LeanToSectionPreview Height="220" Margin="0,2,0,3" Preview="{Binding CnpPreview}" SelectedRow="{Binding CnpSelectedRow, Mode=TwoWay}" xmlns:models4="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+              <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,0,2,2" Text="{Binding CnpStatus}" />
+              <TextBlock FontSize="10" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,2,4" Text="{Binding CnpEditingText}" />
+              <TextBlock Text="KHUNG" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Margin="0,0,0,2" Visibility="{Binding CnpIsLean, Converter={StaticResource BoolToVisibility}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Rộng" Style="{StaticResource HtLabel}" ToolTip="Từ mặt ngoài cột chính tới mặt ngoài cột mái phụ (ngang)" />
+                <Grid Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpWidth, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Column="3" Text="Cao diềm" Style="{StaticResource HtLabel}" ToolTip="Cao độ mặt trên kèo mái phụ tại mặt ngoài cột mái phụ" />
+                <Grid Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpHeight, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="Độ dốc" Style="{StaticResource HtLabel}" ToolTip="Độ dốc mái phụ; cao độ gối vào cột chính = diềm + rộng × dốc" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpSlope, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Vươn diềm" Style="{StaticResource HtLabel}" ToolTip="Kèo vươn ra ngoài cột mái phụ" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpOverhang, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Kèo" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpFrameSections}" SelectedItem="{Binding CnpMemberSection}" />
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Cột" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="2" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpFrameSections}" SelectedItem="{Binding CnpColumnSection}" />
+              </Grid>
+              <Grid Margin="0,0,0,2" Visibility="{Binding CnpIsCanopy, Converter={StaticResource BoolToVisibility}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Vươn" Style="{StaticResource HtLabel}" ToolTip="Vươn console từ mặt ngoài cột (ngang)" />
+                <Grid Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpWidth, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Column="3" Text="Cao độ" Style="{StaticResource HtLabel}" ToolTip="Mặt trên console tại mặt cột. 0 = tự động: trên dầm đầu cửa của mặt tường này + 300, hoặc 0.6 chiều cao tường" />
+                <Grid Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpHeight, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="Độ dốc" Style="{StaticResource HtLabel}" ToolTip="Dốc ra ngoài (thoát nước về phía đầu console)" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpSlope, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="%" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Console" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="1" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpFrameSections}" SelectedItem="{Binding CnpMemberSection}" />
+                <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Content="Ty treo" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" ToolTip="Ty treo xiên từ cột xuống đầu console" IsChecked="{Binding CnpTie}" />
+                <Grid Row="2" Column="3" ColumnSpan="2" IsEnabled="{Binding CnpTie}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="4" />
+                    <ColumnDefinition Width="48" />
+                  </Grid.ColumnDefinitions>
+                  <Grid>
+                    <TextBox Style="{StaticResource HtNumber}" ToolTip="Điểm treo trên cột, tính từ mặt trên console" Text="{Binding CnpTieHeight, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                  <Grid Column="2">
+                    <TextBox Style="{StaticResource HtNumber}" ToolTip="Đường kính ty treo" Text="{Binding CnpTieDia, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Ø" Style="{StaticResource HtUnit}" />
+                  </Grid>
+                </Grid>
+              </Grid>
+              <TextBlock Text="XÀ GỒ (RẢI THEO DỐC, TÍNH TỪ DIỀM / ĐẦU CONSOLE)" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,2,0,2" />
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Tiết diện" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpPurlinSections}" SelectedItem="{Binding CnpPurlinSection}" />
+                <TextBlock Grid.Column="3" Text="Bước max" Style="{StaticResource HtLabel}" />
+                <Grid Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpMaxSpacing, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="e1 diềm" Style="{StaticResource HtLabel}" ToolTip="Từ mặt ngoài cột mái phụ / đầu console tới hàng đầu (theo dốc). 0 = tự động" />
+                <Grid Row="1" Column="1">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpE1, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="e2 tường" Style="{StaticResource HtLabel}" ToolTip="Từ hàng cuối tới mặt cột chính (theo dốc)" />
+                <Grid Row="1" Column="4">
+                  <TextBox Style="{StaticResource HtNumber}" Text="{Binding CnpE2, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <TextBlock Grid.Row="2" Text="Ty giằng" Style="{StaticResource HtLabel}" ToolTip="Số đường ty giằng mỗi khoang (tự động: mái phụ 1-2, canopy 0)" />
+                <ComboBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding CnpSagOptions}" SelectedItem="{Binding CnpSag}" />
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Vươn đầu" Style="{StaticResource HtLabel}" ToolTip="Xà gồ vươn qua trục đầu / trục cuối (mm)" />
+                <Grid Row="2" Column="4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="3" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBox Style="{StaticResource HtNumber}" ToolTip="Vươn tại trục đầu" Text="{Binding CnpExtStart, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBox Grid.Column="2" Style="{StaticResource HtNumber}" ToolTip="Vươn tại trục cuối" Text="{Binding CnpExtEnd, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <TextBlock Grid.Row="3" Text="Các bước" Style="{StaticResource HtLabel}" ToolTip="Danh sách bước kiểu Tekla sau hàng đầu, vd: 1200 3*1400. Trống = chia đều theo bước max" />
+                <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource HtInput}" FontFamily="Consolas" Text="{Binding CnpSpacingList, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="64" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="40" />
+                  <ColumnDefinition Width="2" />
+                  <ColumnDefinition Width="44" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Text="{Binding CnpSelectedRowText}" />
+                <Grid Column="2">
+                  <TextBox Style="{StaticResource HtNumber}" ToolTip="Dịch hàng đang chọn theo dốc (+ về phía cột chính)" Text="{Binding CnpRowShift, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+                </Grid>
+                <Button Grid.Column="4" Style="{StaticResource HtSubButton}" Margin="0" Content="Dịch" Command="{Binding ApplyCnpRowShiftCommand}" />
+                <Button Grid.Column="6" Style="{StaticResource HtSubButton}" Margin="0" Content="Bỏ hết" Command="{Binding ClearCnpRowShiftsCommand}" />
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,0,0,4">
+                <CheckBox Content="Con bọ xà gồ" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" IsChecked="{Binding CnpCleats}" />
+                <CheckBox Content="Lật xà gồ" Style="{StaticResource HtSwitch}" Margin="4,1,0,1" IsChecked="{Binding CnpFlipLip}" />
+                <CheckBox Content="Bản đế + nắp cột" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" ToolTip="Bản đế chân cột + bản nắp đầu cột mái phụ" IsChecked="{Binding CnpConnections}" Visibility="{Binding CnpIsLean, Converter={StaticResource BoolToVisibility}}" />
+                <CheckBox Content="Thay mái phụ mẫu" Style="{StaticResource HtSwitch}" Margin="4,1,0,1" ToolTip="Xoá mái phụ do mẫu khung K05 / ô 'Mái phụ' sinh ra (không sinh lại)" IsChecked="{Binding CnpReplaceOld}" Visibility="{Binding CnpIsLean, Converter={StaticResource BoolToVisibility}}" />
+                <CheckBox Content="Dầm biên đầu console" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" IsChecked="{Binding CnpEdgeBeam}" Visibility="{Binding CnpIsCanopy, Converter={StaticResource BoolToVisibility}}" />
+              </UniformGrid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,2">
+                <Button Style="{StaticResource HtSubPrimary}" Content="Tạo / Cập nhật" ToolTip="Dựng lại toàn bộ hệ đang sửa (hoặc tạo hệ mới)" Command="{Binding ApplyCanopyCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="+ Hệ mới" ToolTip="Tạo thêm 1 hệ khác trên cùng mặt (vd canopy ở khoang khác)" Command="{Binding NewCanopyCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="Xoá hệ" Command="{Binding DeleteCanopyCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Hệ giằng theo khoảng &amp; thanh chống" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <models5:BracingPreviewCanvas Height="250" Margin="0,0,0,3" Preview="{Binding BrcPreview}" BayToggleCommand="{Binding ToggleBraceBayCommand}" xmlns:models5="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.GenericDetailer.Models" />
+              <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="2,0,2,4" Text="{Binding BrcStatus}" />
+              <Grid Height="26" Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Khoảng" Style="{StaticResource HtLabel}" ToolTip="Tên trục đầu các khoảng có giằng, cách nhau dấu phẩy (vd: 1, 4). Hoặc click khoảng trên hình" />
+                <TextBox Grid.Column="1" Style="{StaticResource HtInput}" FontFamily="Consolas" Text="{Binding BrcBaysText, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Giằng mái" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcRoofTypeOptions}" SelectedItem="{Binding BrcRoofType}" />
+                <TextBlock Grid.Column="3" Text="Số ô" Style="{StaticResource HtLabel}" ToolTip="Số ô giằng mỗi nửa mái. Tự động: ô gần vuông, nút bắt vào hàng xà gồ" />
+                <ComboBox Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcPanelOptions}" SelectedItem="{Binding BrcRoofPanels}" />
+                <TextBlock Grid.Row="1" Text="Giằng cột" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HtCombo}" ToolTip="Chữ Λ chừa lối đi giữa khoảng (khoảng có cửa)" ItemsSource="{Binding BrcWallTypeOptions}" SelectedItem="{Binding BrcWallType}" />
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Số tầng" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="1" Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcTierOptions}" SelectedItem="{Binding BrcWallTiers}" />
+                <TextBlock Grid.Row="2" Text="Tường" Style="{StaticResource HtLabel}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcSideOptions}" SelectedItem="{Binding BrcWallSides}" />
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Chống" Style="{StaticResource HtLabel}" ToolTip="Thanh chống dọc nhà (toàn nhà)" />
+                <ComboBox Grid.Row="2" Grid.Column="4" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcStrutOptions}" SelectedItem="{Binding BrcStrutMode}" />
+                <TextBlock Grid.Row="3" Text="TD mái" Style="{StaticResource HtLabel}" ToolTip="Tiết diện giằng mái (L / ty tròn D)" />
+                <ComboBox Grid.Row="3" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcBraceSections}" SelectedItem="{Binding BrcRoofSection}" />
+                <TextBlock Grid.Row="3" Grid.Column="3" Text="TD cột" Style="{StaticResource HtLabel}" ToolTip="Tiết diện giằng cột" />
+                <ComboBox Grid.Row="3" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcBraceSections}" SelectedItem="{Binding BrcWallSection}" />
+                <TextBlock Grid.Row="4" Text="TC mái" Style="{StaticResource HtLabel}" ToolTip="Tiết diện thanh chống mái / giữa cột" />
+                <ComboBox Grid.Row="4" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcStrutSections}" SelectedItem="{Binding BrcStrutSection}" />
+                <TextBlock Grid.Row="4" Grid.Column="3" Text="TC vai" Style="{StaticResource HtLabel}" ToolTip="Tiết diện thanh chống vai cột" />
+                <ComboBox Grid.Row="4" Grid.Column="4" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcStrutSections}" SelectedItem="{Binding BrcEaveSection}" />
+              </Grid>
+              <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="54" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="26" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Đầu hồi" Style="{StaticResource HtLabel}" ToolTip="Giằng tường đầu hồi trong mặt phẳng tâm cột (giữa cột góc và cột đầu hồi)" />
+                <ComboBox Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcGableTypeOptions}" SelectedItem="{Binding BrcGableType}" />
+                <ComboBox Grid.Column="3" Style="{StaticResource HtCombo}" ItemsSource="{Binding BrcGableSideOptions}" SelectedItem="{Binding BrcGableSides}" />
+                <ComboBox Grid.Column="5" Style="{StaticResource HtCombo}" ToolTip="2 ô biên = ô giữa cột góc và cột đầu hồi đầu tiên ở 2 bên" ItemsSource="{Binding BrcGablePanelOptions}" SelectedItem="{Binding BrcGablePanels}" />
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,0,0,4">
+                <CheckBox Content="Bản mã nút / đầu chống" Style="{StaticResource HtSwitch}" Margin="0,1,4,1" IsChecked="{Binding BrcConnections}" />
+                <CheckBox Content="Thay giằng mẫu" Style="{StaticResource HtSwitch}" Margin="4,1,0,1" ToolTip="Xoá giằng mái / giằng cột / thanh chống do mẫu khung sinh ra (không sinh lại)" IsChecked="{Binding BrcReplaceOld}" />
+              </UniformGrid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,2">
+                <Button Style="{StaticResource HtSubPrimary}" Content="Tạo / Cập nhật hệ giằng" Command="{Binding ApplyBracingCommand}" />
+                <Button Style="{StaticResource HtSubButton}" Content="Xoá hệ" Command="{Binding DeleteBracingCommand}" />
+              </UniformGrid>
+              <Grid Height="26" Margin="0,4,0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="4" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Content="Tự cập nhật mọi hệ phụ khi sửa khung" Style="{StaticResource HtSwitch}" VerticalAlignment="Center" ToolTip="Khi sửa / sinh lại cột, kèo, cột đầu hồi hoặc lưới trục: tự dựng lại nóc gió, xà gồ mái, xà gồ tường &amp; cửa, mái phụ, canopy, giằng (cùng 1 bước hoàn tác)" IsChecked="{Binding AutoRebuildSystems}" />
+                <Button Grid.Column="2" Style="{StaticResource HtSubButton}" Margin="0" Padding="8,0" Content="Cập nhật tất cả" ToolTip="Dựng lại ngay mọi hệ phụ theo khung hiện tại" Command="{Binding RebuildAllSystemsCommand}" />
+              </Grid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Truy bắt điểm (OSnap Tekla &amp; Advance Steel)" Style="{StaticResource HtGroupBox}">
+            <UniformGrid Columns="2">
+              <CheckBox Name="ChkSnapEnd" Content="Đầu thanh" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bắt điểm Đầu thanh, Đầu đường tham chiếu và Đỉnh bản mã" AutomationProperties.Name="Bắt điểm đầu thanh" IsChecked="{Binding SnapEnd}" />
+              <CheckBox Name="ChkSnapMid" Content="Giữa thanh" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bắt điểm Trung điểm thanh và Trung điểm đường tham chiếu" AutomationProperties.Name="Bắt điểm giữa thanh" IsChecked="{Binding SnapMid}" />
+              <CheckBox Name="ChkSnapGrid" Content="Giao trục" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bắt điểm Giao trục lưới X - Y - Cao trình Z (cả Mặt bằng, 3D và Mặt đứng)" AutomationProperties.Name="Bắt điểm giao trục" IsChecked="{Binding SnapGrid}" />
+              <CheckBox Name="ChkSnapInt" Content="Giao điểm" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bắt Giao điểm giữa Đường tham chiếu, Trục lưới, Cao trình và Trục thanh thép" AutomationProperties.Name="Bắt điểm giao nhau" IsChecked="{Binding SnapIntersection}" />
+              <CheckBox Name="ChkSnapPerp" Content="Vuông góc" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bắt Chân đường vuông góc từ điểm đầu xuống Thanh thép, Trục lưới hoặc Đường tham chiếu" AutomationProperties.Name="Bắt điểm vuông góc" IsChecked="{Binding SnapPerpendicular}" />
+              <CheckBox Name="ChkSnapNearest" Content="Trên cạnh" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bắt điểm bất kỳ nằm dọc trên Trục thanh, Trục lưới đứng/ngang, Cao trình hoặc Đường tham chiếu" AutomationProperties.Name="Bắt điểm trên cạnh" IsChecked="{Binding SnapNearest}" />
+              <CheckBox Name="ChkSnapCenter" Content="Tâm lỗ" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bắt Tâm cụm bu lông / lỗ khoan, Tâm nón liên kết và Tâm vòng tròn tham chiếu" AutomationProperties.Name="Bắt điểm tâm" IsChecked="{Binding SnapCenter}" />
+              <CheckBox Name="ChkOrthoMode" Content="Trực giao F8" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Khóa phương vẽ song song trục X / Y / Z (Phím F8 hoặc giữ phím Shift khi vẽ)" AutomationProperties.Name="Khóa trực giao F8" IsChecked="{Binding OrthoMode}" />
+            </UniformGrid>
+          </GroupBox>
+          <GroupBox Header="Phân loại cấu kiện" Style="{StaticResource HtGroupBox}">
+            <ItemsControl ItemsSource="{Binding RoleSummaries}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Background="#00FFFFFF" BorderThickness="0" Padding="2,0" Height="22" HorizontalContentAlignment="Stretch" Cursor="Hand" ToolTip="Click để chọn tất cả cấu kiện thuộc vai trò này" Command="{Binding DataContext.SelectRoleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Role}">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="18" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="28" />
+                        <ColumnDefinition Width="56" />
+                      </Grid.ColumnDefinitions>
+                      <Border Width="12" Height="7" CornerRadius="1" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="0.5" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding Brush}" />
+                      <TextBlock Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" VerticalAlignment="Center" Text="{Binding DisplayName}" />
+                      <TextBlock Grid.Column="2" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding CountText}" />
+                      <TextBlock Grid.Column="3" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding WeightText}" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </GroupBox>
+        </StackPanel>
+        <StackPanel Visibility="{Binding IsModeConn, Converter={StaticResource BoolToVisibility}}">
+          <GroupBox Header="Liên kết Khung &amp; Công cụ Tekla 3D" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <Grid Height="26" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="64" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="LK đỉnh cột" Style="{StaticResource HtLabel}" ToolTip="Phương án liên kết đỉnh cột và dầm kèo mái" />
+                <ComboBox Name="CmbEaveVariantConn" Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ToolTip="Đổi phương án liên kết đỉnh cột - kèo mái cho toàn bộ khung" ItemsSource="{Binding EaveVariants}" SelectedItem="{Binding SelectedEaveVariant}" />
+              </Grid>
+              <Grid Height="26" Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="64" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="LK thủ công" Style="{StaticResource HtLabel}" ToolTip="Loại Component liên kết khi chấm chọn Cấu kiện Chính -&gt; Phụ" />
+                <ComboBox Name="CmbManualConnType" Grid.Column="1" DisplayMemberPath="DisplayName" Style="{StaticResource HtCombo}" ToolTip="Chọn loại Component liên kết (hoặc Tự động nhận diện theo 2 cấu kiện)" ItemsSource="{Binding ManualConnectionOptions}" SelectedItem="{Binding SelectedManualConnectionOption}" />
+              </Grid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                <Button Name="BtnPickConnParts" Style="{StaticResource HtSubPrimary}" Content="Gắn Chính -&gt; Phụ (L)" ToolTip="Chuẩn Tekla: Click chọn Cấu kiện Chính (Cột/Kèo) -&gt; Click chọn Cấu kiện Phụ (Kèo/Xà gồ/Giằng) để gắn liên kết 3D và tự động Cutback đầu thanh (Phím L)" Command="{Binding PickConnectionPartsCommand}" />
+                <Button Name="BtnAutoPortalConn" Style="{StaticResource HtSubButton}" Content="Tự gắn toàn khung" ToolTip="Tự động sinh Bản đế chân cột + Bản bích nách khung + Mối nối kèo + Đỉnh kèo + Bản mã giằng cho toàn bộ khung" Command="{Binding GeneratePortalConnectionsCommand}" />
+              </UniformGrid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                <Button Name="BtnPickPlaceConn" Style="{StaticResource HtSubButton}" Content="Chấm 3D" ToolTip="Chấm vào bất kỳ nút giao / đầu thanh nào trên 3D để gắn mẫu liên kết đang chọn" Command="{Binding PlaceConnectionToolCommand}" />
+                <Button Name="BtnAttachSampleConn" Style="{StaticResource HtSubButton}" Content="Gắn chọn" ToolTip="Gắn mẫu đang chọn trong 85 mẫu vào các thanh đang chọn trên 3D" Command="{Binding AttachSampleConnectionCommand}" />
+                <Button Name="BtnClearConn" Style="{StaticResource HtSubButton}" Content="Xoá LK" ToolTip="Xoá toàn bộ bản mã và bu lông liên kết khỏi mô hình" Command="{Binding ClearConnectionsCommand}" />
+              </UniformGrid>
+              <TextBlock Text="Soi cận cảnh chi tiết liên kết 3D:" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" Margin="0,6,0,3" />
+              <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                <Button Name="BtnZoomEave" CommandParameter="eave" Style="{StaticResource HtSubButton}" Content="Nách kèo" ToolTip="Zoom cận cảnh Liên kết Nách khung Cột - Kèo" Command="{Binding FocusZoneCommand}" />
+                <Button Name="BtnZoomApex" CommandParameter="apex" Style="{StaticResource HtSubButton}" Content="Đỉnh mái" ToolTip="Zoom cận cảnh Liên kết Đỉnh kèo 2 mái" Command="{Binding FocusZoneCommand}" />
+                <Button Name="BtnZoomSplice" CommandParameter="splice" Style="{StaticResource HtSubButton}" Content="Nối kèo" ToolTip="Zoom cận cảnh Mối nối kèo K1 - K2" Command="{Binding FocusZoneCommand}" />
+                <Button Name="BtnZoomBase" CommandParameter="base" Style="{StaticResource HtSubButton}" Content="Chân cột" ToolTip="Zoom cận cảnh Bản đế &amp; Bu lông neo chân cột" Command="{Binding FocusZoneCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Thư viện mẫu liên kết" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <Grid Height="26" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="58" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Nhóm LK" Style="{StaticResource HtLabel}" />
+                <ComboBox Name="CmbConnCategory" Grid.Column="1" Style="{StaticResource HtCombo}" ItemsSource="{Binding ConnectionCategories}" SelectedItem="{Binding SelectedConnectionCategory}" />
+              </Grid>
+              <Grid Height="26">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="58" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Tìm kiếm" Style="{StaticResource HtLabel}" />
+                <TextBox Name="TxtConnSearch" Grid.Column="1" Style="{StaticResource HtInput}" Text="{Binding ConnectionSearchText, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Danh sách mẫu liên kết" Style="{StaticResource HtGroupBox}">
+            <ListBox Name="LstConnections" Height="218" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" ItemsSource="{Binding FilteredConnections}" SelectedItem="{Binding SelectedConnectionSample}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding DisplayText}" ToolTip="{Binding DisplayText}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ListBox>
+          </GroupBox>
+        </StackPanel>
+        <StackPanel Visibility="{Binding IsModeDraw, Converter={StaticResource BoolToVisibility}}">
+          <GroupBox Header="Quản lý Hồ sơ Bản vẽ (Tekla Document Manager)" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                <RadioButton Name="BtnFilterAllSheets" GroupName="HtDocFilter" CommandParameter="ALL" Style="{StaticResource HtSegment}" Content="Tất cả" ToolTip="Hiển thị toàn bộ bản vẽ ([G] + [A] + [W])" IsChecked="{Binding IsSheetFilterAll, Mode=TwoWay}" Command="{Binding SetSheetFilterCommand}" />
+                <RadioButton Name="BtnFilterGASheets" GroupName="HtDocFilter" CommandParameter="G" Style="{StaticResource HtSegment}" Content="[G] Chung" ToolTip="Bản vẽ lắp dựng chung General Arrangement (KC-NX)" IsChecked="{Binding IsSheetFilterGA, Mode=TwoWay}" Command="{Binding SetSheetFilterCommand}" />
+                <RadioButton Name="BtnFilterAsmSheets" GroupName="HtDocFilter" CommandParameter="A" Style="{StaticResource HtSegment}" Content="[A] Tổ hợp" ToolTip="Bản vẽ chế tạo Tổ hợp hàn xưởng Assembly (KC-ASM)" IsChecked="{Binding IsSheetFilterAsm, Mode=TwoWay}" Command="{Binding SetSheetFilterCommand}" />
+                <RadioButton Name="BtnFilterSpSheets" GroupName="HtDocFilter" CommandParameter="W" Style="{StaticResource HtSegment}" Content="[W] Phôi" ToolTip="Bản vẽ tách phôi Bản mã &amp; Sườn CNC Single-Part (KC-SP)" IsChecked="{Binding IsSheetFilterSp, Mode=TwoWay}" Command="{Binding SetSheetFilterCommand}" />
+              </UniformGrid>
+              <Grid Height="26" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="52" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Tìm BV" Style="{StaticResource HtLabel}" ToolTip="Lọc nhanh bản vẽ theo Số hiệu, Tên hoặc Mark cấu kiện" />
+                <TextBox Name="TxtDrawingSearch" Grid.Column="1" Style="{StaticResource HtInput}" ToolTip="Nhập mã bản vẽ hoặc Mark (ví dụ: CT, K1, BP, ASM, SP)" Text="{Binding DrawingSearchText, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <ListBox Name="LstDrawingSheets" DisplayMemberPath="DisplayLabel" Height="186" Margin="0,0,0,4" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" ItemsSource="{Binding FilteredDrawingSheets}" SelectedItem="{Binding SelectedDrawingSheet}" />
+              <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6,3" Margin="0,0,0,5">
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="Consolas" FontSize="10" TextTrimming="CharacterEllipsis" Text="{Binding SelectedSheetStatusSummary}" />
+              </Border>
+              <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                <Button Name="BtnBuildDrawings" Style="{StaticResource HtSubButton}" Content="Làm mới" ToolTip="Tạo hoặc cập nhật lại trọn bộ bản vẽ (Các tờ đã Khóa Freeze sẽ được giữ nguyên)" Command="{Binding BuildDrawingsCommand}" />
+                <Button Name="BtnBuildAssemblyDrawing" Style="{StaticResource HtSubButton}" Content="+ Tổ hợp" ToolTip="Tạo bản vẽ chế tạo Tổ hợp hàn [A] (KC-ASM) cho cấu kiện đang chọn" Command="{Binding BuildSelectedAssemblyDrawingCommand}" />
+                <Button Name="BtnBuildSinglePartDrawing" Style="{StaticResource HtSubButton}" Content="+ Phôi" ToolTip="Tạo bản vẽ tách phôi [W] (KC-SP) cho bản mã / sườn đang chọn" Command="{Binding BuildSelectedSinglePartDrawingCommand}" />
+              </UniformGrid>
+              <UniformGrid Rows="1" Margin="-2,0,-2,4">
+                <Button Name="BtnFreezeSheet" Style="{StaticResource HtSubButton}" Content="Khóa Freeze" ToolTip="Khóa / Mở khóa (Freeze) bản vẽ đang chọn để bảo vệ các kích thước &amp; nhãn chỉnh tay" Command="{Binding ToggleFreezeSheetCommand}" />
+                <Button Name="BtnSelectSheetParts3D" Style="{StaticResource HtSubButton}" Content="Chọn trên 3D" ToolTip="Chuyển sang 3D và chọn / zoom tới các cấu kiện thuộc tờ bản vẽ đang mở" Command="{Binding SelectSheetPartsIn3DCommand}" />
+              </UniformGrid>
+              <CheckBox Name="ChkPreview2D" Content="Môi trường Bản vẽ 2D trực tiếp trên Canvas" Style="{StaticResource HtSwitch}" Margin="0,2,0,3" IsChecked="{Binding IsPreviewingDrawing2D}" />
+              <CheckBox Name="ChkExportAllCad" Content="Xuất trọn bộ tất cả các tờ sang AutoCAD" Style="{StaticResource HtSwitch}" Margin="0,0,0,3" ToolTip="Tắt: Chỉ xuất tờ đang xem (nhanh tức thì). Bật: Xuất toàn bộ các tờ xếp ngang trong AutoCAD." IsChecked="{Binding ExportAllCadSheets}" />
+              <CheckBox Name="ChkCreateSheets" Content="Dàn tự động vào khung Sheet A3 khi xuất Revit" Style="{StaticResource HtSwitch}" Margin="0,0,0,5" IsChecked="{Binding CreateRevitSheets}" />
+              <UniformGrid Rows="1" Margin="-2,0,-2,0">
+                <Button Name="BtnExportCad" Style="{StaticResource HtSubButton}" Content="Xuất AutoCAD" ToolTip="Xuất ngay tờ bản vẽ đang chọn (hoặc trọn bộ nếu tích chọn ở trên) sang AutoCAD chuẩn Iso_HT.dwg" Command="{Binding ExportCadDrawingsCommand}" />
+                <Button Name="BtnExportRevitSheets" Style="{StaticResource HtSubPrimary}" Content="Xuất Revit" ToolTip="Tạo/cập nhật toàn bộ Drafting View và dàn vào các Sheet KC-NX / KC-ASM / KC-SP trong Revit" Command="{Binding ExportRevitSheetsCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Đồng bộ BIM 3D vào Revit" Style="{StaticResource HtGroupBox}">
+            <StackPanel>
+              <CheckBox Name="ChkCreateSchedule" Content="Tạo bảng thống kê Schedule BOM" Style="{StaticResource HtSwitch}" Margin="0,2,0,5" IsChecked="{Binding CreateRevitSchedule}" />
+              <Button Name="BtnSyncRevit" Style="{StaticResource HtSubPrimary}" Content="Đồng bộ 3D vào Revit" ToolTip="Đẩy toàn bộ Cột, Kèo, Xà gồ, Bản mã, Bu lông sang DirectShape + Lưu DataStorage" Command="{Binding SyncToRevitCommand}" />
+              <UniformGrid Rows="1" Margin="-2,5,-2,0">
+                <Button Name="BtnLoadRevit" Style="{StaticResource HtSubButton}" Content="Nạp từ Revit" ToolTip="Đọc lại mô hình HT Steel đã lưu trong DataStorage của file Revit" Command="{Binding LoadFromRevitCommand}" />
+                <Button Name="BtnDeleteRevit" Style="{StaticResource HtSubButton}" Content="Xoá 3D Revit" ToolTip="Xoá toàn bộ DirectShape và DataStorage của dự án khỏi Revit" Command="{Binding DeleteFromRevitCommand}" />
+              </UniformGrid>
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+        <GroupBox Header="Cao độ, Lưới &amp; View Range" Style="{StaticResource HtGroupBox}">
+          <StackPanel>
+            <Grid Height="26" Margin="0,0,0,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="4" />
+                <ColumnDefinition Width="54" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Mặt cắt" Style="{StaticResource HtLabel}" ToolTip="Chọn Cao độ tầng (EL) hoặc Lưới trục (1..N, A..B) để cắt View 3D và chuyển tờ bản vẽ 2D tương ứng" />
+              <ComboBox Name="CmbViewSlice" Grid.Column="1" DisplayMemberPath="DisplayLabel" Style="{StaticResource HtCombo}" ItemsSource="{Binding ViewSlices}" SelectedItem="{Binding SelectedViewSlice}" />
+              <UniformGrid Grid.Column="3" Rows="1">
+                <Button Name="BtnPrevSlice" Style="{StaticResource HtSubButton}" Margin="0,0,1,0" Content="&lt;" ToolTip="Chuyển nhanh sang Mặt phẳng Trục / Cao độ liền trước" Command="{Binding PrevViewSliceCommand}" />
+                <Button Name="BtnNextSlice" Style="{StaticResource HtSubButton}" Margin="1,0,0,0" Content="&gt;" ToolTip="Chuyển nhanh sang Mặt phẳng Trục / Cao độ kế tiếp" Command="{Binding NextViewSliceCommand}" />
+              </UniformGrid>
+            </Grid>
+            <Grid Margin="0,0,0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="38" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="26" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Column="0" Text="Dưới" Style="{StaticResource HtLabel}" ToolTip="Khoảng lấy xuống / lùi khỏi mặt phẳng cắt (mm)" />
+              <Grid Column="1">
+                <TextBox Name="TxtRangeNeg" Style="{StaticResource HtNumber}" Text="{Binding ViewRangeNegMm, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+              </Grid>
+              <TextBlock Grid.Column="3" Text="Trên" Style="{StaticResource HtLabel}" ToolTip="Khoảng lấy lên / tiến khỏi mặt phẳng cắt (mm)" />
+              <Grid Column="4">
+                <TextBox Name="TxtRangePos" Style="{StaticResource HtNumber}" Text="{Binding ViewRangePosMm, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="mm" Style="{StaticResource HtUnit}" />
+              </Grid>
+            </Grid>
+            <UniformGrid Rows="1" Margin="-2,0,-2,0">
+              <Button Name="BtnApplyViewRange" Style="{StaticResource HtSubPrimary}" Margin="2,0" Content="Cắt View" ToolTip="Áp dụng khoảng View Range (Dưới/Trên) cho mặt phẳng Cao độ / Lưới đang chọn" Command="{Binding ApplyViewRangeCommand}" />
+              <Button Name="BtnPickSection2Pt" Style="{StaticResource HtSubButton}" Content="Cắt 2 điểm" ToolTip="Pick 2 điểm xác định phương mặt cắt + Chọn hướng nhìn (trên 3D hoặc Bản vẽ 2D)" Command="{Binding PickSection2PtCommand}" />
+              <Button Name="BtnResetViewRange" Style="{StaticResource HtSubButton}" Content="Toàn bộ" ToolTip="Hiện lại toàn bộ mô hình và bật tất cả bộ lọc đối tượng" Command="{Binding ResetViewRangeCommand}" />
+            </UniformGrid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Bộ lọc đối tượng trong View" Style="{StaticResource HtGroupBox}">
+          <UniformGrid Columns="2">
+            <CheckBox Content="Cột &amp; Đ.hồi" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bật/tắt hiển thị Cột chính, Cột giữa, Cột đầu hồi trên 3D và 2D" IsChecked="{Binding FilterColumns}" />
+            <CheckBox Content="Kèo &amp; Dầm" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bật/tắt hiển thị Kèo mái, Dàn mái, Dầm sàn lửng, Dầm cầu trục" IsChecked="{Binding FilterRafters}" />
+            <CheckBox Content="Xà gồ mái/tường" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bật/tắt hiển thị Xà gồ mái Z và Xà gồ tường C" IsChecked="{Binding FilterPurlins}" />
+            <CheckBox Content="Giằng &amp; Ty" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bật/tắt hiển thị Giằng mái, Giằng cột, Thanh chống dọc, Ty giằng" IsChecked="{Binding FilterBracing}" />
+            <CheckBox Content="Bản mã &amp; Sườn" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bật/tắt hiển thị Bản mã liên kết và Sườn tăng cứng" IsChecked="{Binding FilterPlates}" />
+            <CheckBox Content="Bu lông &amp; Neo" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bật/tắt hiển thị Bu lông liên kết và Bu lông neo chân cột" IsChecked="{Binding FilterBolts}" />
+            <CheckBox Content="Dim &amp; Nhãn 2D" Style="{StaticResource HtSwitch}" Margin="0,2,6,2" ToolTip="Bật/tắt hiển thị Đường kích thước (Dim) và Nhãn ghi chú trên Bản vẽ 2D" IsChecked="{Binding FilterDims}" />
+            <CheckBox Content="Nón ký hiệu LK" Style="{StaticResource HtSwitch}" Margin="4,2,0,2" ToolTip="Bật/tắt biểu tượng Nón xanh Liên kết Component trên 3D cho đỡ rối" IsChecked="{Binding ShowComponentCones}" />
+          </UniformGrid>
+        </GroupBox>
+        <Border Margin="0,0,0,6" Padding="8,6" Background="#22D32F2F" BorderBrush="#66E05252" BorderThickness="1" CornerRadius="4" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+          <TextBlock Foreground="#FFFF8D8D" TextWrapping="Wrap" FontSize="11" Text="{Binding ErrorText}" />
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+</UserControl>

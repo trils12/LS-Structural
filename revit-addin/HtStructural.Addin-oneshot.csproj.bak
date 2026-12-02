@@ -1,0 +1,952 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HtStructural.Addin</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS8632;CS0108;CS0114;CS0162;CS0168;CS0169;CS0219;CS0414;CS0649;CS0067;CS8981;CS0105;CA1416;CS0628;CS0659;CS0660;CS0661;CS0252;CS0253;CS0164</NoWarn>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="RHLClfisfOunX6VnbP.IVxmMieCRP10aeRtkr" />
+    <None Remove="HtStructural.Addin.Resources.Template.Iso_HT.dwg" />
+    <None Remove="HtStructural.IfcQc.py" />
+    <None Remove="HtFamilies.Steel.M_C-Channel.rfa" />
+    <None Remove="HtFamilies.Steel.M_HSS-Hollow-Structural-Section.rfa" />
+    <None Remove="HtFamilies.Steel.M_HSS-Round-Structural-Tubing.rfa" />
+    <None Remove="HtFamilies.Steel.M_L-Angle.rfa" />
+    <None Remove="HtFamilies.Steel.M_LL-Double-Angle.rfa" />
+    <None Remove="HtFamilies.Steel.M_Pipe.rfa" />
+    <None Remove="HtFamilies.Steel.M_W-Wide-Flange.rfa" />
+    <None Remove="HtFamilies.Steel.PFC-Parallel-Flange-Channel.rfa" />
+    <None Remove="HtFamilies.Steel.RHS-Rectangular-Hollow-Section.rfa" />
+    <None Remove="HtFamilies.Steel.RSA-Rectangular-Steel-Angle.rfa" />
+    <None Remove="HtFamilies.Steel.SHS-Square-Hollow-Section.rfa" />
+    <None Remove="HtFamilies.Steel.UB-Universal-Beam.rfa" />
+    <None Remove="HtFamilies.Steel.UC-Universal-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.CHS-Circular-Hollow-Section-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.M_C-Channel-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.M_HSS-Hollow-Structural-Section-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.M_L-Anglel-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.M_Pipe-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.M_W-Wide-Flange-Column.rfa" />
+    <None Remove="0WvMTCnCAJ9R7ENqvw.P3rauIsoiacjYJtUOo" />
+    <None Remove="HtFamilies.SteelColumns.PFC-Parallel-Flange-Channel-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.RHS-Rectangular-Hollow-Section-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.SHS-Square-Hollow-Section-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.UB-Universal-Beam-Column.rfa" />
+    <None Remove="HtFamilies.SteelColumns.UC-Universal-Column-Column.rfa" />
+    <None Remove="HtFamilies.Slab.-HT-RebarTag_Mcd.rfa" />
+    <None Remove="HtFamilies.Slab.-HT-RebarTag_Mcn.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_2Lop.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook180.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook90.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_LopDuoi_NoHook.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_LopTren.rfa" />
+    <None Remove="HtFamilies.Slab.HT_ThepSan_RaiThep.rfa" />
+    <None Remove="HtFamilies.Generic.HT_UniversalVoidCutter.rfa" />
+    <None Remove="HtFamilies.BuLong.-HT_BuLong_LienKet.rfa" />
+    <None Remove="HtFamilies.BuLong.-HT_BuLong_Neo.rfa" />
+    <None Remove="HtFamilies.CocNhoi.HT_CocKhoanNhoi.rfa" />
+    <None Remove="HtFamilies.CocNhoi.HT_ConKe-khoannhoi.rfa" />
+    <None Remove="HtFamilies.CocNhoi.HT_Ong-Sieu-Am.rfa" />
+    <None Remove="HtFamilies.SteelWarehouse.SteelWarehouseFamilyManifest.json" />
+    <None Remove="HtStructural.Addin.Resources.Data.SteelProfiles_TCVN.json" />
+    <None Remove="HtFamilies.Templates.Metric-Generic-Model.rft" />
+    <None Remove="HtFamilies.Templates.Metric-Profile.rft" />
+    <None Remove="HtFamilies.Templates.Metric-Structural-Trusses.rft" />
+    <EmbeddedResource Include="RHLClfisfOunX6VnbP.IVxmMieCRP10aeRtkr" LogicalName="RHLClfisfOunX6VnbP.IVxmMieCRP10aeRtkr" />
+    <EmbeddedResource Include="HtStructural.Addin.Resources.Template.Iso_HT.dwg" LogicalName="HtStructural.Addin.Resources.Template.Iso_HT.dwg" />
+    <EmbeddedResource Include="HtStructural.IfcQc.py" LogicalName="HtStructural.IfcQc.py" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_C-Channel.rfa" LogicalName="HtFamilies.Steel.M_C-Channel.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_HSS-Hollow-Structural-Section.rfa" LogicalName="HtFamilies.Steel.M_HSS-Hollow Structural Section.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_HSS-Round-Structural-Tubing.rfa" LogicalName="HtFamilies.Steel.M_HSS-Round Structural Tubing.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_L-Angle.rfa" LogicalName="HtFamilies.Steel.M_L-Angle.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_LL-Double-Angle.rfa" LogicalName="HtFamilies.Steel.M_LL-Double Angle.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_Pipe.rfa" LogicalName="HtFamilies.Steel.M_Pipe.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.M_W-Wide-Flange.rfa" LogicalName="HtFamilies.Steel.M_W-Wide Flange.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.PFC-Parallel-Flange-Channel.rfa" LogicalName="HtFamilies.Steel.PFC-Parallel Flange Channel.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.RHS-Rectangular-Hollow-Section.rfa" LogicalName="HtFamilies.Steel.RHS-Rectangular Hollow Section.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.RSA-Rectangular-Steel-Angle.rfa" LogicalName="HtFamilies.Steel.RSA-Rectangular Steel Angle.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.SHS-Square-Hollow-Section.rfa" LogicalName="HtFamilies.Steel.SHS-Square Hollow Section.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.UB-Universal-Beam.rfa" LogicalName="HtFamilies.Steel.UB-Universal Beam.rfa" />
+    <EmbeddedResource Include="HtFamilies.Steel.UC-Universal-Column.rfa" LogicalName="HtFamilies.Steel.UC-Universal Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.CHS-Circular-Hollow-Section-Column.rfa" LogicalName="HtFamilies.SteelColumns.CHS-Circular Hollow Section-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.M_C-Channel-Column.rfa" LogicalName="HtFamilies.SteelColumns.M_C-Channel-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.M_HSS-Hollow-Structural-Section-Column.rfa" LogicalName="HtFamilies.SteelColumns.M_HSS-Hollow Structural Section-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.M_L-Anglel-Column.rfa" LogicalName="HtFamilies.SteelColumns.M_L-Anglel-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.M_Pipe-Column.rfa" LogicalName="HtFamilies.SteelColumns.M_Pipe-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.M_W-Wide-Flange-Column.rfa" LogicalName="HtFamilies.SteelColumns.M_W-Wide Flange-Column.rfa" />
+    <EmbeddedResource Include="0WvMTCnCAJ9R7ENqvw.P3rauIsoiacjYJtUOo" LogicalName="0WvMTCnCAJ9R7ENqvw.P3rauIsoiacjYJtUOo" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.PFC-Parallel-Flange-Channel-Column.rfa" LogicalName="HtFamilies.SteelColumns.PFC-Parallel Flange Channel-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.RHS-Rectangular-Hollow-Section-Column.rfa" LogicalName="HtFamilies.SteelColumns.RHS-Rectangular Hollow Section-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.SHS-Square-Hollow-Section-Column.rfa" LogicalName="HtFamilies.SteelColumns.SHS-Square Hollow Section-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.UB-Universal-Beam-Column.rfa" LogicalName="HtFamilies.SteelColumns.UB-Universal Beam-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelColumns.UC-Universal-Column-Column.rfa" LogicalName="HtFamilies.SteelColumns.UC-Universal Column-Column.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.-HT-RebarTag_Mcd.rfa" LogicalName="HtFamilies.Slab.@HT-RebarTag_Mcd.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.-HT-RebarTag_Mcn.rfa" LogicalName="HtFamilies.Slab.@HT-RebarTag_Mcn.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_2Lop.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_2Lop.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook180.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook180.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook90.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_LopDuoi_Hook90.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_LopDuoi_NoHook.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_LopDuoi_NoHook.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_LopTren.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_LopTren.rfa" />
+    <EmbeddedResource Include="HtFamilies.Slab.HT_ThepSan_RaiThep.rfa" LogicalName="HtFamilies.Slab.HT_ThepSan_RaiThep.rfa" />
+    <EmbeddedResource Include="HtFamilies.Generic.HT_UniversalVoidCutter.rfa" LogicalName="HtFamilies.Generic.HT_UniversalVoidCutter.rfa" />
+    <EmbeddedResource Include="HtFamilies.BuLong.-HT_BuLong_LienKet.rfa" LogicalName="HtFamilies.BuLong.@HT_BuLong_LienKet.rfa" />
+    <EmbeddedResource Include="HtFamilies.BuLong.-HT_BuLong_Neo.rfa" LogicalName="HtFamilies.BuLong.@HT_BuLong_Neo.rfa" />
+    <EmbeddedResource Include="HtFamilies.CocNhoi.HT_CocKhoanNhoi.rfa" LogicalName="HtFamilies.CocNhoi.HT_CocKhoanNhoi.rfa" />
+    <EmbeddedResource Include="HtFamilies.CocNhoi.HT_ConKe-khoannhoi.rfa" LogicalName="HtFamilies.CocNhoi.HT_ConKe khoannhoi.rfa" />
+    <EmbeddedResource Include="HtFamilies.CocNhoi.HT_Ong-Sieu-Am.rfa" LogicalName="HtFamilies.CocNhoi.HT_Ong Sieu Am.rfa" />
+    <EmbeddedResource Include="HtFamilies.SteelWarehouse.SteelWarehouseFamilyManifest.json" LogicalName="HtFamilies.SteelWarehouse.SteelWarehouseFamilyManifest.json" />
+    <EmbeddedResource Include="HtStructural.Addin.Resources.Data.SteelProfiles_TCVN.json" LogicalName="HtStructural.Addin.Resources.Data.SteelProfiles_TCVN.json" />
+    <EmbeddedResource Include="HtFamilies.Templates.Metric-Generic-Model.rft" LogicalName="HtFamilies.Templates.Metric Generic Model.rft" />
+    <EmbeddedResource Include="HtFamilies.Templates.Metric-Profile.rft" LogicalName="HtFamilies.Templates.Metric Profile.rft" />
+    <EmbeddedResource Include="HtFamilies.Templates.Metric-Structural-Trusses.rft" LogicalName="HtFamilies.Templates.Metric Structural Trusses.rft" />
+    <Page Remove="A0cNY4953udSjMto5Vdt\eFrtXv95TH4l0KKIlfa6.xaml" />
+    <Page Remove="A33i1LjTV06l5o7webeE\A6LHX2jczwXgB4bK1EsT.xaml" />
+    <Page Remove="A7ThiAjg6C01Rwiqo8Yj\mKPt10jgQJRvYlWT8IXr.xaml" />
+    <Page Remove="abSVn4PB0HUH5eZuhDc\ojcvGMPvwliU4ty0l5y.xaml" />
+    <Page Remove="Adjd8ULTB5M9STY5Mekn\xyM2OQLTvLZGChcHEv54.xaml" />
+    <Page Remove="AhUyBl9nlM1lmnF28cDl\sZQGDH9nekCSASa2ZTpo.xaml" />
+    <Page Remove="aJbuEjcN71Ra63plQQaW\tIGD6lcN1m5iX34vBYBi.xaml" />
+    <Page Remove="AMq1CMksyYfPSR7ZQrm\K0pXSckn0RjmaI9igbB.xaml" />
+    <Page Remove="an8jUw7OosGZhYQiUVC\MG8VJP77mm048JEh10q.xaml" />
+    <Page Remove="AnTdA22JH7YJirffoeJ\MkFnGa2RUJdrmi4TiXi.xaml" />
+    <Page Remove="ApeQTjhimRNOqDpxgfP\sBDynKhCOPOAdgdwY86.xaml" />
+    <Page Remove="apRdP6IAdf4QlWPbHtX\UXPm5HIkSZe6HKtMedl.xaml" />
+    <Page Remove="arpJLmM2MY4BPbx4JZIM\JdqGvcM2lYvnho4oPFKh.xaml" />
+    <Page Remove="athPxesbksmbiZN6JZ1s\Tu6LBSsbohRDsb059DZY.xaml" />
+    <Page Remove="AU3WPV9Dz3CdSpZ9jcwu\uhGlts9DtZ65VaWpitHF.xaml" />
+    <Page Remove="Awu7CpcyUV3JZY0CEsre\hqCHaPcyHRndGq7tjglG.xaml" />
+    <Page Remove="awZPs1Cil15AdCMeSUNg\XO9nplCieY6gWewo8u3O.xaml" />
+    <Page Remove="aXsQQRjpLWrmiNQoyGG4\vQp0utjpUflMOdNQjEEZ.xaml" />
+    <Page Remove="AZwiQhLMWN2VPmssb4q4\Ew0HqSLMSmXYdC26HfaU.xaml" />
+    <Page Remove="B2M9Ovnep6KAtgX2Kbvv\f0v1hsneddGWcNX1PAmJ.xaml" />
+    <Page Remove="B5ca7yIdmiPN9Nj3rBe\GpGHhvIYFKOv2r4RaA5.xaml" />
+    <Page Remove="baSZweGKYpByZlyqBaK\TGb3LiGabifBdf0nnJd.xaml" />
+    <Page Remove="bb1KQheiw4obxCa65xBj\z7EsEJeih0FV0vbD6jcP.xaml" />
+    <Page Remove="bDST9F6h5ywMIsmu4Pk\nPJBPr6GV1W4LIxhEBm.xaml" />
+    <Page Remove="bdXtdc4Sa9qEGuyXW4P\DcoWan4ymdPT7qHdClG.xaml" />
+    <Page Remove="beDlUrOlmO9FOmGa6yP\cHGfxkOeo0xZ6blFHar.xaml" />
+    <Page Remove="bgxoYJenpHiDMTnWIs7J\rN5tYkendhqp3HiycuFS.xaml" />
+    <Page Remove="BigEPOruQlkYquyPGA2\H7QoOjr5ApPrBAxdmUi.xaml" />
+    <Page Remove="BILXrW9E7XFkFl5mAY11\iIwIGV9E1EyQMuMaXSJ8.xaml" />
+    <Page Remove="BjNIELZIwP3GBPhlV5G\nkhwEJZf4C17oGHZTFB.xaml" />
+    <Page Remove="BjwlMsLCiwStBSAC9BXR\r610qBLCCYOXumgxKF29.xaml" />
+    <Page Remove="BKPghVUBN8Ng1qWZomq7\BeRn1CUBjTJEF1B2GNiE.xaml" />
+    <Page Remove="bs8P0rni6UKCHeB7OmRc\xLMR56niQESGHuTY3Zk4.xaml" />
+    <Page Remove="bScExDOzqloe2YPSriE\TVXrr9Ot78sH6v7dEKw.xaml" />
+    <Page Remove="BuM5Dfxjfwk2IlqpfkEe\BCguiwxj2PmHgMw5maeR.xaml" />
+    <Page Remove="bxaiFplwAqgaOQahwxlV\fIuOS2lwkarlqnkSJt1U.xaml" />
+    <Page Remove="bXcmjk9G10jueCwv2XjS\cvERuk9GutxVbUI2Vgtb.xaml" />
+    <Page Remove="c6MtQEL3OXGTAQdjpk5J\i9duQTL372ADFmvaeGIe.xaml" />
+    <Page Remove="ca21aPnsCSMrnCjqkqRh\Hrp9nSnsL4McOCrnq38W.xaml" />
+    <Page Remove="CC4TxGs6qYDCIPKo81mM\eOB3hbs6O6EWn5R1Y27m.xaml" />
+    <Page Remove="CcoY39i05JmGJ4Fq3Qpe\dAw9Xqi08b919Mxs457n.xaml" />
+    <Page Remove="Cd2ZFksI8jqat8JqDH1B\k4oLeBsIWxsvQU6WByDn.xaml" />
+    <Page Remove="ceuB5klBrtYgyuCUNXMS\aAYRhmlB6HY7VPBnHNS9.xaml" />
+    <Page Remove="CGGGsZNDokoAPtV39971\b3UHM1ND4R0aevcOkmEa.xaml" />
+    <Page Remove="CKxxtf9z3bGikeATCWPZ\HcFogF9zT4AafYO0jKf3.xaml" />
+    <Page Remove="cn6oiIfrMBxc09hjP90\dv9jhPf6lBRG3D1ImPw.xaml" />
+    <Page Remove="Cp2ifGpdS5lysVx52f2\ibBMyEpYG0FXIuFl2iV.xaml" />
+    <Page Remove="cqHp5hcvnLVMbVPkYXOH\e22MNUcvV7UCl6lSZaxx.xaml" />
+    <Page Remove="cqN3taLL8B5wXkTqF1Pc\yCYoreLLWrjlyo4tBDqx.xaml" />
+    <Page Remove="cxKJBZeHpsGYHf8xcLtv\IFxyhAeHdfilMbQBpTvW.xaml" />
+    <Page Remove="D2qDPae20CiOtd2rCdy4\FEj127e2XqvavNyMHKsO.xaml" />
+    <Page Remove="d3UFASU4u2oVX54CiOkb\I1AJocU45dd5fA6oyFQY.xaml" />
+    <Page Remove="d6LHWZLkOUl7Mq6mRqg9\gBegWSLk7hsWAg3AJWT4.xaml" />
+    <Page Remove="D8KyEPPZ8AnF9sbIyNw\jXN3dkP3SgiPY8ilTvh.xaml" />
+    <Page Remove="D9J1eIeckYKY8WtLYa6k\WAHkcYecouAvnXCyTXKX.xaml" />
+    <Page Remove="df90fvLNT4F3fVIXwfmS\KxndJALNcBTX01M6krm2.xaml" />
+    <Page Remove="DGRJgD9bLNN9wn2GOFkt\GjKfVX9bU3EMkRhAOIsJ.xaml" />
+    <Page Remove="dhMwD9U5Y2DkEt6e4yCk\FLqYLiU5FHVqkWYhIo6r.xaml" />
+    <Page Remove="djxFG1IH26Z4W57gdwu\MubB0DIsME44Atnk4o6.xaml" />
+    <Page Remove="dKNWP8syI9fnRh0IuRmQ\q2OOrmsyfJB8nds8O6by.xaml" />
+    <Page Remove="DlFwF0sGwu62RN3cmIOC\P9NEGasGhZ8LsSDgt6l9.xaml" />
+    <Page Remove="dNXdrZPJy5YaZdhxKjb\EN7GwHPR9OORXFkMuKh.xaml" />
+    <Page Remove="dOp0xMRmSHtIcxMviSr\jymB3SRxB0Voh7NinaS.xaml" />
+    <Page Remove="dqhchiNk8ZJlHG4dPyti\QWiO9xNkWuDeQmNCagWv.xaml" />
+    <Page Remove="DSf6KQcfMkmfaMDYQYLH\zkPFyIcflB8vTYk1jQuN.xaml" />
+    <Page Remove="Dsjo24mpRPqkapJ3fcNZ\AaovutmpPHrxmdoQVHbc.xaml" />
+    <Page Remove="DtmrfhshMaB6LG1XdNq8\sdY2cFshlUk6EhH5YFkP.xaml" />
+    <Page Remove="DZqs3hmlf5qH9EWDKfTo\WV8rYGml2qQ8P2Gab1eG.xaml" />
+    <Page Remove="E6BAEAxzmpuxAqakiA9y\UyC7CCxzxw6Yj5NPbJIs.xaml" />
+    <Page Remove="eC0HS0xEv5b1QtqyxcW8\kO5V6ixEb7LEU3XAGd7G.xaml" />
+    <Page Remove="EfRRjFUGkgZt5EvvYESr\t2j8eoUGoqdqjE2EpIrh.xaml" />
+    <Page Remove="ekar62syl3NB9VrlU9y7\s9MGRqsyej4aRr2X4AhE.xaml" />
+    <Page Remove="EMyYYMeHqCo7KN8SheLf\gh1FLXeHOiBvbdbUaEJB.xaml" />
+    <Page Remove="EnQRy9xmIVFHeqD9HmsK\XhiastxmfPPMqbnbk5cg.xaml" />
+    <Page Remove="EoLIeOLorRyMMpo7XnMb\U5XvUfLo6bm4J7i6aNme.xaml" />
+    <Page Remove="epP8UmmO071ZaLAyOgMj\ei06FBmOXJybge2PcajV.xaml" />
+    <Page Remove="ErrKEHNnKt2WFcefaiSh\fF5we0Nna5ehty2uwA05.xaml" />
+    <Page Remove="erXpUNcTcO90WBrT19Bq\wKHYL8cTN15oyLa0v1G7.xaml" />
+    <Page Remove="eToauvnLVHCMpCn0V01d\DKuicxnUzXtFcf6KIAvh.xaml" />
+    <Page Remove="euuE0BnmGaPcFrJUxa4J\gl4Bo6nmBeKoqSiZj6k5.xaml" />
+    <Page Remove="evclGkjR9EAT69XNGC3b\nfeCjrjRMkECEE8pHsY3.xaml" />
+    <Page Remove="eZdt09nHbVBi3m8did8J\QrAmsDnHDp20WX48UKlc.xaml" />
+    <Page Remove="F2Rpnns2xhOudwss2yYD\nrjXNes2941UrJpaw8mm.xaml" />
+    <Page Remove="F5EPjbCLQPOAW5HvLTGC\OAJ3TNCLw7ZG3Uvx0s6M.xaml" />
+    <Page Remove="f9yCs0Eevl7eVDNEH3S\aWBAwCEiByaNQ4bLQLe.xaml" />
+    <Page Remove="features\modeling\analyticalmodel\htanalysis\ui\styles\femstyles.xaml" />
+    <Page Remove="features\modeling\htsteel\ui\styles\htsteelstyles.xaml" />
+    <Page Remove="fgR8yDex0eMvCSIMauPR\dNhf8VexXRcfZdbSpNlV.xaml" />
+    <Page Remove="fHbQTGUB75MuKJO2Nqo6\tAA2JrUB1t6yG4pB30yo.xaml" />
+    <Page Remove="fIJ8uPNA2yGVQS6IuuhN\so6f8iNA0Qlmhl88xZ9E.xaml" />
+    <Page Remove="fl1XGYZJDH2LvRlbbgO\njTCpgZRYa4O1TOF47V.xaml" />
+    <Page Remove="ForLZjcG7Uhf56YMLu45\rWmc8lcG1kCEQcIvMfHW.xaml" />
+    <Page Remove="fuVJ2xNoMd7rxQ9VbtLv\dWw8MCNolKLm0GMx3nrh.xaml" />
+    <Page Remove="fZ2a1GMGeMaDyCNxv9Sp\aQ4ladMGi5a9BQqgOANq.xaml" />
+    <Page Remove="g6XnoUGlnTFIyMLdWa0\mYJp8MGehyKX45RiMVa.xaml" />
+    <Page Remove="g6xuERLeExtH8iWofG4q\PuPkfsLeKXVO1HEiDo3y.xaml" />
+    <Page Remove="G7VfAEC1kl6Cu1CK4y4R\ndqF8sC1oCGnky5g0H7i.xaml" />
+    <Page Remove="Gaw1sQxGZkAlj61qVFUC\drq0ApxG3ZgPSmWDnEfM.xaml" />
+    <Page Remove="gE1hVTFr3yQdleEG1Jd\vvPu20F64JygV5DVk31.xaml" />
+    <Page Remove="GhlykueVlqqXCfDnJ8WH\o876CUeVeDg9QidfpA8W.xaml" />
+    <Page Remove="gjtCtoCUa2d0KrsQAJEB\V2YKAbCUg3UN9bjmUpn6.xaml" />
+    <Page Remove="GLt2uFsQFtJExkrUKuRm\Oq5oEusQAsHL5QXUVQgy.xaml" />
+    <Page Remove="gouaIynjNUptUANRgPlt\wrrMnlnjjfGRQ5ler2bn.xaml" />
+    <Page Remove="gPchaFmS3GsfJyJIHVZw\zcMtnNmSTVfX9Hx3u05K.xaml" />
+    <Page Remove="gRVg1BjdxnuDCW2EuJcA\sxgW9Vjd9FquGopnnqKe.xaml" />
+    <Page Remove="gSgW1YjHkvIddrgLDDUb\cfRPhYjHoNq8I1qx0yMG.xaml" />
+    <Page Remove="gsPXefgtmrl4Kap46oE\gr1JKlgpDWDc2bPbrJM.xaml" />
+    <Page Remove="GuDvDuxscvjuLSWhAIRm\mXaHfyxsNfOSRxpIDwPi.xaml" />
+    <Page Remove="HAws9Ts68dC1vwrkTtgB\o7TrMBs6WmqjtKYW73n2.xaml" />
+    <Page Remove="hem1oqoJhrcSlNsN7kS\sJFFOqoRX5R6JUGLYnC.xaml" />
+    <Page Remove="HkQj37Mpv3pSc5TbKYUD\h5xrKRMpbh8VmR3PxCAy.xaml" />
+    <Page Remove="hOUS0WDqQlcg8tj18Ut\tNMyrFDOyXVtCME28fc.xaml" />
+    <Page Remove="hRqwOA925LsiUjU6AdUv\RO3WkH928oChxQLRyjx1.xaml" />
+    <Page Remove="hswXvaDkM9BB5AEuMQW\smaEadDohjjBhEFt7oX.xaml" />
+    <Page Remove="Ht4d4843PaNd9jH4TRa\UgE9Dw4TOBLg2FToedm.xaml" />
+    <Page Remove="HtStructural\Addin\Features\ViewSheet\Sheet\MergeAutoCAD\UI\MergerWindow.xaml" />
+    <Page Remove="HtStructural\Addin\UI\Controls\HeaderPanel.xaml" />
+    <Page Remove="HtStructural\Addin\UI\Controls\StatusFooter.xaml" />
+    <Page Remove="hXdQ8yZhgjWjBBLTTpZ\jG1NMYZGYi9OTTAHMPF.xaml" />
+    <Page Remove="Hyl6J0cNIj6neDWf67DD\NEEG7XcNfChJPSfIDds8.xaml" />
+    <Page Remove="HyxQMOjS3ZTB2IbhPePn\ztmbU1jSTcONuWKrrb3o.xaml" />
+    <Page Remove="i3U7WfcbE5lIlAOvbron\QXGQFUcbKMtJyHaYVNuT.xaml" />
+    <Page Remove="I4G4iM9qa2mrB3bCFNCR\S1qyS79qg5Ot8s7DFLtB.xaml" />
+    <Page Remove="IElATnjcAfvk9DR8qu4S\J8DeLvjckCB24aB1y9cW.xaml" />
+    <Page Remove="IJJNwHcbIFwHemtUUYjw\DESFLacbf9Bw3UH9kW2m.xaml" />
+    <Page Remove="IPjD7exgP3ULPsT2cPio\TWyLcAxgZ9LdhYskNu5T.xaml" />
+    <Page Remove="ipJmObeOnIRiN4rQLprs\WN3CjxeOVj6YniMUGjuE.xaml" />
+    <Page Remove="IPn2Qum4RrgPkxhvslca\qjuRNTm4PObeM8hDmQwL.xaml" />
+    <Page Remove="IrB817jp06F9miZE9pbQ\Evq4E5jpXYEWl1Mj7kAH.xaml" />
+    <Page Remove="Is35hFcTSin70QN0it2F\FI2Y8JcTy3nwmyXC7vtp.xaml" />
+    <Page Remove="iTE5iaXLBGLvp8ALdMb\fK1c77XUtIm2tsNY1xX.xaml" />
+    <Page Remove="iTWW3TL2jyvRCDuVr8Rk\MIvwqmL2mfIJESNCkwMt.xaml" />
+    <Page Remove="iWgdCnCCTEdoeuG8LlO2\ljDEGsCCcRcgKg6sQ0Vw.xaml" />
+    <Page Remove="iZmJW6AmEu5ZpxBrbl4\sGppJoAxmanvlFoJxw6.xaml" />
+    <Page Remove="J44hOYsXKWHLlmkvW9cb\ooUHTjsXaDH1fFMJOysS.xaml" />
+    <Page Remove="j46pX1mIf7sWLTtL1PhQ\QsgZkUmI2PQcrcaYDMg9.xaml" />
+    <Page Remove="j56HbxcrqhlyPfWeMpoM\YEq7PqcrOMHBew7uanGB.xaml" />
+    <Page Remove="jB8cam1pDCPprfTPtDW\Y9MIn31dE5jtO9G1Zn4.xaml" />
+    <Page Remove="jEMWGUmFSbdgfRS6U7y1\w0GGkumFyUTUxOGYFClG.xaml" />
+    <Page Remove="jERwSpUKaYBULU9e1u8o\XsNPbZUKgmtdMPSJgcHh.xaml" />
+    <Page Remove="jh5OWGTjsugkypC6wQOA\t3tW21TjnnICNfXosDJd.xaml" />
+    <Page Remove="jKNas9CJ9XfY7gUFjav7\Iwmb0tCJM6vMxAxSVJa6.xaml" />
+    <Page Remove="jp3tipcb7Pdpo0JriCIS\eEy7L4cb12HPFeQxAOXu.xaml" />
+    <Page Remove="JPJBtB7WHcXPjS8e6ld\vNLbA97SKTySaZ0rkWb.xaml" />
+    <Page Remove="JpMG0eFOORAe9xTOqf2\xE7ES1F7l4FZfAVqO6U.xaml" />
+    <Page Remove="js9aTqLkpxdoQVl4uxIW\lwZ1TXLkd0rNDdJ9228I.xaml" />
+    <Page Remove="JUKwxRmxvDJQCIfCefT4\twfZAMmxbRV9jbUjbDb0.xaml" />
+    <Page Remove="JYMqvh7rPcwg5lALFLx\pWWJq7769k8gMqWBDQu.xaml" />
+    <Page Remove="K66moDNA5x0IQsLTLt7S\OCJmGfNA8nQhUwnM2dWH.xaml" />
+    <Page Remove="k6BoIUeU6AU79V4A05ol\FnkabFeUQMapQpq4sgJe.xaml" />
+    <Page Remove="KCCVdLLDPGhB4dJwrZiR\NJgjFxLDZAPiWKwUbKqJ.xaml" />
+    <Page Remove="kDt1xLygRhx9fPX9uV2\pUjfRsyqAWq8PnGCttV.xaml" />
+    <Page Remove="ke3J8GnNp6Mb20VbCGYO\h1JkERnNdB0C9Z0eK4wJ.xaml" />
+    <Page Remove="KFIqu1gD3fmSTihysXH\vvGdyjgJscp1b7iXL6v.xaml" />
+    <Page Remove="Kh8oNLmmmnHLI8IKwDGj\fQtgU6mmxNI6Oalraf91.xaml" />
+    <Page Remove="kHS782C3SSYwUeBHIDTu\z9M9AcC3yxgYyMIV0FRk.xaml" />
+    <Page Remove="KimqG9ls30T5Np7Y3Cxn\SKsA4MlsT9gpMivhBCkm.xaml" />
+    <Page Remove="kPcmMFFt62mrF6AjYna\fGCWNuFpBEtHjEbtkAe.xaml" />
+    <Page Remove="kRjuE8mdI0WeemDwSUAZ\xNrmrbmdf1TfxJaCOWWq.xaml" />
+    <Page Remove="Kt65JflrA4DMn8In3Ze7\N4cfiylrkxjpQ6UyfDkB.xaml" />
+    <Page Remove="KWxiGOAyWUvIIsqS1xH\Ao3UBtAIfQAswBir53R.xaml" />
+    <Page Remove="kXBk0srMZWV75rLbFnB\PtaowLrl8KMMiLZauDV.xaml" />
+    <Page Remove="KxcFElU0MPSY7SVY42oM\mIZZakU0lgLawEVxQ2iV.xaml" />
+    <Page Remove="kXXCcPmnfPAxQDrOupea\d5qwwgmn2U8o0xpexlLL.xaml" />
+    <Page Remove="l1RC6rcw2cAnALxZFYak\ytRvw4cw0yoiiuaaaahV.xaml" />
+    <Page Remove="l7wyNpcTokhJTA69hZUN\EP7wHwcT45PV5QJDD4E0.xaml" />
+    <Page Remove="LBmfdAl6HsW7QwKGrH7K\OYw51Dl6sVyXSILJnuvU.xaml" />
+    <Page Remove="lfRvF4nTNFdgpUt2lVd6\Myic78nTj3Sm2irT1tLi.xaml" />
+    <Page Remove="lGagYLZ7jpyGrFNn7wP\nyMRUFZ1YRxJ7rVdYVy.xaml" />
+    <Page Remove="lmJIFmik2BTmVWpVhb0P\tkxjP2ik0ymEB0642XnU.xaml" />
+    <Page Remove="lN3euMxAs6GPnhl9G1KQ\goqiivxAnq0gvmE18LuX.xaml" />
+    <Page Remove="LSAVhbGptwbtKKRrCVf\omkHQYGd9v4Nv1MRbNK.xaml" />
+    <Page Remove="lW77Z1iKUY1yBtSOKVsJ\pd9GTLiKHj69RAEsBIwf.xaml" />
+    <Page Remove="lXLHPtjNHGHIJLx00r8j\r7vPIvjNsATiXi58ZyBa.xaml" />
+    <Page Remove="m5jy6njqQQYv2XR9UKav\K1LwYbjqwyAV85yuil0i.xaml" />
+    <Page Remove="M5kH7oC8fVxO7SBk9r9t\Ip0gOxC828k9SnrpEi0K.xaml" />
+    <Page Remove="m68nYkjvNKJSZvK8fJ0d\uOOKMpjvjEK0hRKkhEU4.xaml" />
+    <Page Remove="MBUqcuatFRS0ogcN1mY\MdK4qRaplVy6R3jRyo8.xaml" />
+    <Page Remove="MdvPuKsy5u6J3ejQgBif\IVmhnvsy85Z1jwUqjx42.xaml" />
+    <Page Remove="MEPMbE4OupXL1YfObco\B3CtZV47aCJsDsZZifc.xaml" />
+    <Page Remove="MfppGNjdiT96t9JOB6l5\n7fLlAjdC0ulVhTRYmV3.xaml" />
+    <Page Remove="MJNSf7LVPSNcv3aJYLD1\WgRkX9LVZg3dYAaXOZrE.xaml" />
+    <Page Remove="MLwFuj9GiR56yZkOZyS\SI847K9BTqeuRXSQoFv.xaml" />
+    <Page Remove="mMGsXJChDi1bPT8usNDr\NnEgZMChJJrNB4gk1lD4.xaml" />
+    <Page Remove="msymNNL51BISiOZ0kXkn\CcfjyGL5u3tmpxKfFka8.xaml" />
+    <Page Remove="muXRKSs0v3kPHhitJ4KL\il1WeDs0b2edTsGNa8qa.xaml" />
+    <Page Remove="mv1UmJCKmTNWBEofJMbS\wgysjBCKxgHqD3XNmZpa.xaml" />
+    <Page Remove="mvqJx1sQCU336k2Twl8D\jpInlfsQLJ514kVo32Da.xaml" />
+    <Page Remove="MX41AyeUz7omRnRDlOwL\c3uHm4eUtSiYBNL3SC7R.xaml" />
+    <Page Remove="mX4WGxS5oTeIZVpgDSb\PKGxX0S8fHUlgAIcDsL.xaml" />
+    <Page Remove="myc2dT9U11loS9rIZCY0\caaZ1t9UueV8NVIvaX6F.xaml" />
+    <Page Remove="N01QXPmZnpJtpDoUL2xb\lNJ6ZCmZVRh9gfK6XiWA.xaml" />
+    <Page Remove="N4nAY4xurtGvevMRDmMi\dvxJJkxu6hSdaZE9RO5J.xaml" />
+    <Page Remove="NdwBgleN75iqHfwvEMVf\Q8nen1eN1Zh6IH0iTkgj.xaml" />
+    <Page Remove="nIGU2g8llA7oXdS1jCn\k534Rg8e92IVv0x5YLJ.xaml" />
+    <Page Remove="njGi4Qu4J9VknHaQeiO\ojlR43uEoTTbCL3VVTe.xaml" />
+    <Page Remove="nLW21Ol6jDXk1KyoEhgY\umSdwal6mCe1ZBwrPVe2.xaml" />
+    <Page Remove="NQ7ql5eP903viRyst5oB\xm7LEBePMqWU5reJetxg.xaml" />
+    <Page Remove="NQl6i0s0TVJCUpPaagH4\V4tjbbs0cw40D5vsS65G.xaml" />
+    <Page Remove="NQuCiJU85o1iWMeGDc6r\ViDhDWU887ItBFgFLr0K.xaml" />
+    <Page Remove="nrgI0Ssf3jtxkiyBQTRn\Nb0H4nsfTGNff06MRMjy.xaml" />
+    <Page Remove="nTlEwcx3pq8xHrsb0D8L\EuKWaVx3dMhpBc711Z6A.xaml" />
+    <Page Remove="O0BNccvM5bKN4U8Lrpl\AZw9rhvlQpfpJFxUvql.xaml" />
+    <Page Remove="o2bonoUBfF5xgKjeXNW5\ikZ006UB2cSaxahup6T0.xaml" />
+    <Page Remove="O4TPWPPM6NYPwvdl19y\XI7nPZPlQff0ca0nan6.xaml" />
+    <Page Remove="O7orHpsfepTuGdY2vGWh\Ue0eNisfiFDbj57jgbXq.xaml" />
+    <Page Remove="o8jQi5jd4o9RsdOYggGw\neb72KjdEEDBEwha4gMo.xaml" />
+    <Page Remove="OeU5w1N3KLTtwRMfmw4i\UhMt2JN3aG8LfaMjrN7y.xaml" />
+    <Page Remove="ONRdKP7b2O1i9d4Z1AA\tOBYTW7DJ7NM7yV30Qi.xaml" />
+    <Page Remove="oQe2wOcvaVu08hKgHstE\C3Cpa8cvgR3EVbMyhLe7.xaml" />
+    <Page Remove="OqNfJ50GAFMKkZOqX92\ua6AnJ0BcW4FJtCuQBH.xaml" />
+    <Page Remove="ORCK7Vsvz1SYbAHjhb4g\ka5iyTsvtJt1PaYIQOW3.xaml" />
+    <Page Remove="otxiNNnNJj4Jsf3gEqGo\GJ2QodnNRJ6OpK3Jp8FR.xaml" />
+    <Page Remove="OVHZkukOxHYSrAXhyJx\jlmDPPk7vGSPwSn7tNW.xaml" />
+    <Page Remove="ovVOR0FS9Zr7FGqbmZv\OuJmDuFyyj2k014sBSZ.xaml" />
+    <Page Remove="OYdrf6N4WvAg4jfRGfXM\j3tuRLN4SXVOrHv76VpS.xaml" />
+    <Page Remove="p0PQfmmFM7jFInple18m\ntVBYrmFlZwP7SX89DQe.xaml" />
+    <Page Remove="P1I9vkmYMOIo5BKG77fY\lACgnQmYlrxg8qlPkWEk.xaml" />
+    <Page Remove="p96X8ssXOKrDe6c7LEV7\WBYfFMsX7QjrEBxaj6mH.xaml" />
+    <Page Remove="PCIyEW1bqbybftAmEhn\zxrXmE1Dymmjtm7T3x5.xaml" />
+    <Page Remove="pdZEdEFJqXtOxC4wHr1\CnFPDWFRYFsdyW4J0EQ.xaml" />
+    <Page Remove="PfI2VksPL6S1n7j66nuQ\atnlDGsPUyTckM2oTCNo.xaml" />
+    <Page Remove="pI5FLJCQDg5hlB3iEfLk\XeoM7ECQJZui3juRUAAK.xaml" />
+    <Page Remove="pIn7w8nCmgU3lvTgL5M2\ihXcQ8nCxkbY3f2NGLag.xaml" />
+    <Page Remove="PJrsjhmdFp4tLmpQnx0e\cMqTdHmdAjaa1wOGxABg.xaml" />
+    <Page Remove="pmlttriyS87ImkspuIhS\dHdsGHiyyi4hnhndgclM.xaml" />
+    <Page Remove="pMpkRKLx64JS8hLMS1qW\VcwKbiLxQktNpjFPJStc.xaml" />
+    <Page Remove="PPJMRpmQ5vBMrT1YEfYi\ycUHOwmQ885VZhuorvEx.xaml" />
+    <Page Remove="PSDnMLnNWHU3bVqnaaUF\F1xWW5nNSBR19kpsVYP4.xaml" />
+    <Page Remove="pt3LGM99KOxgwibkKJxq\MPlexS99aM6fOwbrHCVG.xaml" />
+    <Page Remove="PwVy0ms2ecMw29mUYWUx\y4a13us2idbph8wMBdUo.xaml" />
+    <Page Remove="q0K5JuGhMufarEmpNeS\O9w8pjGGUjfPa1md4Il.xaml" />
+    <Page Remove="Q33IvTxpMfxw4IOywE3y\cfFZTwxplQl6T4GfIwVf.xaml" />
+    <Page Remove="q4f3hfLafdfA0K5gfkBS\nc0V5PLa2XDfDBD0g7BC.xaml" />
+    <Page Remove="qBrT8LUk7RABdsPeEfOG\YxtG9xUk1B5VAC0rfCgA.xaml" />
+    <Page Remove="qbtKl1sbfwvyY6IGoyCM\jZgB36sb2EKS2h6fiqhK.xaml" />
+    <Page Remove="qcA20Rel83h6vweHxFEn\pPmWvCelWeFwmDnE0Tcf.xaml" />
+    <Page Remove="QCK1U0LJXMAr0VBfGqL1\d0djkqLJr2fLQXeOqPcY.xaml" />
+    <Page Remove="QcpFU5ia3mRJorXOlBbC\igHT5iiaTPNlMXVar0eW.xaml" />
+    <Page Remove="qdwWsc23Y84u9e5cqgt\Apkg412TMpAM2eGXjFN.xaml" />
+    <Page Remove="qEvZaILBehUCHZG6fICA\Hg9mkfLBikh6DkKkqrNW.xaml" />
+    <Page Remove="QFJ9Xx6LKrTc4QIsfxk\YOxXsB6Ux20LeFoiWE3.xaml" />
+    <Page Remove="qm6RMwLCXIRTc1Wx1H97\aBt3cpLCrL1eW556IMUL.xaml" />
+    <Page Remove="QNx2wLc0MododRy7blMG\nAdZOhc0lK20o328qXR3.xaml" />
+    <Page Remove="QqKT79eCbrcJ0Wq1hlQN\om0VSKeCDDUEP6chyVk4.xaml" />
+    <Page Remove="QsRBgXxAxwBVNV0kRHQe\rn0PxhxA9CtYln66LwAf.xaml" />
+    <Page Remove="QVpCeOMAAxWrhtpJYdII\SSgkMgMAkH3ortOsFnyV.xaml" />
+    <Page Remove="QZrbZaUhK2imG4FQwG3K\y32GvxUhaTBFPqsKSqNx.xaml" />
+    <Page Remove="r0dCXX6aYPnYpiKQIRJ\dVSAsP6g4RMhJNk69FD.xaml" />
+    <Page Remove="R18f8uL3wTXLKoUDYAfr\exUYChL3hX0ZkQPc1b0M.xaml" />
+    <Page Remove="r18pk2cGUHO1yXrinrPY\QlcvlacGHLGXJv9iflMW.xaml" />
+    <Page Remove="RbB5ZFNkOd3lsuwqSL2P\A6PD2ONk7IxnZQMklPPo.xaml" />
+    <Page Remove="rCDxM5iBfJjSd63UJEJu\fB6Fu5iB2nPXGahIot6K.xaml" />
+    <Page Remove="rE816uL6MLMGLWKsJrg5\mRHpRqL6lP1YMUjh6O6B.xaml" />
+    <Page Remove="resources\modernstyles.xaml" />
+    <Page Remove="rHk4XvCgSRPclcrLbZHw\TZbH4oCgy7t4VmHsNBF4.xaml" />
+    <Page Remove="rI1t6SmkdmhXZNFn3RG2\p7hQVpmkYYgnmQYyoxNJ.xaml" />
+    <Page Remove="rindSys2FRSxYr6JWGUQ\bwNSB3s2ANwkQYNENNyA.xaml" />
+    <Page Remove="RkSmnWswS8fYCLWcwVJY\V4r5shswyFHoU4JBao19.xaml" />
+    <Page Remove="rMamFbUQ1wFmJiCAMBk2\D43DOhUQusXqcMUM8EBJ.xaml" />
+    <Page Remove="rmHelCeGMAYEyLgKV7sm\nGh8deeGlI7MG0rrrDNx.xaml" />
+    <Page Remove="rNSxj29xiPpggqbnR4Q\X0E93m99pOskZ5hxMpD.xaml" />
+    <Page Remove="RsnDjnMJUsQpb0Ll4MGi\Irp6uJMJHMWXTcMwoI44.xaml" />
+    <Page Remove="RWVxA3mzyEUSFCGmW2aU\MywVrdmzIxGliWJY1666.xaml" />
+    <Page Remove="S8lUiWUqsRgE7fJnPfMW\QNQeTJUqnSchlDLdELhq.xaml" />
+    <Page Remove="s9Z35mnTiyJWoJuYudGB\NsnWPinTCm5CNR2pD5W4.xaml" />
+    <Page Remove="scnWrvLx1RxagRS8pCGX\oWsP8ALxuio7N1LyHD8x.xaml" />
+    <Page Remove="SEhlZmiwpCI2jFpVYpDy\vK7EYRiwdhYgWCsTh0Dl.xaml" />
+    <Page Remove="SEsnd6ncDNZWf8HHAaFq\q7xZepncJVQnF7QiQSmL.xaml" />
+    <Page Remove="SkqP9Olh4BeAPJPk3wbo\KT07LZlhEbtQDpsqPWg0.xaml" />
+    <Page Remove="snenBSxrywo30BTv2iVO\uEXLPFxrIieBsrHF2d5O.xaml" />
+    <Page Remove="SoxGVAjT0Uk8bbt4Zgid\Mbg3h5jTX2C25XjmRn8o.xaml" />
+    <Page Remove="suLm3Yn9oZwstJNmadV8\p4B8Gdn94PNsyiS9Smbp.xaml" />
+    <Page Remove="SVeB5ljgSXrKphcAiOfC\PLP2qojgyUK7VAJdYrKA.xaml" />
+    <Page Remove="t6iBFaj6E2VBoP2jsuxM\PmrlIyj6KsyTI68Ri06r.xaml" />
+    <Page Remove="t8RDL0nxd0wOnsvMnyei\PwWORbnxYgrMdb2PPhob.xaml" />
+    <Page Remove="tAF86tIVr7jYSU4t2Zu\JDLq21fzyXqjciP7thG.xaml" />
+    <Page Remove="TaYFWjCTVtxgHktSingR\U4mCFUCczWEeRa2XOT9E.xaml" />
+    <Page Remove="TgyGc4sDFWS7kHEZcoES\JjPjX6sDAWr9YWpG1Krq.xaml" />
+    <Page Remove="Tjlo8Rlbl4atWcGh4dP\YCdUJOlDKSo41GAffFa.xaml" />
+    <Page Remove="TLEE5ojQqj3XkKorbiCf\ERb7uUjQOd9tibrXboia.xaml" />
+    <Page Remove="tPjWfqU2ix4pdONSOGwN\X0EYpRU2CuOwJWsVh214.xaml" />
+    <Page Remove="TUVxuCcbtYeVfc9DljVx\f67Yl5cbpIBsjglHlNnv.xaml" />
+    <Page Remove="tvENYrCKpFZG78CeKfNg\jlfud6CKdD3RtpZE7Vgf.xaml" />
+    <Page Remove="twNHvLwiKD7YdTj4bQ7\Tg0FTPwCjdq6qBlD5D3.xaml" />
+    <Page Remove="u7DFwXjEfL57fG1lHang\j4YGE5jE25Rx3qWsW2ih.xaml" />
+    <Page Remove="uFCLYLLyPUXr1KMUnPrw\S7L3T8LyZEwHClBM5JT4.xaml" />
+    <Page Remove="uG74faMGmJKLPOHVa1DA\sbZ6XsMGxs7du8BGEgqQ.xaml" />
+    <Page Remove="ui\themes\colors.xaml" />
+    <Page Remove="ui\themes\controls.xaml" />
+    <Page Remove="ui\themes\symbols.xaml" />
+    <Page Remove="ui\themes\theme.xaml" />
+    <Page Remove="ui\themes\typography.xaml" />
+    <Page Remove="UkuCvCmbPGM9gHN0mChm\ufPGwumbZ5ls5PvZe99s.xaml" />
+    <Page Remove="ULctJvNFCIMq3AKlSOGs\sX8xAuNFLjeuaoKOauyq.xaml" />
+    <Page Remove="Uqjt5QLUvkcl1SWoaxAN\Df8ZdwLUbWfncsXVZilG.xaml" />
+    <Page Remove="usbfHXM4Qwtj91QpLeua\DxjFgLM4w3HAJZEEP9c1.xaml" />
+    <Page Remove="uwIO2KcBTLWaXXQKypqq\kbyWb1cBcUMmEpCUGBdN.xaml" />
+    <Page Remove="uX6jiW9ecgvhMIUXuwLk\uVOFJ99eNlM5Fd9APWZ3.xaml" />
+    <Page Remove="Uy1e74X9dY0JUAcoeSk\Cf0B9YXMTQduixoZ0Gv.xaml" />
+    <Page Remove="v3KOGj9yBQ7hg85mYvG\b4S7fA9IG3F8Z6NYXIS.xaml" />
+    <Page Remove="v6gUg25JFyXWw2MB2AQ\rc3PpG5RZDsyG8gcO27.xaml" />
+    <Page Remove="v754lSNkQDTFGjgFXhiA\AA0pD2Nkw5hOjTXvbsWK.xaml" />
+    <Page Remove="v8xLYssb9IqiM38T1R14\QYBl2msbM5n7mXhWo6iu.xaml" />
+    <Page Remove="vatmrneU30t88CnepogU\p9HmvteUTV8j665QfgLb.xaml" />
+    <Page Remove="VCViLT8xLHYQfaj6rZu\Dit1IA89uD2IXwvasOI.xaml" />
+    <Page Remove="VGSmt7CrvK3rUmk0jgeL\iuMM5lCrbxIyJOBY3qUJ.xaml" />
+    <Page Remove="VKxXpAjMHEGjid1aIfjw\Xycj4rjMsE7ei3WKyByQ.xaml" />
+    <Page Remove="VllGHeiOMp5Dd7rDYRAj\QXa0oKiOlWyvc5XyokHm.xaml" />
+    <Page Remove="vMNCdYMGLqU4CK4RPJpK\pCmOAxMGUcFvIhdFsjKP.xaml" />
+    <Page Remove="VQDjtxoNOwJwAGVe4Mj\ihCOnHojEEwcTc91Guv.xaml" />
+    <Page Remove="vrd8fAxpsNKbMknJmk3H\NrOrpNxpnE0aGJbnMpMi.xaml" />
+    <Page Remove="vykoqFcbW6wm3viKFUgF\ot6VltcbSgtcXbDuOnfZ.xaml" />
+    <Page Remove="W8BqVrlhCl8ydPTFTanb\Q7ryAKlhLlo3CHakIS3h.xaml" />
+    <Page Remove="WA24SUxL71K9V3l1s5Tx\eTYkFFxL15SsBS5bpwUK.xaml" />
+    <Page Remove="wCgUR3m3pej1HI3vSPKM\uMBj91m3dQdNU60bKvZe.xaml" />
+    <Page Remove="WMXAC8lhPahIkKkvHm2\t4IGP6lG6qRC6n77D76.xaml" />
+    <Page Remove="WNmYwQ9oYZY32JTIhKh\W1VdxE94coBHbMm13Ef.xaml" />
+    <Page Remove="WP8Y1mxJ46QPBSlhdjNb\Aek60lxJEjA5RGLalUbA.xaml" />
+    <Page Remove="WsYsqxeVCF1hP2AI5NPQ\UgQnhGeVLFoDkeym60uL.xaml" />
+    <Page Remove="WUb0YFxy9KuJKLRluHD6\GVgx5PxyMf0w3LaEQiRg.xaml" />
+    <Page Remove="wUDLuwswMcnA2Ktxdo1H\y2K13Aswlck5QDK7GwqM.xaml" />
+    <Page Remove="WujemZUwyY7t106O6ycr\je7VFCUwIZQE15uLCvDh.xaml" />
+    <Page Remove="WVs8IXmUn5JhbIquVV8i\lbTknfmUVlpLH1luiGeh.xaml" />
+    <Page Remove="WwV7XtsysfMoPyhiyuKk\KocgihsynFyNwrToXQk9.xaml" />
+    <Page Remove="wZ6DX3WO1nkQ1DTsvXK\XRa5aZW7d4fB3nL3QTL.xaml" />
+    <Page Remove="x1sN5RlXVWab93E8Z1Be\FgSvB2lrzgsk0bCeOfNk.xaml" />
+    <Page Remove="x4RNYrbgq5YTeQCjLAi\FIJbncbqPVXpl7Y5DHV.xaml" />
+    <Page Remove="X5QWvhFwmTqmxERDg48\t3qPJ9FhkSGHGm8xujH.xaml" />
+    <Page Remove="X6MaidnVEQQlvOUxT9X0\L0wkBPnVK3vKyqliK8fX.xaml" />
+    <Page Remove="X9QikCswTw6AN2D152LQ\oYvNYtswcvBJIdtuALcV.xaml" />
+    <Page Remove="XdoBXXswjdh5vwXac0Ej\aTSDIAswm2R4yp0OoSLl.xaml" />
+    <Page Remove="XExObMnMfSfYZUwC7NUS\IZDQ3snM2MSEHISCXy1T.xaml" />
+    <Page Remove="XfwN7ss6G0R9du7hsfgR\DpesX2s6BM5lT4PtakPt.xaml" />
+    <Page Remove="xhkyb8sGxdve3kjoAcR1\nrfbshsG9AryWS2TigBE.xaml" />
+    <Page Remove="XjyevPd6S4bACcdyjgB\WyUCnNdQas8kw773RT6.xaml" />
+    <Page Remove="XLCkXIlXCU0ovMVoJppC\fRTkLZlXLl8oUW9TxhSM.xaml" />
+    <Page Remove="xMLSM4NskYJqUl4UZyh5\uceEaENsolGUNPSs9UsK.xaml" />
+    <Page Remove="xPusyQett8eTy0envdM0\o84LY4etpR1bBPNnnjA6.xaml" />
+    <Page Remove="xS83DDqZAM7v3mtVR5E\E3eHfdq3INNxRoQOloe.xaml" />
+    <Page Remove="xtsMXMfwSN8JObXcUYx\gyhIqdfhSvynvhXJI9K.xaml" />
+    <Page Remove="XZwAwm96g1ecFETAxgNX\j4b4Yj96qoSU0JCQ9cib.xaml" />
+    <Page Remove="Y5yqYmPiAIdkxqoskXO\eNhjB2PCRIcsw70gvnR.xaml" />
+    <Page Remove="YaUYORcBtCbHwB1qO7Ti\im8H3QcBpTexsmCu8CEI.xaml" />
+    <Page Remove="ydOGmkSCXPuvjRQ8EwU\bkNEf8SLBccqeAItnSg.xaml" />
+    <Page Remove="yfngeAzZKEF4QcSXjt7\vTAOOrz3K3HNFHJovy1.xaml" />
+    <Page Remove="ypJQpQCzMK6tTc483rp9\YXDHbpCzlOHBCUbo9qta.xaml" />
+    <Page Remove="ypRrdQs61GTqHPTFSIDu\kwcsd4s6ulDJnRjGEkyP.xaml" />
+    <Page Remove="Yrlr1D8d2tldvxrBHMr\BV4wrK8YRNwSpGU4pw9.xaml" />
+    <Page Remove="YsCuJpsfAWZus7pZE6g3\j6VjVosfk0sgsnCF4L20.xaml" />
+    <Page Remove="YTEwIcNkfyrldH54HtuJ\P445gyNk24ZPTYEAYyi4.xaml" />
+    <Page Remove="YujkK5mjAgkqkuZNJ2Q4\mdHNMpmjksnD7c7oMFAN.xaml" />
+    <Page Remove="yYahoEe0GqxUgtI69dVy\XVnfrBe0B4gM7uVRLhTT.xaml" />
+    <Page Remove="YZb23OaGu46KjiRenkN\i2PPIwaBW37SOuyjsVM.xaml" />
+    <Page Remove="z60QnsUdZ8fCk0ivs7Lj\scBDNKUd3yo3rPoiXxvU.xaml" />
+    <Page Remove="z8tSiWNokDreAt2D1FqE\VXhZVQNooN223QXr0Iyp.xaml" />
+    <Page Remove="zDIs3EsGqxPpTIJatpM4\ow1GSVsGOybZpEPYIUv4.xaml" />
+    <Page Remove="zeJn2tm6ZOFgKCGLN4QO\AxjoSZm63RwTX8IXn8ep.xaml" />
+    <Page Remove="zJFMWHsydoYGjMuKHMAT\xjaHi5syYd25QPuxYH5m.xaml" />
+    <Page Remove="zMgj6IUrY7juBGRpgpkY\N45PJUUrF4AuSOtTErBh.xaml" />
+    <Page Remove="znMAIrm8jTs4nI1v9Tqf\yblafum8mCoaSeDYOLZE.xaml" />
+    <Page Remove="zO4WbkjIjhmYDslJCP1n\UCMdjwjImaa5qPZH5od2.xaml" />
+    <Page Remove="zOMlOJL5yFOTNsIYw44Y\rCmIjUL5IyRLQ6E8MXyF.xaml" />
+    <Page Remove="zPBav8935qgfEmMhienD\n4aQt9938FmNht8jijHZ.xaml" />
+    <Page Remove="zssqeVLG9vH4aJtIRSfd\QGV6Y8LGMi2I5nFjFTsE.xaml" />
+    <Page Include="A0cNY4953udSjMto5Vdt\eFrtXv95TH4l0KKIlfa6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongdon/tinhmongdonwindow.xaml" />
+    <Page Include="A33i1LjTV06l5o7webeE\A6LHX2jczwXgB4bK1EsT.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/analyticalfloorload/floorloadconfigwindow.xaml" />
+    <Page Include="A7ThiAjg6C01Rwiqo8Yj\mKPt10jgQJRvYlWT8IXr.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/tinhdamdetachedtablewindow.xaml" />
+    <Page Include="abSVn4PB0HUH5eZuhDc\ojcvGMPvwliU4ty0l5y.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/offset/dimoffsetwindow.xaml" />
+    <Page Include="Adjd8ULTB5M9STY5Mekn\xyM2OQLTvLZGChcHEv54.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/downgrade/revitdowngradewindow.xaml" />
+    <Page Include="AhUyBl9nlM1lmnF28cDl\sZQGDH9nekCSASa2ZTpo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhkeonenthepong/steelpipetrussdesignwindow.xaml" />
+    <Page Include="aJbuEjcN71Ra63plQQaW\tIGD6lcN1m5iX34vBYBi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/beammanualrebarwindow.xaml" />
+    <Page Include="AMq1CMksyYfPSR7ZQrm\K0pXSckn0RjmaI9igbB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/viewfilter/viewfilterwindow.xaml" />
+    <Page Include="an8jUw7OosGZhYQiUVC\MG8VJP77mm048JEh10q.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/management/licensemanagerwindow.xaml" />
+    <Page Include="AnTdA22JH7YJirffoeJ\MkFnGa2RUJdrmi4TiXi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/gridlevel/creategridandlevelwindow.xaml" />
+    <Page Include="ApeQTjhimRNOqDpxgfP\sBDynKhCOPOAdgdwY86.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/joincaukienwindow.xaml" />
+    <Page Include="apRdP6IAdf4QlWPbHtX\UXPm5HIkSZe6HKtMedl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/stirrup/beamstirrupwindow.xaml" />
+    <Page Include="arpJLmM2MY4BPbx4JZIM\JdqGvcM2lYvnho4oPFKh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelwarehouse/views/steelwarehouseworkspacewindow.xaml" />
+    <Page Include="athPxesbksmbiZN6JZ1s\Tu6LBSsbohRDsb059DZY.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/beamdetailingwindow.xaml" />
+    <Page Include="AU3WPV9Dz3CdSpZ9jcwu\uhGlts9DtZ65VaWpitHF.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/wallload/analyticalwallloadwindow.xaml" />
+    <Page Include="Awu7CpcyUV3JZY0CEsre\hqCHaPcyHRndGq7tjglG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/stairfamily/ui/stairfamilydesignerwindow.xaml" />
+    <Page Include="awZPs1Cil15AdCMeSUNg\XO9nplCieY6gWewo8u3O.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/tools/beamautomation/beamautomationwindow.xaml" />
+    <Page Include="aXsQQRjpLWrmiNQoyGG4\vQp0utjpUflMOdNQjEEZ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/autoorthogonalmembers/ui/autoorthogonalwindow.xaml" />
+    <Page Include="AZwiQhLMWN2VPmssb4q4\Ew0HqSLMSmXYdC26HfaU.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/renamebeamviews/renamebeamviewswindow.xaml" />
+    <Page Include="B2M9Ovnep6KAtgX2Kbvv\f0v1hsneddGWcNX1PAmJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/beamovercolumn/steelbeamovercolumnwindow.xaml" />
+    <Page Include="B5ca7yIdmiPN9Nj3rBe\GpGHhvIYFKOv2r4RaA5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/viewsectionmong/foundationdetailwindow.xaml" />
+    <Page Include="baSZweGKYpByZlyqBaK\TGb3LiGabifBdf0nnJd.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/vankhuon/formworkwindow.xaml" />
+    <Page Include="bb1KQheiw4obxCa65xBj\z7EsEJeih0FV0vbD6jcP.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/config/configmanagerwindow.xaml" />
+    <Page Include="bDST9F6h5ywMIsmu4Pk\nPJBPr6GV1W4LIxhEBm.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/scancolumnswindow.xaml" />
+    <Page Include="bdXtdc4Sa9qEGuyXW4P\DcoWan4ymdPT7qHdClG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/referenceotherview/referenceviewsettingsdialog.xaml" />
+    <Page Include="beDlUrOlmO9FOmGa6yP\cHGfxkOeo0xZ6blFHar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/management/tabmanagerwindow.xaml" />
+    <Page Include="bgxoYJenpHiDMTnWIs7J\rN5tYkendhqp3HiycuFS.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/rebarimage/rebarimagewindow.xaml" />
+    <Page Include="BigEPOruQlkYquyPGA2\H7QoOjr5ApPrBAxdmUi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/family/familymanagerwindow.xaml" />
+    <Page Include="BILXrW9E7XFkFl5mAY11\iIwIGV9E1EyQMuMaXSJ8.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/succhiutaicoc/succhiutaicocwindow.xaml" />
+    <Page Include="BjNIELZIwP3GBPhlV5G\nkhwEJZf4C17oGHZTFB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/column/dimensiongridssettingwindow.xaml" />
+    <Page Include="BjwlMsLCiwStBSAC9BXR\r610qBLCCYOXumgxKF29.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/titleblocksync/titleblocksyncwindow.xaml" />
+    <Page Include="BKPghVUBN8Ng1qWZomq7\BeRn1CUBjTJEF1B2GNiE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/parametermanager/projectparametermanagerwindow.xaml" />
+    <Page Include="bs8P0rni6UKCHeB7OmRc\xLMR56niQESGHuTY3Zk4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/columntoprafter/steelcolumntoprafterwindow.xaml" />
+    <Page Include="bScExDOzqloe2YPSriE\TVXrr9Ot78sH6v7dEKw.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/exportsheetstocad/exportsheetstocadwindow.xaml" />
+    <Page Include="BuM5Dfxjfwk2IlqpfkEe\BCguiwxj2PmHgMw5maeR.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/masssource/masssourcewindow.xaml" />
+    <Page Include="bxaiFplwAqgaOQahwxlV\fIuOS2lwkarlqnkSJt1U.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/ducdamhacote/ducdamhacotewindow.xaml" />
+    <Page Include="bXcmjk9G10jueCwv2XjS\cvERuk9GutxVbUI2Vgtb.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhsanrobot/tinhsanrobotwindow.xaml" />
+    <Page Include="c6MtQEL3OXGTAQdjpk5J\i9duQTL372ADFmvaeGIe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/quanlyghichu/quanlyghichuwindow.xaml" />
+    <Page Include="ca21aPnsCSMrnCjqkqRh\Hrp9nSnsL4McOCrnq38W.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/momentendplate/steelmomentendplatewindow.xaml" />
+    <Page Include="CC4TxGs6qYDCIPKo81mM\eOB3hbs6O6EWn5R1Y27m.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/corefoundation/foundationslabdetailingwindow.xaml" />
+    <Page Include="CcoY39i05JmGJ4Fq3Qpe\dAw9Xqi08b919Mxs457n.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/mcnmongbang/autodimmongbangwindow.xaml" />
+    <Page Include="Cd2ZFksI8jqat8JqDH1B\k4oLeBsIWxsvQU6WByDn.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/wall/walldetailing/walldetailingwindow.xaml" />
+    <Page Include="ceuB5klBrtYgyuCUNXMS\aAYRhmlB6HY7VPBnHNS9.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/splitbylevel/splitbylevelwindow.xaml" />
+    <Page Include="CGGGsZNDokoAPtV39971\b3UHM1ND4R0aevcOkmEa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhgio/windloadwindow.xaml" />
+    <Page Include="CKxxtf9z3bGikeATCWPZ\HcFogF9zT4AafYO0jKf3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongcoc/tinhmongcocwindow.xaml" />
+    <Page Include="cn6oiIfrMBxc09hjP90\dv9jhPf6lBRG3D1ImPw.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/copyparameter/copyparameterwindow.xaml" />
+    <Page Include="Cp2ifGpdS5lysVx52f2\ibBMyEpYG0FXIuFl2iV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/shearbeambeam/steelshearbeambeamwindow.xaml" />
+    <Page Include="cqHp5hcvnLVMbVPkYXOH\e22MNUcvV7UCl6lSZaxx.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfemtooloptionspanel.xaml" />
+    <Page Include="cqN3taLL8B5wXkTqF1Pc\yCYoreLLWrjlyo4tBDqx.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/splitbeamview/splitbeamviewwindow.xaml" />
+    <Page Include="cxKJBZeHpsGYHf8xcLtv\IFxyhAeHdfilMbQBpTvW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/varyingrebarset/converttovaryingsetview.xaml" />
+    <Page Include="D2qDPae20CiOtd2rCdy4\FEj127e2XqvavNyMHKsO.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/httank/ui/httankworkspacewindow.xaml" />
+    <Page Include="d3UFASU4u2oVX54CiOkb\I1AJocU45dd5fA6oyFQY.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/automcndam/automcndamwindow.xaml" />
+    <Page Include="d6LHWZLkOUl7Mq6mRqg9\gBegWSLk7hsWAg3AJWT4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/ui/mcpserverwindow.xaml" />
+    <Page Include="D8KyEPPZ8AnF9sbIyNw\jXN3dkP3SgiPY8ilTvh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/foundation/dimcocmongwindow.xaml" />
+    <Page Include="D9J1eIeckYKY8WtLYa6k\WAHkcYecouAvnXCyTXKX.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/simpledammong/simpledammongwindow.xaml" />
+    <Page Include="df90fvLNT4F3fVIXwfmS\KxndJALNcBTX01M6krm2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/foldermanager/foldermanagerwindow.xaml" />
+    <Page Include="DGRJgD9bLNN9wn2GOFkt\GjKfVX9bU3EMkRhAOIsJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/wallload/wallloadconfigwindow.xaml" />
+    <Page Include="dhMwD9U5Y2DkEt6e4yCk\FLqYLiU5FHVqkWYhIo6r.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/creatmcndam/creatmcndamwindow.xaml" />
+    <Page Include="djxFG1IH26Z4W57gdwu\MubB0DIsME44Atnk4o6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/purgeunused/purgeunusedwindow.xaml" />
+    <Page Include="dKNWP8syI9fnRh0IuRmQ\q2OOrmsyfJB8nds8O6by.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/mainv2/beamquicklayoutwindow.xaml" />
+    <Page Include="DlFwF0sGwu62RN3cmIOC\P9NEGasGhZ8LsSDgt6l9.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/supportscanoptionswindow.xaml" />
+    <Page Include="dNXdrZPJy5YaZdhxKjb\EN7GwHPR9OORXFkMuKh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/foundation/foundationgriddimwindow.xaml" />
+    <Page Include="dOp0xMRmSHtIcxMviSr\jymB3SRxB0Voh7NinaS.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/tag/alignment/tagalignmentwindow.xaml" />
+    <Page Include="dqhchiNk8ZJlHG4dPyti\QWiO9xNkWuDeQmNCagWv.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htbeamauditwindow.xaml" />
+    <Page Include="DSf6KQcfMkmfaMDYQYLH\zkPFyIcflB8vTYk1jQuN.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/autocadmodel/cad2d/ui/cad2dmanager.xaml" />
+    <Page Include="Dsjo24mpRPqkapJ3fcNZ\AaovutmpPHrxmdoQVHbc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/templatecaseswindow.xaml" />
+    <Page Include="DtmrfhshMaB6LG1XdNq8\sdY2cFshlUk6EhH5YFkP.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/beampresentation2d/beampresentation2dwindow.xaml" />
+    <Page Include="DZqs3hmlf5qH9EWDKfTo\WV8rYGml2qQ8P2Gab1eG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottron/tinhcottronwindow.xaml" />
+    <Page Include="E6BAEAxzmpuxAqakiA9y\UyC7CCxzxw6Yj5NPbJIs.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/toiuuhoarobot/toiuuhoarobotwindow.xaml" />
+    <Page Include="eC0HS0xEv5b1QtqyxcW8\kO5V6ixEb7LEU3XAGd7G.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamhopthep/steelboxbeamdesignwindow.xaml" />
+    <Page Include="EfRRjFUGkgZt5EvvYESr\t2j8eoUGoqdqjE2EpIrh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/ranhdat/ranhdatwindow.xaml" />
+    <Page Include="ekar62syl3NB9VrlU9y7\s9MGRqsyej4aRr2X4AhE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/mainv2/beamdetailingwindow.xaml" />
+    <Page Include="EMyYYMeHqCo7KN8SheLf\gh1FLXeHOiBvbdbUaEJB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/varyingrebarset/curvedfloorvaryingrebaroptionswindow.xaml" />
+    <Page Include="EnQRy9xmIVFHeqD9HmsK\XhiastxmfPPMqbnbk5cg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/taidongdat/seismicloadwindow.xaml" />
+    <Page Include="EoLIeOLorRyMMpo7XnMb\U5XvUfLo6bm4J7i6aNme.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/ui/drawingworkflowconfirmwindow.xaml" />
+    <Page Include="epP8UmmO071ZaLAyOgMj\ei06FBmOXJybge2PcajV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/piernumber/piernumberwindow.xaml" />
+    <Page Include="ErrKEHNnKt2WFcefaiSh\fF5we0Nna5ehty2uwA05.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhvachdon/ui/tinhvachdonwindow.xaml" />
+    <Page Include="erXpUNcTcO90WBrT19Bq\wKHYL8cTN15oyLa0v1G7.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htquickmodeldialog.xaml" />
+    <Page Include="eToauvnLVHCMpCn0V01d\DKuicxnUzXtFcf6KIAvh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/roofpurlins/vietnameseroofpurlinswindow.xaml" />
+    <Page Include="euuE0BnmGaPcFrJUxa4J\gl4Bo6nmBeKoqSiZj6k5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/componentselectiondialog.xaml" />
+    <Page Include="evclGkjR9EAT69XNGC3b\nfeCjrjRMkECEE8pHsY3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/analyticalcauthangwindow.xaml" />
+    <Page Include="eZdt09nHbVBi3m8did8J\QrAmsDnHDp20WX48UKlc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/frontplatesplice/steelfrontplatesplicewindow.xaml" />
+    <Page Include="F2Rpnns2xhOudwss2yYD\nrjXNes2941UrJpaw8mm.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/rampslabdetailing/rampslabdetailingwindow.xaml" />
+    <Page Include="F5EPjbCLQPOAW5HvLTGC\OAJ3TNCLw7ZG3Uvx0s6M.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/tools/automeshautomation/automeshautomationwindow.xaml" />
+    <Page Include="f9yCs0Eevl7eVDNEH3S\aWBAwCEiByaNQ4bLQLe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/floorfilterlegend/floorfilterlegendwindow.xaml" />
+    <Page Include="features\modeling\analyticalmodel\htanalysis\ui\styles\femstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/styles/femstyles.xaml" />
+    <Page Include="features\modeling\htsteel\ui\styles\htsteelstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/htsteel/ui/styles/htsteelstyles.xaml" />
+    <Page Include="fgR8yDex0eMvCSIMauPR\dNhf8VexXRcfZdbSpNlV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/damcong/curvedbeamdetailingwindow.xaml" />
+    <Page Include="fHbQTGUB75MuKJO2Nqo6\tAA2JrUB1t6yG4pB30yo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/parametermanager/selectgroupwindow.xaml" />
+    <Page Include="fIJ8uPNA2yGVQS6IuuhN\so6f8iNA0Qlmhl88xZ9E.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htdesigncombosdialog.xaml" />
+    <Page Include="fl1XGYZJDH2LvRlbbgO\njTCpgZRYa4O1TOF47V.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/dimbeamwindow.xaml" />
+    <Page Include="ForLZjcG7Uhf56YMLu45\rWmc8lcG1kCEQcIvMfHW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/dialogs/htmaterialdefinitiondialog.xaml" />
+    <Page Include="fuVJ2xNoMd7rxQ9VbtLv\dWw8MCNolKLm0GMx3nrh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htrebarspecconfigdialog.xaml" />
+    <Page Include="fZ2a1GMGeMaDyCNxv9Sp\aQ4ladMGi5a9BQqgOANq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/htsteel/ui/controls/htsteelinspectorpanel.xaml" />
+    <Page Include="g6XnoUGlnTFIyMLdWa0\mYJp8MGehyKX45RiMVa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/excel/scheduleexporterwindow.xaml" />
+    <Page Include="g6xuERLeExtH8iWofG4q\PuPkfsLeKXVO1HEiDo3y.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/schedulesplitter/splitschedulewindow.xaml" />
+    <Page Include="G7VfAEC1kl6Cu1CK4y4R\ndqF8sC1oCGnky5g0H7i.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/wall/watertankwalldetailing/watertankwalldetailingwindow.xaml" />
+    <Page Include="Gaw1sQxGZkAlj61qVFUC\drq0ApxG3ZgPSmWDnEfM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lienketfinplate/finplatedesignwindow.xaml" />
+    <Page Include="gE1hVTFr3yQdleEG1Jd\vvPu20F64JygV5DVk31.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/fromcad/joincollinearbeamswindow.xaml" />
+    <Page Include="GhlykueVlqqXCfDnJ8WH\o876CUeVeDg9QidfpA8W.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/floorrebar/floorrebarconfigwindow.xaml" />
+    <Page Include="gjtCtoCUa2d0KrsQAJEB\V2YKAbCUg3UN9bjmUpn6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/tools/genericmcptoolwindow.xaml" />
+    <Page Include="GLt2uFsQFtJExkrUKuRm\Oq5oEusQAsHL5QXUVQgy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/main/columnquicklayoutwindow.xaml" />
+    <Page Include="gouaIynjNUptUANRgPlt\wrrMnlnjjfGRQ5ler2bn.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/estimationwindow.xaml" />
+    <Page Include="gPchaFmS3GsfJyJIHVZw\zcMtnNmSTVfX9Hx3u05K.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/stripmodeling/stripmodelingwindow.xaml" />
+    <Page Include="gRVg1BjdxnuDCW2EuJcA\sxgW9Vjd9FquGopnnqKe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/ui/toleranceinputdialog.xaml" />
+    <Page Include="gSgW1YjHkvIddrgLDDUb\cfRPhYjHoNq8I1qx0yMG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/createanalyticalmodel/analyticalpreviewwindow.xaml" />
+    <Page Include="gsPXefgtmrl4Kap46oE\gr1JKlgpDWDc2bPbrJM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/alignviewports/alignviewportswindow.xaml" />
+    <Page Include="GuDvDuxscvjuLSWhAIRm\mXaHfyxsNfOSRxpIDwPi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongbang/soilreferencewindow.xaml" />
+    <Page Include="HAws9Ts68dC1vwrkTtgB\o7TrMBs6WmqjtKYW73n2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/marks/assigncolumnmarkswindow.xaml" />
+    <Page Include="hem1oqoJhrcSlNsN7kS\sJFFOqoRX5R6JUGLYnC.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/viewcopy/viewcopywindow.xaml" />
+    <Page Include="HkQj37Mpv3pSc5TbKYUD\h5xrKRMpbh8VmR3PxCAy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhkeonenthepgockep/doubleangletrussdesignwindow.xaml" />
+    <Page Include="hOUS0WDqQlcg8tj18Ut\tNMyrFDOyXVtCME28fc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/tag/rebarinfo/assignrebarinfowindow.xaml" />
+    <Page Include="hRqwOA925LsiUjU6AdUv\RO3WkH928oChxQLRyjx1.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongdonrobot/tinhmongdonrobotwindow.xaml" />
+    <Page Include="hswXvaDkM9BB5AEuMQW\smaEadDohjjBhEFt7oX.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/text/findandreplacetextwindow.xaml" />
+    <Page Include="Ht4d4843PaNd9jH4TRa\UgE9Dw4TOBLg2FToedm.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/movecropview/movecropviewwindow.xaml" />
+    <Page Include="HtStructural\Addin\Features\ViewSheet\Sheet\MergeAutoCAD\UI\MergerWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/mergeautocad/ui/mergerwindow.xaml" />
+    <Page Include="HtStructural\Addin\UI\Controls\HeaderPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/headerpanel.xaml" />
+    <Page Include="HtStructural\Addin\UI\Controls\StatusFooter.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/statusfooter.xaml" />
+    <Page Include="hXdQ8yZhgjWjBBLTTpZ\jG1NMYZGYi9OTTAHMPF.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/column/columngriddimensionwindow.xaml" />
+    <Page Include="Hyl6J0cNIj6neDWf67DD\NEEG7XcNfChJPSfIDds8.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htanalysiswindow.xaml" />
+    <Page Include="HyxQMOjS3ZTB2IbhPePn\ztmbU1jSTcONuWKrrb3o.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/rebarconfigwindow.xaml" />
+    <Page Include="i3U7WfcbE5lIlAOvbron\QXGQFUcbKMtJyHaYVNuT.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfemspreadsheetdrawer.xaml" />
+    <Page Include="I4G4iM9qa2mrB3bCFNCR\S1qyS79qg5Ot8s7DFLtB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongcocrobot/tinhmongcocrobotwindow.xaml" />
+    <Page Include="IElATnjcAfvk9DR8qu4S\J8DeLvjckCB24aB1y9cW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/analyticalfloorload/analyticalfloorloadwindow.xaml" />
+    <Page Include="IJJNwHcbIFwHemtUUYjw\DESFLacbf9Bw3UH9kW2m.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfemsubtoolbar.xaml" />
+    <Page Include="IPjD7exgP3ULPsT2cPio\TWyLcAxgZ9LdhYskNu5T.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamthepc/steelchannelbeamdesignwindow.xaml" />
+    <Page Include="ipJmObeOnIRiN4rQLprs\WN3CjxeOVj6YniMUGjuE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelstair/ui/steelstairdesignerwindow.xaml" />
+    <Page Include="IPn2Qum4RrgPkxhvslca\qjuRNTm4PObeM8hDmQwL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/modeletabs/modeletabswindow.xaml" />
+    <Page Include="IrB817jp06F9miZE9pbQ\Evq4E5jpXYEWl1Mj7kAH.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhvachdon/ui/canvasrebareditor.xaml" />
+    <Page Include="Is35hFcTSin70QN0it2F\FI2Y8JcTy3nwmyXC7vtp.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htrunsolverdialog.xaml" />
+    <Page Include="iTE5iaXLBGLvp8ALdMb\fK1c77XUtIm2tsNY1xX.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/family/familytypeselectionwindow.xaml" />
+    <Page Include="iTWW3TL2jyvRCDuVr8Rk\MIvwqmL2mfIJESNCkwMt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/rc2dlibrary/ui/rc2dlibrarywindow.xaml" />
+    <Page Include="iWgdCnCCTEdoeuG8LlO2\ljDEGsCCcRcgKg6sQ0Vw.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/tools/slabautomation/slabautomationwindow.xaml" />
+    <Page Include="iZmJW6AmEu5ZpxBrbl4\sGppJoAxmanvlFoJxw6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/detailnumber/detailnumberwindow.xaml" />
+    <Page Include="J44hOYsXKWHLlmkvW9cb\ooUHTjsXaDH1fFMJOysS.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/corefoundation/foundationdrawingsettingswindow.xaml" />
+    <Page Include="j46pX1mIf7sWLTtL1PhQ\QsgZkUmI2PQcrcaYDMg9.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/thuyetminhketcau/thuyetminhketcauwindow.xaml" />
+    <Page Include="j56HbxcrqhlyPfWeMpoM\YEq7PqcrOMHBew7uanGB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/autocadmodel/cadtoetabs/cadtoetabswindow.xaml" />
+    <Page Include="jB8cam1pDCPprfTPtDW\Y9MIn31dE5jtO9G1Zn4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/selection/selectstructure/selectstructurewindow.xaml" />
+    <Page Include="jEMWGUmFSbdgfRS6U7y1\w0GGkumFyUTUxOGYFClG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/deletecomboswindow.xaml" />
+    <Page Include="jERwSpUKaYBULU9e1u8o\XsNPbZUKgmtdMPSJgcHh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/autodimtagrebardammcd/multimcd/multimcddetailingwindow.xaml" />
+    <Page Include="jh5OWGTjsugkypC6wQOA\t3tW21TjnnICNfXosDJd.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/genericdetailer/ui/genericconnectionwindow.xaml" />
+    <Page Include="jKNas9CJ9XfY7gUFjav7\Iwmb0tCJM6vMxAxSVJa6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/detailing/section2dstudio/ui/section2dstudiowindow.xaml" />
+    <Page Include="jp3tipcb7Pdpo0JriCIS\eEy7L4cb12HPFeQxAOXu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfemcanvasviewport.xaml" />
+    <Page Include="JPJBtB7WHcXPjS8e6ld\vNLbA97SKTySaZ0rkWb.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/management/inputdialog.xaml" />
+    <Page Include="JpMG0eFOORAe9xTOqf2\xE7ES1F7l4FZfAVqO6U.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/cost/roughstructureestimationsettingswindow.xaml" />
+    <Page Include="js9aTqLkpxdoQVl4uxIW\lwZ1TXLkd0rNDdJ9228I.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htmcp/ui/mcpinstallwindow.xaml" />
+    <Page Include="JUKwxRmxvDJQCIfCefT4\twfZAMmxbRV9jbUjbDb0.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/designpropertychanger/designpropertychangerwindow.xaml" />
+    <Page Include="JYMqvh7rPcwg5lALFLx\pWWJq7769k8gMqWBDQu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/help/helpwindow.xaml" />
+    <Page Include="K66moDNA5x0IQsLTLt7S\OCJmGfNA8nQhUwnM2dWH.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htslabrebarconfigwindow.xaml" />
+    <Page Include="k6BoIUeU6AU79V4A05ol\FnkabFeUQMapQpq4sgJe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/showfirstlast/showfirstlastwindow.xaml" />
+    <Page Include="KCCVdLLDPGhB4dJwrZiR\NJgjFxLDZAPiWKwUbKqJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/tagdesigner/tagdesignerwindow.xaml" />
+    <Page Include="kDt1xLygRhx9fPX9uV2\pUjfRsyqAWq8PnGCttV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/assignpartition/assignpartitionfromhostmarkwindow.xaml" />
+    <Page Include="ke3J8GnNp6Mb20VbCGYO\h1JkERnNdB0C9Z0eK4wJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/admindinhmucwindow.xaml" />
+    <Page Include="KFIqu1gD3fmSTihysXH\vvGdyjgJscp1b7iXL6v.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/sheetnumberutility/sheetnumberutilitywindow.xaml" />
+    <Page Include="Kh8oNLmmmnHLI8IKwDGj\fQtgU6mmxNI6Oalraf91.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottcvn/columncolorconfigwindow.xaml" />
+    <Page Include="kHS782C3SSYwUeBHIDTu\z9M9AcC3yxgYyMIV0FRk.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/detailing/section2dstudio/ui/section2dsheetpickerwindow.xaml" />
+    <Page Include="KimqG9ls30T5Np7Y3Cxn\SKsA4MlsT9gpMivhBCkm.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/truss/ui/trussdesignerwindow.xaml" />
+    <Page Include="kPcmMFFt62mrF6AjYna\fGCWNuFpBEtHjEbtkAe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/columnbase/steelcolumnbasewindow.xaml" />
+    <Page Include="kRjuE8mdI0WeemDwSUAZ\xNrmrbmdf1TfxJaCOWWq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/loadcombinationswindow.xaml" />
+    <Page Include="Kt65JflrA4DMn8In3Ze7\N4cfiylrkxjpQ6UyfDkB.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/lanhto/lanhtowindow.xaml" />
+    <Page Include="KWxiGOAyWUvIIsqS1xH\Ao3UBtAIfQAswBir53R.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/elementnumbering/elementnumberingwindow.xaml" />
+    <Page Include="kXBk0srMZWV75rLbFnB\PtaowLrl8KMMiLZauDV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/geometry/threed/movearray3dwindow.xaml" />
+    <Page Include="KxcFElU0MPSY7SVY42oM\mIZZakU0lgLawEVxQ2iV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/danhsotendamgroup/danhsotendamgroupwindow.xaml" />
+    <Page Include="kXXCcPmnfPAxQDrOupea\d5qwwgmn2U8o0xpexlLL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/toiuuhoaetabs/toiuuhoaetabswindow.xaml" />
+    <Page Include="l1RC6rcw2cAnALxZFYak\ytRvw4cw0yoiiuaaaahV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/autocadmodel/cadtorevit/cadtorevitwindow.xaml" />
+    <Page Include="l7wyNpcTokhJTA69hZUN\EP7wHwcT45PV5QJDD4E0.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htmemberdiagramdialog.xaml" />
+    <Page Include="LBmfdAl6HsW7QwKGrH7K\OYw51Dl6sVyXSILJnuvU.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/splitbeam/splitbeamwindow.xaml" />
+    <Page Include="lfRvF4nTNFdgpUt2lVd6\Myic78nTj3Sm2irT1tLi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/passworddialog.xaml" />
+    <Page Include="lGagYLZ7jpyGrFNn7wP\nyMRUFZ1YRxJ7rVdYVy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/common/deletezerodimensionwindow.xaml" />
+    <Page Include="lmJIFmik2BTmVWpVhb0P\tkxjP2ik0ymEB0642XnU.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/stairsectionannotation/stairsectionannotationwindow.xaml" />
+    <Page Include="lN3euMxAs6GPnhl9G1KQ\goqiivxAnq0gvmE18LuX.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamthepcap2/steelbeamclass2designwindow.xaml" />
+    <Page Include="LSAVhbGptwbtKKRrCVf\omkHQYGd9v4Nv1MRbNK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/boqsettingswindow.xaml" />
+    <Page Include="lW77Z1iKUY1yBtSOKVsJ\pd9GTLiKHj69RAEsBIwf.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/sectiondetailing/slabsectiondetailingwindow.xaml" />
+    <Page Include="lXLHPtjNHGHIJLx00r8j\r7vPIvjNsATiXi58ZyBa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/anhienanalyticalmodel/loadvisibilitywindow.xaml" />
+    <Page Include="m5jy6njqQQYv2XR9UKav\K1LwYbjqwyAV85yuil0i.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/tinhdamtcvnwindow.xaml" />
+    <Page Include="M5kH7oC8fVxO7SBk9r9t\Ip0gOxC828k9SnrpEi0K.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/wall/dimtagwall/autodimrebarwallwindow.xaml" />
+    <Page Include="m68nYkjvNKJSZvK8fJ0d\uOOKMpjvjEK0hRKkhEU4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/revitexportetabs/exportetabswindow.xaml" />
+    <Page Include="MBUqcuatFRS0ogcN1mY\MdK4qRaplVy6R3jRyo8.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/createplanviewsfromlevel/createplanviewsfromlevelwindow.xaml" />
+    <Page Include="MdvPuKsy5u6J3ejQgBif\IVmhnvsy85Z1jwUqjx42.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/mainv2/beamrebarclearwindow.xaml" />
+    <Page Include="MEPMbE4OupXL1YfObco\B3CtZV47aCJsDsZZifc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/roundcropview/roundcropviewwindow.xaml" />
+    <Page Include="MfppGNjdiT96t9JOB6l5\n7fLlAjdC0ulVhTRYmV3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/robotquickview/robotquickviewwindow.xaml" />
+    <Page Include="MJNSf7LVPSNcv3aJYLD1\WgRkX9LVZg3dYAaXOZrE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/columnviewarranger/arrangecolumnviewswindow.xaml" />
+    <Page Include="MLwFuj9GiR56yZkOZyS\SI847K9BTqeuRXSQoFv.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/labeledtextbox.xaml" />
+    <Page Include="mMGsXJChDi1bPT8usNDr\NnEgZMChJJrNB4gk1lD4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/sectiondetail/columnsectiondetailwindow.xaml" />
+    <Page Include="msymNNL51BISiOZ0kXkn\CcfjyGL5u3tmpxKfFka8.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htai/ui/htaicopilotpane.xaml" />
+    <Page Include="muXRKSs0v3kPHhitJ4KL\il1WeDs0b2edTsGNa8qa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/main/slabdetailingwindow.xaml" />
+    <Page Include="mv1UmJCKmTNWBEofJMbS\wgysjBCKxgHqD3XNmZpa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/mongdon/mongdondetailwindow.xaml" />
+    <Page Include="mvqJx1sQCU336k2Twl8D\jpInlfsQLJ514kVo32Da.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/main/columndetailingwindow.xaml" />
+    <Page Include="MX41AyeUz7omRnRDlOwL\c3uHm4eUtSiYBNL3SC7R.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/rebarvolume/rebarvolumewindow.xaml" />
+    <Page Include="mX4WGxS5oTeIZVpgDSb\PKGxX0S8fHUlgAIcDsL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/selectbycategory/selectrebarbycategorywindow.xaml" />
+    <Page Include="myc2dT9U11loS9rIZCY0\caaZ1t9UueV8NVIvaX6F.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhkeonenthephop/steelboxtrussdesignwindow.xaml" />
+    <Page Include="N01QXPmZnpJtpDoUL2xb\lNJ6ZCmZVRh9gfK6XiWA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottcvn/textannotationconfigwindow.xaml" />
+    <Page Include="N4nAY4xurtGvevMRDmMi\dvxJJkxu6hSdaZE9RO5J.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lienketkhop/pinnedbasedesignwindow.xaml" />
+    <Page Include="NdwBgleN75iqHfwvEMVf\Q8nen1eN1Zh6IH0iTkgj.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/damxien/ui/slopedbeamquicklayoutwindow.xaml" />
+    <Page Include="nIGU2g8llA7oXdS1jCn\k534Rg8e92IVv0x5YLJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/tagmultirebar/tagmultirebarwindow.xaml" />
+    <Page Include="njGi4Qu4J9VknHaQeiO\ojlR43uEoTTbCL3VVTe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/selection/selectelement2d/selectelement2dwindow.xaml" />
+    <Page Include="nLW21Ol6jDXk1KyoEhgY\umSdwal6mCe1ZBwrPVe2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/reassignlevel/reassignlevelwindow.xaml" />
+    <Page Include="NQ7ql5eP903viRyst5oB\xm7LEBePMqWU5reJetxg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/damgaykhuc2d/ui/polylinebeam2dwindow.xaml" />
+    <Page Include="NQl6i0s0TVJCUpPaagH4\V4tjbbs0cw40D5vsS65G.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/quicklayout/foundationquicklayoutwindow.xaml" />
+    <Page Include="NQuCiJU85o1iWMeGDc6r\ViDhDWU887ItBFgFLr0K.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/longitudinal/longitudinalbeamsectionwindow.xaml" />
+    <Page Include="nrgI0Ssf3jtxkiyBQTRn\Nb0H4nsfTGNff06MRMjy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/wall/basementwalldetailing/basementwalldetailingwindow.xaml" />
+    <Page Include="nTlEwcx3pq8xHrsb0D8L\EuKWaVx3dMhpBc711Z6A.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcotthep/steelcolumndesignwindow.xaml" />
+    <Page Include="O0BNccvM5bKN4U8Lrpl\AZw9rhvlQpfpJFxUvql.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/excel/elementtoexcelwindow.xaml" />
+    <Page Include="o2bonoUBfF5xgKjeXNW5\ikZ006UB2cSaxahup6T0.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/parametermanager/selectcategorieswindow.xaml" />
+    <Page Include="O4TPWPPM6NYPwvdl19y\XI7nPZPlQff0ca0nan6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/dimcolumn/dimcolumnwindow.xaml" />
+    <Page Include="O7orHpsfepTuGdY2vGWh\Ue0eNisfiFDbj57jgbXq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/summary/slabrebarinfosummarywindow.xaml" />
+    <Page Include="o8jQi5jd4o9RsdOYggGw\neb72KjdEEDBEwha4gMo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/createpanel/ui/createpaneldialog.xaml" />
+    <Page Include="OeU5w1N3KLTtwRMfmw4i\UhMt2JN3aG8LfaMjrN7y.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lucdocquydoi/seismiccheckwindow.xaml" />
+    <Page Include="ONRdKP7b2O1i9d4Z1AA\tOBYTW7DJ7NM7yV30Qi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/about/aboutwindow.xaml" />
+    <Page Include="oQe2wOcvaVu08hKgHstE\C3Cpa8cvgR3EVbMyhLe7.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/dialogs/htsectiondefinitiondialog.xaml" />
+    <Page Include="OqNfJ50GAFMKkZOqX92\ua6AnJ0BcW4FJtCuQBH.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/floor/autocreation/autofloorcreationwindow.xaml" />
+    <Page Include="ORCK7Vsvz1SYbAHjhb4g\ka5iyTsvtJt1PaYIQOW3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/beamquicklayoutwindow.xaml" />
+    <Page Include="otxiNNnNJj4Jsf3gEqGo\GJ2QodnNRJ6OpK3Jp8FR.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/workcodelookupdialog.xaml" />
+    <Page Include="OVHZkukOxHYSrAXhyJx\jlmDPPk7vGSPwSn7tNW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/sheetnumbering/sheetnumberingwindow.xaml" />
+    <Page Include="ovVOR0FS9Zr7FGqbmZv\OuJmDuFyyj2k014sBSZ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/cost/roughstructureestimationwindow.xaml" />
+    <Page Include="OYdrf6N4WvAg4jfRGfXM\j3tuRLN4SXVOrHv76VpS.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htcoverconfigdialog.xaml" />
+    <Page Include="p0PQfmmFM7jFInple18m\ntVBYrmFlZwP7SX89DQe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/createenvelopewindow.xaml" />
+    <Page Include="P1I9vkmYMOIo5BKG77fY\lACgnQmYlrxg8qlPkWEk.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/loadcombinationspreviewwindow.xaml" />
+    <Page Include="p96X8ssXOKrDe6c7LEV7\WBYfFMsX7QjrEBxaj6mH.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/corefoundation/foundationfamilyguidewindow.xaml" />
+    <Page Include="PCIyEW1bqbybftAmEhn\zxrXmE1Dymmjtm7T3x5.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/selection/selectelementbyparameter/selectelementbyparameterwindow.xaml" />
+    <Page Include="pdZEdEFJqXtOxC4wHr1\CnFPDWFRYFsdyW4J0EQ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/fromcad/alignfloortobeamwindow.xaml" />
+    <Page Include="PfI2VksPL6S1n7j66nuQ\atnlDGsPUyTckM2oTCNo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/draftingexport/shoprebarschedulemanagerview.xaml" />
+    <Page Include="pI5FLJCQDg5hlB3iEfLk\XeoM7ECQJZui3juRUAAK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/mcncot/autodimrebarmcncolumnwindow.xaml" />
+    <Page Include="pIn7w8nCmgU3lvTgL5M2\ihXcQ8nCxkbY3f2NGLag.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/webstiffener/steelwebstiffenerwindow.xaml" />
+    <Page Include="PJrsjhmdFp4tLmpQnx0e\cMqTdHmdAjaa1wOGxABg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/loadcombinations/tcvndatabasewindow.xaml" />
+    <Page Include="pmlttriyS87ImkspuIhS\dHdsGHiyyi4hnhndgclM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/mcdmongbang/mcdmongbangwindow.xaml" />
+    <Page Include="pMpkRKLx64JS8hLMS1qW\VcwKbiLxQktNpjFPJStc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/autobackup/autobackupmanagerwindow.xaml" />
+    <Page Include="PPJMRpmQ5vBMrT1YEfYi\ycUHOwmQ885VZhuorvEx.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcotrobottcvn/tinhcotrobottcvnwindow.xaml" />
+    <Page Include="PSDnMLnNWHU3bVqnaaUF\F1xWW5nNSBR19kpsVYP4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/workitemeditdialog.xaml" />
+    <Page Include="pt3LGM99KOxgwibkKJxq\MPlexS99aM6fOwbrHCVG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcothopthep/steelboxcolumndesignwindow.xaml" />
+    <Page Include="PwVy0ms2ecMw29mUYWUx\y4a13us2idbph8wMBdUo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/quicklayout/slabquicklayoutwindow.xaml" />
+    <Page Include="q0K5JuGhMufarEmpNeS\O9w8pjGGUjfPa1md4Il.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/addconstructioncodedialog.xaml" />
+    <Page Include="Q33IvTxpMfxw4IOywE3y\cfFZTwxplQl6T4GfIwVf.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamthep/steelbeamselectcomboswindow.xaml" />
+    <Page Include="q4f3hfLafdfA0K5gfkBS\nc0V5PLa2XDfDBD0g7BC.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/updatermanager/updatermanagerwindow.xaml" />
+    <Page Include="qBrT8LUk7RABdsPeEfOG\YxtG9xUk1B5VAC0rfCgA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/autodimtagrebardam/autodimrebarwindow.xaml" />
+    <Page Include="qbtKl1sbfwvyY6IGoyCM\jZgB36sb2EKS2h6fiqhK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/damxien/slopedbeamdetailingwindow.xaml" />
+    <Page Include="qcA20Rel83h6vweHxFEn\pPmWvCelWeFwmDnE0Tcf.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/rebartypemanager/rebartypemanagerwindow.xaml" />
+    <Page Include="QCK1U0LJXMAr0VBfGqL1\d0djkqLJr2fLQXeOqPcY.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/lookup/structurallookupwindow.xaml" />
+    <Page Include="QcpFU5ia3mRJorXOlBbC\igHT5iiaTPNlMXVar0eW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/cocvuong/squarepiledetailingwindow.xaml" />
+    <Page Include="qdwWsc23Y84u9e5cqgt\Apkg412TMpAM2eGXjFN.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/floor/shaft/shaftopeningwindow.xaml" />
+    <Page Include="qEvZaILBehUCHZG6fICA\Hg9mkfLBikh6DkKkqrNW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/familybrowser/familybrowserwindow.xaml" />
+    <Page Include="QFJ9Xx6LKrTc4QIsfxk\YOxXsB6Ux20LeFoiWE3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/scanbeamswindow.xaml" />
+    <Page Include="qm6RMwLCXIRTc1Wx1H97\aBt3cpLCrL1eW556IMUL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/pdfmanager/pdfmanagerwindow.xaml" />
+    <Page Include="QNx2wLc0MododRy7blMG\nAdZOhc0lK20o328qXR3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/autocadmodel/cadlinkrevit/cadlinkrevitwindow.xaml" />
+    <Page Include="QqKT79eCbrcJ0Wq1hlQN\om0VSKeCDDUEP6chyVk4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/rebarnumber/rebarnumberwindow.xaml" />
+    <Page Include="QsRBgXxAxwBVNV0kRHQe\rn0PxhxA9CtYln66LwAf.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamthepcap2/steelbeamclass2selectcomboswindow.xaml" />
+    <Page Include="QVpCeOMAAxWrhtpJYdII\SSgkMgMAkH3ortOsFnyV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhkeonenthepvdon/singleangletrussdesignwindow.xaml" />
+    <Page Include="QZrbZaUhK2imG4FQwG3K\y32GvxUhaTBFPqsKSqNx.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/toadococ/pilecoordinatewindow.xaml" />
+    <Page Include="r0dCXX6aYPnYpiKQIRJ\dVSAsP6g4RMhJNk69FD.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/scanfoundationswindow.xaml" />
+    <Page Include="R18f8uL3wTXLKoUDYAfr\exUYChL3hX0ZkQPc1b0M.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/quanlyghichu/screencaptureoverlay.xaml" />
+    <Page Include="r18pk2cGUHO1yXrinrPY\QlcvlacGHLGXJv9iflMW.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/dialogs/htdesignsettingsdialog.xaml" />
+    <Page Include="RbB5ZFNkOd3lsuwqSL2P\A6PD2ONk7IxnZQMklPPo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htcolumninteraction3dwindow.xaml" />
+    <Page Include="rCDxM5iBfJjSd63UJEJu\fB6Fu5iB2nPXGahIot6K.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/mcnmongdon/mcnmongdonwindow.xaml" />
+    <Page Include="rE816uL6MLMGLWKsJrg5\mRHpRqL6lP1YMUjh6O6B.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/ifcexport/ui/ifcexportwindow.xaml" />
+    <Page Include="resources\modernstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/modernstyles.xaml" />
+    <Page Include="rHk4XvCgSRPclcrLbZHw\TZbH4oCgy7t4VmHsNBF4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/boredpile/boredpiledetailingwindow.xaml" />
+    <Page Include="rI1t6SmkdmhXZNFn3RG2\p7hQVpmkYYgnmQYyoxNJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/mohinhdaimong/modeletabsfoundationwindow.xaml" />
+    <Page Include="rindSys2FRSxYr6JWGUQ\bwNSB3s2ANwkQYNENNyA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/stairdetailing/stairdetailingwindow.xaml" />
+    <Page Include="RkSmnWswS8fYCLWcwVJY\V4r5shswyFHoU4JBao19.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/main/shopdrawingsettingswindow.xaml" />
+    <Page Include="rMamFbUQ1wFmJiCAMBk2\D43DOhUQusXqcMUM8EBJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/danhsotenmonggroup/danhsotenmonggroupwindow.xaml" />
+    <Page Include="rmHelCeGMAYEyLgKV7sm\nGh8deeGlI7MG0rrrDNx.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/revittocadbridge/ui/revittocadbridgewindow.xaml" />
+    <Page Include="rNSxj29xiPpggqbnR4Q\X0E93m99pOskZ5hxMpD.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/interactiveguidewindow.xaml" />
+    <Page Include="RsnDjnMJUsQpb0Ll4MGi\Irp6uJMJHMWXTcMwoI44.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/htsteel/ui/htsteelworkspacewindow.xaml" />
+    <Page Include="RWVxA3mzyEUSFCGmW2aU\MywVrdmzIxGliWJY1666.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/exportmodeletabs/importetabswindow.xaml" />
+    <Page Include="S8lUiWUqsRgE7fJnPfMW\QNQeTJUqnSchlDLdELhq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/beam/autodimtagrebardammcd/autodimrebarmcdwindow.xaml" />
+    <Page Include="s9Z35mnTiyJWoJuYudGB\NsnWPinTCm5CNR2pD5W4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/editdinhmucdialog.xaml" />
+    <Page Include="scnWrvLx1RxagRS8pCGX\oWsP8ALxuio7N1LyHD8x.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/autobackup/backupwarningwindow.xaml" />
+    <Page Include="SEhlZmiwpCI2jFpVYpDy\vK7EYRiwdhYgWCsTh0Dl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/mcnmongcoc/mcnmongcocwindow.xaml" />
+    <Page Include="SEsnd6ncDNZWf8HHAaFq\q7xZepncJVQnF7QiQSmL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/assignconstructioncodewindow.xaml" />
+    <Page Include="SkqP9Olh4BeAPJPk3wbo\KT07LZlhEbtQDpsqPWg0.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/wall/chiavach/chiavachwindow.xaml" />
+    <Page Include="snenBSxrywo30BTv2iVO\uEXLPFxrIieBsrHF2d5O.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lienketmoment/beamcolumnmomentdesignwindow.xaml" />
+    <Page Include="SoxGVAjT0Uk8bbt4Zgid\Mbg3h5jTX2C25XjmRn8o.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/analyticalfloorload/liveloadlookupwindow.xaml" />
+    <Page Include="suLm3Yn9oZwstJNmadV8\p4B8Gdn94PNsyiS9Smbp.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/column/main/modelcolumnwindow.xaml" />
+    <Page Include="SVeB5ljgSXrKphcAiOfC\PLP2qojgyUK7VAJdYrKA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/storymappingwindow.xaml" />
+    <Page Include="t6iBFaj6E2VBoP2jsuxM\PmrlIyj6KsyTI68Ri06r.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/spanmappingwindow.xaml" />
+    <Page Include="t8RDL0nxd0wOnsvMnyei\PwWORbnxYgrMdb2PPhob.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/categoryeditdialog.xaml" />
+    <Page Include="tAF86tIVr7jYSU4t2Zu\JDLq21fzyXqjciP7thG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/copyviewfromlink/copyviewfromlinkwindow.xaml" />
+    <Page Include="TaYFWjCTVtxgHktSingR\U4mCFUCczWEeRa2XOT9E.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/detailing/quickrebarschedule/quickrebarschedulewindow.xaml" />
+    <Page Include="TgyGc4sDFWS7kHEZcoES\JjPjX6sDAWr9YWpG1Krq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/beamrebarspreadsheetwindow.xaml" />
+    <Page Include="Tjlo8Rlbl4atWcGh4dP\YCdUJOlDKSo41GAffFa.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/caddialog.xaml" />
+    <Page Include="TLEE5ojQqj3XkKorbiCf\ERb7uUjQOd9tibrXboia.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/beamgroupconfigwindow.xaml" />
+    <Page Include="tPjWfqU2ix4pdONSOGwN\X0EYpRU2CuOwJWsVh214.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/gridlevel/gridlevelutilswindow.xaml" />
+    <Page Include="TUVxuCcbtYeVfc9DljVx\f67Yl5cbpIBsjglHlNnv.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfeminspectorpanel.xaml" />
+    <Page Include="tvENYrCKpFZG78CeKfNg\jlfud6CKdD3RtpZE7Vgf.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/mongdon/mongdonquicklayoutwindow.xaml" />
+    <Page Include="twNHvLwiKD7YdTj4bQ7\Tg0FTPwCjdq6qBlD5D3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/estimation/quantity/rebarmanagerwindow.xaml" />
+    <Page Include="u7DFwXjEfL57fG1lHang\j4YGE5jE25Rx3qWsW2ih.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/quickbeam2d/quickbeam2dwindow.xaml" />
+    <Page Include="uFCLYLLyPUXr1KMUnPrw\S7L3T8LyZEwHClBM5JT4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/commandpalette/commandpalettepane.xaml" />
+    <Page Include="uG74faMGmJKLPOHVa1DA\sbZ6XsMGxs7du8BGEgqQ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/htsteel/ui/controls/htsteelpartlistdrawer.xaml" />
+    <Page Include="ui\themes\colors.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/colors.xaml" />
+    <Page Include="ui\themes\controls.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/controls.xaml" />
+    <Page Include="ui\themes\symbols.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/symbols.xaml" />
+    <Page Include="ui\themes\theme.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/theme.xaml" />
+    <Page Include="ui\themes\typography.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/themes/typography.xaml" />
+    <Page Include="UkuCvCmbPGM9gHN0mChm\ufPGwumbZ5ls5PvZe99s.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottcvn/tinhcottcvnwindow.xaml" />
+    <Page Include="ULctJvNFCIMq3AKlSOGs\sX8xAuNFLjeuaoKOauyq.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htslabauditwindow.xaml" />
+    <Page Include="Uqjt5QLUvkcl1SWoaxAN\Df8ZdwLUbWfncsXVZilG.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/viewarranger/arrangebeamviewswindow.xaml" />
+    <Page Include="usbfHXM4Qwtj91QpLeua\DxjFgLM4w3HAJZEEP9c1.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhkeonenthepi/steelitrussdesignwindow.xaml" />
+    <Page Include="uwIO2KcBTLWaXXQKypqq\kbyWb1cBcUMmEpCUGBdN.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/dialogs/htloadcasedefinitiondialog.xaml" />
+    <Page Include="uX6jiW9ecgvhMIUXuwLk\uVOFJ99eNlM5Fd9APWZ3.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcotthepongtron/steelpipecolumndesignwindow.xaml" />
+    <Page Include="Uy1e74X9dY0JUAcoeSk\Cf0B9YXMTQduixoZ0Gv.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/create/sectionmanagerwindow.xaml" />
+    <Page Include="v3KOGj9yBQ7hg85mYvG\b4S7fA9IG3F8Z6NYXIS.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/modeselectionbutton.xaml" />
+    <Page Include="v6gUg25JFyXWw2MB2AQ\rc3PpG5RZDsyG8gcO27.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/selection/colormanager/colormanagerwindow.xaml" />
+    <Page Include="v754lSNkQDTFGjgFXhiA\AA0pD2Nkw5hOjTXvbsWK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htfemdetachedspreadsheetwindow.xaml" />
+    <Page Include="v8xLYssb9IqiM38T1R14\QYBl2msbM5n7mXhWo6iu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/dammong/dammongdetailingwindow.xaml" />
+    <Page Include="vatmrneU30t88CnepogU\p9HmvteUTV8j665QfgLb.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/varyingrebarset/directionfilterdialog.xaml" />
+    <Page Include="VCViLT8xLHYQfaj6rZu\Dit1IA89uD2IXwvasOI.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/viewunobscured/rebarviewunobscuredwindow.xaml" />
+    <Page Include="VGSmt7CrvK3rUmk0jgeL\iuMM5lCrbxIyJOBY3qUJ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/mcdcot/autodimrebarmcdcolumnwindow.xaml" />
+    <Page Include="VKxXpAjMHEGjid1aIfjw\Xycj4rjMsE7ei3WKyByQ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/chuyenviketcau/ui/mainwindow.xaml" />
+    <Page Include="VllGHeiOMp5Dd7rDYRAj\QXa0oKiOlWyvc5XyokHm.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/detail/mbctmongcoc/mbctmongcocwindow.xaml" />
+    <Page Include="vMNCdYMGLqU4CK4RPJpK\pCmOAxMGUcFvIhdFsjKP.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/htsteel/ui/controls/htsteeltooloptionspanel.xaml" />
+    <Page Include="VQDjtxoNOwJwAGVe4Mj\ihCOnHojEEwcTc91Guv.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/selectcropview/selectcropviewwindow.xaml" />
+    <Page Include="vrd8fAxpsNKbMknJmk3H\NrOrpNxpnE0aGJbnMpMi.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamthep/steelbeamdesignwindow.xaml" />
+    <Page Include="vykoqFcbW6wm3viKFUgF\ot6VltcbSgtcXbDuOnfZ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/controls/htfemsectionmodal.xaml" />
+    <Page Include="W8BqVrlhCl8ydPTFTanb\Q7ryAKlhLlo3CHakIS3h.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/modelfromifclink/modelfromifclinkwindow.xaml" />
+    <Page Include="WA24SUxL71K9V3l1s5Tx\eTYkFFxL15SsBS5bpwUK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhmongbang/tinhmongbangwindow.xaml" />
+    <Page Include="wCgUR3m3pej1HI3vSPKM\uMBj91m3dQdNU60bKvZe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottcvn/rebarconfigwindow.xaml" />
+    <Page Include="WMXAC8lhPahIkKkvHm2\t4IGP6lG6qRC6n77D76.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/demo/demowindow.xaml" />
+    <Page Include="WNmYwQ9oYZY32JTIhKh\W1VdxE94coBHbMm13Ef.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ui/controls/numericupdown.xaml" />
+    <Page Include="WP8Y1mxJ46QPBSlhdjNb\Aek60lxJEjA5RGLalUbA.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lienketbanbich/beamspliceplatedesignwindow.xaml" />
+    <Page Include="WsYsqxeVCF1hP2AI5NPQ\UgQnhGeVLFoDkeym60uL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/slab/floorrebar/floorrebarwindow.xaml" />
+    <Page Include="WUb0YFxy9KuJKLRluHD6\GVgx5PxyMf0w3LaEQiRg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/lienketngam/fixedbasedesignwindow.xaml" />
+    <Page Include="wUDLuwswMcnA2Ktxdo1H\y2K13Aswlck5QDK7GwqM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/secondary/secondarybeamdetailingwindow.xaml" />
+    <Page Include="WujemZUwyY7t106O6ycr\je7VFCUwIZQE15uLCvDh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/pilenumber/pilenumberwindow.xaml" />
+    <Page Include="WVs8IXmUn5JhbIquVV8i\lbTknfmUVlpLH1luiGeh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamrobottcvn/tinhdamrobottcvnwindow.xaml" />
+    <Page Include="WwV7XtsysfMoPyhiyuKk\KocgihsynFyNwrToXQk9.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/management/licensewarningwindow.xaml" />
+    <Page Include="wZ6DX3WO1nkQ1DTsvXK\XRa5aZW7d4fB3nL3QTL.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/slabvisibility/slabrebarvisibilitywindow.xaml" />
+    <Page Include="x1sN5RlXVWab93E8Z1Be\FgSvB2lrzgsk0bCeOfNk.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/townhousefastmodel/views/cadlayermappingdialog.xaml" />
+    <Page Include="x4RNYrbgq5YTeQCjLAi\FIJbncbqPVXpl7Y5DHV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/text/textlinesyncwindow.xaml" />
+    <Page Include="X5QWvhFwmTqmxERDg48\t3qPJ9FhkSGHGm8xujH.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/beam/fromcad/alignstructuralelementswindow.xaml" />
+    <Page Include="X6MaidnVEQQlvOUxT9X0\L0wkBPnVK3vKyqliK8fX.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/shearbeamcolumn/steelshearbeamcolumnwindow.xaml" />
+    <Page Include="X9QikCswTw6AN2D152LQ\oYvNYtswcvBJIdtuALcV.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/circular/circularcolumndetailingwindow.xaml" />
+    <Page Include="XdoBXXswjdh5vwXac0Ej\aTSDIAswm2R4yp0OoSLl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/stirrup/beamstirrupcanvaswindow.xaml" />
+    <Page Include="XExObMnMfSfYZUwC7NUS\IZDQ3snM2MSEHISCXy1T.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/foundation/main/modelfoundationwindow.xaml" />
+    <Page Include="XfwN7ss6G0R9du7hsfgR\DpesX2s6BM5lT4PtakPt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/main/storyselectionwindow.xaml" />
+    <Page Include="xhkyb8sGxdve3kjoAcR1\nrfbshsG9AryWS2TigBE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/beamsettingwindow.xaml" />
+    <Page Include="XjyevPd6S4bACcdyjgB\WyUCnNdQas8kw773RT6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelconnection/coverplatesplice/steelcoverplatesplicewindow.xaml" />
+    <Page Include="XLCkXIlXCU0ovMVoJppC\fRTkLZlXLl8oUW9TxhSM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/townhousefastmodel/views/townhouseworkspacewindow.xaml" />
+    <Page Include="xMLSM4NskYJqUl4UZyh5\uceEaENsolGUNPSs9UsK.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhvachdon/ui/getvachetabswindow.xaml" />
+    <Page Include="xPusyQett8eTy0envdM0\o84LY4etpR1bBPNnnjA6.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/steelprofilelibrary/ui/steelprofilelibrarywindow.xaml" />
+    <Page Include="xS83DDqZAM7v3mtVR5E\E3eHfdq3INNxRoQOloe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/sheetcopy/sheetcopywindow.xaml" />
+    <Page Include="xtsMXMfwSN8JObXcUYx\gyhIqdfhSvynvhXJI9K.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/parameter/copyelementsfromlink/copyelementsfromlinkwindow.xaml" />
+    <Page Include="XZwAwm96g1ecFETAxgNX\j4b4Yj96qoSU0JCQ9cib.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhsan/tinhsanwindow.xaml" />
+    <Page Include="Y5yqYmPiAIdkxqoskXO\eNhjB2PCRIcsw70gvnR.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/annotation/dimension/common/dimsectionwindow.xaml" />
+    <Page Include="YaUYORcBtCbHwB1qO7Ti\im8H3QcBpTexsmCu8CEI.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/dialogs/htloadcombodefinitiondialog.xaml" />
+    <Page Include="ydOGmkSCXPuvjRQ8EwU\bkNEf8SLBccqeAItnSg.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/utility/countbymark/countelementsbymarkwindow.xaml" />
+    <Page Include="yfngeAzZKEF4QcSXjt7\vTAOOrz3K3HNFHJovy1.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/sheet/batchinsertviews/batchinsertviewswindow.xaml" />
+    <Page Include="ypJQpQCzMK6tTc483rp9\YXDHbpCzlOHBCUbo9qta.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/foundation/mongbang/mongbangdetailwindow.xaml" />
+    <Page Include="ypRrdQs61GTqHPTFSIDu\kwcsd4s6ulDJnRjGEkyP.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/column/stirrup/columnwallstirrupwindow.xaml" />
+    <Page Include="Yrlr1D8d2tldvxrBHMr\BV4wrK8YRNwSpGU4pw9.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/selection/categoryappearance/categoryappearancewindow.xaml" />
+    <Page Include="YsCuJpsfAWZus7pZE6g3\j6VjVosfk0sgsnCF4L20.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/wall/shearwalldetailing/shearwalldetailingwindow.xaml" />
+    <Page Include="YTEwIcNkfyrldH54HtuJ\P445gyNk24ZPTYEAYyi4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htsinglefootingauditwindow.xaml" />
+    <Page Include="YujkK5mjAgkqkuZNJ2Q4\mdHNMpmjksnD7c7oMFAN.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhcottcvn/exportselectionwindow.xaml" />
+    <Page Include="yYahoEe0GqxUgtI69dVy\XVnfrBe0B4gM7uVRLhTT.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/foundation/modelbetonglot/modelbetonglotwindow.xaml" />
+    <Page Include="YZb23OaGu46KjiRenkN\i2PPIwaBW37SOuyjsVM.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/view/create3dviewlevel/create3dviewlevelwindow.xaml" />
+    <Page Include="z60QnsUdZ8fCk0ivs7Lj\scBDNKUd3yo3rPoiXxvU.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/viewsheet/foundationviewarranger/arrangefoundationviewswindow.xaml" />
+    <Page Include="z8tSiWNokDreAt2D1FqE\VXhZVQNooN223QXr0Iyp.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/htanalysis/ui/htfoundationsettingsdialog.xaml" />
+    <Page Include="zDIs3EsGqxPpTIJatpM4\ow1GSVsGOybZpEPYIUv4.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/main/beamrebarclearwindow.xaml" />
+    <Page Include="zeJn2tm6ZOFgKCGLN4QO\AxjoSZm63RwTX8IXn8ep.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/thuyetminhketcau/etabscapturewindow.xaml" />
+    <Page Include="zJFMWHsydoYGjMuKHMAT\xjaHi5syYd25QPuxYH5m.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/rebar/beam/mainv2/beamsettingwindow.xaml" />
+    <Page Include="zMgj6IUrY7juBGRpgpkY\N45PJUUrF4AuSOtTErBh.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/numbering/danhsotohopdam/danhsotohopdamwindow.xaml" />
+    <Page Include="znMAIrm8jTs4nI1v9Tqf\yblafum8mCoaSeDYOLZE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/revitexportrobot/exportrobotwindow.xaml" />
+    <Page Include="zO4WbkjIjhmYDslJCP1n\UCMdjwjImaa5qPZH5od2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/tinhdamtcvn/etabsnamingwindow.xaml" />
+    <Page Include="zOMlOJL5yFOTNsIYw44Y\rCmIjUL5IyRLQ6E8MXyF.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/setup/htai/ui/htaicopilotwindow.xaml" />
+    <Page Include="zPBav8935qgfEmMhienD\n4aQt9938FmNht8jijHZ.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/modeling/analyticalmodel/analyticalmodelmanager/analyticalmodelmanagerwindow.xaml" />
+    <Page Include="zssqeVLG9vH4aJtIRSfd\QGV6Y8LGMi2I5nFjFTsE.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="features/management/subcategorypainter/ui/subcategorypainterwindow.xaml" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_1.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_2.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_3.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_4.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_5.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_6.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_7.png" />
+    <Resource Remove="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_8.png" />
+    <Resource Remove="resources\images\icons\genericconnectiondetailercommand.png" />
+    <Resource Remove="resources\images\icons\genericconnectiondetailercommand_16.png" />
+    <Resource Remove="resources\images\icons\genericconnectiondetailercommand_32.png" />
+    <Resource Remove="resources\images\icons\httankworkspacecommand.png" />
+    <Resource Remove="resources\images\icons\httankworkspacecommand_16.png" />
+    <Resource Remove="resources\images\icons\httankworkspacecommand_32.png" />
+    <Resource Remove="resources\images\icons\polylinebeam2ddetailingcommand.png" />
+    <Resource Remove="resources\images\icons\polylinebeam2ddetailingcommand_16.png" />
+    <Resource Remove="resources\images\icons\polylinebeam2ddetailingcommand_32.png" />
+    <Resource Remove="resources\images\icons\rc2dlibrarycommand.png" />
+    <Resource Remove="resources\images\icons\rc2dlibrarycommand_16.png" />
+    <Resource Remove="resources\images\icons\rc2dlibrarycommand_32.png" />
+    <Resource Remove="resources\images\icons\revittocadbridgecommand.png" />
+    <Resource Remove="resources\images\icons\revittocadbridgecommand_16.png" />
+    <Resource Remove="resources\images\icons\revittocadbridgecommand_32.png" />
+    <Resource Remove="resources\images\icons\section2dstudiocommand.png" />
+    <Resource Remove="resources\images\icons\section2dstudiocommand_16.png" />
+    <Resource Remove="resources\images\icons\section2dstudiocommand_32.png" />
+    <Resource Remove="resources\images\mcn_diagram.png" />
+    <Resource Remove="resources\images\qrcode.png" />
+    <Resource Remove="resources\images\stirrupab_v2.png" />
+    <Resource Remove="resources\images\stirrupcn_v2.png" />
+    <Resource Remove="resources\images\stirruplap_v2.png" />
+    <Resource Remove="resources\images\zalo_qr.jpg" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_1.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_1.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_2.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_2.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_3.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_3.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_4.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_4.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_5.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_5.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_6.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_6.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_7.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_7.png" />
+    <Resource Include="features\modeling\analyticalmodel\analyticalcauthang\images\stair_cas_8.png" LogicalName="features/modeling/analyticalmodel/analyticalcauthang/images/stair_cas_8.png" />
+    <Resource Include="resources\images\icons\genericconnectiondetailercommand.png" LogicalName="resources/images/icons/genericconnectiondetailercommand.png" />
+    <Resource Include="resources\images\icons\genericconnectiondetailercommand_16.png" LogicalName="resources/images/icons/genericconnectiondetailercommand_16.png" />
+    <Resource Include="resources\images\icons\genericconnectiondetailercommand_32.png" LogicalName="resources/images/icons/genericconnectiondetailercommand_32.png" />
+    <Resource Include="resources\images\icons\httankworkspacecommand.png" LogicalName="resources/images/icons/httankworkspacecommand.png" />
+    <Resource Include="resources\images\icons\httankworkspacecommand_16.png" LogicalName="resources/images/icons/httankworkspacecommand_16.png" />
+    <Resource Include="resources\images\icons\httankworkspacecommand_32.png" LogicalName="resources/images/icons/httankworkspacecommand_32.png" />
+    <Resource Include="resources\images\icons\polylinebeam2ddetailingcommand.png" LogicalName="resources/images/icons/polylinebeam2ddetailingcommand.png" />
+    <Resource Include="resources\images\icons\polylinebeam2ddetailingcommand_16.png" LogicalName="resources/images/icons/polylinebeam2ddetailingcommand_16.png" />
+    <Resource Include="resources\images\icons\polylinebeam2ddetailingcommand_32.png" LogicalName="resources/images/icons/polylinebeam2ddetailingcommand_32.png" />
+    <Resource Include="resources\images\icons\rc2dlibrarycommand.png" LogicalName="resources/images/icons/rc2dlibrarycommand.png" />
+    <Resource Include="resources\images\icons\rc2dlibrarycommand_16.png" LogicalName="resources/images/icons/rc2dlibrarycommand_16.png" />
+    <Resource Include="resources\images\icons\rc2dlibrarycommand_32.png" LogicalName="resources/images/icons/rc2dlibrarycommand_32.png" />
+    <Resource Include="resources\images\icons\revittocadbridgecommand.png" LogicalName="resources/images/icons/revittocadbridgecommand.png" />
+    <Resource Include="resources\images\icons\revittocadbridgecommand_16.png" LogicalName="resources/images/icons/revittocadbridgecommand_16.png" />
+    <Resource Include="resources\images\icons\revittocadbridgecommand_32.png" LogicalName="resources/images/icons/revittocadbridgecommand_32.png" />
+    <Resource Include="resources\images\icons\section2dstudiocommand.png" LogicalName="resources/images/icons/section2dstudiocommand.png" />
+    <Resource Include="resources\images\icons\section2dstudiocommand_16.png" LogicalName="resources/images/icons/section2dstudiocommand_16.png" />
+    <Resource Include="resources\images\icons\section2dstudiocommand_32.png" LogicalName="resources/images/icons/section2dstudiocommand_32.png" />
+    <Resource Include="resources\images\mcn_diagram.png" LogicalName="resources/images/mcn_diagram.png" />
+    <Resource Include="resources\images\qrcode.png" LogicalName="resources/images/qrcode.png" />
+    <Resource Include="resources\images\stirrupab_v2.png" LogicalName="resources/images/stirrupab_v2.png" />
+    <Resource Include="resources\images\stirrupcn_v2.png" LogicalName="resources/images/stirrupcn_v2.png" />
+    <Resource Include="resources\images\stirruplap_v2.png" LogicalName="resources/images/stirruplap_v2.png" />
+    <Resource Include="resources\images\zalo_qr.jpg" LogicalName="resources/images/zalo_qr.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="RevitAPIUI">
+      <HintPath>D:\EnvRevit\Revit 2026\RevitAPIUI.dll</HintPath>
+    </Reference>
+    <Reference Include="RevitAPI">
+      <HintPath>D:\EnvRevit\Revit 2026\RevitAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>D:\EnvRevit\Revit 2026\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="AdWindows">
+      <HintPath>D:\EnvRevit\Revit 2026\AdWindows.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>D:\EnvRevit\Revit 2026\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>D:\EnvRevit\Revit 2026\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>D:\EnvRevit\Revit 2026\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="ASObjectsMgd">
+      <HintPath>D:\EnvRevit\Revit 2026\ASObjectsMgd.dll</HintPath>
+    </Reference>
+    <Reference Include="ASGeometryMgd">
+      <HintPath>D:\EnvRevit\Revit 2026\ASGeometryMgd.dll</HintPath>
+    </Reference>
+    <Reference Include="CSiAPIv1">
+      <HintPath>D:\EnvRevit\Revit 2026\CSiAPIv1.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp">
+      <HintPath>D:\EnvRevit\Revit 2026\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management"><HintPath>D:/EnvRevit/Revit 2026/System.Management.dll</HintPath></Reference>
+    <Reference Include="Autodesk.SteelConnectionsDB">
+      <HintPath>D:\EnvRevit\Revit 2026\Autodesk.SteelConnectionsDB.dll</HintPath>
+    </Reference>
+    <Reference Include="ASCADLinkMgd">
+      <HintPath>D:\EnvRevit\Revit 2026\ASCADLinkMgd.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

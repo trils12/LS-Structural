@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtSlabRebarConfigWindow" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Cấu hình thép sàn" StandardText="TCVN 5574:2018" OkText="Lưu cấu hình" ShowList="False" ShowApply="False" Width="520" Height="520" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="ConfigCardStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#181920" />
+        <Setter Property="BorderBrush" Value="#282A34" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Border.CornerRadius" Value="8" />
+        <Setter Property="Border.Padding" Value="12,10" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+      </Style>
+      <Style x:Key="SectionHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+      </Style>
+      <Style x:Key="SubLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="Width" Value="85" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ui:HtDialogShell.FormContent>
+    <Grid Margin="16,12,16,6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Visibility="Collapsed" Margin="0,0,0,10">
+        <StackPanel>
+          <TextBlock Text="CẤU HÌNH QUY CÁCH THÉP SÀN" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" />
+          <TextBlock Text="Tick chọn các đường kính và bước khoảng cách cho phép tool tự động bố trí tối ưu" FontSize="10.5" Foreground="#6E7388" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <Border Style="{StaticResource ConfigCardStyle}">
+            <StackPanel>
+              <TextBlock Text="1. THÉP LỚP DƯỚI (BOTTOM REBAR)" Style="{StaticResource SectionHeaderStyle}" />
+              <DockPanel Margin="0,2,0,6">
+                <TextBlock Text="Đường kính Ø:" Style="{StaticResource SubLabelStyle}" />
+                <ItemsControl ItemsSource="{Binding BotDiameters}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <CheckBox Margin="0,0,12,4" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </DockPanel>
+              <DockPanel Margin="0,2,0,6">
+                <TextBlock Text="Khoảng cách a:" Style="{StaticResource SubLabelStyle}" />
+                <ItemsControl ItemsSource="{Binding BotSpacings}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <CheckBox Margin="0,0,10,4" Foreground="#E0E2EC" FontSize="11" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </DockPanel>
+              <CheckBox Content="Tự động chọn quy cách tối ưu tiết kiệm thép nhất (As_prov ≥ As_req × 1.05)" Foreground="#CBD5E1" FontSize="10.5" Margin="85,4,0,0" IsChecked="{Binding AutoBotRebar, Mode=TwoWay}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource ConfigCardStyle}">
+            <StackPanel>
+              <TextBlock Text="2. THÉP MŨ LỚP TRÊN (TOP REBAR)" Style="{StaticResource SectionHeaderStyle}" />
+              <DockPanel Margin="0,2,0,6">
+                <TextBlock Text="Đường kính Ø:" Style="{StaticResource SubLabelStyle}" />
+                <ItemsControl ItemsSource="{Binding TopDiameters}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <CheckBox Margin="0,0,12,4" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </DockPanel>
+              <DockPanel Margin="0,2,0,6">
+                <TextBlock Text="Khoảng cách a:" Style="{StaticResource SubLabelStyle}" />
+                <ItemsControl ItemsSource="{Binding TopSpacings}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <CheckBox Margin="0,0,10,4" Foreground="#E0E2EC" FontSize="11" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </DockPanel>
+              <CheckBox Content="Tự động chọn quy cách tối ưu tiết kiệm thép nhất (As_prov ≥ As_req × 1.05)" Foreground="#CBD5E1" FontSize="10.5" Margin="85,4,0,0" IsChecked="{Binding AutoTopRebar, Mode=TwoWay}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource ConfigCardStyle}">
+            <StackPanel>
+              <TextBlock Text="3. THÔNG SỐ CẤU TẠO &amp; AN TOÀN" Style="{StaticResource SectionHeaderStyle}" />
+              <Grid Margin="0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <DockPanel Grid.Column="0" Margin="0,0,10,0">
+                  <TextBlock Text="Bảo vệ dưới (mm):" Style="{StaticResource SubLabelStyle}" Width="105" />
+                  <TextBox Background="#1C1E26" Foreground="#FFFFFF" BorderBrush="#282A34" Padding="6,2" Height="24" FontSize="11" Text="{Binding CoverBot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+                <DockPanel Grid.Column="1">
+                  <TextBlock Text="Bảo vệ trên (mm):" Style="{StaticResource SubLabelStyle}" Width="105" />
+                  <TextBox Background="#1C1E26" Foreground="#FFFFFF" BorderBrush="#282A34" Padding="6,2" Height="24" FontSize="11" Text="{Binding CoverTop, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Row="2" Visibility="Collapsed" BorderBrush="#282A34" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,6,0,0">
+        <DockPanel LastChildFill="False">
+          <Button Content="Hủy bỏ" Style="{DynamicResource DefaultButtonStyle}" Width="85" Height="28" Click="SKXNA7edWR3" />
+          <Button Content="Lưu Cấu Hình" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButtonStyle}" Width="110" Height="28" Click="zJtNA1kltjR" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ui:HtDialogShell.FormContent>
+</ui:HtDialogShell>

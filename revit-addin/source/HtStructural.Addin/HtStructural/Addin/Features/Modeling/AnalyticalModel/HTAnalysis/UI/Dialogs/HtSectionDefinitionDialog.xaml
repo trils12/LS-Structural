@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:HtDialogShell x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs.HtSectionDefinitionDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:controls="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" DialogTitle="Định nghĩa tiết diện" StandardText="TCVN 5574:2018 · TCVN 5575" OkText="Lưu tiết diện" ShowList="False" ShowApply="False" Width="1000" Height="720" UnitsText="mm" xmlns:dialogs="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Dialogs">
+  <ui:HtDialogShell.FormContent>
+    <controls2:HtFemSectionModal xmlns:controls2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" IsDialogHosted="True" />
+  </ui:HtDialogShell.FormContent>
+</ui:HtDialogShell>

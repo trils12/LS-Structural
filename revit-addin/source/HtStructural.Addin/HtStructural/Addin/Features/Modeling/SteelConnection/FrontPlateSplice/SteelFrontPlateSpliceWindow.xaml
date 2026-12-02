@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.SteelConnection.FrontPlateSplice.SteelFrontPlateSpliceWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="HT-Structural | Liên Kết Mặt Bích Đối Đầu Dầm" Width="1120" Height="700" ResizeMode="CanResize" xmlns:frontplatesplice="clr-namespace:HtStructural.Addin.Features.Modeling.SteelConnection.FrontPlateSplice">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="FlatTransButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#252535" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource DefaultFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeNormal}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}" SnapsToDevicePixels="True" CornerRadius="{StaticResource CornerRadiusNormal}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#35354A" />
+                  <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="#1E1E2A" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="UIElement.Opacity" Value="0.4" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="430" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource SidebarBgBrush}" CornerRadius="8" Padding="10" Margin="0,0,15,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+          <TextBlock Text="CẤU HÌNH LIÊN KẾT" FontSize="{StaticResource FontSizeLarge}" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
+          <Border BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="0,0,0,2" Margin="0,5,0,10" />
+          <TextBlock Text="Mẫu Thiết Lập:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+          <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ComboBox Name="PresetComboBox" Grid.Column="0" Height="26" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="exvnHGDPhch" />
+            <Button Name="DeletePresetBtn" Grid.Column="1" Content="Xóa" Style="{StaticResource FlatTransButtonStyle}" Height="26" Padding="12,2" Margin="5,0,0,0" FontSize="10.5" Click="CZjnHwiXPqI" />
+          </Grid>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Name="NewPresetNameTextBox" Grid.Column="0" Height="26" VerticalContentAlignment="Center" Background="#1E1E2A" Foreground="#FFFFFFFF" BorderBrush="{StaticResource BorderBrush}" Padding="5,0" />
+            <Button Name="SavePresetBtn" Grid.Column="1" Content="Lưu Mẫu" Style="{StaticResource FlatTransButtonStyle}" Height="26" Padding="8,2" Margin="5,0,0,0" FontSize="10.5" Click="r0AnHhrQiDU" />
+          </Grid>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="0,10,0,0" />
+        </StackPanel>
+        <Grid Row="1" Margin="0,5,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="115" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ListBox Name="TabMenuListBox" Grid.Column="0" Background="#00FFFFFF" BorderBrush="#00FFFFFF" Margin="0,0,5,0" SelectionChanged="aYInHWBFE1j">
+            <ItemsControl.ItemContainerStyle>
+              <Style TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="8,10" />
+                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource DefaultFontFamily}" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                      <Border Name="border" Background="{TemplateBinding Control.Background}" CornerRadius="4" Padding="{TemplateBinding Control.Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="UIElement.IsMouseOver" Value="True">
+                          <Setter TargetName="border" Property="Border.Background" Value="#303045" />
+                          <Setter Value="{StaticResource TextPrimaryBrush}" Property="Foreground" />
+                        </Trigger>
+                        <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                          <Setter TargetName="border" Property="Border.Background" Value="#4A9FE5" />
+                          <Setter Property="Foreground" Value="#FFFFFFFF" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ListBoxItem Content="Tổng quan &amp; Mã" IsSelected="True" />
+            <ListBoxItem Content="Bu lông" />
+            <ListBoxItem Content="Bản tăng cứng" />
+            <ListBoxItem Content="Đường hàn" />
+          </ListBox>
+          <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="5,0,0,0">
+            <Grid>
+              <StackPanel Name="PlatePanel" Visibility="Visible" Orientation="Vertical">
+                <GroupBox Header="Thông Tin Cấu Kiện" Margin="0,0,0,10" Padding="8">
+                  <StackPanel>
+                    <TextBlock Name="Beam1NameTextBlock" Text="Dầm 1: ID" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" TextWrapping="Wrap" />
+                    <TextBlock Name="Beam1SlopeTextBlock" Text="Độ dốc Dầm 1: 0.0% (0.00°)" FontSize="10.5" Foreground="#7EB6FF" Margin="0,0,0,3" />
+                    <TextBlock Name="Beam2NameTextBlock" Text="Dầm 2: ID" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" TextWrapping="Wrap" />
+                    <TextBlock Name="Beam2SlopeTextBlock" Text="Độ dốc Dầm 2: 0.0% (0.00°)" FontSize="10.5" Foreground="#7EB6FF" Margin="0,0,0,3" />
+                    <TextBlock Name="JointAngleTextBlock" Text="Góc kẹp đỉnh dầm/kèo: 180.00°" FontSize="10.5" FontWeight="SemiBold" Foreground="#FFD166" Margin="0,2,0,0" />
+                  </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Vị Trí &amp; Hướng Mặt Mã" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="145" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Khe hở Clearance (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="ClearanceTextBox" Grid.Row="0" Grid.Column="1" Text="0" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Hướng bản mã:" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="OrientationComboBox" Grid.Row="1" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="Phân giác dầm" Tag="bisector" IsSelected="True" />
+                      <ComboBoxItem Content="Vuông góc dầm 1" Tag="perpendicular" />
+                      <ComboBoxItem Content="Vuông góc dầm 2" Tag="perpendicular to beam 2" />
+                      <ComboBoxItem Content="Thẳng đứng Z" Tag="vertical" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Căn chỉnh mốc dầm:" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="AlignmentModeComboBox" Grid.Row="2" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="Đồng phẳng cánh trên" Tag="TopFlange" IsSelected="True" />
+                      <ComboBoxItem Content="Căn giữa tim dầm" Tag="Center" />
+                      <ComboBoxItem Content="Đồng phẳng cánh dưới" Tag="BottomFlange" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Góc hiệu chỉnh (°):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="CorrectionAngleTextBox" Grid.Row="3" Grid.Column="1" Text="0" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <CheckBox Name="CutGeometryCheckBox" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Cắt phẳng đầu dầm (Cut Geometry)" IsChecked="True" VerticalAlignment="Center" Margin="0,8,0,2" ToolTip="Tự động cắt lùi đầu dầm bằng chiều dày bản mã để tránh va chạm hình học." Checked="rprnHSDYw9s" Unchecked="rprnHSDYw9s" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="Thông Số Bản Mã" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều dày t (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="PlateThicknessTextBox" Grid.Row="0" Grid.Column="1" Text="15" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Cách tính kích thước:" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="PlateDimensionTypeComboBox" Grid.Row="1" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="bAAnH2ZJa1R">
+                      <ComboBoxItem Content="Căn giữa - Nhập tổng" Tag="Total - centered" IsSelected="True" />
+                      <ComboBoxItem Content="Nhô từ mép dầm" Tag="Projection" />
+                    </ComboBox>
+                    <TextBlock Name="PlateWidthTitle" Grid.Row="2" Grid.Column="0" Text="Chiều rộng mã W (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="PlateWidthTextBox" Grid.Row="2" Grid.Column="1" Text="490" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Name="PlateHeightTitle" Grid.Row="3" Grid.Column="0" Text="Chiều cao mã H (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="PlateHeightTextBox" Grid.Row="3" Grid.Column="1" Text="495" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Name="ProjTopTitle" Grid.Row="4" Grid.Column="0" Text="Nhô mép trên (mm):" VerticalAlignment="Center" Margin="0,4" Visibility="Collapsed" />
+                    <TextBox Name="ProjTopTextBox" Grid.Row="4" Grid.Column="1" Text="8" HorizontalAlignment="Stretch" Margin="0,4" Visibility="Collapsed" TextChanged="Input_TextChanged" />
+                    <TextBlock Name="ProjBotTitle" Grid.Row="5" Grid.Column="0" Text="Nhô mép dưới (mm):" VerticalAlignment="Center" Margin="0,4" Visibility="Collapsed" />
+                    <TextBox Name="ProjBotTextBox" Grid.Row="5" Grid.Column="1" Text="8" HorizontalAlignment="Stretch" Margin="0,4" Visibility="Collapsed" TextChanged="Input_TextChanged" />
+                    <TextBlock Name="ProjLeftRightTitle" Grid.Row="6" Grid.Column="0" Text="Nhô mép bên (L/R mm):" VerticalAlignment="Center" Margin="0,4" Visibility="Collapsed" />
+                    <Grid Name="ProjLeftRightGrid" Row="6" Column="1" Visibility="Collapsed" Margin="0,4">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <TextBox Name="ProjLeftTextBox" Grid.Column="0" Text="15" Padding="2" TextChanged="Input_TextChanged" />
+                      <TextBox Name="ProjRightTextBox" Grid.Column="2" Text="15" Padding="2" TextChanged="Input_TextChanged" />
+                    </Grid>
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Name="BoltPanel" Visibility="Collapsed" Orientation="Vertical">
+                <GroupBox Header="Thông Số Bu-lông" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Đường kính bu-lông:" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="BoltDiameterComboBox" Grid.Row="0" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="M16" Tag="M16" />
+                      <ComboBoxItem Content="M20" Tag="M20" IsSelected="True" />
+                      <ComboBoxItem Content="M22" Tag="M22" />
+                      <ComboBoxItem Content="M24" Tag="M24" />
+                      <ComboBoxItem Content="M27" Tag="M27" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Tiêu chuẩn (Standard):" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="BoltStandardComboBox" Grid.Row="1" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="DIN 7990" />
+                      <ComboBoxItem Content="ASTM A325" IsSelected="True" />
+                      <ComboBoxItem Content="ASTM A490" />
+                      <ComboBoxItem Content="ISO 4014" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Cấp bền (Grade):" VerticalAlignment="Center" Margin="0,4" />
+                    <ComboBox Name="BoltGradeComboBox" Grid.Row="2" Grid.Column="1" Height="24" Margin="0,4" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="8.8" />
+                      <ComboBoxItem Content="10.9" IsSelected="True" />
+                      <ComboBoxItem Content="10.9S" />
+                      <ComboBoxItem Content="A325" />
+                      <ComboBoxItem Content="A490" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Lắp ráp (Assembly):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="BoltAssemblyTextBox" Grid.Row="3" Grid.Column="1" Text="NaW" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Đảo ngược hướng xỏ:" VerticalAlignment="Center" Margin="0,4" />
+                    <CheckBox Name="BoltInvertedCheckBox" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,4" Click="GeinHyCOtyb" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="Bố Trí Hàng &amp; Dãy Bu-lông" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Số cột mỗi bên bụng dầm:" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="BoltNumPerSideTextBox" Grid.Row="0" Grid.Column="1" Text="1" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Khoảng cách Gauge (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="BoltGaugeTextBox" Grid.Row="1" Grid.Column="1" Text="120" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách cột phụ (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="BoltIntermediateTextBox" Grid.Row="2" Grid.Column="1" Text="50" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Mốc tính khoảng cách:" VerticalAlignment="Center" Margin="0,4" Visibility="Collapsed" />
+                    <ComboBox Name="BoltDistanceFromComboBox" Grid.Row="3" Grid.Column="1" Height="24" Margin="0,4" Visibility="Collapsed" SelectionChanged="LqwnHItOxq9">
+                      <ComboBoxItem Content="Từ mép trên (Top)" Tag="Top" IsSelected="True" />
+                      <ComboBoxItem Content="Từ mép dưới (Bottom)" Tag="Bottom" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Đo liên tiếp (dồn tích):" VerticalAlignment="Center" Margin="0,4" Visibility="Collapsed" />
+                    <CheckBox Name="BoltDistToPreviousCheckBox" Grid.Row="4" Grid.Column="1" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,4" Visibility="Collapsed" Click="GeinHyCOtyb" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="Bố Trí Bu-lông kiểu Tekla" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="130" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Ngoài cánh trên (lên):" VerticalAlignment="Center" Margin="0,4" ToolTip="Do tu canh tren di len, e.g. 60 50" />
+                    <TextBox Name="BoltSpacingsTopTextBox" Grid.Row="0" Grid.Column="1" Text="60" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Ngoài cánh dưới (xuống):" VerticalAlignment="Center" Margin="0,4" ToolTip="Do tu canh duoi di xuong, e.g. 60 50" />
+                    <TextBox Name="BoltSpacingsBottomTextBox" Grid.Row="1" Grid.Column="1" Text="60" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Trong cánh dầm (xuống):" VerticalAlignment="Center" Margin="0,4" ToolTip="Do tu canh tren di xuong trong bung, e.g. 100 2*80 100" />
+                    <TextBox Name="BoltSpacingsInsideTextBox" Grid.Row="2" Grid.Column="1" Text="100 150 100" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBox Name="Group1LinesTextBox" Visibility="Collapsed" Text="2" />
+                    <TextBox Name="Group1StartTextBox" Visibility="Collapsed" Text="60" />
+                    <TextBox Name="Group1IntermTextBox" Visibility="Collapsed" Text="345" />
+                    <TextBox Name="Group2LinesTextBox" Visibility="Collapsed" Text="0" />
+                    <TextBox Name="Group2StartTextBox" Visibility="Collapsed" Text="60" />
+                    <TextBox Name="Group2IntermTextBox" Visibility="Collapsed" Text="345" />
+                    <TextBox Name="Group3LinesTextBox" Visibility="Collapsed" Text="0" />
+                    <TextBox Name="Group3StartTextBox" Visibility="Collapsed" Text="60" />
+                    <TextBox Name="Group3IntermTextBox" Visibility="Collapsed" Text="345" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Name="StiffenerPanel" Visibility="Collapsed" Orientation="Vertical">
+                <GroupBox Header="Tăng Cứng Cánh Trên" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Bật tăng cứng cánh trên:" VerticalAlignment="Center" Margin="0,4" />
+                    <CheckBox Name="StiffenerTopEnabledCheckBox" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,4" Click="GeinHyCOtyb" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều cao H (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerTopHeightTextBox" Grid.Row="1" Grid.Column="1" Text="150" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều dài L (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerTopLengthTextBox" Grid.Row="2" Grid.Column="1" Text="150" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Chiều dày t (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerTopThicknessTextBox" Grid.Row="3" Grid.Column="1" Text="10" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Vát cạnh trong (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerTopInnerChamferTextBox" Grid.Row="4" Grid.Column="1" Text="15" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="Tăng Cứng Cánh Dưới" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Bật tăng cứng cánh dưới:" VerticalAlignment="Center" Margin="0,4" />
+                    <CheckBox Name="StiffenerBottomEnabledCheckBox" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,4" Click="GeinHyCOtyb" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều cao H (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerBottomHeightTextBox" Grid.Row="1" Grid.Column="1" Text="150" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều dài L (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerBottomLengthTextBox" Grid.Row="2" Grid.Column="1" Text="150" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Chiều dày t (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerBottomThicknessTextBox" Grid.Row="3" Grid.Column="1" Text="10" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Vát cạnh trong (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerBottomInnerChamferTextBox" Grid.Row="4" Grid.Column="1" Text="15" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                  </Grid>
+                </GroupBox>
+                <GroupBox Header="Tăng Cứng Bản Bụng" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Bật tăng cứng bản bụng:" VerticalAlignment="Center" Margin="0,4" />
+                    <CheckBox Name="StiffenerWebEnabledCheckBox" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,4" Click="GeinHyCOtyb" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều rộng W (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerWebWidthTextBox" Grid.Row="1" Grid.Column="1" Text="100" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều cao L (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerWebLengthTextBox" Grid.Row="2" Grid.Column="1" Text="150" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Chiều dày t (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerWebThicknessTextBox" Grid.Row="3" Grid.Column="1" Text="10" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Vát cạnh trong (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerWebInnerChamferTextBox" Grid.Row="4" Grid.Column="1" Text="15" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Vát cạnh ngoài (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="StiffenerWebOuterChamferTextBox" Grid.Row="5" Grid.Column="1" Text="15" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+              <StackPanel Name="WeldPanel" Visibility="Collapsed" Orientation="Vertical">
+                <GroupBox Header="Đường Hàn Liên Kết" Margin="0,0,0,10" Padding="8">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Đường hàn bụng aw1 (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="WeldThicknessWebTextBox" Grid.Row="0" Grid.Column="1" Text="6" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Đường hàn cánh aw2 (mm):" VerticalAlignment="Center" Margin="0,4" />
+                    <TextBox Name="WeldThicknessFlangeTextBox" Grid.Row="1" Grid.Column="1" Text="8" HorizontalAlignment="Stretch" Margin="0,4" TextChanged="Input_TextChanged" />
+                  </Grid>
+                </GroupBox>
+              </StackPanel>
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+        <Grid Row="2" Margin="0,10,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="ModelBtn" Grid.Column="0" Content="Dựng Hình" Height="30" Margin="0,0,3,0" Style="{StaticResource PrimaryButtonStyle}" Click="SEUnU91oshv" />
+            <Button Name="BatchModelBtn" Grid.Column="1" Content="Dựng Hàng Loạt" Height="30" Margin="3,0,0,0" Style="{StaticResource PrimaryButtonStyle}" Click="OWonUx8kPYD" />
+          </Grid>
+          <Grid Row="1" Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Name="InheritBtn" Grid.Column="0" Content="Sao Chép Mẫu" Height="26" Margin="0,0,3,0" Style="{StaticResource FlatTransButtonStyle}" Click="XJbnUm8Anjg" />
+            <Button Name="ReSelectBtn" Grid.Column="1" Content="Chọn Cấu Kiện" Height="26" Margin="3,0,0,0" Style="{StaticResource FlatTransButtonStyle}" Click="OwSnUjxu9gq" />
+          </Grid>
+          <Button Name="CloseBtn" Grid.Row="2" Content="Đóng" Height="30" Style="{StaticResource FlatTransButtonStyle}" Click="poTnUNtmL27" />
+        </Grid>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#1E1E2A" CornerRadius="8" Padding="15">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="PreviewTitleTextBlock" Text="PHỐI CẢNH 3D NỐI MẶT BÍCH ĐỐI ĐẦU" FontSize="{StaticResource FontSizeNormal}" FontWeight="Bold" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <CheckBox Name="ShowDimensionsCheckBox" Content="Kích Thước 3D" IsChecked="True" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{StaticResource TextSecondaryBrush}" Click="UVWnH81JNUx" />
+            <TextBlock Name="TransparencyText" Text="Trong suốt: 0%" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <Slider Name="TransparencySlider" Minimum="0" Maximum="80" Value="0" Width="60" VerticalAlignment="Center" Margin="0,0,10,0" ValueChanged="cAYnHg6vIxh" />
+            <Button Content="3D" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Phối cảnh 3D ISO" Click="EybnHaOXUxj" />
+            <Button Content="Trước" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn chính diện (Front)" Click="tjYnHKr17OP" />
+            <Button Content="Cạnh" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn cạnh bên (Side)" Click="CH5nHEXefix" />
+            <Button Content="Trên" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="6,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,3,0" ToolTip="Nhìn từ trên (Top)" Click="DbdnH4bEHBD" />
+            <Button Name="ResetViewBtn" Content="Mặc Định" Style="{StaticResource FlatTransButtonStyle}" Height="24" Padding="8,1" FontSize="10" BorderThickness="0" Background="#1E1E2A" Foreground="{StaticResource TextSecondaryBrush}" ToolTip="Đặt lại góc nhìn mặc định" Click="DK3nHoO6VaW" />
+          </StackPanel>
+        </Grid>
+        <Grid Row="1">
+          <Border Name="ViewportContainer" Background="#13131F" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="5" ClipToBounds="True" MouseWheel="wkCnUi282Is" MouseLeftButtonDown="fC3nUefd8DA" MouseLeftButtonUp="AvnnUl96S3e" MouseMove="fP5nUM76fJu">
+            <Grid>
+              <Viewport3D Name="PreviewViewport" ClipToBounds="True" IsHitTestVisible="False">
+                <Viewport3D.Camera>
+                  <OrthographicCamera x:Name="PreviewCamera" />
+                </Viewport3D.Camera>
+                <ModelVisual3D x:Name="oqVnU78QPjd" />
+              </Viewport3D>
+              <Canvas Name="PreviewCanvas" Background="#00FFFFFF" IsHitTestVisible="False" SizeChanged="fAYnH50uJY5" />
+            </Grid>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

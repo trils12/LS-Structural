@@ -1,0 +1,35 @@
+namespace HtStructural.Addin.Features.Modeling.SteelStair.SolidModel;
+
+public enum StairPartRole
+{
+	Column,
+	EdgeBeam,
+	OuterBeam,
+	InnerBeam,
+	MidBeam,
+	Stringer,
+	Tread,
+	TreadCleat,
+	LandingPlate,
+	RailingPost,
+	Handrail,
+	BasePlate,
+	CapPlate,
+	EndPlate,
+	FinPlate,
+	StringerBasePlate,
+	PostBasePlate,
+	Bolt,
+	AnchorBolt,
+	BentCleat,
+	BentSeat,
+	ChemAnchor,
+	TreadFill,
+	Brace,
+	BraceGusset,
+	SplicePlate,
+	EmbedPlate,
+	SlabSeat,
+	RailingInfill,
+	ToePlate
+}

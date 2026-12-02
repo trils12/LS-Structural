@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Column.SectionDetail.ColumnSectionDetailWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ToMtCtCtHngLot}" SizeToContent="Height" Width="1100" ResizeMode="CanResize" xmlns:sectiondetail="clr-namespace:HtStructural.Addin.Features.Rebar.Column.SectionDetail">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="Column Section" Subtitle="Tạo mặt cắt cột hàng loạt" />
+    <Grid Row="1" Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="380" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0" Margin="0,0,10,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_DanhSchNhmCtGroupPreview}" Grid.Row="0">
+          <DataGrid AutoGenerateColumns="False" Margin="0,3" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="30" VerticalContentAlignment="Center" ItemsSource="{Binding PreviewGroups}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TnNhm}" Width="*" IsReadOnly="True" Binding="{Binding Name}" />
+              <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SLng}" Width="60" IsReadOnly="True" Binding="{Binding Count}" />
+              <DataGridTextColumn Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_Tng}" Width="120" IsReadOnly="True" Binding="{Binding Levels}" />
+              <DataGridTemplateColumn Header="Mặt cắt dọc theo" Width="140">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <ComboBox SelectedValuePath="Element" DisplayMemberPath="DisplayName" VerticalAlignment="Center" SelectedValue="{Binding Direction, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding DataContext.LongitudinalDirections, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </GroupBox>
+        <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TLnSheet}" Grid.Row="1">
+          <StackPanel>
+            <Grid Margin="0,0,0,5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TLnSheet_1}" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,5,0" IsChecked="{Binding PlaceOnSheet}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding SheetNames}" SelectedItem="{Binding SelectedSheetName}" />
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="K/c MCD:" Grid.Column="0" />
+              <TextBox Grid.Column="1" ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KhongCchGiaCcNhmMcdMm}" Text="{Binding ViewSpacing}" />
+              <TextBlock Text="K/c MCN:" Grid.Column="3" />
+              <TextBox Grid.Column="4" ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KhongCchGiaCcMcnMm}" Text="{Binding McnSpacing}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+      <Grid Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ThitLpChung}" Grid.Row="0">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="10" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Cover (mm):" Grid.Column="0" />
+            <TextBox Grid.Column="1" ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ChiuDyLpBTngBoV}" Text="{Binding CoverDepth}" />
+            <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_GpCtGingNhau}" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,5,0,0" IsChecked="{Binding GroupIdenticalColumns}" />
+            <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ChToCtCThp}" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,5,0,0" ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_BtChToViewChoCtVThpTtToViewCho}" IsChecked="{Binding OnlyColumnsWithRebar}" />
+          </Grid>
+        </GroupBox>
+        <Grid Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_MtCtDcMcd}" Grid.Column="0">
+            <StackPanel>
+              <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ToMtCtDc}" Margin="0,0,0,5" IsChecked="{Binding IsCreateLongitudinal}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KiuView}" />
+              <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding SectionTypes}" SelectedItem="{Binding SelectedLongitudinalType}" />
+              <TextBlock Text="View Template:" />
+              <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedLongitudinalTemplate}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_QuyTcTTn}" ToolTip="{}{Mark} = Tên Cột" />
+              <TextBox Text="{Binding LongitudinalViewNameRule}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TL}" Margin="0,5,0,0" />
+              <TextBox ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TLViewVd25125}" Text="{Binding LongitudinalViewScale}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SuMm}" Margin="0,5,0,0" />
+              <TextBox ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SuVngNhnMcdMm}" Text="{Binding LongitudinalViewDepth}" />
+              <Expander Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_MRngVngNhnMm}" IsExpanded="False" Margin="0,5,0,0">
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Text="T:" Grid.Row="0" Grid.Column="0" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding LongitudinalTopOffset}" />
+                  <TextBlock Text="D:" Grid.Row="0" Grid.Column="3" />
+                  <TextBox Grid.Row="0" Grid.Column="4" Text="{Binding LongitudinalBottomOffset}" />
+                  <TextBlock Text="L:" Grid.Row="1" Grid.Column="0" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding LongitudinalLeftOffset}" />
+                  <TextBlock Text="R:" Grid.Row="1" Grid.Column="3" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding LongitudinalRightOffset}" />
+                </Grid>
+              </Expander>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_MtCtNgangMcn}" Grid.Column="1">
+            <StackPanel>
+              <CheckBox Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ToMtCtNgang}" Margin="0,0,0,5" IsChecked="{Binding IsCreateCrossSection}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KiuView}" />
+              <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding DetailTypes}" SelectedItem="{Binding SelectedCrossSectionType}" />
+              <TextBlock Text="View Template:" />
+              <ComboBox DisplayMemberPath="DisplayName" ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedCrossSectionTemplate}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_QuyTcTTn}" ToolTip="{}{Mark}=Tên Cột, {Level}=Tên Tầng, {Index}=Số tt" />
+              <TextBox Text="{Binding CrossSectionViewNameRule}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TL}" Margin="0,5,0,0" />
+              <TextBox ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_TLViewVd20120}" Text="{Binding CrossSectionViewScale}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SuMm}" Margin="0,5,0,0" />
+              <TextBox ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SuVngNhnMcnMm}" Text="{Binding CrossSectionViewDepth}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KiuViewportTrnSheet}" Margin="0,5,0,0" />
+              <ComboBox DisplayMemberPath="Name" ItemsSource="{Binding ViewportTypes}" SelectedItem="{Binding SelectedMcnViewportType}" />
+              <TextBlock Text="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_CchNhCtMm}" />
+              <TextBox ToolTip="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_KhongCchTNhCtXungVTrCt}" Text="{Binding CrossSectionCutOffset}" />
+              <Expander Header="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_MRngVngNhnMm}" IsExpanded="False" Margin="0,5,0,0">
+                <Grid Margin="5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <TextBlock Text="T:" Grid.Row="0" Grid.Column="0" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding CrossSectionTopOffset}" />
+                  <TextBlock Text="D:" Grid.Row="0" Grid.Column="3" />
+                  <TextBox Grid.Row="0" Grid.Column="4" Text="{Binding CrossSectionBottomOffset}" />
+                  <TextBlock Text="L:" Grid.Row="1" Grid.Column="0" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CrossSectionLeftOffset}" />
+                  <TextBlock Text="R:" Grid.Row="1" Grid.Column="3" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding CrossSectionRightOffset}" />
+                </Grid>
+              </Expander>
+            </StackPanel>
+          </GroupBox>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,5,0">
+          <Button Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_Hy}" Width="100" Margin="0,0,10,0" Style="{DynamicResource DangerButtonStyle}" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+          <Button Content="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_ToMtCt}" Width="150" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding RunCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="{x:Static loc:ColumnWallRebarStrings.ColumnSectionDetail_SnSng}" StatusType="Info">
+      <ctrl:StatusFooter.FooterContent>
+        <TextBlock Text="Steel #455A64 + Cyan #00BCD4" FontSize="{StaticResource FontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" />
+      </ctrl:StatusFooter.FooterContent>
+    </ctrl:StatusFooter>
+  </Grid>
+</uicore:BaseWindow>

@@ -1,0 +1,551 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DamMongDetailing_PDngCuHnhHinTiChoCcDmChn" xml:space="preserve"><value>Áp dụng cấu hình hiện tại cho các dầm đã chọn</value></data>
+  <data name="DamMongDetailing_XaTtCThpGi" xml:space="preserve"><value>Xóa tất cả thép giá</value></data>
+  <data name="SecondaryBeamDetailing_ToThp" xml:space="preserve"><value>Tạo Thép</value></data>
+  <data name="SecondaryBeamDetailing_ThpDi" xml:space="preserve"><value>Thép dưới</value></data>
+  <data name="SecondaryBeamDetailing_Text_" xml:space="preserve"><value>✓</value></data>
+  <data name="BeamQuickLayout_KiuBTr_1" xml:space="preserve"><value>Kiểu bố trí:</value></data>
+  <data name="BeamSetting_HSNeoThpDiD" xml:space="preserve"><value>Hệ số neo thép dưới (×D):</value></data>
+  <data name="SlopedBeamDetailing_ThpChTrn_1" xml:space="preserve"><value>Thép chủ trên</value></data>
+  <data name="BeamDetailing_HngDnClick2ThanhThpTrnMtCtToAi" xml:space="preserve"><value>Hướng dẫn: Click 2 thanh thép trên mặt cắt để tạo đai móc</value></data>
+  <data name="DamMongDetailing_Click2ThanhThpTrnMtCtToAi" xml:space="preserve"><value>Click 2 thanh thép trên mặt cắt để tạo đai</value></data>
+  <data name="BeamQuickLayout_LcChiuDiMm" xml:space="preserve"><value>Lọc chiều dài (mm):</value></data>
+  <data name="BeamStirrup_CuHnhBTrThpAiChoTngNhp" xml:space="preserve"><value>Cấu hình bố trí thép đai cho từng nhịp</value></data>
+  <data name="BeamDetailing_XoCuHnhThpTtCFileBeamcfg" xml:space="preserve"><value>Xoá cấu hình thép + tất cả file .beamcfg</value></data>
+  <data name="DamMongDetailing_NgKnh_3" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="DamMongDetailing_NgKnh_2" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="DamMongDetailing_NgKnh_1" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="DamMongDetailing_NgKnh_4" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="BeamDetailing_GomNhmTheoLevel" xml:space="preserve"><value>Gom nhóm theo Level</value></data>
+  <data name="BeamQuickLayout_HSNeoTrn_1" xml:space="preserve"><value>Hệ số neo trên:</value></data>
+  <data name="DamMongDetailing_SaoChpAiQuaNhpKhc" xml:space="preserve"><value>Sao chép đai qua nhịp khác</value></data>
+  <data name="BeamQuickLayout_HSGiaCngNhp_1" xml:space="preserve"><value>Hệ số gia cường nhịp:</value></data>
+  <data name="BeamDetailing_HookAi" xml:space="preserve"><value>Hook đai</value></data>
+  <data name="BeamDetailing_HnhDng" xml:space="preserve"><value>Hình dáng</value></data>
+  <data name="BeamQuickLayout_ChnDmPDng" xml:space="preserve"><value>Chọn dầm áp dụng</value></data>
+  <data name="BeamDetailing_BGi" xml:space="preserve"><value>Bỏ Gối</value></data>
+  <data name="BeamDetailing_Chn" xml:space="preserve"><value>Đã chọn:</value></data>
+  <data name="BeamDetailing_CiT" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="BeamDetailing_ImU" xml:space="preserve"><value>Điểm đầu</value></data>
+  <data name="BeamDetailing_Trc" xml:space="preserve"><value>‹ Trước</value></data>
+  <data name="BeamDetailing_Tip" xml:space="preserve"><value>Tiếp ›</value></data>
+  <data name="BeamDetailing_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="BeamDetailing_SLp" xml:space="preserve"><value>Số lớp</value></data>
+  <data name="BeamQuickLayout_BTrCtThpNhanh" xml:space="preserve"><value>Bố trí cốt thép nhanh</value></data>
+  <data name="DamMongDetailing_XoGiChn" xml:space="preserve"><value>Xoá gối đã chọn</value></data>
+  <data name="SlopedBeamDetailing_VTrTrongMtCt" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="BeamDetailing_NeoTri" xml:space="preserve"><value>Neo trái</value></data>
+  <data name="BeamDetailing_NeoPhi" xml:space="preserve"><value>Neo phải</value></data>
+  <data name="BeamStirrup_PDngCho" xml:space="preserve"><value>Áp dụng cho:</value></data>
+  <data name="BeamSetting_CiTThpDm" xml:space="preserve"><value>Cài đặt Thép Dầm</value></data>
+  <data name="SecondaryBeamDetailing_GnVoComment" xml:space="preserve"><value>Gán vào Comment:</value></data>
+  <data name="BeamStirrup_KiuPhnB" xml:space="preserve"><value>Kiểu phân bố</value></data>
+  <data name="BeamStirrup_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="BeamStirrupCanvas_TnDm" xml:space="preserve"><value>Tên Dầm:</value></data>
+  <data name="BeamStirrupCanvas_LGia" xml:space="preserve"><value>L Giữa</value></data>
+  <data name="SlopedBeamDetailing_DiDmTri" xml:space="preserve"><value>Dài dầm trái</value></data>
+  <data name="SlopedBeamDetailing_DiDmPhi" xml:space="preserve"><value>Dài dầm phải</value></data>
+  <data name="DamMongDetailing_NeoXTri" xml:space="preserve"><value>Neo X trái</value></data>
+  <data name="DamMongDetailing_NeoXPhi" xml:space="preserve"><value>Neo X phải</value></data>
+  <data name="DamMongDetailing_XoCuHnhThpTtCFileBeamcfg" xml:space="preserve"><value>Xoá cấu hình thép + tất cả file .beamcfg</value></data>
+  <data name="BeamDetailing_DanhSchThp_1" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamDetailing_KiuBTr" xml:space="preserve"><value>Kiểu bố trí</value></data>
+  <data name="BeamDetailing_KcGi_1" xml:space="preserve"><value>KC Gối</value></data>
+  <data name="SlopedBeamDetailing_NgKnh_2" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="SlopedBeamDetailing_NgKnh_1" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="SlopedBeamDetailing_ChnLoiThpCnTo" xml:space="preserve"><value>Chọn loại thép cần tạo</value></data>
+  <data name="BeamDetailing_Click2ThanhThpTrnMtCtToAi" xml:space="preserve"><value>Click 2 thanh thép trên mặt cắt để tạo đai</value></data>
+  <data name="SlopedBeamDetailing_HtStructuralBTrThpDmXin" xml:space="preserve"><value>HT Structural - Bố trí Thép Dầm Xiên</value></data>
+  <data name="BeamQuickLayout_LpTrn" xml:space="preserve"><value>Lớp trên:</value></data>
+  <data name="BeamQuickLayout_Lp2_1" xml:space="preserve"><value>Lớp 2:</value></data>
+  <data name="BeamQuickLayout_Lp1_1" xml:space="preserve"><value>Lớp 1:</value></data>
+  <data name="BeamQuickLayout_NgKnh" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="BeamQuickLayout_NuLLt" xml:space="preserve"><value>Nếu L &lt;</value></data>
+  <data name="BeamQuickLayout_HyB_1" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="BeamQuickLayout_BLc_1" xml:space="preserve"><value>Bộ lọc:</value></data>
+  <data name="BeamQuickLayout_TtC_1" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="BeamQuickLayout_ThpAi" xml:space="preserve"><value>Thép đai</value></data>
+  <data name="BeamQuickLayout_ThpCh" xml:space="preserve"><value>Thép chủ</value></data>
+  <data name="BeamDetailing_GiaCngTrn" xml:space="preserve"><value>Gia cường (trên)</value></data>
+  <data name="BeamStirrupCanvas_LpBoV" xml:space="preserve"><value>Lớp bảo vệ:</value></data>
+  <data name="SlopedBeamDetailing_HnhDng" xml:space="preserve"><value>Hình dáng</value></data>
+  <data name="BeamDetailing_PDngThpGiChoTtCDmCHGiTrKhiH" xml:space="preserve"><value>Áp dụng thép giá cho TẤT CẢ dầm có H &gt;= giá trị Khi H</value></data>
+  <data name="BeamQuickLayout_Lp2" xml:space="preserve"><value>Lớp 2:</value></data>
+  <data name="BeamQuickLayout_Lp3" xml:space="preserve"><value>Lớp 3:</value></data>
+  <data name="BeamQuickLayout_Lp1" xml:space="preserve"><value>Lớp 1:</value></data>
+  <data name="BeamQuickLayout_HyB" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="BeamQuickLayout_BLc" xml:space="preserve"><value>Bộ lọc:</value></data>
+  <data name="BeamQuickLayout_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="BeamDetailing_LuCuHnhDmHinTiVoThMc" xml:space="preserve"><value>Lưu cấu hình dầm hiện tại vào thư mục</value></data>
+  <data name="SlopedBeamDetailing_NeoXTri" xml:space="preserve"><value>Neo X trái</value></data>
+  <data name="SlopedBeamDetailing_NeoXPhi" xml:space="preserve"><value>Neo X phải</value></data>
+  <data name="BeamDetailing_TitDin" xml:space="preserve"><value>Tiết diện</value></data>
+  <data name="DamMongDetailing_ImU" xml:space="preserve"><value>Điểm đầu</value></data>
+  <data name="DamMongDetailing_CiT" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="DamMongDetailing_Chn" xml:space="preserve"><value>Đã chọn:</value></data>
+  <data name="DamMongDetailing_BGi" xml:space="preserve"><value>Bỏ Gối</value></data>
+  <data name="DamMongDetailing_Trc" xml:space="preserve"><value>‹ Trước</value></data>
+  <data name="DamMongDetailing_SLp" xml:space="preserve"><value>Số lớp</value></data>
+  <data name="DamMongDetailing_Tip" xml:space="preserve"><value>Tiếp ›</value></data>
+  <data name="DamMongDetailing_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="BeamDetailing_ThmLp1" xml:space="preserve"><value>Thêm Lớp 1</value></data>
+  <data name="BeamDetailing_ThmLp3" xml:space="preserve"><value>Thêm Lớp 3</value></data>
+  <data name="BeamDetailing_ThmLp2" xml:space="preserve"><value>Thêm Lớp 2</value></data>
+  <data name="BeamStirrupCanvas_ThmNhnhNg" xml:space="preserve"><value>Thêm nhánh đứng</value></data>
+  <data name="BeamDetailing_SLng_1" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="BeamSetting_ThngSChung" xml:space="preserve"><value>📐 Thông số chung</value></data>
+  <data name="DamMongDetailing_HtStructuralBTrThpDmChiTit" xml:space="preserve"><value>HT Structural - Bố trí Thép Dầm Chi Tiết</value></data>
+  <data name="BeamStirrupCanvas_Gia" xml:space="preserve"><value>@Giữa</value></data>
+  <data name="BeamStirrupCanvas_LGi" xml:space="preserve"><value>L Gối</value></data>
+  <data name="DamMongDetailing_GiaCngDi" xml:space="preserve"><value>Gia cường (dưới)</value></data>
+  <data name="BeamDetailing_ThngTinThp" xml:space="preserve"><value>Thông tin thép</value></data>
+  <data name="BeamStirrup_HtStructuralBTrAiDm" xml:space="preserve"><value>HT Structural - Bố trí Đai Dầm</value></data>
+  <data name="BeamQuickLayout_NeoThpTiChiuCaoDm" xml:space="preserve"><value>Neo thép tại chiều cao dầm</value></data>
+  <data name="DamMongDetailing_ChnDmPhLmGi" xml:space="preserve"><value>Chọn Dầm Phụ làm Gối</value></data>
+  <data name="BeamDetailing_XoDmPh" xml:space="preserve"><value>Xoá Dầm phụ</value></data>
+  <data name="BeamSetting_ChiuDiThpGiaCngNhpLnVd5L5" xml:space="preserve"><value>Chiều dài thép gia cường nhịp = L/n (VD: 5 → L/5)</value></data>
+  <data name="BeamDetailing_ChnThMcCuHnhTNgLoadsave" xml:space="preserve"><value>Chọn thư mục cấu hình (tự động load/save)</value></data>
+  <data name="SlopedBeamDetailing_KiuBTr" xml:space="preserve"><value>Kiểu bố trí</value></data>
+  <data name="BeamQuickLayout_HSNeoDi" xml:space="preserve"><value>Hệ số neo dưới:</value></data>
+  <data name="BeamDetailing_AiGi" xml:space="preserve"><value>Đai giữ Ø</value></data>
+  <data name="BeamDetailing_DmPh" xml:space="preserve"><value>Dầm phụ</value></data>
+  <data name="BeamDetailing_CpIm" xml:space="preserve"><value>cặp điểm</value></data>
+  <data name="BeamDetailing_NNhp" xml:space="preserve"><value>Đến nhịp</value></data>
+  <data name="BeamDetailing_MtCt" xml:space="preserve"><value>Mặt cắt</value></data>
+  <data name="BeamDetailing_KTip" xml:space="preserve"><value>Kế tiếp</value></data>
+  <data name="BeamDetailing_KiuV" xml:space="preserve"><value>Kiểu vẽ</value></data>
+  <data name="BeamDetailing_KcGi" xml:space="preserve"><value>KC Gối</value></data>
+  <data name="BeamDetailing_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="BeamDetailing_Tn_1" xml:space="preserve"><value>Tên</value></data>
+  <data name="BeamDetailing_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="SecondaryBeamDetailing_PDngCiTChoCcDngChn" xml:space="preserve"><value>Áp dụng cài đặt cho các dòng chọn</value></data>
+  <data name="BeamDetailing_TNhp" xml:space="preserve"><value>Từ nhịp</value></data>
+  <data name="BeamDetailing_XaHt" xml:space="preserve"><value>Xóa hết</value></data>
+  <data name="BeamDetailing_XoGi" xml:space="preserve"><value>Xoá gối</value></data>
+  <data name="DamMongDetailing_ChuynTtCGiCChiuCao0ThnhDmPh" xml:space="preserve"><value>Chuyển tất cả gối có chiều cao &gt; 0 thành dầm phụ</value></data>
+  <data name="BeamStirrupCanvas_MtCtDmCanvas" xml:space="preserve"><value>Mặt cắt Dầm (Canvas)</value></data>
+  <data name="DamMongDetailing_LuCuHnhDmHinTiVoThMc" xml:space="preserve"><value>Lưu cấu hình dầm hiện tại vào thư mục</value></data>
+  <data name="SlopedBeamDetailing_DmPh" xml:space="preserve"><value>Dầm phụ</value></data>
+  <data name="SlopedBeamDetailing_MtCt" xml:space="preserve"><value>Mặt cắt</value></data>
+  <data name="SlopedBeamDetailing_KTip" xml:space="preserve"><value>Kế tiếp</value></data>
+  <data name="SlopedBeamDetailing_KcGi" xml:space="preserve"><value>KC Gối</value></data>
+  <data name="SlopedBeamDetailing_Tn_1" xml:space="preserve"><value>Tên</value></data>
+  <data name="SlopedBeamDetailing_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="SlopedBeamDetailing_XoGi" xml:space="preserve"><value>Xoá gối</value></data>
+  <data name="SlopedBeamDetailing_XaHt" xml:space="preserve"><value>Xóa hết</value></data>
+  <data name="DamMongDetailing_DphQuaDchnh" xml:space="preserve"><value>D.Phụ qua D.Chính</value></data>
+  <data name="DamMongDetailing_GomNhmTheoLevel" xml:space="preserve"><value>Gom nhóm theo Level</value></data>
+  <data name="BeamQuickLayout_LoiBLLt" xml:space="preserve"><value>Loại bỏ L &lt;</value></data>
+  <data name="SlopedBeamDetailing_NeoTri" xml:space="preserve"><value>Neo trái</value></data>
+  <data name="SlopedBeamDetailing_NeoPhi" xml:space="preserve"><value>Neo phải</value></data>
+  <data name="SlopedBeamDetailing_ChnKiuBTrAiChoNhpNyGhi" xml:space="preserve"><value>Chọn kiểu bố trí đai cho nhịp này (Ghi đè)</value></data>
+  <data name="SlopedBeamDetailing_GiaCngTrn" xml:space="preserve"><value>Gia cường (trên)</value></data>
+  <data name="SlopedBeamDetailing_Gc" xml:space="preserve"><value>Góc: </value></data>
+  <data name="SlopedBeamDetailing_Gi" xml:space="preserve"><value>Gối</value></data>
+  <data name="SlopedBeamDetailing_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="SlopedBeamDetailing_Mc" xml:space="preserve"><value>Móc</value></data>
+  <data name="SlopedBeamDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SlopedBeamDetailing_Tn" xml:space="preserve"><value>Tên</value></data>
+  <data name="SlopedBeamDetailing_Xo" xml:space="preserve"><value>Xoá</value></data>
+  <data name="SlopedBeamDetailing_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="BeamStirrup_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="SlopedBeamDetailing_GiaCngLp2Gi" xml:space="preserve"><value>Gia cường lớp 2 (Gối)</value></data>
+  <data name="BeamQuickLayout_NhpBottomAdd_1" xml:space="preserve"><value>Nhịp (Bottom Add):</value></data>
+  <data name="SlopedBeamDetailing_ChnThMcCuHnhTNgLoadsave" xml:space="preserve"><value>Chọn thư mục cấu hình (tự động load/save)</value></data>
+  <data name="BeamDetailing_VTrTrongMtCt" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="BeamQuickLayout_ThpAi_1" xml:space="preserve"><value>Thép đai</value></data>
+  <data name="BeamQuickLayout_ThpCh_1" xml:space="preserve"><value>Thép chủ</value></data>
+  <data name="BeamDetailing_ChiuDiMcBXungUTriMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu trái (mm)</value></data>
+  <data name="BeamDetailing_ChiuDiMcBXungUPhiMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu phải (mm)</value></data>
+  <data name="SlopedBeamDetailing_ThmLp1" xml:space="preserve"><value>Thêm Lớp 1</value></data>
+  <data name="SlopedBeamDetailing_ThmLp2" xml:space="preserve"><value>Thêm Lớp 2</value></data>
+  <data name="SlopedBeamDetailing_ThmLp3" xml:space="preserve"><value>Thêm Lớp 3</value></data>
+  <data name="SlopedBeamDetailing_TitDin" xml:space="preserve"><value>Tiết diện</value></data>
+  <data name="BeamDetailing_DanhSchThp" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamDetailing_GiaCngDi" xml:space="preserve"><value>Gia cường (dưới)</value></data>
+  <data name="BeamQuickLayout_LpTrn_1" xml:space="preserve"><value>Lớp trên:</value></data>
+  <data name="BeamQuickLayout_LcKchThc" xml:space="preserve"><value>Lọc kích thước:</value></data>
+  <data name="BeamQuickLayout_ThpGiaCng" xml:space="preserve"><value>Thép gia cường</value></data>
+  <data name="SlopedBeamDetailing_SLng_1" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="BeamDetailing_ChuynTtCGiCChiuCao0ThnhDmPh" xml:space="preserve"><value>Chuyển tất cả gối có chiều cao &gt; 0 thành dầm phụ</value></data>
+  <data name="BeamStirrup_LmTrnChiuDiGiMm" xml:space="preserve"><value>Làm tròn chiều dài gối (mm):</value></data>
+  <data name="DamMongDetailing_ToThpGiChoDmHinTi" xml:space="preserve"><value>Tạo thép giá cho dầm hiện tại</value></data>
+  <data name="BeamQuickLayout_HSNeoTrn" xml:space="preserve"><value>Hệ số neo trên:</value></data>
+  <data name="SlopedBeamDetailing_XoDmPh" xml:space="preserve"><value>Xoá Dầm phụ</value></data>
+  <data name="BeamSetting_ThpGiaCng" xml:space="preserve"><value>🔩 Thép gia cường</value></data>
+  <data name="DamMongDetailing_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="DamMongDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="DamMongDetailing_Mc" xml:space="preserve"><value>Móc</value></data>
+  <data name="DamMongDetailing_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="DamMongDetailing_Xo" xml:space="preserve"><value>Xoá</value></data>
+  <data name="DamMongDetailing_Gi" xml:space="preserve"><value>Gối</value></data>
+  <data name="DamMongDetailing_Tn" xml:space="preserve"><value>Tên</value></data>
+  <data name="BeamQuickLayout_LpDi_1" xml:space="preserve"><value>Lớp dưới:</value></data>
+  <data name="BeamSetting_HSGiaCngNhpL" xml:space="preserve"><value>Hệ số gia cường nhịp (L/):</value></data>
+  <data name="BeamSetting_NeoThpTiChiuCaoDm" xml:space="preserve"><value>Neo thép tại chiều cao dầm</value></data>
+  <data name="BeamQuickLayout_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="DamMongDetailing_HngDnClick2ThanhThpTrnMtCtToAi" xml:space="preserve"><value>Hướng dẫn: Click 2 thanh thép trên mặt cắt để tạo đai móc</value></data>
+  <data name="BeamSetting_LpBoVBTngMm" xml:space="preserve"><value>Lớp bảo vệ bê tông (mm):</value></data>
+  <data name="BeamDetailing_LpThp_1" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="BeamQuickLayout_NhiuNhpChGiDm_1" xml:space="preserve"><value>Nhiều nhịp - Chỉ gối dầm</value></data>
+  <data name="BeamStirrup_NhpGia" xml:space="preserve"><value>Nhịp giữa</value></data>
+  <data name="BeamQuickLayout_KcGiMm" xml:space="preserve"><value>KC Gối (mm):</value></data>
+  <data name="BeamQuickLayout_KiuBTr" xml:space="preserve"><value>Kiểu bố trí:</value></data>
+  <data name="SecondaryBeamDetailing_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="SecondaryBeamDetailing_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="SecondaryBeamDetailing_BcAi" xml:space="preserve"><value>Bước đai</value></data>
+  <data name="SecondaryBeamDetailing_Ai_1" xml:space="preserve"><value>Đai</value></data>
+  <data name="BeamQuickLayout_Mc_1" xml:space="preserve"><value>Móc:</value></data>
+  <data name="BeamQuickLayout_Lp_1" xml:space="preserve"><value>Lớp:</value></data>
+  <data name="BeamQuickLayout_LpDi" xml:space="preserve"><value>Lớp dưới:</value></data>
+  <data name="BeamQuickLayout_NBTr" xml:space="preserve"><value>Ẩn đã bố trí</value></data>
+  <data name="BeamQuickLayout_ABoV" xml:space="preserve"><value>a bảo vệ:</value></data>
+  <data name="BeamQuickLayout_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="BeamQuickLayout_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="BeamQuickLayout_SLng" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="DamMongDetailing_DanhSchThp_1" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamSetting_HSChiaVngGiL" xml:space="preserve"><value>Hệ số chia vùng gối (L/):</value></data>
+  <data name="BeamSetting_KHiuHng" xml:space="preserve"><value>🧭 Ký hiệu hướng</value></data>
+  <data name="BeamStirrup_OnNhp" xml:space="preserve"><value>Đoạn Nhịp</value></data>
+  <data name="BeamStirrup_AiNhp" xml:space="preserve"><value>Đai nhịp</value></data>
+  <data name="BeamStirrup_GiTri" xml:space="preserve"><value>Gối trái</value></data>
+  <data name="BeamStirrup_GiPhi" xml:space="preserve"><value>Gối phải</value></data>
+  <data name="BeamSetting_LmTrnChiuDiVngGi" xml:space="preserve"><value>Làm tròn chiều dài vùng gối</value></data>
+  <data name="BeamDetailing_ChnLoiThpCnTo" xml:space="preserve"><value>Chọn loại thép cần tạo</value></data>
+  <data name="DamMongDetailing_LuTtCDmVoThMc" xml:space="preserve"><value>Lưu tất cả dầm vào thư mục</value></data>
+  <data name="BeamSetting_AiTreo" xml:space="preserve"><value>Đai treo</value></data>
+  <data name="BeamStirrupCanvas_McAiBao" xml:space="preserve"><value>Móc Đai Bao:</value></data>
+  <data name="BeamQuickLayout_ABoV_1" xml:space="preserve"><value>a bảo vệ:</value></data>
+  <data name="DamMongDetailing_DanhSchDm" xml:space="preserve"><value>Danh sách dầm</value></data>
+  <data name="BeamDetailing_AllDmGi" xml:space="preserve"><value>All Dầm Gối</value></data>
+  <data name="BeamDetailing_AllDmPh" xml:space="preserve"><value>All Dầm Phụ</value></data>
+  <data name="BeamQuickLayout_BChn_1" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="BeamStirrup_ChnLoiAiChnhKhongCch" xml:space="preserve"><value>Chọn loại đai để chỉnh khoảng cách</value></data>
+  <data name="SlopedBeamDetailing_CiT" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="SlopedBeamDetailing_ImU" xml:space="preserve"><value>Điểm đầu</value></data>
+  <data name="SlopedBeamDetailing_Trc" xml:space="preserve"><value>‹ Trước</value></data>
+  <data name="SlopedBeamDetailing_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SlopedBeamDetailing_Tip" xml:space="preserve"><value>Tiếp ›</value></data>
+  <data name="SlopedBeamDetailing_XoDanhSchCChn" xml:space="preserve"><value>Xoá danh sách được chọn</value></data>
+  <data name="BeamSetting_OffsetUDmMm" xml:space="preserve"><value>Offset đầu dầm (mm):</value></data>
+  <data name="BeamQuickLayout_ChDmNhBLt150mm_1" xml:space="preserve"><value>Chỉ dầm nhỏ (b &amp;lt; 150mm)</value></data>
+  <data name="BeamDetailing_NhiuDmGiDm" xml:space="preserve"><value>Nhiều dầm - Gối dầm</value></data>
+  <data name="BeamDetailing_NhiuDmHnHp" xml:space="preserve"><value>Nhiều dầm - Hỗn hợp</value></data>
+  <data name="BeamQuickLayout_HSGiaCngNhp" xml:space="preserve"><value>Hệ số gia cường nhịp:</value></data>
+  <data name="SecondaryBeamDetailing_SLng_1" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="BeamDetailing_BDmPh" xml:space="preserve"><value>Bỏ Dầm Phụ</value></data>
+  <data name="BeamDetailing_KcNhp_1" xml:space="preserve"><value>KC Nhịp</value></data>
+  <data name="BeamSetting_HngKhc" xml:space="preserve"><value>Hướng Khác:</value></data>
+  <data name="DamMongDetailing_GiaCngTrn" xml:space="preserve"><value>Gia cường (trên)</value></data>
+  <data name="BeamDetailing_ImCui" xml:space="preserve"><value>Điểm cuối</value></data>
+  <data name="BeamDetailing_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_McTri" xml:space="preserve"><value>Móc trái</value></data>
+  <data name="BeamDetailing_McPhi" xml:space="preserve"><value>Móc phải</value></data>
+  <data name="BeamDetailing_NSpan" xml:space="preserve"><value>Đến Span</value></data>
+  <data name="BeamDetailing_LuTtC" xml:space="preserve"><value>Lưu tất cả</value></data>
+  <data name="BeamDetailing_LpThp" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="BeamDetailing_KcNhp" xml:space="preserve"><value>KC Nhịp</value></data>
+  <data name="DamMongDetailing_NhiuDmHnHp" xml:space="preserve"><value>Nhiều dầm - Hỗn hợp</value></data>
+  <data name="DamMongDetailing_NhiuDmGiDm" xml:space="preserve"><value>Nhiều dầm - Gối dầm</value></data>
+  <data name="BeamDetailing_OnNeo" xml:space="preserve"><value>Đoạn neo</value></data>
+  <data name="SecondaryBeamDetailing_CiTThngTinThp" xml:space="preserve"><value>Cài đặt thông tin thép</value></data>
+  <data name="BeamDetailing_VTrGi" xml:space="preserve"><value>Vị trí gối</value></data>
+  <data name="BeamDetailing_Text_" xml:space="preserve"><value>📁</value></data>
+  <data name="BeamDetailing_ThpGi" xml:space="preserve"><value>Thép giá</value></data>
+  <data name="BeamDetailing_TSpan" xml:space="preserve"><value>Từ Span</value></data>
+  <data name="BeamDetailing_ToThpGiChoDmHinTi" xml:space="preserve"><value>Tạo thép giá cho dầm hiện tại</value></data>
+  <data name="BeamDetailing_XoTtC" xml:space="preserve"><value>Xoá tất cả</value></data>
+  <data name="BeamQuickLayout_NChaBTr" xml:space="preserve"><value>Ẩn chưa bố trí</value></data>
+  <data name="BeamStirrupCanvas_XaresetAi" xml:space="preserve"><value>Xóa/Reset Đai</value></data>
+  <data name="BeamSetting_ThpVaiB" xml:space="preserve"><value>Thép vai bò</value></data>
+  <data name="SecondaryBeamDetailing_HookVung" xml:space="preserve"><value>Hook Vuông</value></data>
+  <data name="BeamSetting_ChiuDiThpGiaCngGiLnVd5L5" xml:space="preserve"><value>Chiều dài thép gia cường gối = L/n (VD: 5 → L/5)</value></data>
+  <data name="DamMongDetailing_XoCuHnhThpFileBeamcfgDmHinTi" xml:space="preserve"><value>Xoá cấu hình thép + file .beamcfg dầm hiện tại</value></data>
+  <data name="DamMongDetailing_XoDanhSchCChn" xml:space="preserve"><value>Xoá danh sách được chọn</value></data>
+  <data name="DamMongDetailing_1NhpGiDm" xml:space="preserve"><value>1 nhịp - Gối dầm</value></data>
+  <data name="DamMongDetailing_1NhpGiCt" xml:space="preserve"><value>1 nhịp - Gối cột</value></data>
+  <data name="SecondaryBeamDetailing_HtStructuralVThpDmPh" xml:space="preserve"><value>HT Structural - Vẽ Thép Dầm Phụ</value></data>
+  <data name="BeamQuickLayout_MmThBTrUA" xml:space="preserve"><value>mm thì bố trí đều a =</value></data>
+  <data name="BeamSetting_HSChiaNhpVngGiVd4L4" xml:space="preserve"><value>Hệ số chia nhịp vùng gối (VD: 4 → L/4)</value></data>
+  <data name="DamMongDetailing_ChnLoiThpCnTo" xml:space="preserve"><value>Chọn loại thép cần tạo</value></data>
+  <data name="BeamStirrup_NgKnhAi" xml:space="preserve"><value>Đường kính đai</value></data>
+  <data name="DamMongDetailing_LpThp_1" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="DamMongDetailing_LuTtC" xml:space="preserve"><value>Lưu tất cả</value></data>
+  <data name="DamMongDetailing_LpThp" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="DamMongDetailing_KcNhp" xml:space="preserve"><value>KC Nhịp</value></data>
+  <data name="DamMongDetailing_ImCui" xml:space="preserve"><value>Điểm cuối</value></data>
+  <data name="BeamDetailing_1NhpGiCt" xml:space="preserve"><value>1 nhịp - Gối cột</value></data>
+  <data name="BeamDetailing_1NhpGiDm" xml:space="preserve"><value>1 nhịp - Gối dầm</value></data>
+  <data name="DamMongDetailing_OnNeo" xml:space="preserve"><value>Đoạn neo</value></data>
+  <data name="DamMongDetailing_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="DamMongDetailing_McTri" xml:space="preserve"><value>Móc trái</value></data>
+  <data name="DamMongDetailing_McPhi" xml:space="preserve"><value>Móc phải</value></data>
+  <data name="DamMongDetailing_NSpan" xml:space="preserve"><value>Đến Span</value></data>
+  <data name="DamMongDetailing_BDmPh" xml:space="preserve"><value>Bỏ Dầm Phụ</value></data>
+  <data name="DamMongDetailing_XoTtC" xml:space="preserve"><value>Xoá tất cả</value></data>
+  <data name="BeamQuickLayout_ChDmNhBLt150mm" xml:space="preserve"><value>Chỉ dầm nhỏ (b &amp;lt; 150mm)</value></data>
+  <data name="DamMongDetailing_ThpGi" xml:space="preserve"><value>Thép giá</value></data>
+  <data name="DamMongDetailing_Text_" xml:space="preserve"><value>📁</value></data>
+  <data name="DamMongDetailing_TSpan" xml:space="preserve"><value>Từ Span</value></data>
+  <data name="DamMongDetailing_ThpChDi" xml:space="preserve"><value>Thép chủ (dưới)</value></data>
+  <data name="SlopedBeamDetailing_GcNghing" xml:space="preserve"><value>Góc nghiêng: </value></data>
+  <data name="DamMongDetailing_VTrGi" xml:space="preserve"><value>Vị trí gối</value></data>
+  <data name="SlopedBeamDetailing_GiaCngLp2Nhp" xml:space="preserve"><value>Gia cường lớp 2 (Nhịp)</value></data>
+  <data name="DamMongDetailing_ThngTin" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="SecondaryBeamDetailing_KchThc" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="SlopedBeamDetailing_BTrCtThpNhanh" xml:space="preserve"><value>Bố trí cốt thép nhanh</value></data>
+  <data name="BeamStirrup_ShapeAi" xml:space="preserve"><value>Shape đai</value></data>
+  <data name="SecondaryBeamDetailing_PDngChoTtCDm" xml:space="preserve"><value>Áp dụng cho tất cả dầm</value></data>
+  <data name="SecondaryBeamDetailing_ThpTrn" xml:space="preserve"><value>Thép trên</value></data>
+  <data name="BeamSetting_LmTrnVngGiMm" xml:space="preserve"><value>Làm tròn vùng gối (mm):</value></data>
+  <data name="BeamQuickLayout_CiTChung_1" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="SlopedBeamDetailing_XoDmPhChn" xml:space="preserve"><value>Xoá dầm phụ đã chọn</value></data>
+  <data name="BeamQuickLayout_PDng_1" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="SlopedBeamDetailing_GiaCngDi" xml:space="preserve"><value>Gia cường (dưới)</value></data>
+  <data name="DamMongDetailing_XoDmPhChn" xml:space="preserve"><value>Xoá dầm phụ đã chọn</value></data>
+  <data name="BeamQuickLayout_DanhSchDm" xml:space="preserve"><value>Danh sách dầm</value></data>
+  <data name="BeamSetting_ThitLpAi" xml:space="preserve"><value>Thiết lập đai</value></data>
+  <data name="BeamStirrupCanvas_ThmNhnhNgang" xml:space="preserve"><value>Thêm nhánh ngang</value></data>
+  <data name="SlopedBeamDetailing_ChiuDiMcBXungUTriMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu trái (mm)</value></data>
+  <data name="SlopedBeamDetailing_ChiuDiMcBXungUPhiMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu phải (mm)</value></data>
+  <data name="BeamStirrupCanvas_ThngSRi" xml:space="preserve"><value>Thông số Rải</value></data>
+  <data name="BeamQuickLayout_SLng_5" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="BeamQuickLayout_SLng_4" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="BeamQuickLayout_SLng_3" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="BeamQuickLayout_SLng_2" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="BeamQuickLayout_SLng_1" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="SlopedBeamDetailing_LpThp_1" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="BeamSetting_ChiuDiTiThiuCaOnBKemcNeo150mmT" xml:space="preserve"><value>Chiều dài tối thiểu của đoạn bẻ ke/móc neo (150mm theo mặc định)</value></data>
+  <data name="BeamQuickLayout_LcTheoKchThc" xml:space="preserve"><value>Lọc theo kích thước:</value></data>
+  <data name="DamMongDetailing_HookAi" xml:space="preserve"><value>Hook đai</value></data>
+  <data name="DamMongDetailing_HnhDng" xml:space="preserve"><value>Hình dáng</value></data>
+  <data name="SlopedBeamDetailing_ChiuDiThpTrongDmBnPhiMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên phải (mm)</value></data>
+  <data name="SlopedBeamDetailing_ChiuDiThpTrongDmBnTriMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên trái (mm)</value></data>
+  <data name="SecondaryBeamDetailing_CiTThp" xml:space="preserve"><value>Cài đặt thép</value></data>
+  <data name="SecondaryBeamDetailing_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="DamMongDetailing_AllDmGi" xml:space="preserve"><value>All Dầm Gối</value></data>
+  <data name="DamMongDetailing_AllDmPh" xml:space="preserve"><value>All Dầm Phụ</value></data>
+  <data name="SlopedBeamDetailing_VTrTrongMtCt_1" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="BeamDetailing_ThpChTrn" xml:space="preserve"><value>Thép chủ (trên)</value></data>
+  <data name="BeamDetailing_NeoXTri" xml:space="preserve"><value>Bẻ ke Trái</value></data>
+  <data name="BeamDetailing_NeoXPhi" xml:space="preserve"><value>Bẻ ke Phải</value></data>
+  <data name="BeamStirrupCanvas_HtStructuralBTrAiDmCanvas" xml:space="preserve"><value>HT Structural - Bố trí Đai Dầm (Canvas)</value></data>
+  <data name="SecondaryBeamDetailing_MtCtDm" xml:space="preserve"><value>Mặt cắt dầm</value></data>
+  <data name="DamMongDetailing_ChiuDiThpTrongDmBnPhiMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên phải (mm)</value></data>
+  <data name="SecondaryBeamDetailing_MtNgDm" xml:space="preserve"><value>Mặt đứng dầm</value></data>
+  <data name="DamMongDetailing_ChiuDiThpTrongDmBnTriMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên trái (mm)</value></data>
+  <data name="BeamStirrup_ChiuDiNhp" xml:space="preserve"><value>Chiều dài nhịp</value></data>
+  <data name="DamMongDetailing_ThpGiTChiaUTThpChTrnXungDi" xml:space="preserve"><value>Thép giá tự chia đều từ thép chủ trên xuống dưới</value></data>
+  <data name="DamMongDetailing_KcNhp_1" xml:space="preserve"><value>KC Nhịp</value></data>
+  <data name="BeamDetailing_NgKnh_3" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_NgKnh_2" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_NgKnh_1" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_NgKnh_4" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="BeamDetailing_XaTtCThpGi" xml:space="preserve"><value>Xóa tất cả thép giá</value></data>
+  <data name="DamMongDetailing_KcGi_1" xml:space="preserve"><value>KC Gối</value></data>
+  <data name="DamMongDetailing_ChnThMcCuHnhTNgLoadsave" xml:space="preserve"><value>Chọn thư mục cấu hình (tự động load/save)</value></data>
+  <data name="DamMongDetailing_KiuBTr" xml:space="preserve"><value>Kiểu bố trí</value></data>
+  <data name="BeamSetting_KhongCchLpThpMm" xml:space="preserve"><value>Khoảng cách lớp thép (mm):</value></data>
+  <data name="DamMongDetailing_DchnhQuaDph" xml:space="preserve"><value>D.Chính qua D.Phụ</value></data>
+  <data name="BeamDetailing_AutoAnchor" xml:space="preserve"><value>Tự động tính neo</value></data>
+  <data name="BeamQuickLayout_NhiuNhpHnHp" xml:space="preserve"><value>Nhiều nhịp - Hỗn hợp</value></data>
+  <data name="BeamStirrupCanvas_HSNhpLn" xml:space="preserve"><value>Hệ số Nhịp (L/n):</value></data>
+  <data name="BeamDetailing_ThpAiChnh" xml:space="preserve"><value>Thép Đai chính</value></data>
+  <data name="SlopedBeamDetailing_LuTtCDmVoThMc" xml:space="preserve"><value>Lưu tất cả dầm vào thư mục</value></data>
+  <data name="BeamQuickLayout_N" xml:space="preserve"><value>Đến:</value></data>
+  <data name="BeamQuickLayout_T" xml:space="preserve"><value>Từ:</value></data>
+  <data name="SlopedBeamDetailing_ThngTinThp" xml:space="preserve"><value>Thông tin thép</value></data>
+  <data name="BeamQuickLayout_KcNhpMm" xml:space="preserve"><value>KC Nhịp (mm):</value></data>
+  <data name="DamMongDetailing_NeoTri" xml:space="preserve"><value>Neo trái</value></data>
+  <data name="DamMongDetailing_NeoPhi" xml:space="preserve"><value>Neo phải</value></data>
+  <data name="BeamDetailing_XoCuHnhThpFileBeamcfgDmHinTi" xml:space="preserve"><value>Xoá cấu hình thép + file .beamcfg dầm hiện tại</value></data>
+  <data name="BeamDetailing_XoDanhSchCChn" xml:space="preserve"><value>Xoá danh sách được chọn</value></data>
+  <data name="DamMongDetailing_KTip" xml:space="preserve"><value>Kế tiếp</value></data>
+  <data name="DamMongDetailing_KcGi" xml:space="preserve"><value>KC Gối</value></data>
+  <data name="DamMongDetailing_KiuV" xml:space="preserve"><value>Kiểu vẽ</value></data>
+  <data name="DamMongDetailing_NNhp" xml:space="preserve"><value>Đến nhịp</value></data>
+  <data name="DamMongDetailing_MtCt" xml:space="preserve"><value>Mặt cắt</value></data>
+  <data name="DamMongDetailing_DmPh" xml:space="preserve"><value>Dầm phụ</value></data>
+  <data name="DamMongDetailing_CpIm" xml:space="preserve"><value>cặp điểm</value></data>
+  <data name="DamMongDetailing_AiGi" xml:space="preserve"><value>Đai giữ Ø</value></data>
+  <data name="DamMongDetailing_XaHt" xml:space="preserve"><value>Xóa hết</value></data>
+  <data name="DamMongDetailing_XoGi" xml:space="preserve"><value>Xoá gối</value></data>
+  <data name="DamMongDetailing_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="DamMongDetailing_Tn_1" xml:space="preserve"><value>Tên</value></data>
+  <data name="DamMongDetailing_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="DamMongDetailing_TNhp" xml:space="preserve"><value>Từ nhịp</value></data>
+  <data name="BeamSetting_Lu" xml:space="preserve"><value>💾 Lưu</value></data>
+  <data name="SlopedBeamDetailing_XoCuHnhThpDmHinTi" xml:space="preserve"><value>Xoá cấu hình thép dầm hiện tại</value></data>
+  <data name="BeamStirrupCanvas_ThaoTc" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="BeamDetailing_ThpChDi" xml:space="preserve"><value>Thép chủ (dưới)</value></data>
+  <data name="BeamDetailing_ThngTin" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="SecondaryBeamDetailing_DmCChn" xml:space="preserve"><value>Dầm được chọn: </value></data>
+  <data name="DamMongDetailing_PDngTtC" xml:space="preserve"><value>Áp dụng tất cả</value></data>
+  <data name="DamMongDetailing_BTrCtThpNhanh" xml:space="preserve"><value>Bố trí cốt thép nhanh</value></data>
+  <data name="SecondaryBeamDetailing_XoKhiDanhSch" xml:space="preserve"><value>Xoá khỏi danh sách</value></data>
+  <data name="SlopedBeamDetailing_ThpChDi_1" xml:space="preserve"><value>Thép chủ dưới</value></data>
+  <data name="SecondaryBeamDetailing_GnHostMarkVoPartition" xml:space="preserve"><value>Gán Host Mark vào Partition</value></data>
+  <data name="DamMongDetailing_VTrTrongMtCt_1" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="BeamQuickLayout_NeoThpTiChiuCaoDm_1" xml:space="preserve"><value>Neo thép tại chiều cao dầm</value></data>
+  <data name="BeamDetailing_LuTtCDmVoThMc" xml:space="preserve"><value>Lưu tất cả dầm vào thư mục</value></data>
+  <data name="BeamStirrupCanvas_KhongCchChoAiNhnhMm" xml:space="preserve"><value>Khoảng cách cho đai nhánh (mm)</value></data>
+  <data name="DamMongDetailing_DiDmTri" xml:space="preserve"><value>Dài dầm trái</value></data>
+  <data name="DamMongDetailing_DiDmPhi" xml:space="preserve"><value>Dài dầm phải</value></data>
+  <data name="BeamDetailing_DanhSchDm" xml:space="preserve"><value>Danh sách dầm</value></data>
+  <data name="BeamStirrupCanvas_RiUAiNgang" xml:space="preserve"><value>Rải đều đai ngang</value></data>
+  <data name="BeamStirrup_TnDm" xml:space="preserve"><value>Tên Dầm</value></data>
+  <data name="BeamStirrup_AiGi" xml:space="preserve"><value>Đai gối</value></data>
+  <data name="DamMongDetailing_AiCuTo" xml:space="preserve"><value>Đai cấu tạo</value></data>
+  <data name="BeamQuickLayout_GiTopAdd" xml:space="preserve"><value>Gối (Top Add):</value></data>
+  <data name="SlopedBeamDetailing_ThpAiChnh" xml:space="preserve"><value>Thép Đai chính</value></data>
+  <data name="BeamQuickLayout_ThpGiaCng_1" xml:space="preserve"><value>Thép gia cường</value></data>
+  <data name="SecondaryBeamDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SecondaryBeamDetailing_Ai" xml:space="preserve"><value>Đai</value></data>
+  <data name="SecondaryBeamDetailing_Dm" xml:space="preserve"><value>Dầm</value></data>
+  <data name="SecondaryBeamDetailing_Di" xml:space="preserve"><value>Dưới</value></data>
+  <data name="BeamDetailing_PDngTtC" xml:space="preserve"><value>Áp dụng tất cả</value></data>
+  <data name="DamMongDetailing_XoDmPh" xml:space="preserve"><value>Xoá Dầm phụ</value></data>
+  <data name="BeamStirrupCanvas_CuHnhThp" xml:space="preserve"><value>Cấu hình Thép</value></data>
+  <data name="BeamStirrup_OffsetUDmMm" xml:space="preserve"><value>Offset đầu dầm (mm):</value></data>
+  <data name="BeamDetailing_ThpGiTChiaUTThpChTrnXungDi" xml:space="preserve"><value>Thép giá tự chia đều từ thép chủ trên xuống dưới</value></data>
+  <data name="BeamQuickLayout_1NhpGiCt_1" xml:space="preserve"><value>1 nhịp - Gối cột</value></data>
+  <data name="BeamQuickLayout_1NhpGiDm_1" xml:space="preserve"><value>1 nhịp - Gối dầm</value></data>
+  <data name="BeamDetailing_DphQuaDchnh" xml:space="preserve"><value>D.Phụ qua D.Chính</value></data>
+  <data name="BeamQuickLayout_NhiuNhpChGiDm" xml:space="preserve"><value>Nhiều nhịp - Chỉ gối dầm</value></data>
+  <data name="BeamDetailing_ChiuDiThpTrongDmBnPhiMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên phải (mm)</value></data>
+  <data name="BeamDetailing_ChiuDiThpTrongDmBnTriMm" xml:space="preserve"><value>Chiều dài thép trong dầm bên trái (mm)</value></data>
+  <data name="BeamSetting_HSNeoThpTrnD" xml:space="preserve"><value>Hệ số neo thép trên (×D):</value></data>
+  <data name="BeamStirrup_PickLiReset" xml:space="preserve"><value>Pick lại (Reset)</value></data>
+  <data name="SlopedBeamDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="BeamQuickLayout_NgKnh_1" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="SecondaryBeamDetailing_Trn" xml:space="preserve"><value>Trên</value></data>
+  <data name="BeamSetting_GhiVoBin" xml:space="preserve"><value>Ghi vào biến:</value></data>
+  <data name="BeamDetailing_VTrTrongMtCt_1" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="SlopedBeamDetailing_PDngCuHnhHinTiChoCcDmChn" xml:space="preserve"><value>Áp dụng cấu hình hiện tại cho các dầm đã chọn</value></data>
+  <data name="BeamDetailing_SaoChpAiQuaNhpKhc" xml:space="preserve"><value>Sao chép đai qua nhịp khác</value></data>
+  <data name="BeamQuickLayout_MmThKhngBTrGiaCng_1" xml:space="preserve"><value>mm thì không bố trí gia cường</value></data>
+  <data name="BeamDetailing_PDngCuHnhHinTiChoCcDmChn" xml:space="preserve"><value>Áp dụng cấu hình hiện tại cho các dầm đã chọn</value></data>
+  <data name="BeamSetting_NeoNBinCtTrLpBoVSauBKXungYDmTh" xml:space="preserve"><value>Neo đến biên cột trừ lớp bảo vệ, sau đó bẻ kê xuống đáy dầm (theo hình 25d)</value></data>
+  <data name="BeamDetailing_Gi" xml:space="preserve"><value>Gối</value></data>
+  <data name="BeamDetailing_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="BeamDetailing_Mc" xml:space="preserve"><value>Móc</value></data>
+  <data name="BeamDetailing_Lu" xml:space="preserve"><value>Lưu</value></data>
+  <data name="BeamDetailing_Tn" xml:space="preserve"><value>Tên</value></data>
+  <data name="BeamDetailing_Xo" xml:space="preserve"><value>Xoá</value></data>
+  <data name="BeamDetailing_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="BeamQuickLayout_Mc" xml:space="preserve"><value>Móc:</value></data>
+  <data name="BeamQuickLayout_Lp" xml:space="preserve"><value>Lớp:</value></data>
+  <data name="BeamDetailing_BTrThpNhanh" xml:space="preserve"><value>Bố trí thép nhanh</value></data>
+  <data name="BeamQuickLayout_NhiuNhpHnHp_1" xml:space="preserve"><value>Nhiều nhịp - Hỗn hợp</value></data>
+  <data name="SlopedBeamDetailing_ThpChTrn" xml:space="preserve"><value>Thép chủ (trên)</value></data>
+  <data name="BeamQuickLayout_KcNhpMm_1" xml:space="preserve"><value>KC Nhịp (mm):</value></data>
+  <data name="BeamDetailing_XoDmPhChn" xml:space="preserve"><value>Xoá dầm phụ đã chọn</value></data>
+  <data name="BeamDetailing_XaThpGi" xml:space="preserve"><value>Xóa thép giá</value></data>
+  <data name="BeamStirrup_HSChiaVngLx" xml:space="preserve"><value>Hệ số chia vùng (L/x):</value></data>
+  <data name="BeamQuickLayout_HSGiaCngGiLn_1" xml:space="preserve"><value>Hệ số gia cường gối (L/n):</value></data>
+  <data name="BeamDetailing_HtStructuralBTrThpDmChiTit" xml:space="preserve"><value>HT Structural - Bố trí Thép Dầm Chi Tiết</value></data>
+  <data name="DamMongDetailing_SLng_1" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="BeamDetailing_XoGiChn" xml:space="preserve"><value>Xoá gối đã chọn</value></data>
+  <data name="DamMongDetailing_TitDin" xml:space="preserve"><value>Tiết diện</value></data>
+  <data name="DamMongDetailing_ThmLp1" xml:space="preserve"><value>Thêm Lớp 1</value></data>
+  <data name="DamMongDetailing_ThmLp3" xml:space="preserve"><value>Thêm Lớp 3</value></data>
+  <data name="DamMongDetailing_ThmLp2" xml:space="preserve"><value>Thêm Lớp 2</value></data>
+  <data name="DamMongDetailing_VTrTrongMtCt" xml:space="preserve"><value>Vị trí trong mặt cắt</value></data>
+  <data name="DamMongDetailing_PDngThpGiChoTtCDmCHGiTrKhiH" xml:space="preserve"><value>Áp dụng thép giá cho TẤT CẢ dầm có H &gt;= giá trị Khi H</value></data>
+  <data name="DamMongDetailing_ThpChTrn" xml:space="preserve"><value>Thép chủ (trên)</value></data>
+  <data name="SecondaryBeamDetailing_DanhSchDm" xml:space="preserve"><value>Danh sách dầm</value></data>
+  <data name="BeamQuickLayout_HSNeoDi_1" xml:space="preserve"><value>Hệ số neo dưới:</value></data>
+  <data name="BeamSetting_DmPh" xml:space="preserve"><value>🔗 Dầm phụ</value></data>
+  <data name="BeamSetting_McNh" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="BeamSetting_HngX" xml:space="preserve"><value>Hướng X:</value></data>
+  <data name="BeamSetting_HngY" xml:space="preserve"><value>Hướng Y:</value></data>
+  <data name="BeamStirrupCanvas_HnhDng" xml:space="preserve"><value>Hình dạng:</value></data>
+  <data name="DamMongDetailing_ChiuDiMcBXungUTriMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu trái (mm)</value></data>
+  <data name="DamMongDetailing_ChiuDiMcBXungUPhiMm" xml:space="preserve"><value>Chiều dài móc bẻ xuống đầu phải (mm)</value></data>
+  <data name="BeamStirrupCanvas_KiuBTr" xml:space="preserve"><value>Kiểu Bố Trí</value></data>
+  <data name="DamMongDetailing_ThpAiChnh" xml:space="preserve"><value>Thép Đai chính</value></data>
+  <data name="SlopedBeamDetailing_DanhSchThp" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamDetailing_DiDmTri" xml:space="preserve"><value>Dài dầm trái</value></data>
+  <data name="BeamDetailing_DiDmPhi" xml:space="preserve"><value>Dài dầm phải</value></data>
+  <data name="DamMongDetailing_DanhSchThp" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamDetailing_XoImAiPick" xml:space="preserve"><value>Xoá điểm đai đã pick</value></data>
+  <data name="BeamQuickLayout_MmThBTrUA_1" xml:space="preserve"><value>mm thì bố trí đều a =</value></data>
+  <data name="BeamStirrupCanvas_McAiNg" xml:space="preserve"><value>Móc Đai Đứng:</value></data>
+  <data name="SlopedBeamDetailing_GomNhmTheoLevel" xml:space="preserve"><value>Gom nhóm theo Level</value></data>
+  <data name="BeamStirrupCanvas_NgKnhAi" xml:space="preserve"><value>Đường kính đai:</value></data>
+  <data name="SlopedBeamDetailing_ThpChDi" xml:space="preserve"><value>Thép chủ (dưới)</value></data>
+  <data name="BeamQuickLayout_NhpBottomAdd" xml:space="preserve"><value>Nhịp (Bottom Add):</value></data>
+  <data name="SlopedBeamDetailing_ThngTin" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="BeamQuickLayout_GiTopAdd_1" xml:space="preserve"><value>Gối (Top Add):</value></data>
+  <data name="BeamQuickLayout_HSGiaCngGiLn" xml:space="preserve"><value>Hệ số gia cường gối (L/n):</value></data>
+  <data name="BeamSetting_KhongLiTMpCtVoTrong" xml:space="preserve"><value>Khoảng lùi từ mép cột vào trong</value></data>
+  <data name="SlopedBeamDetailing_ImCui" xml:space="preserve"><value>Điểm cuối</value></data>
+  <data name="BeamStirrupCanvas_Gi" xml:space="preserve"><value>@Gối</value></data>
+  <data name="DamMongDetailing_ThngTinThp" xml:space="preserve"><value>Thông tin thép</value></data>
+  <data name="SlopedBeamDetailing_LuTtC" xml:space="preserve"><value>Lưu tất cả</value></data>
+  <data name="SlopedBeamDetailing_LpThp" xml:space="preserve"><value>Lớp thép</value></data>
+  <data name="SlopedBeamDetailing_McTri" xml:space="preserve"><value>Móc trái</value></data>
+  <data name="SlopedBeamDetailing_McPhi" xml:space="preserve"><value>Móc phải</value></data>
+  <data name="SlopedBeamDetailing_KcNhp" xml:space="preserve"><value>KC Nhịp</value></data>
+  <data name="BeamStirrupCanvas_DanhSchNhp" xml:space="preserve"><value>Danh sách Nhịp</value></data>
+  <data name="SlopedBeamDetailing_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="SlopedBeamDetailing_NSpan" xml:space="preserve"><value>Đến Span</value></data>
+  <data name="BeamQuickLayout_KcGiMm_1" xml:space="preserve"><value>KC Gối (mm):</value></data>
+  <data name="SlopedBeamDetailing_Text_" xml:space="preserve"><value>📁</value></data>
+  <data name="SlopedBeamDetailing_TSpan" xml:space="preserve"><value>Từ Span</value></data>
+  <data name="SlopedBeamDetailing_XoTtC" xml:space="preserve"><value>Xoá tất cả</value></data>
+  <data name="BeamSetting_ToAiTreoTiVTrDmPh5Ai50mmMiBn" xml:space="preserve"><value>Tạo đai treo tại vị trí dầm phụ (5 đai @ 50mm mỗi bên)</value></data>
+  <data name="BeamQuickLayout_NuLLt_2" xml:space="preserve"><value>Nếu L &lt;</value></data>
+  <data name="BeamQuickLayout_NuLLt_3" xml:space="preserve"><value>Nếu L &lt;</value></data>
+  <data name="BeamQuickLayout_NuLLt_1" xml:space="preserve"><value>Nếu L &lt;</value></data>
+  <data name="BeamStirrupCanvas_ThngTinDm" xml:space="preserve"><value>Thông tin Dầm</value></data>
+  <data name="SlopedBeamDetailing_XoTtCCuHnhThp" xml:space="preserve"><value>Xoá tất cả cấu hình thép</value></data>
+  <data name="BeamDetailing_ChnDmPhLmGi" xml:space="preserve"><value>Chọn Dầm Phụ làm Gối</value></data>
+  <data name="SlopedBeamDetailing_DanhSchThp_1" xml:space="preserve"><value>Danh sách thép</value></data>
+  <data name="BeamSetting_HSGiaCngGiL" xml:space="preserve"><value>Hệ số gia cường gối (L/):</value></data>
+  <data name="BeamStirrupCanvas_LmTrnLgMm" xml:space="preserve"><value>Làm tròn Lg (mm):</value></data>
+  <data name="BeamSetting_ToThpVaiBTiVTrDmPhGc45ChiuDi30" xml:space="preserve"><value>Tạo thép vai bò tại vị trí dầm phụ (góc 45°, chiều dài 30d/35d)</value></data>
+  <data name="BeamQuickLayout_1NhpGiCt" xml:space="preserve"><value>1 nhịp - Gối cột</value></data>
+  <data name="BeamQuickLayout_1NhpGiDm" xml:space="preserve"><value>1 nhịp - Gối dầm</value></data>
+  <data name="BeamDetailing_DchnhQuaDph" xml:space="preserve"><value>D.Chính qua D.Phụ</value></data>
+  <data name="SlopedBeamDetailing_DanhSchDmXin" xml:space="preserve"><value>Danh sách dầm xiên</value></data>
+  <data name="DamMongDetailing_XoImAiPick" xml:space="preserve"><value>Xoá điểm đai đã pick</value></data>
+  <data name="DamMongDetailing_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="BeamQuickLayout_BTrCtThpNhanh_1" xml:space="preserve"><value>Bố trí cốt thép nhanh</value></data>
+  <data name="DamMongDetailing_XaThpGi" xml:space="preserve"><value>Xóa thép giá</value></data>
+  <data name="BeamStirrupCanvas_ThcHinCreate" xml:space="preserve"><value>THỰC HIỆN (CREATE)</value></data>
+  <data name="BeamDetailing_AiCuTo" xml:space="preserve"><value>Đai cấu tạo</value></data>
+  <data name="BeamQuickLayout_MmThKhngBTrGiaCng" xml:space="preserve"><value>mm thì không bố trí gia cường</value></data>
+  <data name="SlopedBeamDetailing_XoGiChn" xml:space="preserve"><value>Xoá gối đã chọn</value></data>
+  <data name="BeamSetting_OnBKeTiThiuMm" xml:space="preserve"><value>Đoạn bẻ ke tối thiểu (mm):</value></data>
+  <data name="SlopedBeamDetailing_LuCuHnhDmHinTiVoThMc" xml:space="preserve"><value>Lưu cấu hình dầm hiện tại vào thư mục</value></data>
+  </root>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Text.TextLineSyncWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:DetailingStrings.TextLineSync_NgBTextAmpLineStyles}" Height="680" Width="1192" FontSize="{StaticResource FontSizeNormal}" xmlns:text="clr-namespace:HtStructural.Addin.Features.Annotation.Text">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="280" />
+      <ColumnDefinition />
+      <ColumnDefinition Width="385" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,8">
+      <Button Name="btnLoad" Content="{x:Static loc:DetailingStrings.TextLineSync_1NpDLiuTViewChn}" FontWeight="Bold" Padding="12,5" Margin="0,0,8,0" Click="u0mb4nU2eM" />
+      <Button Name="btnApply" Content="{x:Static loc:DetailingStrings.TextLineSync_2ThcHinNgB}" FontWeight="Bold" Padding="12,5" Click="prHbAP2n75" />
+    </StackPanel>
+    <GroupBox Header="{x:Static loc:DetailingStrings.TextLineSync_DanhSchView}" Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <TreeView Name="treeViews" Margin="4" />
+      </ScrollViewer>
+    </GroupBox>
+    <GroupBox Header="{x:Static loc:DetailingStrings.TextLineSync_ChuynITextStyle}" Grid.Row="1" Grid.Column="1" Margin="0,0,8,0">
+      <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="4,2">
+          <TextBlock VerticalAlignment="Center" Text="{x:Static loc:DetailingStrings.TextLineSync_ChuynIHngLot}" Margin="0,0,6,0" />
+          <ComboBox Name="cmbBulkText" Width="123" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,6,0" />
+          <Button Name="btnBulkText" Content="{x:Static loc:DetailingStrings.TextLineSync_PDngCho}" Padding="10,3" Click="x1MbowfdMW" />
+        </StackPanel>
+        <DataGrid Name="gridText" Margin="4" AutoGenerateColumns="False" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" AlternatingRowBackground="{StaticResource RowAltBgBrush}" RowBackground="{StaticResource PanelBgBrush}" HeadersVisibility="Column" ColumnHeaderHeight="28" RowHeight="26" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{x:Static loc:DetailingStrings.TextLineSync_TnNgun}" Width="2*" MinWidth="140" Binding="{Binding Name}" />
+            <DataGridTextColumn Header="SIZE" Width="*" MinWidth="70" Binding="{Binding Size}" />
+            <DataGridTextColumn Header="FONT" Width="*" MinWidth="90" Binding="{Binding Font}" />
+            <DataGridComboBoxColumn x:Name="j3YvC4ntlO" Header="{x:Static loc:DetailingStrings.TextLineSync_ChuynI}" SelectedValuePath="Id" DisplayMemberPath="Name" Width="2*" MinWidth="150" SelectedValueBinding="{Binding TargetId, Mode=TwoWay}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </GroupBox>
+    <GroupBox Header="{x:Static loc:DetailingStrings.TextLineSync_ChuynILineStyle}" Grid.Row="1" Grid.Column="2">
+      <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="4,2">
+          <TextBlock VerticalAlignment="Center" Text="{x:Static loc:DetailingStrings.TextLineSync_ChuynIHngLot}" Margin="0,0,6,0" />
+          <ComboBox Name="cmbBulkLine" Width="108" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,6,0" />
+          <Button Name="btnBulkLine" Content="{x:Static loc:DetailingStrings.TextLineSync_PDngCho}" Padding="10,3" Width="114" Click="KdsbkyKf8B" />
+        </StackPanel>
+        <DataGrid Name="gridLine" Margin="4" AutoGenerateColumns="False" SelectionMode="Extended" SelectionUnit="FullRow" CanUserAddRows="False" AlternatingRowBackground="{StaticResource RowAltBgBrush}" RowBackground="{StaticResource PanelBgBrush}" HeadersVisibility="Column" ColumnHeaderHeight="28" RowHeight="26" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{x:Static loc:DetailingStrings.TextLineSync_TnNgun}" Width="2*" MinWidth="160" Binding="{Binding Name}" />
+            <DataGridComboBoxColumn x:Name="sMiviVpAQ3" Header="{x:Static loc:DetailingStrings.TextLineSync_ChuynI}" SelectedValuePath="Id" DisplayMemberPath="Name" Width="2*" MinWidth="160" SelectedValueBinding="{Binding TargetId, Mode=TwoWay}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </GroupBox>
+    <TextBlock Name="txtStatus" Grid.Row="2" Grid.ColumnSpan="3" Margin="4,8,0,0" TextWrapping="Wrap" FontStyle="Italic" />
+  </Grid>
+</uicore:BaseWindow>

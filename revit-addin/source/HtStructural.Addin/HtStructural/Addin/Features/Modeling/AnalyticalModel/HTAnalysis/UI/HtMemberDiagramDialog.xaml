@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HtMemberDiagramDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrls="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" Width="920" Height="740" MinWidth="820" MinHeight="640" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip" Background="#14151B" Foreground="#E0E2EC" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI" Title="{Binding Title}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="ModernTabItemStyle" TargetType="{x:Type TabItem}">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TabItem}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" BorderThickness="0,0,0,2" BorderBrush="#00FFFFFF" Padding="{TemplateBinding Control.Padding}" Margin="0,0,4,0">
+                <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="TabItem.IsSelected" Value="True">
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#CBD5E1" />
+                  <Setter Property="Foreground" Value="#CBD5E1" />
+                  <Setter TargetName="bd" Property="Border.Background" Value="#20222A" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="QuickJumpBtnStyle" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="#282A34" />
+        <Setter Property="BorderBrush" Value="#3A3D4C" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="3" Padding="{TemplateBinding Control.Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Border.Background" Value="#323544" />
+                  <Setter TargetName="bd" Property="Border.BorderBrush" Value="#CBD5E1" />
+                  <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="BadgeTextStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="#A0A4B8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="ValueTextStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#E0E2EC" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="4,0,12,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12,10,12,10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="1*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,8">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+          <TextBlock FontSize="12.5" FontWeight="Bold" Foreground="#CBD5E1" Margin="0,0,4,0" Text="{Binding MemberType}" />
+          <TextBlock FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,16,0" Text="{Binding MemberName}" />
+          <TextBlock Text="Story:" Style="{StaticResource BadgeTextStyle}" />
+          <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding StoryText}" />
+          <TextBlock Text="Section:" Style="{StaticResource BadgeTextStyle}" />
+          <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding SectionText}" />
+          <TextBlock Text="Length:" Style="{StaticResource BadgeTextStyle}" />
+          <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding LengthText}" />
+        </StackPanel>
+        <DockPanel Grid.Row="1" LastChildFill="True">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+            <TextBlock Text="Combo:" Style="{StaticResource BadgeTextStyle}" Margin="0,0,6,0" />
+            <ComboBox Width="130" Height="24" Background="#070B12" Foreground="#FFFFFFFF" FontSize="11" Margin="0,0,16,0" ItemsSource="{Binding AvailableCases}" SelectedItem="{Binding SelectedCase, Mode=TwoWay}" />
+            <Border Width="1" Height="16" Background="#3A3D4C" Margin="0,0,16,0" VerticalAlignment="Center" />
+            <TextBlock Text="Component:" Style="{StaticResource BadgeTextStyle}" Margin="0,0,6,0" />
+            <RadioButton GroupName="DirectionGroup" Content="Major (V2, M3)" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" Cursor="Hand" IsChecked="{Binding IsMajor, Mode=TwoWay}" />
+            <RadioButton GroupName="DirectionGroup" Content="Minor (V3, M2)" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0" Cursor="Hand" IsChecked="{Binding IsMinor, Mode=TwoWay}" />
+            <Border Width="1" Height="16" Background="#3A3D4C" Margin="0,0,16,0" VerticalAlignment="Center" />
+            <RadioButton GroupName="DisplayModeGroup" Content="Scroll for Values" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" Cursor="Hand" IsChecked="{Binding ScrollForValues, Mode=TwoWay}" />
+            <RadioButton GroupName="DisplayModeGroup" Content="Show Max" Foreground="#E0E2EC" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Cursor="Hand" IsChecked="{Binding ShowMax, Mode=TwoWay}" />
+          </StackPanel>
+          <Border DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#20222A" BorderBrush="#4A5268" BorderThickness="1" CornerRadius="4" Padding="8,3" Visibility="{Binding HasEndOffsets, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="Support Face: " FontSize="10.5" Foreground="#A0A4B8" VerticalAlignment="Center" />
+              <TextBlock FontSize="11" FontWeight="Bold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,10,0" Text="{Binding FaceMText}" />
+              <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFB35C" VerticalAlignment="Center" Text="{Binding FaceVText}" />
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </Grid>
+    </Border>
+    <TabControl Grid.Row="1" Background="#00FFFFFF" BorderThickness="0" Margin="0,0,0,8">
+      <TabItem Header="Biểu đồ nội lực (Diagrams)" Style="{StaticResource ModernTabItemStyle}">
+        <Grid Margin="0,8,0,0">
+          <Grid Visibility="{Binding IsBeam, Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="1*" />
+              <RowDefinition Height="1*" />
+              <RowDefinition Height="1*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Margin="0,0,0,6">
+              <analyticalmodel:MemberDiagramCanvas xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" DiagramType="Shear" DiagramTitle="Shear V2" Unit="kN" ViewModel="{Binding}" />
+            </Border>
+            <Border Grid.Row="1" Margin="0,0,0,6">
+              <analyticalmodel:MemberDiagramCanvas DiagramType="Moment" DiagramTitle="Moment M3" Unit="kNm" ViewModel="{Binding}" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" />
+            </Border>
+            <Border Grid.Row="2" Margin="0,0,0,0">
+              <analyticalmodel:MemberDiagramCanvas DiagramType="Deflection" DiagramTitle="Deflection" Unit="mm" ViewModel="{Binding}" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" />
+            </Border>
+          </Grid>
+          <Grid Visibility="{Binding IsColumn, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="1*" />
+              <ColumnDefinition Width="1*" />
+              <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Margin="0,0,6,0">
+              <analyticalmodel:MemberDiagramCanvas IsVerticalOrientation="True" DiagramType="Axial" DiagramTitle="Axial Force N" Unit="kN" ViewModel="{Binding}" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" />
+            </Border>
+            <Border Grid.Column="1" Margin="0,0,6,0">
+              <analyticalmodel:MemberDiagramCanvas IsVerticalOrientation="True" DiagramType="Shear" DiagramTitle="Shear V" Unit="kN" ViewModel="{Binding}" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" />
+            </Border>
+            <Border Grid.Column="2" Margin="0,0,0,0">
+              <analyticalmodel:MemberDiagramCanvas IsVerticalOrientation="True" DiagramType="Moment" DiagramTitle="Moment M" Unit="kNm" ViewModel="{Binding}" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" />
+            </Border>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Bảng nội lực các Combo" Style="{StaticResource ModernTabItemStyle}">
+        <Border Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,8,0,0">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+              <TextBlock Text="Danh sách nội lực tất cả các tổ hợp tải trọng (Nhấp vào dòng để xem biểu đồ tương ứng):" FontSize="11" Foreground="#A0A4B8" VerticalAlignment="Center" />
+            </StackPanel>
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="#070B12" RowBackground="#14151B" AlternatingRowBackground="#181920" BorderBrush="#282A34" BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#282A34" VerticalGridLinesBrush="#00FFFFFF" HeadersVisibility="Column" FontSize="11.5" Foreground="#E0E2EC" ItemsSource="{Binding ComboForcesTable}" SelectedItem="{Binding SelectedComboRow, Mode=TwoWay}" Visibility="{Binding IsColumn, Converter={StaticResource BoolToVis}}">
+              <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="{x:Type DataGridColumnHeader}">
+                  <Setter Property="Background" Value="#20222A" />
+                  <Setter Property="Foreground" Value="#CBD5E1" />
+                  <Setter Property="FontWeight" Value="SemiBold" />
+                  <Setter Property="Padding" Value="8,6" />
+                  <Setter Property="BorderBrush" Value="#282A34" />
+                  <Setter Property="BorderThickness" Value="0,0,1,1" />
+                </Style>
+              </DataGrid.ColumnHeaderStyle>
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Tổ hợp / Load Case" Width="150" FontWeight="Bold" Binding="{Binding ComboName}" />
+                <DataGridTextColumn Header="N Chân (kN)" Width="95" Binding="{Binding PBotDisplay}" />
+                <DataGridTextColumn Header="N Đỉnh (kN)" Width="95" Binding="{Binding PTopDisplay}" />
+                <DataGridTextColumn Header="Mx Đáy (kNm)" Width="95" Binding="{Binding MxBot, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="Mx Đỉnh (kNm)" Width="95" Binding="{Binding MxTop, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="My Đáy (kNm)" Width="95" Binding="{Binding MyBot, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="My Đỉnh (kNm)" Width="95" Binding="{Binding MyTop, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="Lực cắt V2 (kN)" Width="105" Binding="{Binding V2Display}" />
+                <DataGridTextColumn Header="Lực cắt V3 (kN)" Width="105" Binding="{Binding V3Display}" />
+              </DataGrid.Columns>
+            </DataGrid>
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Background="#070B12" RowBackground="#14151B" AlternatingRowBackground="#181920" BorderBrush="#282A34" BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#282A34" VerticalGridLinesBrush="#00FFFFFF" HeadersVisibility="Column" FontSize="11.5" Foreground="#E0E2EC" ItemsSource="{Binding ComboForcesTable}" SelectedItem="{Binding SelectedComboRow, Mode=TwoWay}" Visibility="{Binding IsBeam, Converter={StaticResource BoolToVis}}">
+              <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="{x:Type DataGridColumnHeader}">
+                  <Setter Property="Background" Value="#20222A" />
+                  <Setter Property="Foreground" Value="#CBD5E1" />
+                  <Setter Property="FontWeight" Value="SemiBold" />
+                  <Setter Property="Padding" Value="8,6" />
+                  <Setter Property="BorderBrush" Value="#282A34" />
+                  <Setter Property="BorderThickness" Value="0,0,1,1" />
+                </Style>
+              </DataGrid.ColumnHeaderStyle>
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Tổ hợp / Load Case" Width="160" FontWeight="Bold" Binding="{Binding ComboName}" />
+                <DataGridTextColumn Header="Lực dọc N (kN)" Width="100" Binding="{Binding PDisplay}" />
+                <DataGridTextColumn Header="M Gối Trái (kNm)" Width="110" Binding="{Binding MLeftDisplay}" />
+                <DataGridTextColumn Header="M Nhịp (kNm)" Width="110" Binding="{Binding MMidDisplay}" />
+                <DataGridTextColumn Header="M Gối Phải (kNm)" Width="110" Binding="{Binding MRightDisplay}" />
+                <DataGridTextColumn Header="V Trái (kN)" Width="95" Binding="{Binding VLeft, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="V Phải (kN)" Width="95" Binding="{Binding VRight, StringFormat='{}{0:F1}'}" />
+                <DataGridTextColumn Header="V Max (kN)" Width="95" Binding="{Binding VMaxDisplay}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Border>
+      </TabItem>
+    </TabControl>
+    <Border Grid.Row="2" Background="#181920" BorderBrush="#282A34" BorderThickness="1" CornerRadius="6" Padding="12,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+          <TextBlock Text="Location:" Style="{StaticResource BadgeTextStyle}" Margin="0,0,6,0" />
+          <TextBox Width="52" Height="24" Background="#070B12" Foreground="#FFFFFFFF" BorderBrush="#3A3D4C" BorderThickness="1" FontSize="11.5" FontWeight="SemiBold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,4,0" Text="{Binding CurrentXText, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Text="m" Style="{StaticResource BadgeTextStyle}" Margin="0,0,8,0" />
+          <Button Content="0" ToolTip="Start (0 - Chân cột/Đầu dầm)" Width="22" Height="22" Margin="0,0,3,0" Style="{StaticResource QuickJumpBtnStyle}" Command="{Binding JumpToStartCommand}" />
+          <Button Content="Face L" ToolTip="Left support face" Height="22" Padding="4,0" Margin="0,0,3,0" Style="{StaticResource QuickJumpBtnStyle}" Command="{Binding JumpToFaceStartCommand}" Visibility="{Binding IsBeam, Converter={StaticResource BoolToVis}}" />
+          <Button Content="L/2" ToolTip="Mid height/span (L/2)" Width="26" Height="22" Margin="0,0,3,0" Style="{StaticResource QuickJumpBtnStyle}" Command="{Binding JumpToMidCommand}" />
+          <Button Content="Mép" ToolTip="Support face / Mép dưới dầm" Height="22" Padding="4,0" Margin="0,0,3,0" Style="{StaticResource QuickJumpBtnStyle}" Command="{Binding JumpToFaceEndCommand}" Visibility="{Binding HasEndOffsets, Converter={StaticResource BoolToVis}}" />
+          <Button Content="L" ToolTip="End (L - Đỉnh cột/Cuối dầm)" Width="22" Height="22" Style="{StaticResource QuickJumpBtnStyle}" Command="{Binding JumpToEndCommand}" />
+        </StackPanel>
+        <Slider Grid.Column="1" Minimum="0" SmallChange="0.02" LargeChange="0.1" VerticalAlignment="Center" Margin="0,0,16,0" Cursor="Hand" Maximum="{Binding Length}" Value="{Binding CurrentX, Mode=TwoWay}" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0" Visibility="{Binding IsBeam, Converter={StaticResource BoolToVis}}">
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="V: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#FFB35C" Text="{Binding CurVText}" />
+            </StackPanel>
+          </Border>
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="M: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#FF5D73" Text="{Binding CurMText}" />
+            </StackPanel>
+          </Border>
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Δ: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#CBD5E1" Text="{Binding CurDeflText}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0" Visibility="{Binding IsColumn, Converter={StaticResource BoolToVis}}">
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="N: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#CBD5E1" Text="{Binding CurNText}" />
+            </StackPanel>
+          </Border>
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="V: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#FFB35C" Text="{Binding CurVText}" />
+            </StackPanel>
+          </Border>
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Mx: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#FF5D73" Text="{Binding CurMxText}" />
+            </StackPanel>
+          </Border>
+          <Border Background="#282A34" CornerRadius="4" Padding="8,3">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="My: " FontSize="11" Foreground="#A0A4B8" />
+              <TextBlock FontSize="11.5" FontWeight="Bold" Foreground="#A855F7" Text="{Binding CurMyText}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <Button Grid.Column="3" Content="Close" IsDefault="True" Width="84" Height="28" Padding="14,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Style="{StaticResource PrimaryButtonStyle}" Cursor="Hand" Click="cWAcTkxki93" />
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

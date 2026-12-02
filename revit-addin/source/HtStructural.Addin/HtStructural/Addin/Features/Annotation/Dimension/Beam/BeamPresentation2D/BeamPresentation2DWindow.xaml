@@ -1,0 +1,362 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.Beam.BeamPresentation2D.BeamPresentation2DWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="Trình Bày Bản Vẽ Dầm 2D" SizeToContent="Height" MinWidth="450" ResizeMode="NoResize" Topmost="True" Width="540" xmlns:beampresentation2d="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.Beam.BeamPresentation2D">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="GroupBoxStyle" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource {x:Type GroupBox}}">
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+      </Style>
+      <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+      </Style>
+      <Style x:Key="TextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="5,3" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelBgBrush}" />
+      </Style>
+      <Style x:Key="ButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="20,5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Control.Background>
+    <SolidColorBrush Color="{DynamicResource BodyBgColor}" />
+  </Control.Background>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <GroupBox Header="Quản Lý Mẫu Cấu Hình (Preset Manager)" Grid.Row="0" Style="{StaticResource GroupBoxStyle}" Margin="0,0,0,8">
+      <StackPanel>
+        <Grid Margin="0,2,0,6">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="95" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Tên cấu hình:" Grid.Column="0" Style="{StaticResource LabelStyle}" />
+          <ComboBox Name="CbPresetConfigs" Grid.Column="1" Height="26" IsEditable="True" VerticalContentAlignment="Center" SelectionChanged="yxAsh2CtjCE" />
+        </Grid>
+        <UniformGrid Rows="1" Columns="4" Margin="0,0,0,5">
+          <Button Name="BtnSavePreset" Content="Lưu mẫu" Height="26" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,4,0" Click="NK0shf4J7Ov" />
+          <Button Name="BtnDeletePreset" Content="Xóa mẫu" Height="26" Style="{StaticResource DefaultButtonStyle}" Margin="2,0,2,0" Click="EO9shIYqJGW" />
+          <Button Name="BtnSelectPresetFolder" Content="Chọn folder" Height="26" Style="{StaticResource DefaultButtonStyle}" Margin="2,0,2,0" Click="iMPshyg36MX" />
+          <Button Name="BtnOpenPresetFolder" Content="Mở folder" Height="26" Style="{StaticResource DefaultButtonStyle}" Margin="4,0,0,0" Click="HSashSVI5Y5" />
+        </UniformGrid>
+        <TextBlock Name="TxtPresetFolderPath" Text="Lưu tại: %APPDATA%\HT-Structural\BeamPresentation2D\Presets" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+      </StackPanel>
+    </GroupBox>
+    <TabControl Grid.Row="1" BorderThickness="0" Background="#00FFFFFF" Margin="0,0,0,10">
+      <TabItem Header="Trình Bày Dầm 2D" Padding="15,6">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="440">
+          <StackPanel Margin="0,10,10,0">
+            <GroupBox Header="Thiết Lập Tạo View &amp; View Template MCD (PX / PY)" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Section View Type MCD PX:" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcdViewTypePx" Grid.Row="0" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                <TextBlock Text="Section View Type MCD PY:" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcdViewTypePy" Grid.Row="1" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                <TextBlock Text="View Template MCD PX:" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcdViewTemplatePx" Grid.Row="2" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                <TextBlock Text="View Template MCD PY:" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcdViewTemplatePy" Grid.Row="3" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                <TextBlock Text="Quy tắc tên View MCD:" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcdNamingRule" Text="CHI TIẾT DẦM {Mark}" Grid.Row="4" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Thông Số Tỷ Lệ &amp; Trình Bày" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Tỷ lệ bản vẽ (1/Scale):" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbScale" Grid.Row="0" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center">
+                  <ComboBoxItem Content="10" />
+                  <ComboBoxItem Content="20" />
+                  <ComboBoxItem Content="25" IsSelected="True" />
+                  <ComboBoxItem Content="32" />
+                  <ComboBoxItem Content="50" />
+                  <ComboBoxItem Content="100" />
+                </ComboBox>
+                <TextBlock Text="Chiều dài nét xiên ngắt thép (mm giấy):" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtCutLength" Text="1.75" Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng hở mép dầm (modelGap) (mm giấy):" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtModelGap" Text="2.0" Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng cách giữa các lớp Tag thép (mm giấy):" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtModelTextHeight" Text="5.5" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng cách giữa các hàng Dim (mm giấy):" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtModelDimGap" Text="6.5" Grid.Row="4" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng cách dim tới tag (mm giấy):" Grid.Row="5" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtModelDimOffset" Text="3.0" Grid.Row="5" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Name="LblSectionOffset" Text="Khoảng cách MCN tới mép Gối (mm thực):" Grid.Row="6" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtSectionOffset" Text="210" Grid.Row="6" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Name="LblTagOffset" Text="Khoảng cách Tag thép chủ tới mép Gối (mm thực):" Grid.Row="7" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtTagOffset" Text="550" Grid.Row="7" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Độ dài khuỷu tag (mm giấy):" Grid.Row="8" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtTagElbowLength" Text="12.0" Grid.Row="8" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Tùy Chọn Trình Bày Bản Vẽ" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Name="ChkDrawCuts" Content="Vẽ nét ngắt xiên đầu thép" Grid.Row="0" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkTagLongitudinal" Content="Tag thép dọc (chủ/gia cường)" Grid.Row="0" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkTagStirrup" Content="Tag thép đai" Grid.Row="1" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkDrawDims" Content="Vẽ các chuỗi Dimension dọc" Grid.Row="1" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkAutoSection" Content="Tự động tạo mặt cắt ngang (MCN)" Grid.Row="2" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnAddToSheet" Content="Đưa MCN vào Sheet (ở bên phải)" Grid.Row="2" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkClear2D" Content="Xoá ghi chú 2D cũ" Grid.Row="3" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkTagElevation" Content="Ghi chú Cao độ dầm (Spot Elevation)" Grid.Row="3" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkDetectPerpBeamAsSupport" Content="Nhận diện dầm vuông góc làm gối khi 2 đầu dầm không có cột/vách" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" IsChecked="False" Margin="0,5" />
+                <CheckBox Name="ChkUseFoundationForTagMcn" Content="Tính Tag thép chủ &amp; MCN từ mép Móng (khi có Đài móng)" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" IsChecked="False" Margin="0,5" Checked="bRZshWuJeAy" Unchecked="bRZshWuJeAy" />
+                <CheckBox Name="ChkSkipRebarSetStirrup" Content="Bỏ qua đai Rebar Set" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" IsChecked="False" Margin="0,5" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Thiết Lập Revit Family &amp; Line Styles" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Kiểu nét vẽ đầu ngắt xiên:" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbLineStyles" Grid.Row="0" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Ký hiệu Tag thép đai:" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbStirrupTagTypes" Grid.Row="1" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Ký hiệu Tag thép dọc (Trái - _T_):" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbLongTagLeftTypes" Grid.Row="2" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Ký hiệu Tag thép dọc (Phải - _P_):" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbLongTagRightTypes" Grid.Row="3" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Kiểu đường Dimension:" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbDimTypes" Grid.Row="4" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Ký hiệu Tag cao độ dầm:" Grid.Row="5" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbSpotElevationTypes" Grid.Row="5" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+                <TextBlock Text="Loại Viewport (Title Block):" Grid.Row="6" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcdViewportType" Grid.Row="6" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+              </Grid>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Cấu Hình Auto MCN Dầm" Padding="15,6">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="520">
+          <StackPanel Margin="0,10,10,0">
+            <GroupBox Header="Cấu Cấu Hình Mẫu (Template)" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Chọn cấu hình mẫu Auto MCN:" Style="{StaticResource LabelStyle}" />
+                <ComboBox Name="CbAutoMcnTemplates" Grid.Column="1" Height="26" VerticalContentAlignment="Center" SelectionChanged="s9vshjIdiig" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Ký Hiệu &amp; Family MCN" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Detail View Type MCN PX:" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnDetailViewTypePx" Grid.Row="0" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" AutomationProperties.Name="Detail View Type MCN PX" />
+                <TextBlock Text="Detail View Type MCN PY:" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnDetailViewTypePy" Grid.Row="1" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" AutomationProperties.Name="Detail View Type MCN PY" />
+                <TextBlock Text="View Template MCN PX:" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnViewTemplatePx" Grid.Row="2" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" AutomationProperties.Name="View Template MCN PX" />
+                <TextBlock Text="View Template MCN PY:" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnViewTemplatePy" Grid.Row="3" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" AutomationProperties.Name="View Template MCN PY" />
+                <TextBlock Text="Tag Thép chủ dầm:" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnMainTagType" Grid.Row="4" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Tag thép chấm (1 cây):" Grid.Row="5" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnSingleRebarTagType" Grid.Row="5" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Tag Thép đai phải:" Grid.Row="6" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnStirrupRightTagType" Grid.Row="6" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Tag Thép đai trái:" Grid.Row="7" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnStirrupLeftTagType" Grid.Row="7" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Tag thép MRA (Nhiều cây):" Grid.Row="8" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnMultiRebarTagType" Grid.Row="8" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Kiểu đường Dimension:" Grid.Row="9" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnDimType" Grid.Row="9" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Ký hiệu Cao độ mặt đứng:" Grid.Row="10" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnSpotType" Grid.Row="10" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Family nét ngắt sàn:" Grid.Row="11" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnBreakLineType" Grid.Row="11" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" />
+                <TextBlock Text="Loại Viewport (Title Block):" Grid.Row="12" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <ComboBox Name="CbMcnViewportType" Grid.Row="12" Grid.Column="1" Height="26" Margin="0,3" VerticalContentAlignment="Center" DisplayMemberPath="Name" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Thông Số Định Vị Ghi Chú MCN" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Khoảng cách đặt Tag thép chủ (X - mm):" Grid.Row="0" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnTagOffset" Text="300" Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Chiều cao chữ Tag (mm giấy):" Grid.Row="1" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnTagHeight" Text="7.0" Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng hở tag tối thiểu (mm giấy):" Grid.Row="2" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnTagPadding" Text="0.5" Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Độ lệch tag tối đa (mm giấy):" Grid.Row="3" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnMaxDeviation" Text="12.0" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Hệ số dịch thép hàng 2 (lần d):" Grid.Row="4" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnRebarOffsetFactor" Text="2.0" Grid.Row="4" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Tag biên cách dầm (mm thực):" Grid.Row="5" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnOuterTagGap" Text="100" Grid.Row="5" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Dim cách Tag thép biên (mm giấy):" Grid.Row="6" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnDimTagOffset" Text="6.0" Grid.Row="6" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+                <TextBlock Text="Khoảng cách giữa các hàng Tag (mm giấy):" Grid.Row="7" Style="{StaticResource LabelStyle}" Margin="0,5" />
+                <TextBox Name="TxtMcnOuterTagSpacing" Text="4.0" Grid.Row="7" Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,3" />
+              </Grid>
+            </GroupBox>
+            <GroupBox Header="Tùy Chọn Thực Hiện MCN" Style="{StaticResource GroupBoxStyle}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Name="ChkMcnCreateDim" Content="Vẽ đường Dimension MCN" Grid.Row="0" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnCreateMainTag" Content="Tag thép chủ dầm" Grid.Row="0" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnCreateStirrupTag" Content="Tag thép đai dầm" Grid.Row="1" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnCreateSideTag" Content="Tag thép hông (cấu tạo)" Grid.Row="1" Grid.Column="1" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnCreateSpot" Content="Ghi chú Cao độ đỉnh dầm" Grid.Row="2" Grid.Column="0" IsChecked="True" Margin="0,5" />
+                <CheckBox Name="ChkMcnCreateBreakLine" Content="Vẽ nét ngắt sàn hai bên" Grid.Row="2" Grid.Column="1" IsChecked="True" Margin="0,5" />
+              </Grid>
+            </GroupBox>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Danh Sách View Chạy" Padding="15,6">
+        <StackPanel Margin="0,10,0,0">
+          <GroupBox Header="Phạm Vi Thực Hiện" Style="{StaticResource GroupBoxStyle}">
+            <StackPanel Margin="0,5">
+              <RadioButton Name="RbActiveView" Content="1. View hiện hành (Active View)" IsChecked="True" Margin="0,4" Checked="h6jshNnPTZu" />
+              <RadioButton Name="RbSelectedViews" Content="2. Các view đang chọn (từ Project Browser hoặc Sheet)" Margin="0,4" Checked="h6jshNnPTZu" />
+              <RadioButton Name="RbActiveSheetViews" Content="3. Sheet hiện hành (tất cả các view dầm trên Sheet)" Margin="0,4" Checked="h6jshNnPTZu" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Danh Sách View Phát Hiện" Style="{StaticResource GroupBoxStyle}">
+            <DockPanel Height="240">
+              <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                <Button Name="BtnSelectAllViews" Content="Chọn tất cả" Height="22" Padding="10,0" Margin="0,0,5,0" Style="{StaticResource ButtonStyle}" FontSize="11" Click="rQTshcYey4N" />
+                <Button Name="BtnUnselectAllViews" Content="Bỏ chọn tất cả" Height="22" Padding="10,0" Style="{StaticResource ButtonStyle}" FontSize="11" Click="hxmshTUYdsG" />
+              </StackPanel>
+              <DataGrid Name="DgViews" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Background="#00FFFFFF" RowBackground="#00FFFFFF" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="None" Foreground="{StaticResource TextPrimaryBrush}">
+                <DataGrid.Columns>
+                  <DataGridCheckBoxColumn Header="Chọn" Width="50" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                  <DataGridTextColumn Header="Tên View" IsReadOnly="True" Width="*" Binding="{Binding ViewName}" />
+                  <DataGridTextColumn Header="Tên Sheet" IsReadOnly="True" Width="120" Binding="{Binding SheetName}" />
+                  <DataGridTextColumn Header="Trạng thái" IsReadOnly="True" Width="100" Binding="{Binding Status}" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </DockPanel>
+          </GroupBox>
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+    <Border Grid.Row="2" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="-15,0,-15,-15" Padding="15,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="216" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="216" />
+        </Grid.ColumnDefinitions>
+        <UniformGrid Grid.Column="0" Rows="1">
+          <Button Content="Đọc cấu hình" Height="26" Style="{StaticResource DefaultButtonStyle}" Margin="0,0,6,0" Click="CRPshrlP6wF" />
+          <Button Content="Lưu cấu hình" Height="26" Style="{StaticResource DefaultButtonStyle}" Click="ijAsh6xJ3yq" />
+        </UniformGrid>
+        <UniformGrid Grid.Column="2" Rows="1">
+          <Button Content="Hủy bỏ" Height="26" Style="{StaticResource DefaultButtonStyle}" Margin="0,0,6,0" Click="NJYshxj0ap1" />
+          <Button Name="BtnRun" Content="Thực hiện" Height="26" Style="{StaticResource PrimaryButtonStyle}" Click="UE3shm93Cyj" />
+        </UniformGrid>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

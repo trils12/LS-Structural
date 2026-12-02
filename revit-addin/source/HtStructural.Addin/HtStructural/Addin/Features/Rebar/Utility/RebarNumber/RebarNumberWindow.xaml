@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.RebarNumber.RebarNumberWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.RebarNumber" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Quản lý số hiệu thép" Height="850" Width="1350" WindowStartupLocation="CenterScreen" Topmost="True" xmlns:rebarnumber="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.RebarNumber">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="350" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Column="0" Grid.Row="0" BorderBrush="#333" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,10,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="CẤU HÌNH ĐỘ ƯU TIÊN" FontWeight="Bold" Margin="0,0,0,10" />
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+          <TextBlock Text="Cấu kiện (Category):" Margin="0,0,0,5" />
+          <ComboBox Height="28" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+        </StackPanel>
+        <GroupBox Grid.Row="2" Header="Thứ tự ưu tiên Loại thép" Margin="0,0,0,10">
+          <Grid Margin="5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ListBox Grid.Column="0" Margin="0,0,5,0" ItemsSource="{Binding CurrentRolesPriority}" SelectedItem="{Binding SelectedRole}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <Button Content="↑" Width="30" Height="30" Margin="0,0,0,5" ToolTip="Di chuyển lên (Tăng ưu tiên)" Command="{Binding MoveUpCommand}" />
+              <Button Content="↓" Width="30" Height="30" ToolTip="Di chuyển xuống (Giảm ưu tiên)" Command="{Binding MoveDownCommand}" />
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="3" Header="Tiêu chí sắp xếp phụ (Sub-rules)" Margin="0">
+          <StackPanel Margin="5">
+            <CheckBox Content="Theo Cao độ chân thép (Cột)" Margin="0,0,0,5" IsChecked="{Binding SortByElevation}" />
+            <CheckBox Content="Theo Đường kính (Lớn → Nhỏ)" Margin="0,0,0,5" IsChecked="{Binding SortByDiameter}" />
+            <CheckBox Content="Theo Chiều dài (Dài → Ngắn)" IsChecked="{Binding SortByLength}" />
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" Grid.Row="0" BorderBrush="#333" BorderThickness="1" CornerRadius="4" Padding="10">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Row="0" Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="Quét Thép Mới" Height="30" Padding="10,0" Command="{Binding ScanRebarsCommand}" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,10,0" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+            <TextBlock Text="Lọc Partition:" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <TextBox Width="70" Height="24" VerticalContentAlignment="Center" Margin="0,0,10,0" Text="{Binding FilterPartition, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Lọc Category:" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <ComboBox Width="100" Height="24" VerticalContentAlignment="Center" Margin="0,0,10,0" SelectedItem="{Binding FilterCategory}" ItemsSource="{Binding FilterCategories}" />
+            <TextBlock Text="Chiều cao dòng:" VerticalAlignment="Center" Margin="0,0,5,0" ToolTip="Nhập số để thay đổi độ dày của dòng DataGrid" />
+            <TextBox Width="35" Height="24" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="0,0,10,0" Text="{Binding RowHeight, UpdateSourceTrigger=PropertyChanged}" />
+            <CheckBox Content="Chỉ hiện thép trùng" VerticalAlignment="Center" Margin="15,0,0,0" Foreground="#FFFF5555" FontWeight="SemiBold" IsChecked="{Binding ShowOnlyConflicts}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+            <TextBlock Text="Bắt đầu từ số hiệu:" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <TextBox Width="50" Height="28" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding StartNumber}" />
+          </StackPanel>
+        </Grid>
+        <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Extended" CanUserResizeRows="True" CanUserResizeColumns="True" ItemsSource="{Binding RebarGroupsView}" RowHeight="{Binding RowHeight}" SelectionChanged="QDdeCvFfnVK">
+          <DataGrid.RowStyle>
+            <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="{x:Type DataGridRow}">
+              <Setter Property="Background" Value="{Binding RowGroupColor}" />
+            </Style>
+          </DataGrid.RowStyle>
+          <DataGrid.Columns>
+            <DataGridCheckBoxColumn Header="Chọn" Width="50" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+            <DataGridTextColumn Header="Partition" Width="100" IsReadOnly="True" FontWeight="SemiBold" Binding="{Binding PartitionName}" />
+            <DataGridTextColumn Header="Category" Width="85" IsReadOnly="True" Binding="{Binding CategoryName}" />
+            <DataGridTemplateColumn Header="Hình dạng" Width="*" MinWidth="150">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Image Stretch="Uniform" Margin="2" ToolTip="Bending Detail" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Source="{Binding ShapeImage}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Vai trò" Width="180" IsReadOnly="True" Binding="{Binding RoleMatched}" />
+            <DataGridTextColumn Header="Số Cũ" Width="60" IsReadOnly="True" Binding="{Binding OldNumber}" />
+            <DataGridTextColumn Header="Số Mới" Width="60" FontWeight="Bold" Binding="{Binding NewNumber}" />
+            <DataGridTextColumn Header="Phi" Width="50" IsReadOnly="True" Binding="{Binding Diameter}" />
+            <DataGridTextColumn Header="SL" Width="50" IsReadOnly="True" Binding="{Binding Count}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontStyle="Italic" Text="{Binding StatusMessage}" />
+        <CheckBox Grid.Column="1" Content="Chỉ quét Category đang cấu hình" VerticalAlignment="Center" Margin="0,0,15,0" ToolTip="Quét thép và đánh số ưu tiên cho category đang setup (VD: Dầm)" IsChecked="{Binding ApplyOnlyToSelectedCategory}" />
+        <Button Grid.Column="2" Content="ÁP DỤNG SỐ HIỆU MỚI" Width="160" Height="35" HorizontalAlignment="Right" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ApplyNumberingCommand}" />
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

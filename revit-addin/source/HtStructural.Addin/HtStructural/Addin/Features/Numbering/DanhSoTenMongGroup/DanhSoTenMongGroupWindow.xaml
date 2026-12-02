@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Numbering.DanhSoTenMongGroup.DanhSoTenMongGroupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Đánh số Tên Móng tự động" Height="550" Width="800" WindowStartupLocation="CenterScreen" xmlns:danhsotenmonggroup="clr-namespace:HtStructural.Addin.Features.Numbering.DanhSoTenMongGroup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="280" />
+      <ColumnDefinition Width="10" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <GroupBox Header="1. Tiêu chí Gom nhóm móng" Margin="0,0,0,10">
+          <StackPanel Margin="5">
+            <CheckBox Content="Cùng Type cấu kiện" Margin="0,2" IsChecked="{Binding GroupByType, UpdateSourceTrigger=PropertyChanged}" />
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Content="Cùng Thể tích (m³), sai số:" VerticalAlignment="Center" IsChecked="{Binding GroupByVolume, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBox Grid.Column="1" Text="{Binding VolumeTolerance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding GroupByVolume}" />
+            </Grid>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Content="Cùng Diện tích mặt trên (m²), sai số:" VerticalAlignment="Center" IsChecked="{Binding GroupByArea, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBox Grid.Column="1" Text="{Binding AreaTolerance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding GroupByArea}" />
+            </Grid>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+              </Grid.ColumnDefinitions>
+              <CheckBox Content="Cùng Chiều dày móng (mm), sai số:" VerticalAlignment="Center" IsChecked="{Binding GroupByThickness, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBox Grid.Column="1" Text="{Binding ThicknessTolerance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding GroupByThickness}" />
+            </Grid>
+            <TextBlock Text="Các móng có hình dạng và kích thước nằm trong khoảng sai số sẽ được gom chung một tên (Ví dụ: M1, M2...)." TextWrapping="Wrap" Margin="0,5,0,0" Foreground="{StaticResource TextSecondaryBrush}" FontStyle="Italic" FontSize="11" />
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Header="2. Cấu trúc Tên" Margin="0,0,0,10">
+          <StackPanel Margin="5">
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Định dạng tên:" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding NameFormat, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <TextBlock Text="Mặc định: {T}{P}{N}{S}&#xA;{T}: Tiền tố tầng (Level)&#xA;{P}: Tiền tố móng (Prefix)&#xA;{N}: Số thứ tự nhóm (1,2,3...)&#xA;{S}: Chỉ số duy nhất (tùy chọn)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="100,2,0,5" />
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Tiền tố {P}:" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Hậu tố:" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding Suffix, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Tiền tố tầng {T}:" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" ToolTip="Để trống sẽ tự lấy tên Level của móng" Text="{Binding LevelPrefix, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Bắt đầu từ số:" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding StartNumber, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+    <GroupBox Grid.Column="2" Header="Danh sách xem trước (Preview)" Margin="0,0,0,10">
+      <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" HeadersVisibility="Column" SelectionMode="Single" ItemsSource="{Binding Previews}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Mark Mới" Width="80" FontWeight="Bold" Binding="{Binding NewMark}" />
+          <DataGridTextColumn Header="Nhóm" Width="70" Binding="{Binding GroupName}" />
+          <DataGridTextColumn Header="Tên Cấu Kiện" Width="120" Binding="{Binding ElementName}" />
+          <DataGridTextColumn Header="Mark Cũ" Width="80" Binding="{Binding OldMark}" />
+          <DataGridTextColumn Header="Thể Tích (m3)" Width="80" Binding="{Binding Volume}" />
+          <DataGridTextColumn Header="C.Dày (mm)" Width="80" Binding="{Binding Thickness}" />
+          <DataGridTextColumn Header="Type" Width="120" Binding="{Binding TypeName}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </GroupBox>
+    <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Hủy" Style="{StaticResource StandardButtonStyle}" Width="100" Margin="0,0,10,0" Command="{Binding CancelCommand}" />
+      <Button Content="Thực thi" Style="{StaticResource PrimaryButtonStyle}" Width="120" Command="{Binding ApplyCommand}" />
+    </StackPanel>
+  </Grid>
+</local_core:BaseWindow>

@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Selection.CategoryAppearance.CategoryAppearanceWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Category Appearance" Height="560" Width="1000" ResizeMode="CanResizeWithGrip" xmlns:categoryappearance="clr-namespace:HtStructural.Addin.Features.Selection.CategoryAppearance">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="20,16">
+      <TextBlock Text="Category Appearance" FontSize="{StaticResource FontSizeTitle}" FontWeight="Bold" Foreground="#FFFFFFFF" />
+    </Border>
+    <Grid Row="1" Margin="20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="260" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="240" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="{x:Static loc:GeneralStrings.CategoryAppearance_DanhSchCategory}" Style="{StaticResource SubHeaderTextStyle}" Margin="0,0,0,8" />
+          <ListBox Name="CategoryListBox" Grid.Row="1" SelectionMode="Extended" Background="{StaticResource PanelBgBrush}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal" Margin="4,2">
+                  <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                  <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding DisplayName}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+      <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="{StaticResource BorderBrush}" Width="2" />
+      <Border Grid.Column="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12">
+        <DataGrid Name="CategoryPreviewGrid" AutoGenerateColumns="False" HeadersVisibility="Column" CanUserResizeRows="False" CanUserAddRows="False" SelectionMode="Extended" SelectionUnit="FullRow" IsReadOnly="True" ColumnWidth="SizeToCells" CanUserResizeColumns="True" EnableRowVirtualization="True" EnableColumnVirtualization="True" HorizontalScrollBarVisibility="Auto">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Type" Width="SizeToCells" Binding="{Binding Type}" />
+            <DataGridTextColumn Header="Category" Width="SizeToCells" Binding="{Binding Category}" />
+            <DataGridTextColumn Header="Material" Width="SizeToCells" Binding="{Binding Material}" />
+            <DataGridTextColumn Header="Mark" Width="SizeToCells" Binding="{Binding Mark}" />
+            <DataGridTextColumn Header="Comment" Width="SizeToCells" Binding="{Binding Comment}" />
+            <DataGridTextColumn Header="Id" Width="SizeToCells" Binding="{Binding ElementIdString}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+      <Border Grid.Column="4" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12">
+        <StackPanel Orientation="Vertical">
+          <TextBlock Text="{x:Static loc:GeneralStrings.CategoryAppearance_GnTrongSut}" Style="{StaticResource SubHeaderTextStyle}" Margin="0,0,0,8" />
+          <TextBox Name="TxtTransparency" Text="0" HorizontalContentAlignment="Center" Margin="0,0,0,8" />
+          <Button Name="BtnAssignTransparency" Content="{x:Static loc:GeneralStrings.CategoryAppearance_GnTrongSut}" Height="34" Margin="0,0,0,16" Click="Xcg5CsIKrV" />
+          <TextBlock Text="{x:Static loc:GeneralStrings.CategoryAppearance_GnMu}" Style="{StaticResource SubHeaderTextStyle}" Margin="0,0,0,8" />
+          <Border Name="SelectedColorPreview" Width="48" Height="24" Margin="0,0,0,8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="2" Background="#00FFFFFF" HorizontalAlignment="Left" />
+          <Button Name="BtnAssignColor" Content="{x:Static loc:GeneralStrings.CategoryAppearance_GnMu}" Height="34" Margin="0,0,0,16" Click="Ynx5iQlMCl" />
+          <TextBlock Text="{x:Static loc:GeneralStrings.CategoryAppearance_VtLiuHngLot}" Style="{StaticResource SubHeaderTextStyle}" Margin="0,0,0,8" />
+          <ComboBox Name="CmbMaterial" DisplayMemberPath="Name" Margin="0,0,0,8" />
+          <Button Name="BtnAssignMaterial" Content="{x:Static loc:GeneralStrings.CategoryAppearance_GnVtLiu}" Height="34" Click="W115s6sag3" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,16">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="BtnApply" Content="{x:Static loc:GeneralStrings.CategoryAppearance_PDng}" Margin="0,0,12,0" MinWidth="100" Height="34" Click="c4m5e8rQcc" />
+        <Button Name="BtnReset" Content="{x:Static loc:GeneralStrings.CategoryAppearance_KhiPhcView}" Margin="0,0,12,0" MinWidth="100" Height="34" Click="XUU5ldmQ48" />
+        <Button Name="BtnCancel" Content="{x:Static loc:GeneralStrings.CategoryAppearance_HuB}" Style="{StaticResource PrimaryButtonStyle}" MinWidth="100" Height="34" Click="kZX59bS4WM" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

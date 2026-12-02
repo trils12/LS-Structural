@@ -1,0 +1,543 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="CreateGridAndLevel_PreviewScrollZoomDragPan" xml:space="preserve"><value>Preview (Scroll để zoom, Drag để pan)</value></data>
+  <data name="CreateGridAndLevel_Xa" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_Tn" xml:space="preserve"><value>Tên</value></data>
+  <data name="SectionManager_TnTitDin_4" xml:space="preserve"><value>Tên Tiết diện</value></data>
+  <data name="SectionManager_TnTitDin_3" xml:space="preserve"><value>Tên Tiết diện</value></data>
+  <data name="SectionManager_TnTitDin_2" xml:space="preserve"><value>Tên Tiết diện</value></data>
+  <data name="SectionManager_TnTitDin_1" xml:space="preserve"><value>Tên Tiết diện</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm_1" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm_3" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm_2" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm_5" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm_4" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="LanhTo_LoiCa" xml:space="preserve"><value>Loại Cửa</value></data>
+  <data name="CreateGridAndLevel_LiPhngY_1" xml:space="preserve"><value>Lưới Phương Y</value></data>
+  <data name="CreateGridAndLevel_LiPhngX_1" xml:space="preserve"><value>Lưới Phương X</value></data>
+  <data name="SectionManager_VD200_1" xml:space="preserve"><value>Ví dụ: 200</value></data>
+  <data name="ModelFoundation_TMngLchTm" xml:space="preserve"><value>Đặt móng lệch tâm</value></data>
+  <data name="AlignFloorToBeam_TNgChnSnTTmDm" xml:space="preserve"><value>Tự động (Chọn Sàn -&gt; Tự tìm dầm)</value></data>
+  <data name="ModelFoundation_OffsetBTngLtMm" xml:space="preserve"><value>Offset bê tông lót (mm):</value></data>
+  <data name="SplitColumnByLevel_ColStatus" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="SplitColumnByLevel_LblCutOffset" xml:space="preserve"><value>Offset nhát cắt (mm):</value></data>
+  <data name="PileCapFromCad_NhnBtChDiChuynSauKoDchVngNhn" xml:space="preserve"><value>Nhấn để bật chế độ di chuyển, sau đó kéo để dịch vùng nhìn</value></data>
+  <data name="CreateGridFromCad_DngChAbc_3" xml:space="preserve"><value>Dùng chữ (A,B,C...)</value></data>
+  <data name="CreateGridFromCad_DngChAbc_2" xml:space="preserve"><value>Dùng chữ (A,B,C...)</value></data>
+  <data name="CreateGridFromCad_DngChAbc_1" xml:space="preserve"><value>Dùng chữ (A,B,C...)</value></data>
+  <data name="ModelFoundation_ChnThamSNgKnhD" xml:space="preserve"><value>Chọn tham số đường kính (D):</value></data>
+  <data name="CreateGridAndLevel_PreviewScrollZoomDragPan_3" xml:space="preserve"><value>Preview (Scroll để zoom, Drag để pan)</value></data>
+  <data name="CreateGridAndLevel_PreviewScrollZoomDragPan_2" xml:space="preserve"><value>Preview (Scroll để zoom, Drag để pan)</value></data>
+  <data name="CreateGridAndLevel_PreviewScrollZoomDragPan_1" xml:space="preserve"><value>Preview (Scroll để zoom, Drag để pan)</value></data>
+  <data name="ModelFoundation_MpCcTiMpIB" xml:space="preserve"><value>Mép cọc tới mép đài (B):</value></data>
+  <data name="SectionManager_ChnFamilyVParameter" xml:space="preserve"><value>Chọn Family và Parameter</value></data>
+  <data name="JoinCollinearBeams_NiDmCngTitDin" xml:space="preserve"><value>Nối dầm cùng tiết diện</value></data>
+  <data name="CreateGridAndLevel_ToLevel_1" xml:space="preserve"><value>✨ Tạo Level</value></data>
+  <data name="CreateGridAndLevel_ToLevel_3" xml:space="preserve"><value>✨ Tạo Level</value></data>
+  <data name="CreateGridAndLevel_ToLevel_2" xml:space="preserve"><value>Tạo Level</value></data>
+  <data name="PileCapFromCad_ICcTCad" xml:space="preserve"><value>Đài Cọc Từ CAD</value></data>
+  <data name="CreateGridAndLevel_ToLiVLevel" xml:space="preserve"><value>Tạo Lưới và Level</value></data>
+  <data name="CreateGridAndLevel_Thm" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridAndLevel_LiX" xml:space="preserve"><value>Lưới X</value></data>
+  <data name="CreateGridAndLevel_LiY" xml:space="preserve"><value>Lưới Y</value></data>
+  <data name="PileCapFromCad_LcLayerRegex" xml:space="preserve"><value>Lọc Layer (Regex)</value></data>
+  <data name="CreateGridAndLevel_ChaChnIm_1" xml:space="preserve"><value>Chưa chọn điểm</value></data>
+  <data name="LanhTo_ToDm" xml:space="preserve"><value>Tạo Dầm</value></data>
+  <data name="ShaftOpening_KiuNg" xml:space="preserve"><value>Kiểu đường:</value></data>
+  <data name="CadColumn_HnhDng" xml:space="preserve"><value>Hình dạng</value></data>
+  <data name="AlignStructuralElements_Ct" xml:space="preserve"><value>Cột</value></data>
+  <data name="AlignStructuralElements_Dm" xml:space="preserve"><value>Dầm</value></data>
+  <data name="AlignStructuralElements_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LanhTo_ChnFamilyDm" xml:space="preserve"><value>Chọn Family Dầm:</value></data>
+  <data name="BeamSystemFromRoof_3OffsetAmpGhiCh" xml:space="preserve"><value>3. Offset &amp;amp; ghi chú</value></data>
+  <data name="ModelColumn_Giadi" xml:space="preserve"><value>Giữa-Dưới</value></data>
+  <data name="ModelColumn_Ditri" xml:space="preserve"><value>Dưới-Trái</value></data>
+  <data name="ModelColumn_Diphi" xml:space="preserve"><value>Dưới-Phải</value></data>
+  <data name="CreateGridAndLevel_ToLevel" xml:space="preserve"><value>Tạo Level</value></data>
+  <data name="CreateGridAndLevel_ToNhanh" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="BeamSystemFromRoof_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="BeamSystemFromRoof_Bt" xml:space="preserve"><value>Bật</value></data>
+  <data name="BeamSystemFromRoof_Lp" xml:space="preserve"><value>Lớp</value></data>
+  <data name="BeamSystemFromRoof_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="CadColumn_ChnTtC" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="AutoFloorCreation_XaSnBinExteriorWaste" xml:space="preserve"><value>Xóa sàn biên (Exterior Waste)</value></data>
+  <data name="PileCapFromCad_QutTngVng" xml:space="preserve"><value>Quét từng vùng</value></data>
+  <data name="CreateGridFromCad_DngChAbc" xml:space="preserve"><value>Dùng chữ (A,B,C...)</value></data>
+  <data name="CreateGridFromCad_ChnCadVLayer_1" xml:space="preserve"><value>Chọn CAD và Layer</value></data>
+  <data name="AlignFloorToBeam_ChnChnhXcCnhSnVMtDmCnChnh" xml:space="preserve"><value>Chọn chính xác cạnh sàn và mặt dầm để căn chỉnh.</value></data>
+  <data name="CreateGridFromCad_ONgcThTNhS_1" xml:space="preserve"><value>Đảo Ngược Thứ Tự Đánh Số</value></data>
+  <data name="ShaftOpening_Cao" xml:space="preserve"><value>Cao độ</value></data>
+  <data name="CreateGridAndLevel_DngChCiABC" xml:space="preserve"><value>Dùng chữ cái (A, B, C...)</value></data>
+  <data name="ModelColumn_VTrCaCtSoViGiaoImLiChn" xml:space="preserve"><value>(Vị trí của cột so với giao điểm lưới chọn)</value></data>
+  <data name="SplitColumnByLevel_ColLevel" xml:space="preserve"><value>Tầng</value></data>
+  <data name="PileCapFromCad_KhongCchTiAGia2ImNiThnhNgLinNu" xml:space="preserve"><value>Khoảng cách tối đa giữa 2 điểm để nối thành đường liền. Nếu không join được, thử tăng giá trị này lên 800, 1000, hoặc cao hơn.</value></data>
+  <data name="CreateGridFromCad_LayerTrc" xml:space="preserve"><value>Layer Trục:</value></data>
+  <data name="SplitColumnByLevel_MsgCancelled" xml:space="preserve"><value>Đã hủy — không có thay đổi nào được ghi.</value></data>
+  <data name="CadColumn_ChaChnIm" xml:space="preserve"><value>Chưa chọn điểm</value></data>
+  <data name="SplitColumnByLevel_ChkCountDimensions" xml:space="preserve"><value>Đếm cả dimension (chậm)</value></data>
+  <data name="SplitColumnByLevel_GuideInstructionWall" xml:space="preserve"><value>Chọn các vách cần chia</value></data>
+  <data name="ModelFoundation_LoiCcStructuralFoundation" xml:space="preserve"><value>Loại cọc (Structural Foundation):</value></data>
+  <data name="CreateGridFromCad_LayerTrc_1" xml:space="preserve"><value>Layer Trục:</value></data>
+  <data name="AlignStructuralElements_TyChnCnChnh_1" xml:space="preserve"><value>Tùy chọn Căn chỉnh</value></data>
+  <data name="AlignStructuralElements_CnChnhDmct_1" xml:space="preserve"><value>Căn chỉnh Dầm/Cột</value></data>
+  <data name="CreateGridAndLevel_QuyTcTTn_1" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="CreateGridAndLevel_QuyTcTTn_2" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="CreateGridAndLevel_QuyTcTTn_3" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="BeamSystemFromRoof_KhongCchMm" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="BeamFromCad_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="BeamFromCad_TLi" xml:space="preserve"><value>Đặt Lại</value></data>
+  <data name="LanhTo_RngCaMm" xml:space="preserve"><value>Rộng Cửa (mm)</value></data>
+  <data name="CreateGridAndLevel_OChiu_1" xml:space="preserve"><value>🔄 Đảo chiều</value></data>
+  <data name="CreateGridAndLevel_OChiu_2" xml:space="preserve"><value>🔄 Đảo chiều</value></data>
+  <data name="CreateGridAndLevel_OChiu_3" xml:space="preserve"><value>🔄 Đảo chiều</value></data>
+  <data name="CreateGridFromCad_QuyTcNhS_1" xml:space="preserve"><value>Quy Tắc Đánh Số</value></data>
+  <data name="CadColumn_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="ModelColumn_GiaoImNmGcTrnphiCt" xml:space="preserve"><value>Giao điểm nằm ở góc trên-phải cột</value></data>
+  <data name="ModelColumn_GiaoImNmGcTrntriCt" xml:space="preserve"><value>Giao điểm nằm ở góc trên-trái cột</value></data>
+  <data name="SectionManager_TinT" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="SectionManager_To_4" xml:space="preserve"><value>Tạo</value></data>
+  <data name="SectionManager_To_1" xml:space="preserve"><value>Tạo</value></data>
+  <data name="SectionManager_To_2" xml:space="preserve"><value>Tạo</value></data>
+  <data name="SectionManager_To_3" xml:space="preserve"><value>Tạo</value></data>
+  <data name="ModelFoundation_LoiIMngFoundationSlab" xml:space="preserve"><value>Loại đài móng (Foundation Slab):</value></data>
+  <data name="BeamSystemFromRoof_KhongCchGiaCcLpSCLyTParameterC" xml:space="preserve"><value>Khoảng cách giữa các lớp sẽ được lấy từ parameter chiều cao đã chọn của tiết diện dầm.</value></data>
+  <data name="CadColumn_FamilyCt" xml:space="preserve"><value>Family cột</value></data>
+  <data name="ModelFoundation_ChnLevelTMng" xml:space="preserve"><value>Chọn Level đặt móng:</value></data>
+  <data name="SplitColumnByLevel_GuideTitle" xml:space="preserve"><value>CHỌN CỘT CẦN CHIA</value></data>
+  <data name="CreateGridFromCad_ThngKLi_1" xml:space="preserve"><value>Thống Kê Lưới</value></data>
+  <data name="AlignStructuralElements_CnTheoTimCenter_1" xml:space="preserve"><value>Căn theo Tim (Center)</value></data>
+  <data name="CreateGridAndLevel_PickIm" xml:space="preserve"><value>📍 Pick Điểm</value></data>
+  <data name="PileCapFromCad_TmVJoinTngVngRingBitHinThMuKhi" xml:space="preserve"><value>Tìm và join từng vùng riêng biệt, hiển thị màu đỏ khi hoàn thành</value></data>
+  <data name="SplitColumnByLevel_GuideInstruction" xml:space="preserve"><value>Chọn các cột cần chia</value></data>
+  <data name="BeamFromCad_LineCChiuDiLtGiTrNySBLoiB" xml:space="preserve"><value>Line có chiều dài &amp;lt; giá trị này sẽ bị loại bỏ</value></data>
+  <data name="SplitColumnByLevel_StatusDone" xml:space="preserve"><value>Đã chia thành {0} đoạn</value></data>
+  <data name="CreateGridAndLevel_SLng_2" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="CreateGridAndLevel_SLng_3" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="CreateGridAndLevel_SLng_1" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="SplitColumnByLevel_BtnPickWalls" xml:space="preserve"><value>Quét chọn vách</value></data>
+  <data name="CreateGridFromCad_ChnCadVLayer" xml:space="preserve"><value>Chọn CAD và Layer</value></data>
+  <data name="ModelColumn_Giatri" xml:space="preserve"><value>Giữa-Trái</value></data>
+  <data name="ModelColumn_Giatrn" xml:space="preserve"><value>Giữa-Trên</value></data>
+  <data name="ModelColumn_Giaphi" xml:space="preserve"><value>Giữa-Phải</value></data>
+  <data name="CreateGridAndLevel_SBtU_4" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_SBtU_5" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_SBtU_1" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_SBtU_2" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_SBtU_3" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_STng_1" xml:space="preserve"><value>Số tầng:</value></data>
+  <data name="SplitColumnByLevel_ChkCountDependents" xml:space="preserve"><value>Đếm thép/tag phụ thuộc</value></data>
+  <data name="ModelFoundation_NhpAKhongCchTimCcBMpCci" xml:space="preserve"><value>• Nhập A (khoảng cách tim cọc), B (mép cọc-đài)</value></data>
+  <data name="BeamFromCad_DanhSchDm" xml:space="preserve"><value>📋 Danh Sách Dầm</value></data>
+  <data name="SectionManager_TrngThi" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="SplitColumnByLevel_GuideTitleWall" xml:space="preserve"><value>CHỌN VÁCH CẦN CHIA</value></data>
+  <data name="CreateGridAndLevel_ToLi_2" xml:space="preserve"><value>Tạo Lưới</value></data>
+  <data name="CreateGridAndLevel_ToLi_3" xml:space="preserve"><value>✨ Tạo Lưới</value></data>
+  <data name="CreateGridAndLevel_ToLi_1" xml:space="preserve"><value>✨ Tạo Lưới</value></data>
+  <data name="CadColumn_ChnIm" xml:space="preserve"><value>Chọn điểm</value></data>
+  <data name="CadColumn_DngCt" xml:space="preserve"><value>Dựng cột</value></data>
+  <data name="BeamFromCad_Gc" xml:space="preserve"><value>Góc (độ)</value></data>
+  <data name="SplitColumnByLevel_StatusSkipCurtain" xml:space="preserve"><value>Bỏ qua: curtain wall (chia sẽ phá panel/mullion)</value></data>
+  <data name="LanhTo_DngDmLanhT" xml:space="preserve"><value>Dựng Dầm Lanh Tô</value></data>
+  <data name="SplitColumnByLevel_TabColumn" xml:space="preserve"><value>Cột</value></data>
+  <data name="SplitColumnByLevel_BtnClose" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SplitColumnByLevel_BtnExecute" xml:space="preserve"><value>Thực hiện chia</value></data>
+  <data name="ModelFoundation_Mng3CcTamGiclcGic" xml:space="preserve"><value>Móng 3 Cọc (Tam giác/Lục giác)</value></data>
+  <data name="ModelFoundation_CnhDiBottom" xml:space="preserve"><value>Cạnh dưới (Bottom)</value></data>
+  <data name="SplitColumnByLevel_BtnSelectAllLevels" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="SectionManager_NhpCcGiTrThicknessMmCchNhauBiD_2" xml:space="preserve"><value>Nhập các giá trị thickness (mm) cách nhau bởi dấu phẩy, ví dụ: 100,150,200,250,300</value></data>
+  <data name="SectionManager_NhpCcGiTrThicknessMmCchNhauBiD_1" xml:space="preserve"><value>Nhập các giá trị thickness (mm) cách nhau bởi dấu phẩy, ví dụ: 100,150,200,250,300</value></data>
+  <data name="ModelFoundation_CnhTrnTop" xml:space="preserve"><value>Cạnh trên (Top)</value></data>
+  <data name="PileCapFromCad_KhongCchOffsetMm" xml:space="preserve"><value>Khoảng cách offset (mm)</value></data>
+  <data name="CreateGridFromCad_TnTrc_1" xml:space="preserve"><value>Tên Trục</value></data>
+  <data name="BeamSystemFromRoof_TiCiT" xml:space="preserve"><value>Tải cài đặt</value></data>
+  <data name="PileCapFromCad_LoiMng" xml:space="preserve"><value>Loại Móng</value></data>
+  <data name="BeamSystemFromRoof_LuCiT" xml:space="preserve"><value>Lưu cài đặt</value></data>
+  <data name="CreateGridAndLevel_DngChCiABC_1" xml:space="preserve"><value>Dùng chữ cái (A, B, C...)</value></data>
+  <data name="CreateGridAndLevel_DngChCiABC_2" xml:space="preserve"><value>Dùng chữ cái (A, B, C...)</value></data>
+  <data name="CreateGridAndLevel_DngChCiABC_3" xml:space="preserve"><value>Dùng chữ cái (A, B, C...)</value></data>
+  <data name="LanhTo_BCheckTtC" xml:space="preserve"><value>Bỏ check tất cả</value></data>
+  <data name="PileCapFromCad_CiTMng" xml:space="preserve"><value>Cài Đặt Móng</value></data>
+  <data name="SplitColumnByLevel_TipDuplicateElev" xml:space="preserve"><value>Trùng cao độ với tầng khác — chỉ một tầng được dùng làm nhát cắt</value></data>
+  <data name="PileCapFromCad_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="PileCapFromCad_DungSaiNiKheHMm" xml:space="preserve"><value>Dung sai nối khe hở (mm)</value></data>
+  <data name="CreateGridFromCad_QuyTcNhS" xml:space="preserve"><value>Quy Tắc Đánh Số</value></data>
+  <data name="SplitColumnByLevel_StatusWillSplit" xml:space="preserve"><value>Sẽ chia thành {0} đoạn</value></data>
+  <data name="CreateGridFromCad_ThngKLi" xml:space="preserve"><value>Thống Kê Lưới</value></data>
+  <data name="AutoFloorCreation_LoiSn" xml:space="preserve"><value>Loại Sàn:</value></data>
+  <data name="SplitColumnByLevel_StatusSkipSingle" xml:space="preserve"><value>Bỏ qua: đã nằm gọn trong 1 tầng</value></data>
+  <data name="ModelFoundation_DngMngCc" xml:space="preserve"><value>Dựng Móng - Cọc</value></data>
+  <data name="CreateGridFromCad_TrcYThngNg_1" xml:space="preserve"><value>Trục Y (Thẳng đứng)</value></data>
+  <data name="SectionManager_KchThcCNh_1" xml:space="preserve"><value>Kích thước cố định:</value></data>
+  <data name="ModelFoundation_ChnLoiMngTDanhSch" xml:space="preserve"><value>• Chọn loại móng từ danh sách</value></data>
+  <data name="CreateGridFromCad_VD123" xml:space="preserve"><value>Ví dụ: 1, 2, 3...</value></data>
+  <data name="CreateGridFromCad_VDABC" xml:space="preserve"><value>Ví dụ: A, B, C...</value></data>
+  <data name="AlignFloorToBeam_ChnPhngNCnChnh" xml:space="preserve"><value>Chọn phương án căn chỉnh:</value></data>
+  <data name="CreateGridFromCad_TnTrc" xml:space="preserve"><value>Tên Trục</value></data>
+  <data name="SectionManager_BcNhy" xml:space="preserve"><value>Bước nhảy:</value></data>
+  <data name="ModelFoundation_MngTNgNhpSCc" xml:space="preserve"><value>Móng Tự Động (Nhập số cọc)</value></data>
+  <data name="CreateGridFromCad_BtU_2" xml:space="preserve"><value>Bắt đầu:</value></data>
+  <data name="CreateGridFromCad_BtU_3" xml:space="preserve"><value>Bắt đầu:</value></data>
+  <data name="CreateGridFromCad_BtU_1" xml:space="preserve"><value>Bắt đầu:</value></data>
+  <data name="SectionManager_HuT_4" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="SectionManager_HuT_2" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="SectionManager_HuT_3" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="SectionManager_HuT_1" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="CreateGridFromCad_Loi_1" xml:space="preserve"><value>Loại</value></data>
+  <data name="SectionManager_NhpCcGiTrCchNhauBiDuPhyVD20025_1" xml:space="preserve"><value>Nhập các giá trị cách nhau bởi dấu phẩy, ví dụ: 200,250,350,400,450,500</value></data>
+  <data name="SectionManager_VD200" xml:space="preserve"><value>Ví dụ: 200</value></data>
+  <data name="SectionManager_Thm_4" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SectionManager_Thm_2" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SectionManager_Thm_3" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SectionManager_Thm_1" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SectionManager_ToTtC" xml:space="preserve"><value>Tạo Tất cả</value></data>
+  <data name="SectionManager_ToChn" xml:space="preserve"><value>Tạo Đã Chọn</value></data>
+  <data name="CreateGridFromCad_HngDn" xml:space="preserve"><value>Hướng Dẫn</value></data>
+  <data name="SectionManager_XaChn" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="ModelFoundation_VTrT" xml:space="preserve"><value>Vị trí đặt:</value></data>
+  <data name="ModelFoundation_TMng" xml:space="preserve"><value>Đặt móng</value></data>
+  <data name="ModelFoundation_SCcY" xml:space="preserve"><value>Số cọc Y:</value></data>
+  <data name="ModelFoundation_SCcX" xml:space="preserve"><value>Số cọc X:</value></data>
+  <data name="SplitColumnByLevel_StatusSkipReadOnly" xml:space="preserve"><value>Bỏ qua: tham số bị khóa (pin/group/workset)</value></data>
+  <data name="LanhTo_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="BeamSystemFromRoof_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="SplitColumnByLevel_MsgInsertsWarning" xml:space="preserve"><value>{0} vách có cửa/lỗ mở — cửa nằm vắt qua cao độ cắt có thể bị Revit xóa.</value></data>
+  <data name="AlignStructuralElements_ChnITngAmpCnChnh_1" xml:space="preserve"><value>CHỌN ĐỐI TƯỢNG &amp;amp; CĂN CHỈNH</value></data>
+  <data name="SplitColumnByLevel_MsgAbortedDeletion" xml:space="preserve"><value>ĐÃ HỦY TOÀN BỘ: Revit định xóa {0} cấu kiện. Không có thay đổi nào được ghi. Xem log để biết chi tiết.</value></data>
+  <data name="JoinCollinearBeams_NiDmKhcTitDinChnHLnNht" xml:space="preserve"><value>Nối dầm khác tiết diện (chọn h lớn nhất)</value></data>
+  <data name="SectionManager_ThaoTc_2" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="SectionManager_ThaoTc_3" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="SectionManager_ThaoTc_1" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="SectionManager_ThaoTc_4" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="ModelFoundation_SLyTCtKhiTMng" xml:space="preserve"><value>Sẽ lấy từ cột khi đặt móng</value></data>
+  <data name="ModelFoundation_Mng3CcGc" xml:space="preserve"><value>Móng 3 Cọc (Góc)</value></data>
+  <data name="JoinCollinearBeams_NiDmCngPhng" xml:space="preserve"><value>Nối Dầm Cùng Phương</value></data>
+  <data name="LanhTo_CheckTtC" xml:space="preserve"><value>Check tất cả</value></data>
+  <data name="CreateGridFromCad_ChnCadLinkVLayerTrcBtU" xml:space="preserve"><value>Chọn CAD link và layer trục để bắt đầu.</value></data>
+  <data name="ShaftOpening_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ShaftOpening_To" xml:space="preserve"><value>Tạo</value></data>
+  <data name="CadColumn_ToLoiMi" xml:space="preserve"><value>Tạo loại mới</value></data>
+  <data name="SectionManager_HuT" xml:space="preserve"><value>Hậu tố:</value></data>
+  <data name="SectionManager_Mng" xml:space="preserve"><value>Móng</value></data>
+  <data name="SectionManager_Thm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SectionManager_Tng" xml:space="preserve"><value>Tường</value></data>
+  <data name="LanhTo_M" xml:space="preserve"><value>Đếm</value></data>
+  <data name="CreateGridAndLevel_ToLiVLevel_1" xml:space="preserve"><value>Tạo Lưới và Level</value></data>
+  <data name="ModelColumn_Trnphi" xml:space="preserve"><value>Trên-Phải</value></data>
+  <data name="ModelColumn_Trntri" xml:space="preserve"><value>Trên-Trái</value></data>
+  <data name="LanhTo_CaoCaMm" xml:space="preserve"><value>Cao Cửa (mm)</value></data>
+  <data name="SplitColumnByLevel_StatusSkipBadElev" xml:space="preserve"><value>Bỏ qua: dữ liệu cao độ bất thường (đỉnh ≤ đáy)</value></data>
+  <data name="ModelColumn_TmMcNh" xml:space="preserve"><value>Tâm (Mặc định)</value></data>
+  <data name="PileCapFromCad_XemTrc" xml:space="preserve"><value>Xem Trước</value></data>
+  <data name="SectionManager_ToChn_1" xml:space="preserve"><value>Tạo Đã Chọn</value></data>
+  <data name="SectionManager_ToChn_3" xml:space="preserve"><value>Tạo Đã Chọn</value></data>
+  <data name="SectionManager_ToChn_2" xml:space="preserve"><value>Tạo Đã Chọn</value></data>
+  <data name="SectionManager_ToChn_4" xml:space="preserve"><value>Tạo Đã Chọn</value></data>
+  <data name="CadColumn_BChnTtC" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="CreateGridAndLevel_PickIm_1" xml:space="preserve"><value>📍 Pick Điểm</value></data>
+  <data name="JoinCollinearBeams_ChnChNiDm" xml:space="preserve"><value>Chọn chế độ nối dầm</value></data>
+  <data name="SectionManager_QunLTitDin" xml:space="preserve"><value>Quản lý Tiết diện</value></data>
+  <data name="PileCapFromCad_PhnTchCad" xml:space="preserve"><value>Phân Tích CAD</value></data>
+  <data name="SplitColumnByLevel_ColCurrentRange" xml:space="preserve"><value>Hiện tại</value></data>
+  <data name="AlignStructuralElements_CnTheoTimCenter" xml:space="preserve"><value>Căn theo Tim (Center)</value></data>
+  <data name="ModelColumn_2ChnVTrCnChnh" xml:space="preserve"><value>2. Chọn vị trí căn chỉnh:</value></data>
+  <data name="SplitColumnByLevel_LblSelectedWalls" xml:space="preserve"><value>Đã chọn: {0} vách</value></data>
+  <data name="BeamFromCad_XaDmChn" xml:space="preserve"><value>🗑 Xóa Dầm Đã Chọn</value></data>
+  <data name="LanhTo_ChnLinkRevit" xml:space="preserve"><value>Chọn Link Revit:</value></data>
+  <data name="ModelFoundation_Mng6CcChNht" xml:space="preserve"><value>Móng 6 Cọc (Chữ nhật)</value></data>
+  <data name="CreateGridFromCad_XemTrcHTrc_1" xml:space="preserve"><value>Xem Trước Hệ Trục</value></data>
+  <data name="CreateGridAndLevel_Thm_5" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridAndLevel_Thm_4" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridAndLevel_Thm_1" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridAndLevel_Thm_3" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridAndLevel_Thm_2" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="CreateGridFromCad_ToLi_1" xml:space="preserve"><value>Tạo Lưới</value></data>
+  <data name="AutoFloorCreation_ToSnTNg" xml:space="preserve"><value>Tạo Sàn Tự Động</value></data>
+  <data name="CreateGridAndLevel_LiX_1" xml:space="preserve"><value>Lưới X</value></data>
+  <data name="CreateGridAndLevel_LiY_1" xml:space="preserve"><value>Lưới Y</value></data>
+  <data name="CreateGridAndLevel_OChiu" xml:space="preserve"><value>🔄 Đảo chiều</value></data>
+  <data name="CreateGridFromCad_TrcY_1" xml:space="preserve"><value>Trục Y:</value></data>
+  <data name="CreateGridFromCad_TrcX_1" xml:space="preserve"><value>Trục X:</value></data>
+  <data name="CreateGridAndLevel_CaoMm" xml:space="preserve"><value>Cao độ (mm)</value></data>
+  <data name="LanhTo_DyTngMm" xml:space="preserve"><value>Dày Tường (mm)</value></data>
+  <data name="SplitColumnByLevel_MsgPreview" xml:space="preserve"><value>Sẽ chia {0} cột, bỏ qua {1} cột.</value></data>
+  <data name="PileCapFromCad_PhngTo" xml:space="preserve"><value>Phóng To</value></data>
+  <data name="PileCapFromCad_DanhSchCcNgBaoJoinChnXemHocXa" xml:space="preserve"><value>Danh sách các đường bao đã join. Chọn để xem hoặc xóa</value></data>
+  <data name="CadColumn_GiaoDinDng" xml:space="preserve"><value>Giao diện dựng</value></data>
+  <data name="AlignFloorToBeam_CnChnhSndm" xml:space="preserve"><value>Căn chỉnh Sàn-Dầm</value></data>
+  <data name="BeamSystemFromRoof_ChnFamilyChungChoC3Lp" xml:space="preserve"><value>Chọn family chung cho cả 3 lớp</value></data>
+  <data name="ModelFoundation_ChnLoiCcThamSDLoiIMngVLevel" xml:space="preserve"><value>• Chọn loại cọc, tham số D, loại đài móng và Level</value></data>
+  <data name="CadColumn_NhmCcImTrongPhmVi100Mm" xml:space="preserve"><value>Nhóm các điểm trong phạm vi100 mm</value></data>
+  <data name="CreateGridFromCad_BtU" xml:space="preserve"><value>Bắt đầu:</value></data>
+  <data name="CreateGridFromCad_Loi" xml:space="preserve"><value>Loại</value></data>
+  <data name="LanhTo_ChnCacaS" xml:space="preserve"><value>Chọn Cửa/Cửa Sổ</value></data>
+  <data name="AlignFloorToBeam_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="BeamSystemFromRoof_2ThitLpBeamSystemNhiuLp" xml:space="preserve"><value>2. Thiết lập beam system nhiều lớp</value></data>
+  <data name="BeamFromCad_PhnTchCad" xml:space="preserve"><value>Phân Tích CAD</value></data>
+  <data name="SplitColumnByLevel_BtnSelectAttached" xml:space="preserve"><value>Chọn {0} vách attach</value></data>
+  <data name="BeamFromCad_DiChuyn" xml:space="preserve"><value>✋ Di Chuyển</value></data>
+  <data name="CreateGridFromCad_HngDn_1" xml:space="preserve"><value>Hướng Dẫn</value></data>
+  <data name="SplitColumnByLevel_MsgSummary" xml:space="preserve"><value>Hoàn thành: đã chia {0} cột thành {1} đoạn. Bỏ qua {2}. Lỗi {3}. ({4} ms)</value></data>
+  <data name="ShaftOpening_CiTShaftOpening" xml:space="preserve"><value>Cài đặt Shaft Opening</value></data>
+  <data name="CreateGridAndLevel_KhongCchMm" xml:space="preserve"><value>Khoảng cách (mm)</value></data>
+  <data name="CreateGridFromCad_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ModelFoundation_Mng4CcVung" xml:space="preserve"><value>Móng 4 Cọc (Vuông)</value></data>
+  <data name="ModelFoundation_Mng4Cc6Cnh" xml:space="preserve"><value>Móng 4 Cọc (6 cạnh)</value></data>
+  <data name="PileCapFromCad_DanhSchLayer" xml:space="preserve"><value>Danh Sách Layer</value></data>
+  <data name="PileCapFromCad_DanhSchNgBao" xml:space="preserve"><value>Danh Sách Đường Bao</value></data>
+  <data name="SectionManager_XaChn_3" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="SectionManager_XaChn_2" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="SectionManager_XaChn_1" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="SectionManager_XaChn_4" xml:space="preserve"><value>Xóa Đã Chọn</value></data>
+  <data name="CreateGridFromCad_ONgcThTNhS" xml:space="preserve"><value>Đảo Ngược Thứ Tự Đánh Số</value></data>
+  <data name="BeamFromCad_DanhSchLayerLine" xml:space="preserve"><value>Danh Sách Layer Line</value></data>
+  <data name="ModelFoundation_ThngSKchThcMm" xml:space="preserve"><value>Thông số kích thước (mm)</value></data>
+  <data name="BeamFromCad_NiKheMm" xml:space="preserve"><value>Nối khe (mm)</value></data>
+  <data name="SplitColumnByLevel_StatusSkipProfile" xml:space="preserve"><value>Tạm bỏ qua: vách đã sửa biên dạng (đang làm chức năng cắt biên dạng)</value></data>
+  <data name="CreateGridFromCad_Chn2TrcXcNhImGiaoLi" xml:space="preserve"><value>Chọn 2 trục để xác định điểm giao lưới</value></data>
+  <data name="LanhTo_CaTDoKhngHost" xml:space="preserve"><value>Cửa tự do (không Host)</value></data>
+  <data name="SectionManager_NhpCcGiTrThicknessMmCchNhauBiD" xml:space="preserve"><value>Nhập các giá trị thickness (mm) cách nhau bởi dấu phẩy, ví dụ: 100,150,200,250,300</value></data>
+  <data name="SectionManager_DmBTng" xml:space="preserve"><value>Dầm Bê Tông</value></data>
+  <data name="SectionManager_QunLVToDanhSchTitDin" xml:space="preserve"><value>Quản lý và Tạo Danh sách Tiết diện</value></data>
+  <data name="BeamSystemFromRoof_LuCiTHinTi" xml:space="preserve"><value>Lưu cài đặt hiện tại</value></data>
+  <data name="BeamSystemFromRoof_ToBeamSystemTMtPhng" xml:space="preserve"><value>Tạo Beam System từ Mặt Phẳng</value></data>
+  <data name="SectionManager_BcNhyThickness" xml:space="preserve"><value>Bước nhảy (Thickness):</value></data>
+  <data name="SectionManager_TnTitDin" xml:space="preserve"><value>Tên Tiết diện</value></data>
+  <data name="SplitColumnByLevel_ColElevation" xml:space="preserve"><value>Cao độ (mm)</value></data>
+  <data name="CreateGridFromCad_ToLi" xml:space="preserve"><value>Tạo Lưới</value></data>
+  <data name="CreateGridFromCad_TrcY" xml:space="preserve"><value>Trục Y:</value></data>
+  <data name="CreateGridFromCad_TrcX" xml:space="preserve"><value>Trục X:</value></data>
+  <data name="CreateGridFromCad_Hy_1" xml:space="preserve"><value>Hủy</value></data>
+  <data name="PileCapFromCad_DiChuyn" xml:space="preserve"><value>✋ Di Chuyển</value></data>
+  <data name="SplitColumnByLevel_LblSelectedColumns" xml:space="preserve"><value>Đã chọn: {0} cột</value></data>
+  <data name="SplitColumnByLevel_StatusSkipAttached" xml:space="preserve"><value>Cần Detach trước: vách attach đỉnh/đáy — bấm nút "Chọn ... vách attach" bên dưới</value></data>
+  <data name="BeamSystemFromRoof_PickMtPhng" xml:space="preserve"><value>Pick mặt phẳng</value></data>
+  <data name="CadColumn_ChnImGcCtTrnCanvas" xml:space="preserve"><value>Chọn điểm góc cột trên Canvas:</value></data>
+  <data name="ModelFoundation_Mng1CcVung" xml:space="preserve"><value>Móng 1 Cọc (Vuông)</value></data>
+  <data name="SplitColumnByLevel_MsgAbortedBlocked" xml:space="preserve"><value>ĐÃ HỦY TOÀN BỘ: Revit chặn {0} lỗi không xử lý an toàn được. Không có thay đổi nào được ghi.</value></data>
+  <data name="LanhTo_XaCcHngChn" xml:space="preserve"><value>Xóa các hàng đã chọn</value></data>
+  <data name="SplitColumnByLevel_Title" xml:space="preserve"><value>Chia Cột Theo Tầng</value></data>
+  <data name="CreateGridFromCad_TrcYThngNg" xml:space="preserve"><value>Trục Y (Thẳng đứng)</value></data>
+  <data name="SplitColumnByLevel_GrpPreview" xml:space="preserve"><value>Xem trước kết quả chia</value></data>
+  <data name="ModelColumn_GiaoImNmGiaCnhDiCt" xml:space="preserve"><value>Giao điểm nằm giữa cạnh dưới cột</value></data>
+  <data name="CreateGridAndLevel_LiPhngY" xml:space="preserve"><value>Lưới Phương Y</value></data>
+  <data name="CreateGridAndLevel_LiPhngX" xml:space="preserve"><value>Lưới Phương X</value></data>
+  <data name="BeamFromCad_DanhSchCcDmPhtHinXanhmiXmToCli" xml:space="preserve"><value>Danh sách các dầm đã phát hiện. Xanh=mới, Xám=đã tạo. Click để highlight trên canvas.</value></data>
+  <data name="BeamFromCad_LcLayerLineRegex" xml:space="preserve"><value>Lọc Layer Line (Regex)</value></data>
+  <data name="BeamFromCad_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="BeamFromCad_ToDm" xml:space="preserve"><value>Tạo Dầm</value></data>
+  <data name="CreateGridFromCad_DngLiTCad_1" xml:space="preserve"><value>Dựng Lưới từ CAD</value></data>
+  <data name="ModelFoundation_GiaoDinDng" xml:space="preserve"><value>Giao diện dựng</value></data>
+  <data name="LanhTo_GiTrZOffsetValue" xml:space="preserve"><value>Giá trị z Offset Value</value></data>
+  <data name="PileCapFromCad_MtBng" xml:space="preserve"><value>Mặt Bằng</value></data>
+  <data name="PileCapFromCad_LuCiT" xml:space="preserve"><value>Lưu Cài Đặt</value></data>
+  <data name="BeamFromCad_XaCcDmAngChnTrongDanhSch" xml:space="preserve"><value>Xóa các dầm đang chọn trong danh sách</value></data>
+  <data name="PileCapFromCad_NhpMuRegexLcLayerVdStdai" xml:space="preserve"><value>Nhập mẫu regex để lọc layer (VD: ^ST-.*|.*-dai.*)</value></data>
+  <data name="PileCapFromCad_ToICc" xml:space="preserve"><value>Tạo Đài Cọc</value></data>
+  <data name="PileCapFromCad_TiCiT" xml:space="preserve"><value>Tải Cài Đặt</value></data>
+  <data name="PileCapFromCad_NhnPhnTchCadTrcKchHotNtNy" xml:space="preserve"><value>Nhấn 'Phân Tích CAD' trước để kích hoạt nút này</value></data>
+  <data name="CreateGridFromCad_TrcXNmNgang_1" xml:space="preserve"><value>Trục X (Nằm ngang)</value></data>
+  <data name="SplitColumnByLevel_BtnClearLevels" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="AlignStructuralElements_TyChnCnChnh" xml:space="preserve"><value>Tùy chọn Căn chỉnh</value></data>
+  <data name="BeamFromCad_ChiuDiLineTiThiuMm" xml:space="preserve"><value>Chiều dài Line tối thiểu (mm)</value></data>
+  <data name="SplitColumnByLevel_BtnUseSelection" xml:space="preserve"><value>Lấy cột đang chọn</value></data>
+  <data name="CreateGridFromCad_TrcXNmNgang" xml:space="preserve"><value>Trục X (Nằm ngang)</value></data>
+  <data name="ModelColumn_GiaoImNmGiaCnhTriCt" xml:space="preserve"><value>Giao điểm nằm giữa cạnh trái cột</value></data>
+  <data name="ModelColumn_GiaoImNmGiaCnhTrnCt" xml:space="preserve"><value>Giao điểm nằm giữa cạnh trên cột</value></data>
+  <data name="CreateGridAndLevel_CaoMm_1" xml:space="preserve"><value>Cao độ (mm)</value></data>
+  <data name="ModelColumn_GiaoImNmGiaCnhPhiCt" xml:space="preserve"><value>Giao điểm nằm giữa cạnh phải cột</value></data>
+  <data name="ModelFoundation_Mng3CcThngHng" xml:space="preserve"><value>Móng 3 Cọc (Thẳng hàng)</value></data>
+  <data name="SplitColumnByLevel_MsgDetachHint" xml:space="preserve"><value>Đã chọn {0} vách attach trong model. Bấm Modify &gt; Wall &gt; Detach Top/Base trên ribbon, xong quay lại đây bấm Thực hiện chia.</value></data>
+  <data name="BeamFromCad_NhnBtChDiChuynSauKoDchVngNhn" xml:space="preserve"><value>Nhấn để bật chế độ di chuyển, sau đó kéo để dịch vùng nhìn</value></data>
+  <data name="ShaftOpening_KHiuSymbolicLine" xml:space="preserve"><value>Ký hiệu (Symbolic Line)</value></data>
+  <data name="BeamSystemFromRoof_ChaChnMtPhngNo" xml:space="preserve"><value>Chưa chọn mặt phẳng nào</value></data>
+  <data name="CreateGridAndLevel_DanhSchLevel" xml:space="preserve"><value>Danh sách Level</value></data>
+  <data name="AlignStructuralElements_ITng_1" xml:space="preserve"><value>Đối tượng</value></data>
+  <data name="ModelFoundation_CnhTriLeft" xml:space="preserve"><value>Cạnh trái (Left)</value></data>
+  <data name="SectionManager_ThitLpQuyTc_1" xml:space="preserve"><value>Thiết lập Quy tắc</value></data>
+  <data name="SectionManager_ThitLpQuyTc_2" xml:space="preserve"><value>Thiết lập Quy tắc</value></data>
+  <data name="SectionManager_ThitLpQuyTc_3" xml:space="preserve"><value>Thiết lập Quy tắc</value></data>
+  <data name="SectionManager_ThitLpQuyTc_4" xml:space="preserve"><value>Thiết lập Quy tắc</value></data>
+  <data name="SplitColumnByLevel_TabWall" xml:space="preserve"><value>Vách</value></data>
+  <data name="SectionManager_TinT_1" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="SectionManager_TinT_2" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="SectionManager_TinT_3" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="SectionManager_TinT_4" xml:space="preserve"><value>Tiền tố:</value></data>
+  <data name="SectionManager_ThaoTc" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="SectionManager_ToNhiu" xml:space="preserve"><value>Tạo Nhiều</value></data>
+  <data name="ModelColumn_GiaoImNmTiTmCt" xml:space="preserve"><value>Giao điểm nằm tại tâm cột</value></data>
+  <data name="BeamSystemFromRoof_ChnParameterChiuCaoCaFamilyTnh" xml:space="preserve"><value>Chọn parameter chiều cao của family để tính toán khoảng cách giữa các lớp</value></data>
+  <data name="SectionManager_NhpCcGiTrCchNhauBiDuPhyVD20025" xml:space="preserve"><value>Nhập các giá trị cách nhau bởi dấu phẩy, ví dụ: 200,250,350,400,450,500</value></data>
+  <data name="ModelFoundation_KchThcCt" xml:space="preserve"><value>Kích thước cột:</value></data>
+  <data name="CadColumn_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="CadColumn_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="CreateGridFromCad_ChnCadLinkVLayerTrcBtU_1" xml:space="preserve"><value>Chọn CAD link và layer trục để bắt đầu.</value></data>
+  <data name="BeamFromCad_BtChLcTheoRegex" xml:space="preserve"><value>Bật chế độ lọc theo regex</value></data>
+  <data name="CreateGridAndLevel_QuyTcTTn" xml:space="preserve"><value>Quy tắc đặt tên</value></data>
+  <data name="AlignStructuralElements_CnTheoMpEdge" xml:space="preserve"><value>Căn theo Mép (Edge)</value></data>
+  <data name="BeamSystemFromRoof_TrngThiThcThi" xml:space="preserve"><value>Trạng thái thực thi</value></data>
+  <data name="ModelFoundation_Text_" xml:space="preserve"><value>°</value></data>
+  <data name="ModelFoundation_LuCiT" xml:space="preserve"><value>Lưu cài đặt</value></data>
+  <data name="ModelFoundation_HngDn" xml:space="preserve"><value>HƯỚNG DẪN</value></data>
+  <data name="BeamFromCad_DngDmTCad" xml:space="preserve"><value>Dựng Dầm Từ CAD</value></data>
+  <data name="BeamSystemFromRoof_NpCuHnhLu" xml:space="preserve"><value>Nạp cấu hình đã lưu</value></data>
+  <data name="ModelFoundation_Mng2CcChNht" xml:space="preserve"><value>Móng 2 Cọc (Chữ nhật)</value></data>
+  <data name="SectionManager_ChnFamily" xml:space="preserve"><value>Chọn Family</value></data>
+  <data name="SectionManager_Ct" xml:space="preserve"><value>Cột</value></data>
+  <data name="SectionManager_Ng" xml:space="preserve"><value>Đóng</value></data>
+  <data name="SectionManager_To" xml:space="preserve"><value>Tạo</value></data>
+  <data name="SectionManager_Sn" xml:space="preserve"><value>Sàn</value></data>
+  <data name="SplitColumnByLevel_BtnPickColumns" xml:space="preserve"><value>Quét chọn cột</value></data>
+  <data name="SplitColumnByLevel_BtnAllWallsInView" xml:space="preserve"><value>Toàn bộ vách trong view</value></data>
+  <data name="CreateGridAndLevel_Xa_5" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_Xa_4" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_Xa_1" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_Xa_3" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_Xa_2" xml:space="preserve"><value>➖ Xóa</value></data>
+  <data name="CreateGridAndLevel_SLng" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="CreateGridAndLevel_SBtU" xml:space="preserve"><value>Số bắt đầu:</value></data>
+  <data name="CreateGridAndLevel_STng" xml:space="preserve"><value>Số tầng:</value></data>
+  <data name="CreateGridAndLevel_ToLi" xml:space="preserve"><value>Tạo Lưới</value></data>
+  <data name="CreateGridAndLevel_Tn_4" xml:space="preserve"><value>Tên</value></data>
+  <data name="CreateGridAndLevel_Tn_5" xml:space="preserve"><value>Tên</value></data>
+  <data name="CreateGridAndLevel_Tn_2" xml:space="preserve"><value>Tên</value></data>
+  <data name="CreateGridAndLevel_Tn_3" xml:space="preserve"><value>Tên</value></data>
+  <data name="CreateGridAndLevel_Tn_1" xml:space="preserve"><value>Tên</value></data>
+  <data name="AlignStructuralElements_ChnITngAmpCnChnh" xml:space="preserve"><value>CHỌN ĐỐI TƯỢNG &amp;amp; CĂN CHỈNH</value></data>
+  <data name="ModelFoundation_NgKnhCnhCcD" xml:space="preserve"><value>Đường kính / Cạnh cọc (D):</value></data>
+  <data name="SplitColumnByLevel_StatusSkipStacked" xml:space="preserve"><value>Bỏ qua: vách xếp lớp (stacked wall)</value></data>
+  <data name="SectionManager_BcNhy_1" xml:space="preserve"><value>Bước nhảy:</value></data>
+  <data name="AlignFloorToBeam_TNgTmCnhHVCnChnhTiDmGnNht" xml:space="preserve"><value>Tự động tìm cạnh hở và căn chỉnh tới dầm gần nhất.</value></data>
+  <data name="CreateGridAndLevel_ToNhanh_4" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="CreateGridAndLevel_ToNhanh_5" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="CreateGridAndLevel_ToNhanh_2" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="CreateGridAndLevel_ToNhanh_3" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="CreateGridAndLevel_ToNhanh_1" xml:space="preserve"><value>Tạo nhanh</value></data>
+  <data name="CreateGridFromCad_VD123_1" xml:space="preserve"><value>Ví dụ: 1, 2, 3...</value></data>
+  <data name="SplitColumnByLevel_ColDependents" xml:space="preserve"><value>Thép / Tag</value></data>
+  <data name="AlignFloorToBeam_ThCngChnCnhSnChnMtDm" xml:space="preserve"><value>Thủ công (Chọn Cạnh Sàn -&gt; Chọn Mặt Dầm)</value></data>
+  <data name="ModelColumn_GiaoImNmGcDitriCt" xml:space="preserve"><value>Giao điểm nằm ở góc dưới-trái cột</value></data>
+  <data name="ModelColumn_GiaoImNmGcDiphiCt" xml:space="preserve"><value>Giao điểm nằm ở góc dưới-phải cột</value></data>
+  <data name="SplitColumnByLevel_ColSegments" xml:space="preserve"><value>Số đoạn</value></data>
+  <data name="SectionManager_KchThcCNh" xml:space="preserve"><value>Kích thước cố định:</value></data>
+  <data name="CreateGridFromCad_DngLiTCad" xml:space="preserve"><value>Dựng Lưới từ CAD</value></data>
+  <data name="BeamSystemFromRoof_MuHinTh" xml:space="preserve"><value>Màu hiển thị</value></data>
+  <data name="BeamSystemFromRoof_ToBeamSystem" xml:space="preserve"><value>Tạo Beam System</value></data>
+  <data name="CreateGridFromCad_VDABC_1" xml:space="preserve"><value>Ví dụ: A, B, C...</value></data>
+  <data name="ModelFoundation_Mng5CcVung" xml:space="preserve"><value>Móng 5 Cọc (Vuông)</value></data>
+  <data name="BeamFromCad_NhpMuRegexLcLayerChaLineDmVdBe" xml:space="preserve"><value>Nhập mẫu regex để lọc layer chứa line dầm (VD: ^BEAM.*|.*-DAM.*)</value></data>
+  <data name="ModelFoundation_Mng5Cc6Cnh" xml:space="preserve"><value>Móng 5 Cọc (6 cạnh)</value></data>
+  <data name="ModelFoundation_XemTrcKhungBnPhi" xml:space="preserve"><value>• Xem trước ở khung bên phải</value></data>
+  <data name="BeamFromCad_PhngTo" xml:space="preserve"><value>Phóng To</value></data>
+  <data name="SplitColumnByLevel_BtnCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="BeamSystemFromRoof_1ChnMtPhngThamChiu" xml:space="preserve"><value>1. Chọn mặt phẳng tham chiếu</value></data>
+  <data name="PileCapFromCad_TLi" xml:space="preserve"><value>Đặt Lại</value></data>
+  <data name="PileCapFromCad_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="SplitColumnByLevel_TipCutOffset" xml:space="preserve"><value>Offset áp tại mỗi nhát cắt, dùng chung cho đỉnh đoạn dưới và chân đoạn trên nên các đoạn luôn liền mạch.
+Để trống = tự động: lấy theo Top Offset của từng cấu kiện nếu |giá trị| ≤ 200mm, ngược lại dùng 0.
+Chân đoạn dưới cùng và đỉnh đoạn trên cùng luôn giữ offset gốc.</value></data>
+  <data name="ModelFoundation_KhongCch2TimCcA" xml:space="preserve"><value>Khoảng cách 2 tim cọc (A):</value></data>
+  <data name="LanhTo_ThitLpChung" xml:space="preserve"><value>Thiết lập Chung</value></data>
+  <data name="SectionManager_TrngThi_4" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="SectionManager_TrngThi_1" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="SectionManager_TrngThi_3" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="SectionManager_TrngThi_2" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="PileCapFromCad_MRngNgVinRaNgoi" xml:space="preserve"><value>Mở rộng đường viền ra ngoài</value></data>
+  <data name="SectionManager_BcNhyThickness_2" xml:space="preserve"><value>Bước nhảy (Thickness):</value></data>
+  <data name="SectionManager_BcNhyThickness_1" xml:space="preserve"><value>Bước nhảy (Thickness):</value></data>
+  <data name="AlignFloorToBeam_DungSaiTmDmMm" xml:space="preserve"><value>Dung sai tìm dầm (mm):</value></data>
+  <data name="AutoFloorCreation_LoiMng" xml:space="preserve"><value>Loại Móng:</value></data>
+  <data name="LanhTo_BLc" xml:space="preserve"><value>Bộ lọc:</value></data>
+  <data name="LanhTo_Chn" xml:space="preserve"><value>Chọn</value></data>
+  <data name="LanhTo_Tng" xml:space="preserve"><value>Tầng</value></data>
+  <data name="SectionManager_DanhSchTitDin_4" xml:space="preserve"><value>Danh sách Tiết diện</value></data>
+  <data name="SectionManager_DanhSchTitDin_2" xml:space="preserve"><value>Danh sách Tiết diện</value></data>
+  <data name="SectionManager_DanhSchTitDin_3" xml:space="preserve"><value>Danh sách Tiết diện</value></data>
+  <data name="SectionManager_DanhSchTitDin_1" xml:space="preserve"><value>Danh sách Tiết diện</value></data>
+  <data name="SectionManager_ChnParameterMapKchThcTitDin" xml:space="preserve"><value>Chọn parameter để map kích thước tiết diện</value></data>
+  <data name="CreateGridAndLevel_DanhSchLevel_1" xml:space="preserve"><value>Danh sách Level</value></data>
+  <data name="ModelFoundation_NhnTMngVChnCtTrongRevit" xml:space="preserve"><value>• Nhấn 'Đặt móng' và chọn cột trong Revit</value></data>
+  <data name="ModelFoundation_LaChnLoi" xml:space="preserve"><value>Lựa chọn loại</value></data>
+  <data name="AutoFloorCreation_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ModelFoundation_HocClickVo3ImTrnCanvasChnVTrT" xml:space="preserve"><value>Hoặc click vào 3 điểm trên canvas để chọn vị trí đặt</value></data>
+  <data name="PileCapFromCad_QutVngTipTheo" xml:space="preserve"><value>Quét Vùng Tiếp Theo</value></data>
+  <data name="ShaftOpening_ToShaftOpening" xml:space="preserve"><value>Tạo Shaft Opening</value></data>
+  <data name="LanhTo_CaCHostWall" xml:space="preserve"><value>Cửa có Host Wall</value></data>
+  <data name="JoinCollinearBeams_ChnDm" xml:space="preserve"><value>Chọn Dầm</value></data>
+  <data name="BeamFromCad_XemTrc" xml:space="preserve"><value>Xem Trước</value></data>
+  <data name="SplitColumnByLevel_MsgPickFirst" xml:space="preserve"><value>Chọn cột và tick các tầng cần cắt để xem trước.</value></data>
+  <data name="ModelFoundation_ChnLoiMng" xml:space="preserve"><value>Chọn loại móng</value></data>
+  <data name="PileCapFromCad_BtChLcTheoRegex" xml:space="preserve"><value>Bật chế độ lọc theo regex</value></data>
+  <data name="SplitColumnByLevel_MsgStarting" xml:space="preserve"><value>Đang chuẩn bị...</value></data>
+  <data name="AlignStructuralElements_CnChnhDmct" xml:space="preserve"><value>Căn chỉnh Dầm/Cột</value></data>
+  <data name="SplitColumnByLevel_StatusSkipNoConstraint" xml:space="preserve"><value>Bỏ qua: không xác định được cao độ đáy/đỉnh</value></data>
+  <data name="SectionManager_ThitLpQuyTc" xml:space="preserve"><value>Thiết lập Quy tắc</value></data>
+  <data name="CreateGridAndLevel_ChaChnIm" xml:space="preserve"><value>Chưa chọn điểm</value></data>
+  <data name="ModelFoundation_Tri" xml:space="preserve"><value>Trái</value></data>
+  <data name="ModelFoundation_Phi" xml:space="preserve"><value>Phải</value></data>
+  <data name="ModelFoundation_HuB" xml:space="preserve"><value>Huỷ bỏ</value></data>
+  <data name="ModelFoundation_Gia" xml:space="preserve"><value>Giữa</value></data>
+  <data name="JoinCollinearBeams_Hy" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ModelFoundation_LoiBTngLtFoundationSlab" xml:space="preserve"><value>Loại bê tông lót (Foundation Slab):</value></data>
+  <data name="AutoFloorCreation_ToView" xml:space="preserve"><value>Tạo (View)</value></data>
+  <data name="CadColumn_LoiRevit" xml:space="preserve"><value>Loại Revit</value></data>
+  <data name="ModelColumn_1ChnLoiTitDinCt" xml:space="preserve"><value>1. Chọn loại tiết diện cột:</value></data>
+  <data name="SectionManager_DanhSchTitDin" xml:space="preserve"><value>Danh sách Tiết diện</value></data>
+  <data name="SectionManager_ToNhiu_4" xml:space="preserve"><value>Tạo Nhiều</value></data>
+  <data name="SectionManager_ToNhiu_2" xml:space="preserve"><value>Tạo Nhiều</value></data>
+  <data name="SectionManager_ToNhiu_3" xml:space="preserve"><value>Tạo Nhiều</value></data>
+  <data name="SectionManager_ToNhiu_1" xml:space="preserve"><value>Tạo Nhiều</value></data>
+  <data name="AutoFloorCreation_QutVng" xml:space="preserve"><value>Quét Vùng</value></data>
+  <data name="CreateGridFromCad_Chn2TrcXcNhImGiaoLi_1" xml:space="preserve"><value>Chọn 2 trục để xác định điểm giao lưới</value></data>
+  <data name="ModelFoundation_CnhPhiRight" xml:space="preserve"><value>Cạnh phải (Right)</value></data>
+  <data name="AlignStructuralElements_CnTheoMpEdge_1" xml:space="preserve"><value>Căn theo Mép (Edge)</value></data>
+  <data name="ModelFoundation_ChnCnhMng" xml:space="preserve"><value>Chọn cạnh móng:</value></data>
+  <data name="ModelFoundation_GcXoay" xml:space="preserve"><value>Góc xoay (độ):</value></data>
+  <data name="CreateGridFromCad_XemTrcHTrc" xml:space="preserve"><value>Xem Trước Hệ Trục</value></data>
+  <data name="LanhTo_OnDmUaRa2BnSoViMpCa" xml:space="preserve"><value>Đoạn dầm đua ra 2 bên so với mép cửa</value></data>
+  <data name="AlignStructuralElements_Ct_1" xml:space="preserve"><value>Cột</value></data>
+  <data name="AlignStructuralElements_Dm_1" xml:space="preserve"><value>Dầm</value></data>
+  <data name="AlignStructuralElements_Ng_1" xml:space="preserve"><value>Đóng</value></data>
+  <data name="AlignStructuralElements_ITng" xml:space="preserve"><value>Đối tượng</value></data>
+  <data name="PileCapFromCad_TmVJoinVngTipTheoHinThMu" xml:space="preserve"><value>Tìm và join vùng tiếp theo, hiển thị màu đỏ</value></data>
+  <data name="SplitColumnByLevel_ColType" xml:space="preserve"><value>Loại</value></data>
+  <data name="BeamSystemFromRoof_ParameterChiuCao" xml:space="preserve"><value>Parameter chiều cao</value></data>
+  <data name="AlignFloorToBeam_ThcHin" xml:space="preserve"><value>Thực hiện</value></data>
+  <data name="SplitColumnByLevel_GrpLevels" xml:space="preserve"><value>Chọn tầng cắt</value></data>
+  <data name="SplitColumnByLevel_BtnAllInView" xml:space="preserve"><value>Toàn bộ cột trong view</value></data>
+  <data name="BeamSystemFromRoof_ChnMtPhngCuHnhTiBaLpBeamVTheoD" xml:space="preserve"><value>Chọn mặt phẳng, cấu hình tới ba lớp beam và theo dõi thiết lập.</value></data>
+  <data name="SplitColumnByLevel_StatusSkipSlanted" xml:space="preserve"><value>Bỏ qua: cột xiên (chưa hỗ trợ)</value></data>
+  <data name="BeamFromCad_CiTDm" xml:space="preserve"><value>Cài Đặt Dầm</value></data>
+  <data name="BeamFromCad_LoiDm" xml:space="preserve"><value>Loại Dầm</value></data>
+  <data name="SplitColumnByLevel_MsgDependentsKept" xml:space="preserve"><value>Thép/tag/dim giữ nguyên trên đoạn dưới cùng; các đoạn phía trên chưa có thép.</value></data>
+  <data name="BeamFromCad_MtBng" xml:space="preserve"><value>Mặt Bằng</value></data>
+  <data name="SplitColumnByLevel_LblSelectedLevels" xml:space="preserve"><value>Đã chọn {0}/{1} tầng</value></data>
+  <data name="ModelColumn_3ChnLiVTCt" xml:space="preserve"><value>3. Chọn Lưới và Đặt Cột</value></data>
+  <data name="SplitColumnByLevel_MsgDuplicateElev" xml:space="preserve"><value>Có {0} tầng trùng cao độ đã được gộp lại.</value></data>
+  </root>

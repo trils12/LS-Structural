@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Beam.DamCong.CurvedBeamDetailingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Thiết lập Cốt thép Dầm Cong / Dầm Thẳng" Height="620" Width="1280" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Topmost="True" xmlns:damcong="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.DamCong">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{StaticResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PrimaryDarkBrush}" Padding="15,10">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="BỐC TÁCH &amp; VẼ THÉP DẦM CONG / DẦM THẲNG" Foreground="{StaticResource TextOnPrimaryBrush}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+    <Grid Row="1" Margin="15">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="750" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock Text="Cốt thép Dọc chủ (Main Bars)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" />
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="65" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="80" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Lớp trên:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="0" Grid.Column="1" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding TopCount}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Đkính:" VerticalAlignment="Center" Margin="5,5,0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Grid.Row="0" Grid.Column="3" Width="75" HorizontalAlignment="Left" Margin="0,5" ItemsSource="{Binding MainDiameterList}" SelectedItem="{Binding TopDiameter}" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Lớp dưới:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="1" Grid.Column="1" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding BottomCount}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="Đkính:" VerticalAlignment="Center" Margin="5,5,0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Grid.Row="1" Grid.Column="3" Width="75" HorizontalAlignment="Left" Margin="0,5" ItemsSource="{Binding MainDiameterList}" SelectedItem="{Binding BottomDiameter}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10">
+            <StackPanel>
+              <TextBlock Text="Neo cốt thép vào Gối (Anchorage)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" />
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="55" />
+                  <ColumnDefinition Width="45" />
+                  <ColumnDefinition Width="45" />
+                  <ColumnDefinition Width="40" />
+                  <ColumnDefinition Width="45" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6" Content="Bẻ móc đứng neo gối" VerticalAlignment="Center" Margin="0,5" IsChecked="{Binding UseAnchorageHook}" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Lớp trên:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="Ngang:" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,5,3,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="1" Grid.Column="2" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding AnchorageExtensionTop}" />
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="Đứng:" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,5,3,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="1" Grid.Column="4" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding AnchorageLengthTop}" IsEnabled="{Binding UseAnchorageHook}" />
+                <TextBlock Grid.Row="1" Grid.Column="5" Text="mm" VerticalAlignment="Center" Margin="3,0,0,0" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Lớp dưới:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="Ngang:" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,5,3,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="2" Grid.Column="2" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding AnchorageExtensionBottom}" />
+                <TextBlock Grid.Row="2" Grid.Column="3" Text="Đứng:" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,5,3,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="2" Grid.Column="4" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding AnchorageLengthBottom}" IsEnabled="{Binding UseAnchorageHook}" />
+                <TextBlock Grid.Row="2" Grid.Column="5" Text="mm" VerticalAlignment="Center" Margin="3,0,0,0" Foreground="{StaticResource TextPrimaryBrush}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+              <CheckBox Content="Gia Cường Gối (Top Extra - Layer 2)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" IsChecked="{Binding CreateTopExtraBars}" />
+              <Grid IsEnabled="{Binding IsTopExtraEnabled}">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="65" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="80" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Số lượng:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="0" Grid.Column="1" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding TopExtraCount}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Đkính:" VerticalAlignment="Center" Margin="5,5,0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Grid.Row="0" Grid.Column="3" Width="75" HorizontalAlignment="Left" Margin="0,5" ItemsSource="{Binding MainDiameterList}" SelectedItem="{Binding TopExtraDiameter}" />
+                <RadioButton Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Content="Theo tỉ lệ % nhịp L" GroupName="ExtraLengthMode" Margin="0,5,0,3" VerticalAlignment="Center" IsChecked="{Binding UsePercentTopExtraLength}" />
+                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="20,2,0,5" IsEnabled="{Binding IsTopExtraPercentEnabled}">
+                  <TextBox Width="40" VerticalContentAlignment="Center" Text="{Binding TopExtraLengthFactor}" />
+                  <TextBlock Text=" % L (Hạ Layer 2 cách 40mm)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="9" />
+                </StackPanel>
+                <RadioButton Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Content="Chiều dài tùy chọn (mm)" GroupName="ExtraLengthMode" Margin="0,5,0,3" VerticalAlignment="Center" IsChecked="{Binding UseCustomTopExtraLength}" />
+                <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="20,2,0,5" IsEnabled="{Binding IsTopExtraCustomEnabled}">
+                  <TextBox Width="60" VerticalContentAlignment="Center" Text="{Binding CustomTopExtraLength}" />
+                  <TextBlock Text=" mm (từ mép gối ra)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="9" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10">
+            <StackPanel>
+              <CheckBox Content="Thép cấu tạo hông (Side Rebar)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" IsChecked="{Binding CreateSideBars}" />
+              <Grid IsEnabled="{Binding IsSideBarsEnabled}">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="65" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="50" />
+                  <ColumnDefinition Width="80" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Thép hông:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="0" Grid.Column="1" Width="40" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding SideCount}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Đkính:" VerticalAlignment="Center" Margin="5,5,0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <ComboBox Grid.Row="0" Grid.Column="3" Width="75" HorizontalAlignment="Left" Margin="0,5" ItemsSource="{Binding MainDiameterList}" SelectedItem="{Binding SideDiameter}" />
+                <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Đai C-link:" VerticalAlignment="Center" Margin="0,10,0,5" IsChecked="{Binding CreateSideStirrups}" />
+                <StackPanel Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,10,0,5" IsEnabled="{Binding CreateSideStirrups}">
+                  <TextBox Width="40" VerticalContentAlignment="Center" Text="{Binding SideStirrupSpacing}" />
+                  <TextBlock Text=" mm" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" Margin="3,0,0,0" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock Text="Cốt Thép Đai (Stirrups)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" />
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="90" />
+                  <ColumnDefinition Width="55" />
+                  <ColumnDefinition Width="15" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Row="0" Grid.Column="0" Content="Bố trí đai đều" VerticalAlignment="Center" Margin="0,5" IsChecked="{Binding IsStirrupUniform}" />
+                <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5">
+                  <TextBlock Text="Đkính đai: " VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" />
+                  <ComboBox Width="75" VerticalAlignment="Center" ItemsSource="{Binding StirrupDiameterList}" SelectedItem="{Binding StirrupDiameter}" />
+                </StackPanel>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Đai Nhịp (s2):" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="1" Grid.Column="1" Width="50" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding StirrupSpacingNhip}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Đai Gối (s1):" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="2" Grid.Column="1" Width="50" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding StirrupSpacingGoi}" IsEnabled="{Binding IsStirrupZoneEnabled}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Vùng đai dày:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,5">
+                  <TextBox Width="40" VerticalContentAlignment="Center" Text="{Binding StirrupZoneFactor}" IsEnabled="{Binding IsStirrupZoneEnabled}" />
+                  <TextBlock Text=" % L ở đầu gối" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="9" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="{StaticResource WindowBgBrush}" Padding="10">
+            <StackPanel>
+              <TextBlock Text="Hình học &amp; Hiển thị 3D" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="12" Margin="0,0,0,10" />
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="90" />
+                  <ColumnDefinition Width="60" />
+                  <ColumnDefinition Width="15" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Lớp bảo vệ (c):" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="0" Grid.Column="1" Width="50" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding Cover}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="mm" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Kích thước dầm:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextSecondaryBrush}" />
+                <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding Width}" />
+                  <TextBlock Text="x" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBlock FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding Height}" />
+                  <TextBlock Text=" (L=" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBlock FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding Length}" />
+                  <TextBlock Text="mm)" Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Bán kính cong R:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextSecondaryBrush}" />
+                <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding Radius}" />
+                  <TextBlock Text=" mm" Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Partition:" VerticalAlignment="Center" Margin="0,5" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Width="120" HorizontalAlignment="Left" Margin="0,5" VerticalContentAlignment="Center" Text="{Binding Partition}" />
+                <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Content="Hiển thị đặc &amp; nổi trong View 3D" VerticalAlignment="Center" Margin="0,5" IsChecked="{Binding Enable3DViewOverrides}" />
+                <CheckBox Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" Content="Gán màu thép theo đường kính" VerticalAlignment="Center" Margin="0,5" IsChecked="{Binding EnableColorByDiameter}" />
+                <CheckBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" Content="Đảo hướng thép (Invert Vector)" VerticalAlignment="Center" Margin="0,5" IsChecked="{Binding InvertVector}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+      <Border Grid.Column="1" Margin="10,0,0,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="#121212">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="10,8" CornerRadius="3,3,0,0">
+            <TextBlock Text="MẶT BẰNG XEM TRƯỚC DẦM &amp; THÉP (PREVIEW)" Foreground="{StaticResource TextOnPrimaryBrush}" FontSize="11" FontWeight="Bold" />
+          </Border>
+          <Border Grid.Row="1" Background="#00FFFFFF" ClipToBounds="True" MouseWheel="GbFexSv5vgh" MouseLeftButtonDown="jPAexWNJA4m" MouseLeftButtonUp="JOXex83goQT" MouseMove="b0Wex5gF8y6">
+            <Canvas Name="PreviewCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+              <UIElement.RenderTransform>
+                <TransformGroup>
+                  <ScaleTransform x:Name="CanvasScaleTransform" ScaleX="1" ScaleY="1" />
+                  <TranslateTransform x:Name="WyGexKtKRLR" X="0" Y="0" />
+                </TransformGroup>
+              </UIElement.RenderTransform>
+            </Canvas>
+          </Border>
+          <Border Grid.Row="2" Background="#1D1D1D" Padding="8,5" CornerRadius="0,0,3,3">
+            <TextBlock Text="Lăn chuột: Zoom | Giữ chuột trái kéo: Pan" Foreground="#888888" FontSize="10" HorizontalAlignment="Center" />
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource FooterBgBrush}" Padding="15,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Vẽ Thép" Style="{StaticResource PrimaryButtonStyle}" Width="100" Margin="0,0,10,0" Command="{Binding DrawCommand}" />
+        <Button Content="Hủy bỏ" Style="{StaticResource DefaultButtonStyle}" Width="100" Command="{Binding CancelCommand}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

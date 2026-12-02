@@ -1,0 +1,528 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="HtStructural.Addin.Features.Setup.HtAI.UI.HtAICopilotPane" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:HtStructural.Addin.Features.Setup.HtAI.UI" Background="{DynamicResource WindowBgBrush}" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Setup.HtAI.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="8,6">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{DynamicResource IconButton}" Width="28" Height="28" ToolTip="Tạo cuộc trò chuyện mới (+)" Click="BAnL5aejEJj">
+            <Path Data="{StaticResource SymbolAdd}" Stretch="Uniform" Width="13" Height="13" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="2.0" />
+          </Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{DynamicResource IconButton}" Width="30" Height="28" Margin="0,0,3,0" ToolTip="Trò chuyện (Chat)" Click="AIrL570gVIR">
+            <Path Data="{StaticResource SymbolReport}" Stretch="Uniform" Width="14" Height="14" StrokeThickness="1.6" Stroke="{Binding ChatTabBrush}" />
+          </Button>
+          <Button Style="{DynamicResource IconButton}" Width="30" Height="28" Margin="0,0,3,0" ToolTip="Lịch sử hội thoại (History)" Click="BnfL5O2CIau">
+            <Path Data="{StaticResource SymbolClock}" Stretch="Uniform" Width="14" Height="14" StrokeThickness="1.6" Stroke="{Binding HistoryTabBrush}" />
+          </Button>
+          <Button Style="{DynamicResource IconButton}" Width="30" Height="28" Margin="0,0,3,0" ToolTip="Thư viện Prompts (Saved &amp; Discover)" Click="RX9L5qB0y00">
+            <Path Data="{StaticResource SymbolList}" Stretch="Uniform" Width="14" Height="14" StrokeThickness="1.6" Stroke="{Binding PromptsTabBrush}" />
+          </Button>
+          <Button Style="{DynamicResource IconButton}" Width="30" Height="28" Margin="0,0,8,0" ToolTip="Cài đặt Engine / Server / MCP" Click="RmNL5gqS8yq">
+            <Path Data="{StaticResource SymbolSettings}" Stretch="Uniform" Width="14" Height="14" StrokeThickness="1.6" Stroke="{Binding SettingsTabBrush}" />
+          </Button>
+          <TextBlock Text="HT COPILOT" FontWeight="Bold" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Row="1">
+      <Grid Visibility="{Binding IsChatTabSelected, Converter={StaticResource BoolToVis}}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#1A1C25" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,6">
+          <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+              <Path Data="{StaticResource SymbolLayoutGrid}" Stretch="Uniform" Width="12" Height="12" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" Margin="0,0,5,0" />
+              <TextBlock Text="MODULE:" FontWeight="Bold" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+            </StackPanel>
+            <ComboBox DisplayMemberPath="DisplayName" Height="26" FontSize="11.5" Foreground="{DynamicResource TextPrimaryBrush}" Background="{DynamicResource InputBgBrush}" ItemsSource="{Binding Modules}" SelectedItem="{Binding SelectedModule}" />
+          </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,5">
+          <DockPanel LastChildFill="True">
+            <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="22" Padding="6,1" ToolTip="Làm mới View &amp; Scope" Click="XqxL5dMY5mr">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolView}" Stretch="Uniform" Width="11" Height="11" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5" Margin="0,0,4,0" />
+                <TextBlock FontSize="10.5" Text="{Binding ActiveScopeText}" />
+              </StackPanel>
+            </Button>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Ellipse Width="7" Height="7" Fill="#22C55E" Margin="0,0,6,0" />
+              <TextBlock FontSize="10.5" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding EngineStatusText}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <ScrollViewer Name="ChatScrollViewer" Grid.Row="2" Background="{DynamicResource InputBgBrush}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10">
+          <ItemsControl ItemsSource="{Binding Messages}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,0,0,12">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <DockPanel Grid.Row="0" LastChildFill="True" Margin="2,0,2,2">
+                    <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Width="18" Height="18" ToolTip="Lưu vào Thư viện Prompts" Click="tnSL5YO2hsl">
+                      <Path Data="{StaticResource SymbolSave}" Stretch="Uniform" Width="9.5" Height="9.5" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.4" />
+                    </Button>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                      <TextBlock FontSize="9.5" FontWeight="Bold" Text="{Binding SenderName}" Foreground="{Binding SenderBrush}" />
+                      <Border Background="#252B3B" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="3" Padding="4,0.5" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="{Binding HasModelBadge, Converter={StaticResource BoolToVis}}">
+                        <TextBlock FontSize="8.5" FontWeight="SemiBold" Foreground="#60A5FA" Text="{Binding ModelBadge}" />
+                      </Border>
+                      <TextBlock Text=" • " FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                      <TextBlock FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Timestamp, StringFormat='{}{0:HH:mm}'}" />
+                    </StackPanel>
+                  </DockPanel>
+                  <Border Grid.Row="1" BorderThickness="1" CornerRadius="6" Padding="8,6" Visibility="{Binding ShowBubbleBody, Converter={StaticResource BoolToVis}}" Background="{Binding BackgroundBrush}" BorderBrush="{Binding BorderBrush}">
+                    <StackPanel>
+                      <Border Background="#151720" BorderBrush="#2D3748" BorderThickness="1" CornerRadius="4" Margin="0,0,0,6" Padding="5,2" Visibility="{Binding HasReasoning, Converter={StaticResource BoolToVis}}">
+                        <Expander Background="#00FFFFFF" BorderThickness="0" IsExpanded="{Binding IsThinkingExpanded}">
+                          <HeaderedContentControl.Header>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolReport}" Stretch="Uniform" Width="9.5" Height="9.5" Stroke="#A0AEC0" StrokeThickness="1.4" Margin="0,0,4,0" />
+                              <TextBlock Text="Tiến trình suy nghĩ (Reasoning)" FontSize="9.5" FontWeight="SemiBold" Foreground="#A0AEC0" />
+                            </StackPanel>
+                          </HeaderedContentControl.Header>
+                          <TextBlock Foreground="#A0AEC0" FontSize="10" FontStyle="Italic" TextWrapping="Wrap" Margin="4,3,0,2" LineHeight="14" Text="{Binding ReasoningContent}" />
+                        </Expander>
+                      </Border>
+                      <ItemsControl Margin="0,0,0,4" ItemsSource="{Binding ToolSteps}" Visibility="{Binding HasToolSteps, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border Background="#141720" BorderThickness="1" CornerRadius="4" Padding="7,4" Margin="0,0,0,4" BorderBrush="{Binding BorderBrush}">
+                              <StackPanel>
+                                <DockPanel LastChildFill="True">
+                                  <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="9.5" VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding StatusBadge}" Foreground="{Binding StatusBrush}" />
+                                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource SymbolCheck}" Stretch="Uniform" Width="9" Height="9" StrokeThickness="1.6" Margin="0,0,5,0" VerticalAlignment="Center" Stroke="{Binding StatusBrush}" />
+                                    <TextBlock FontWeight="SemiBold" FontSize="10.5" Foreground="#E2E8F0" TextTrimming="CharacterEllipsis" Text="{Binding Title}" />
+                                  </StackPanel>
+                                </DockPanel>
+                                <TextBlock FontSize="10" Foreground="#94A3B8" TextWrapping="Wrap" Margin="14,2,0,0" LineHeight="14" Visibility="{Binding HasResultSummary, Converter={StaticResource BoolToVis}}" Text="{Binding ResultSummary}" />
+                              </StackPanel>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <TextBlock FontSize="11.5" TextWrapping="Wrap" LineHeight="16.5" Visibility="{Binding HasContent, Converter={StaticResource BoolToVis}}" Text="{Binding Content}" Foreground="{Binding ForegroundBrush}" />
+                      <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding AttachedImageItems}" Visibility="{Binding HasAttachedImages, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border CornerRadius="4" ClipToBounds="True" Margin="0,0,6,6" Background="#14151B" BorderBrush="#323544" BorderThickness="1" HorizontalAlignment="Left" Cursor="Hand" ToolTip="Bấm để mở xem hình ảnh kích thước đầy đủ" MaxWidth="{Binding BubbleThumbMaxWidth}" MaxHeight="{Binding BubbleThumbMaxHeight}" MouseLeftButtonUp="xspLu3N7B6O">
+                              <StackPanel>
+                                <Image Stretch="Uniform" Source="{Binding Preview}" MaxHeight="{Binding BubbleImageMaxHeight}" />
+                                <Border Background="#1C1E26" BorderBrush="#2C2F3B" BorderThickness="0,1,0,0" Padding="5,2" Visibility="{Binding ShowBubbleCaption, Converter={StaticResource BoolToVis}}">
+                                  <TextBlock FontSize="9.5" Foreground="#CBD5E1" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                                </Border>
+                              </StackPanel>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Border Background="#1C1E26" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="8,6" Margin="0,6,0,0" Visibility="{Binding HasAttachedFile, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                          <DockPanel LastChildFill="True">
+                            <Border DockPanel.Dock="Left" Background="#282C37" BorderBrush="#646E85" BorderThickness="1" CornerRadius="3" Padding="5,1" Margin="0,0,7,0" VerticalAlignment="Center">
+                              <TextBlock FontSize="9" FontWeight="Bold" Foreground="#E2E8F0" Text="{Binding AttachedFileTypeBadge}" />
+                            </Border>
+                            <TextBlock DockPanel.Dock="Right" FontSize="9.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding AttachedFileSizeStr}" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <Path Data="{StaticResource SymbolFile}" Stretch="Uniform" Width="11" Height="11" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.5" Margin="0,0,5,0" VerticalAlignment="Center" />
+                              <TextBlock FontWeight="SemiBold" FontSize="10.5" Foreground="#E2E8F0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="{Binding AttachedFileName}" />
+                            </StackPanel>
+                          </DockPanel>
+                          <UniformGrid Rows="1" Columns="2" Margin="0,6,0,0" Visibility="{Binding HasAttachedFilePath, Converter={StaticResource BoolToVis}}">
+                            <Button Style="{DynamicResource PrimaryButtonStyle}" Content="Mở tệp" Height="26" Margin="0,0,3,0" ToolTip="Mở tệp bằng ứng dụng mặc định (Excel, PDF, Word, Trình duyệt)" Click="SYiLuZPigjq" />
+                            <Button Style="{DynamicResource DefaultButtonStyle}" Content="Thư mục" Height="26" Margin="3,0,0,0" ToolTip="Hiển thị tệp trong Windows Explorer" Click="oW3LuPKS6mm" />
+                          </UniformGrid>
+                        </StackPanel>
+                      </Border>
+                    </StackPanel>
+                  </Border>
+                  <Border Grid.Row="2" Background="#20222A" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Margin="0,5,0,0" Padding="8,6" Visibility="{Binding ShowLegacyActionCard, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                      <DockPanel LastChildFill="True">
+                        <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="10" VerticalAlignment="Center" Margin="6,0,0,0" Text="{Binding ActionCardStatus}" Foreground="{Binding ActionCardStatusBrush}" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <Path Data="{StaticResource SymbolCheck}" Stretch="Uniform" Width="10" Height="10" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Stroke="{Binding ActionCardStatusBrush}" />
+                          <TextBlock FontWeight="SemiBold" FontSize="10.5" Foreground="#E2E8F0" TextTrimming="CharacterEllipsis" Text="{Binding ActionCardTitle}" />
+                        </StackPanel>
+                      </DockPanel>
+                      <TextBlock FontSize="10.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="16,4,0,0" LineHeight="15.5" Visibility="{Binding HasActionResultSummary, Converter={StaticResource BoolToVis}}" Text="{Binding ActionResultSummary}" />
+                      <UniformGrid Rows="1" Margin="16,6,0,1" Visibility="{Binding ShowActionButtons, Converter={StaticResource BoolToVis}}">
+                        <Button Style="{DynamicResource PrimaryButtonStyle}" Height="26" Margin="0,0,3,0" Content="{Binding PrimaryActionText}" Visibility="{Binding HasPrimaryAction, Converter={StaticResource BoolToVis}}" IsEnabled="{Binding CanExecuteActions}" Click="sKbLuwQXFcL" />
+                        <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Content="{Binding SecondaryActionText}" Visibility="{Binding HasSecondaryAction, Converter={StaticResource BoolToVis}}" IsEnabled="{Binding CanExecuteActions}" Click="JbdLuQOCsM6" />
+                      </UniformGrid>
+                    </StackPanel>
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <Border Grid.Row="3" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,3,10,8" AllowDrop="True" PreviewDragOver="Ur3LujEeNef" Drop="a3ELuN0vqhC">
+          <StackPanel>
+            <Thumb Name="PromptResizeThumb" Height="9" Cursor="SizeNS" Margin="0,0,0,4" ToolTip="Kéo lên/xuống để thay đổi chiều cao ô nhập chat (Nhấp đúp để đặt lại)" DragStarted="I3BLuH1tfhN" DragDelta="Uc0LuUfJGw9" MouseDoubleClick="HNDLuLd2w3M">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                  <Border Background="#00FFFFFF">
+                    <Border Name="GripPill" Width="36" Height="3" CornerRadius="1.5" Background="#4A5268" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="UIElement.IsMouseOver" Value="True">
+                      <Setter TargetName="GripPill" Property="Border.Background" Value="#646E85" />
+                    </Trigger>
+                    <Trigger Property="Thumb.IsDragging" Value="True">
+                      <Setter TargetName="GripPill" Property="Border.Background" Value="#94A3B8" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Control.Template>
+            </Thumb>
+            <Border Background="#20222A" BorderBrush="#323544" BorderThickness="1" CornerRadius="4" Padding="7,5" Margin="0,0,0,6" Visibility="{Binding HasAttachedImages, Converter={StaticResource BoolToVis}}">
+              <StackPanel>
+                <DockPanel LastChildFill="True" Margin="0,0,0,5">
+                  <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="8,0" ToolTip="Xóa toàn bộ ảnh đính kèm trong khay" Click="VwiLuVNYqUp">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="10" Height="10" Stroke="{DynamicResource DangerBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,4,0" />
+                      <TextBlock Text="Xóa hết" FontSize="10.5" />
+                    </StackPanel>
+                  </Button>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="{StaticResource SymbolImage}" Stretch="Uniform" Width="12" Height="12" Stroke="#94A3B8" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" VerticalAlignment="Center" />
+                    <TextBlock FontWeight="SemiBold" FontSize="10.5" Foreground="#E2E8F0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="{Binding AttachedImagesHeaderText}" />
+                  </StackPanel>
+                </DockPanel>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="bDtLusIvg03">
+                  <ItemsControl ItemsSource="{Binding AttachedImages}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Width="78" Height="62" CornerRadius="4" ClipToBounds="True" Background="#14151B" BorderBrush="#323544" BorderThickness="1" Margin="0,0,6,2" Cursor="Hand" ToolTip="Bấm để mở xem hình ảnh kích thước đầy đủ" MouseLeftButtonUp="t3OLuToKjDq">
+                          <Grid>
+                            <Image Stretch="UniformToFill" Source="{Binding Preview}" />
+                            <Border VerticalAlignment="Bottom" Background="#CC14151B" Padding="4,1.5">
+                              <TextBlock FontSize="9" Foreground="#E2E8F0" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                            </Border>
+                            <Button Style="{DynamicResource IconButton}" Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,2,0" Padding="0" Background="#CC14151B" ToolTip="Gỡ bỏ ảnh này" Click="H46LunHCsGr">
+                              <Path Data="{StaticResource SymbolClose}" Stretch="Uniform" Width="8" Height="8" Stroke="#F8FAFC" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Button>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </StackPanel>
+            </Border>
+            <Border Background="#1C1E26" BorderBrush="#646E85" BorderThickness="1" CornerRadius="6" Padding="7,5" Margin="0,0,0,6" Visibility="{Binding HasAttachedFile, Converter={StaticResource BoolToVis}}">
+              <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Width="22" Height="22" ToolTip="Gỡ bỏ tài liệu đính kèm" Click="hg7LuCeDEP6">
+                  <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="10" Height="10" Stroke="{DynamicResource DangerBrush}" StrokeThickness="1.5" />
+                </Button>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Background="#282C37" BorderBrush="#646E85" BorderThickness="1" CornerRadius="3" Padding="5,1" Margin="2,0,7,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="9" FontWeight="Bold" Foreground="#E2E8F0" Text="{Binding AttachedFileTypeBadge}" />
+                  </Border>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold" FontSize="11" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" Text="{Binding AttachedFileName}" />
+                    <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding AttachedFileSizeStr, StringFormat=Tài liệu đính kèm • {0}}" />
+                  </StackPanel>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Background="#181B26" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="6" Padding="8,5" Margin="0,0,0,6" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+              <StackPanel>
+                <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                  <Path DockPanel.Dock="Left" Data="{StaticResource SymbolClock}" Stretch="Uniform" Width="11" Height="11" Stroke="#60A5FA" StrokeThickness="1.5" Margin="0,0,5,0" VerticalAlignment="Center" />
+                  <TextBlock FontSize="10.5" FontWeight="Medium" Foreground="#60A5FA" VerticalAlignment="Center" Text="{Binding ThinkingProgressText}" />
+                </DockPanel>
+                <ProgressBar IsIndeterminate="True" Height="3" Background="#1E293B" Foreground="#3B82F6" BorderThickness="0" />
+              </StackPanel>
+            </Border>
+            <TextBox Name="TxtPromptInput" AllowDrop="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="140" MinHeight="46" Background="{DynamicResource InputBgBrush}" Foreground="#FFFFFF" CaretBrush="#FFFFFF" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="8,6" FontSize="11.5" Margin="0,0,0,6" Text="{Binding PromptText, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="oQFLumI9ySR" PreviewDragOver="Ur3LujEeNef" Drop="a3ELuN0vqhC" />
+            <DockPanel LastChildFill="True">
+              <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Name="BtnAttachMenu" Style="{DynamicResource DefaultButtonStyle}" Height="27" Width="28" Padding="0" Margin="0,0,6,0" ToolTip="Đính kèm tài liệu (PDF, Excel, Word), ảnh hoặc chụp màn hình..." Click="MZVLuilX0ll">
+                  <Path Data="{StaticResource SymbolAdd}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <FrameworkElement.ContextMenu>
+                    <ContextMenu Background="#1E232E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                      <MenuItem Header="Chụp một vùng màn hình (Snip Region)" Foreground="#FFFFFF" FontSize="11.5" Click="sW7LueLuAtM">
+                        <MenuItem.Icon>
+                          <Path Data="{StaticResource SymbolSnip}" Stretch="Uniform" Width="12" Height="12" Stroke="#38BDF8" StrokeThickness="1.5" />
+                        </MenuItem.Icon>
+                      </MenuItem>
+                      <MenuItem Header="Chụp toàn bộ View Revit" Foreground="#FFFFFF" FontSize="11.5" Click="MIbL5tITCbT">
+                        <MenuItem.Icon>
+                          <Path Data="{StaticResource SymbolView}" Stretch="Uniform" Width="12" Height="12" Stroke="#60A5FA" StrokeThickness="1.5" />
+                        </MenuItem.Icon>
+                      </MenuItem>
+                      <Separator Background="#334155" Margin="2" />
+                      <MenuItem Header="Đính kèm ảnh từ máy tính (Attach Image)..." Foreground="#FFFFFF" FontSize="11.5" Click="kwKLulZn7Ky">
+                        <MenuItem.Icon>
+                          <Path Data="{StaticResource SymbolImage}" Stretch="Uniform" Width="12" Height="12" Stroke="#34D399" StrokeThickness="1.5" />
+                        </MenuItem.Icon>
+                      </MenuItem>
+                      <MenuItem Header="Đính kèm Tài liệu (PDF, Excel, Word, Text)..." Foreground="#FFFFFF" FontSize="11.5" Click="OYNLuMppIMG">
+                        <MenuItem.Icon>
+                          <Path Data="{StaticResource SymbolFile}" Stretch="Uniform" Width="12" Height="12" Stroke="#FBBF24" StrokeThickness="1.5" />
+                        </MenuItem.Icon>
+                      </MenuItem>
+                      <Separator Background="#334155" Margin="2" />
+                      <MenuItem Header="Pick cấu kiện trên Revit" Foreground="#FFFFFF" FontSize="11.5" Click="zhXL5zi0fqe">
+                        <MenuItem.Icon>
+                          <Path Data="{StaticResource SymbolSelectPointer}" Stretch="Uniform" Width="12" Height="12" Stroke="#A78BFA" StrokeThickness="1.5" />
+                        </MenuItem.Icon>
+                      </MenuItem>
+                    </ContextMenu>
+                  </FrameworkElement.ContextMenu>
+                </Button>
+                <Button Style="{DynamicResource DefaultButtonStyle}" Height="27" Padding="7,2" Margin="0,0,6,0" ToolTip="Kéo chuột chọn một vùng trên màn hình để chụp và gửi ngay" Click="sW7LueLuAtM">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{StaticResource SymbolSnip}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Chụp vùng" FontSize="10.5" />
+                  </StackPanel>
+                </Button>
+                <Button Style="{DynamicResource DefaultButtonStyle}" Height="27" Padding="7,2" ToolTip="Chọn cấu kiện (Dầm, Cột, Sàn, Móng) trên màn hình Revit" Click="zhXL5zi0fqe">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{StaticResource SymbolSelectPointer}" Stretch="Uniform" Width="11" Height="11" StrokeThickness="1.5" Margin="0,0,4,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="Pick cấu kiện" FontSize="10.5" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+              <Button DockPanel.Dock="Right" Style="{DynamicResource PrimaryButtonStyle}" Height="27" Padding="12,2" IsEnabled="{Binding IsNotBusy}" Click="QA1LuxWukXK">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Gửi lệnh" FontWeight="SemiBold" FontSize="11" Margin="0,0,5,0" />
+                  <Path Data="{StaticResource SymbolApply}" Stretch="Uniform" Width="11" Height="11" Stroke="#FFFFFF" StrokeThickness="2" />
+                </StackPanel>
+              </Button>
+            </DockPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Grid Background="{DynamicResource WindowBgBrush}" Visibility="{Binding IsHistoryTabSelected, Converter={StaticResource BoolToVis}}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,8">
+          <Grid>
+            <TextBox Height="28" FontSize="11.5" Background="{DynamicResource InputBgBrush}" Foreground="#FFFFFF" CaretBrush="#FFFFFF" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="26,4,8,4" Text="{Binding HistorySearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+            <Path Data="{StaticResource SymbolSearch}" Stretch="Uniform" Width="12" Height="12" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.5" HorizontalAlignment="Left" Margin="8,0,0,0" />
+          </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10">
+          <StackPanel>
+            <DockPanel LastChildFill="True" Margin="0,0,0,8">
+              <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="8,2" ToolTip="Xóa sạch toàn bộ lịch sử các cuộc trò chuyện" Visibility="{Binding Sessions.Count, Converter={StaticResource BoolToVis}}" Click="JJNL548wDkO">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="10" Height="10" Stroke="#EF4444" StrokeThickness="1.5" Margin="0,0,4,0" />
+                  <TextBlock Text="Xóa tất cả" FontSize="10.5" FontWeight="SemiBold" Foreground="#EF4444" />
+                </StackPanel>
+              </Button>
+              <TextBlock Text="Cuộc trò chuyện đã lưu" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            </DockPanel>
+            <TextBlock Text="Chưa có cuộc trò chuyện nào được lưu. Bấm '+' để tạo mới." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" FontStyle="Italic" Margin="4,20,4,0" HorizontalAlignment="Center" Visibility="{Binding Sessions.Count, Converter={StaticResource BoolToVis}, ConverterParameter=Inverse}" />
+            <ItemsControl ItemsSource="{Binding Sessions}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="#1A1D26" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,8" Cursor="Hand" MouseLeftButtonUp="gqRL5KWTr2n">
+                    <DockPanel LastChildFill="True">
+                      <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Width="24" Height="24" ToolTip="Xóa cuộc trò chuyện này" Click="FkqL5E1sH15">
+                        <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="11" Height="11" Stroke="#EF4444" StrokeThickness="1.5" />
+                      </Button>
+                      <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                          <Ellipse Width="6" Height="6" Fill="#22C55E" Margin="0,0,6,0" VerticalAlignment="Center" />
+                          <TextBlock FontWeight="SemiBold" FontSize="11.5" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" MaxWidth="240" Text="{Binding Title}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                          <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding TimeDisplay}" />
+                          <TextBlock Text=" • " FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" />
+                          <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding MessageCountDisplay}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+      <Grid Background="{DynamicResource WindowBgBrush}" Visibility="{Binding IsPromptsTabSelected, Converter={StaticResource BoolToVis}}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="10,6">
+          <StackPanel Orientation="Horizontal">
+            <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="10,2" Margin="0,0,6,0" Click="hlTL5onY9kv">
+              <TextBlock Text="Đã lưu (Saved)" FontWeight="SemiBold" FontSize="11" />
+            </Button>
+            <Button Style="{DynamicResource DefaultButtonStyle}" Height="26" Padding="10,2" Click="bbOL5kCQ08e">
+              <TextBlock Text="Gợi ý Kết Cấu (Discover)" FontWeight="SemiBold" FontSize="11" />
+            </Button>
+          </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10">
+          <StackPanel>
+            <StackPanel Visibility="{Binding IsSavedPromptsSelected, Converter={StaticResource BoolToVis}}">
+              <TextBlock Text="Prompt do bạn lưu trữ" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+              <ItemsControl ItemsSource="{Binding SavedPrompts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Background="#1A1D26" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,8">
+                      <StackPanel>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                          <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Width="22" Height="22" ToolTip="Xóa Prompt" Click="aK4L5F8oJUw">
+                            <Path Data="{StaticResource SymbolDelete}" Stretch="Uniform" Width="10" Height="10" Stroke="{DynamicResource DangerBrush}" StrokeThickness="1.5" />
+                          </Button>
+                          <TextBlock FontWeight="Bold" FontSize="11" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" Text="{Binding Title}" />
+                        </DockPanel>
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="16" Text="{Binding PromptText}" />
+                        <Button Style="{DynamicResource PrimaryButtonStyle}" Height="24" Padding="10,2" HorizontalAlignment="Left" Click="MqAL5AyRkH2">
+                          <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource SymbolApply}" Stretch="Uniform" Width="10" Height="10" Stroke="#FFFFFF" StrokeThickness="1.5" Margin="0,0,4,0" />
+                            <TextBlock Text="Dùng prompt này" FontSize="10.5" />
+                          </StackPanel>
+                        </Button>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <StackPanel Visibility="{Binding IsDiscoverPromptsSelected, Converter={StaticResource BoolToVis}}">
+              <TextBlock Text="Mẫu câu lệnh Kết Cấu TCVN chuẩn" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+              <ItemsControl ItemsSource="{Binding DiscoverPrompts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Background="#1A1D26" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,8" Cursor="Hand" MouseLeftButtonUp="MqAL5AyRkH2">
+                      <StackPanel>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                          <Border DockPanel.Dock="Right" Background="#1E3246" CornerRadius="3" Padding="5,1">
+                            <TextBlock FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryLightBrush}" Text="{Binding Category}" />
+                          </Border>
+                          <TextBlock FontWeight="Bold" FontSize="11" Foreground="#FFFFFF" Text="{Binding Title}" />
+                        </DockPanel>
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="16" Text="{Binding PromptText}" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+      <Grid Background="{DynamicResource WindowBgBrush}" Visibility="{Binding IsSettingsTabSelected, Converter={StaticResource BoolToVis}}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
+          <StackPanel>
+            <TextBlock Text="THIẾT LẬP KẾT NỐI AI" FontWeight="Bold" FontSize="11.5" Foreground="#FFFFFF" Margin="0,0,0,12" />
+            <TextBlock Text="Phương thức gọi hàm &amp; MCP (Execution Mode):" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <ComboBox Height="28" FontSize="11" Margin="0,0,0,10" SelectedIndex="{Binding ExecutionMode, Mode=TwoWay}">
+              <ComboBoxItem Content="Song song (Cloud Function Calling + MCP Port 7777)" />
+              <ComboBoxItem Content="Cloud API Native Function Calling (Trực tiếp)" />
+              <ComboBoxItem Content="MCP Server Bridge (Port 7777 WebSocket - External Client)" />
+            </ComboBox>
+            <CheckBox Content="Hỏi xác nhận trước khi AI thay đổi mô hình (tạo / sửa / xóa)" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" ToolTip="Bật: AI hiện Thẻ kế hoạch và chờ bạn bấm Thực hiện. Tắt: AI chạy ngay. Lệnh chỉ đọc luôn tự chạy." IsChecked="{Binding ConfirmBeforeWrite, Mode=TwoWay}" />
+            <Border Background="#161822" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
+              <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="24" Padding="8,1" ToolTip="Bật hoặc Tạm dừng cổng MCP WebSocket Port 7777" Click="zKALuD4BH4d">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Data="{StaticResource SymbolRefresh}" Stretch="Uniform" Width="10" Height="10" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.4" Margin="0,0,4,0" />
+                    <TextBlock Text="Bật/Tắt MCP" FontSize="10.5" />
+                  </StackPanel>
+                </Button>
+                <StackPanel VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                    <Ellipse Width="6" Height="6" Fill="#22C55E" Margin="0,0,5,0" VerticalAlignment="Center" />
+                    <TextBlock Text="Cổng MCP Server (Port 7777)" FontWeight="SemiBold" FontSize="10.5" Foreground="{DynamicResource TextPrimaryBrush}" />
+                  </StackPanel>
+                  <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding McpStatusText}" />
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <TextBlock Text="Nhà cung cấp Cloud AI (Provider):" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <ComboBox Height="28" FontSize="11" Margin="0,0,0,10" SelectedIndex="{Binding SelectedProviderIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+              <ComboBoxItem Content="OpenRouter (GPT / Claude / Gemini / DeepSeek)" />
+              <ComboBoxItem Content="Google Gemini API (Cloud)" />
+              <ComboBoxItem Content="OpenAI GPT-4o (Cloud)" />
+              <ComboBoxItem Content="DeepSeek V3 / R1 (Cloud)" />
+              <ComboBoxItem Content="Meta Muse Spark (Cloud)" />
+            </ComboBox>
+            <TextBlock Text="Server URL:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <TextBox Height="28" FontSize="11.5" Background="{DynamicResource InputBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="6,2" Margin="0,0,0,10" Text="{Binding ServerUrl, UpdateSourceTrigger=PropertyChanged}" />
+            <DockPanel LastChildFill="True" Margin="0,0,0,4">
+              <Button DockPanel.Dock="Right" Style="{DynamicResource IconButton}" Width="20" Height="20" ToolTip="Quét lại danh sách Model đang chạy trên Server" Click="DdlLuJKB3rw">
+                <Path Data="{StaticResource SymbolRefresh}" Stretch="Uniform" Width="11" Height="11" Stroke="{DynamicResource PrimaryLightBrush}" StrokeThickness="1.5" />
+              </Button>
+              <TextBlock Text="Tên Model (Chat Model):" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            </DockPanel>
+            <ComboBox Height="28" FontSize="11.5" IsEditable="True" Background="{DynamicResource InputBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Margin="0,0,0,10" ItemsSource="{Binding AvailableModels}" Text="{Binding ModelName, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="API Key (nếu dùng Cloud API - được mã hóa khi lưu):" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <DockPanel LastChildFill="True" Margin="0,0,0,12">
+              <Button Name="BtnToggleApiKey" DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="28" MinWidth="44" Padding="8,1" Margin="4,0,0,0" Content="Hiện" FontSize="11" ToolTip="Hiện hoặc ẩn API Key" Click="D82LuGNCWmF" />
+              <Grid>
+                <PasswordBox Name="PwdApiKey" Height="28" FontSize="11.5" PasswordChar="●" Background="{DynamicResource InputBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" CaretBrush="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="6,4" Loaded="EUwLuvEejZT" PasswordChanged="kPnLuBeaWa3" />
+                <TextBox Name="TxtApiKeyPlain" Height="28" FontSize="11.5" Visibility="Collapsed" Background="{DynamicResource InputBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="6,2" Text="{Binding ApiKey, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+            </DockPanel>
+            <DockPanel LastChildFill="True" Margin="0,4,0,0">
+              <Button DockPanel.Dock="Left" Style="{DynamicResource DefaultButtonStyle}" Height="28" Padding="10,2" Click="YOVLuRjHiVU">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolCheck}" Stretch="Uniform" Width="11" Height="11" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5" Margin="0,0,5,0" />
+                  <TextBlock Text="Test Server" FontSize="11" />
+                </StackPanel>
+              </Button>
+              <Button DockPanel.Dock="Right" Style="{DynamicResource PrimaryButtonStyle}" Height="28" Padding="14,2" Click="xB2LubL2otn">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="{StaticResource SymbolSave}" Stretch="Uniform" Width="11" Height="11" Stroke="#FFFFFF" StrokeThickness="1.5" Margin="0,0,5,0" />
+                  <TextBlock Text="Lưu Cấu Hình" FontSize="11" FontWeight="SemiBold" />
+                </StackPanel>
+              </Button>
+            </DockPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" Background="#101217" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,5">
+      <DockPanel LastChildFill="True">
+        <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="10" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170" Text="{Binding StatusNotification}" />
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Ellipse Width="6" Height="6" Fill="#22C55E" Margin="0,0,5,0" />
+          <TextBlock FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="160" TextTrimming="CharacterEllipsis" Text="{Binding McpStatusText}" ToolTip="{Binding McpStatusText}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Page>

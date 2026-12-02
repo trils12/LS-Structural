@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Management.Family.FamilyManagerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Quản lý Family" Height="700" Width="1200" ResizeMode="CanResize" ShowInTaskbar="False" FontSize="{StaticResource FontSizeNormal}" xmlns:family="clr-namespace:HtStructural.Addin.Features.Management.Family">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Orientation="Horizontal" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Name="BtnAllFamilies" Content="Toàn bộ dự án" Width="120" Height="30" Style="{StaticResource SuccessButtonStyle}" FontWeight="Bold" Click="HrOr4QeM5m" />
+        <Button Name="BtnUsedFamilies" Content="Đang sử dụng" Width="120" Height="30" Margin="5,0,0,0" Foreground="{StaticResource TextPrimaryBrush}" Click="xCGro7O8MM" />
+      </StackPanel>
+    </Grid>
+    <Grid Row="1" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="350" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <GroupBox Grid.Column="0" Header="Category">
+        <DataGrid Name="CategoryDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" IsReadOnly="True" AlternatingRowBackground="{StaticResource RowAltBgBrush}" RowBackground="{StaticResource PanelBgBrush}" SelectionChanged="YJirEtXGTa">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Category" Width="*" Binding="{Binding CategoryName}" />
+            <DataGridTextColumn Header="Dung lượng" Width="120" Binding="{Binding TotalSize}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </GroupBox>
+      <GroupBox Grid.Column="2" Header="Family">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5,5,5,5" HorizontalAlignment="Left">
+            <TextBlock Text="Chú thích: " FontWeight="Bold" Margin="0,0,5,0" />
+            <TextBlock Text="A = Xóa Family" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" Margin="0,0,15,0" />
+            <TextBlock Text="B = Xóa Family Type" Foreground="{StaticResource WarningBrush}" FontWeight="Bold" />
+          </StackPanel>
+          <DataGrid Name="FamilyDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" IsReadOnly="True" AlternatingRowBackground="{StaticResource RowAltBgBrush}" RowBackground="{StaticResource PanelBgBrush}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Family" Width="*" Binding="{Binding FamilyName}" />
+              <DataGridTextColumn Header="Dung lượng" Width="150" Binding="{Binding SizeInfo}" />
+              <DataGridTemplateColumn Header="Hành động" Width="100">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                      <Button Content="A" Width="30" Height="25" Style="{StaticResource PrimaryButtonStyle}" FontWeight="Bold" ToolTip="Xóa Family (toàn bộ family và tất cả types)" Tag="{Binding}" Click="C9DrkwlXPx" />
+                      <Button Content="B" Width="30" Height="25" Margin="5,0,0,0" Style="{StaticResource AccentButtonStyle}" FontWeight="Bold" ToolTip="Xóa Family Type (chỉ xóa type được chọn)" Tag="{Binding}" Click="H7hrAblvvy" />
+                    </StackPanel>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </GroupBox>
+    </Grid>
+    <Grid Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Name="StatusTextBlock" Grid.Column="0" VerticalAlignment="Center" Text="Sẵn sàng" Foreground="{StaticResource TextSecondaryBrush}" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Name="BtnClose" Content="Đóng" Width="100" Click="QlJrFcyO6h" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

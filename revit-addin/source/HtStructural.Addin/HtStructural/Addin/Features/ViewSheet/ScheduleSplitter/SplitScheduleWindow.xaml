@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.ViewSheet.ScheduleSplitter.SplitScheduleWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Chia Bảng Thống Kê (Split Schedule)" Height="550" Width="950" WindowStartupLocation="CenterScreen" Topmost="True" xmlns:schedulesplitter="clr-namespace:HtStructural.Addin.Features.ViewSheet.ScheduleSplitter">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="15" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="15" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1*" />
+        <ColumnDefinition Width="20" />
+        <ColumnDefinition Width="1*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="1. Danh sách Bảng Thống Kê:" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+          <TextBox Grid.Column="2" VerticalContentAlignment="Center" Height="26" Padding="5,0" Text="{Binding SearchScheduleText, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#00FFFFFF" SelectionMode="Extended" ItemsSource="{Binding FilteredSchedules}" PreviewKeyDown="Ld6LeFFv8Yt">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Width="60">
+              <DataGridColumn.Header>
+                <CheckBox Content="Chọn" HorizontalAlignment="Center" VerticalAlignment="Center" Click="fxuLek3lWKN" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Tên bảng thống kê" Width="*" IsReadOnly="True" Binding="{Binding Name}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+      <Grid Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="2. Danh sách Sheet đích:" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+          <TextBox Grid.Column="2" VerticalContentAlignment="Center" Height="26" Padding="5,0" Text="{Binding SearchSheetText, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#00FFFFFF" SelectionMode="Extended" ItemsSource="{Binding FilteredSheets}" PreviewKeyDown="Ld6LeFFv8Yt">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Width="60">
+              <DataGridColumn.Header>
+                <CheckBox Content="Chọn" HorizontalAlignment="Center" VerticalAlignment="Center" Click="LGILeAHb8EO" />
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Số hiệu" Width="100" IsReadOnly="True" Binding="{Binding SheetNumber}" />
+            <DataGridTextColumn Header="Tên bản vẽ" Width="*" IsReadOnly="True" Binding="{Binding SheetName}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="15" Background="{StaticResource PanelBgBrush}">
+      <StackPanel>
+        <TextBlock Text="3. Tùy chọn Bố trí:" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+          <RadioButton Content="Nhân bản từ 1 Sheet mẫu (lấy Sheet đầu tiên được chọn)" Margin="0,0,30,0" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" IsChecked="{Binding IsOptionA}" />
+          <RadioButton Content="Dàn trang nối tiếp qua danh sách các Sheet đã chọn" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" IsChecked="{Binding IsOptionB}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="Khoảng cách giữa các cột thống kê (mm): " Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <TextBox Width="60" Height="25" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding ScheduleSpacing, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Grid Row="4">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Button Grid.Column="0" Content="1. Pick Vùng Bố Trí" Style="{StaticResource OutlineButtonStyle}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="20,0" Click="npHLe4KUNaa" />
+      <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontStyle="Italic" Text="{Binding PickStatus}" />
+      <Button Grid.Column="2" Content="2. Thực Thi Bố Trí" Style="{StaticResource PrimaryButtonStyle}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="30,0" IsEnabled="{Binding HasPickedRegion}" Click="R8iLeocuiOt" />
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

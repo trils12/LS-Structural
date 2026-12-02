@@ -1,0 +1,949 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Detailing.Section2DStudio.UI.Section2DStudioWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:local="clr-namespace:HtStructural.Addin.Features.Detailing.Section2DStudio.UI" Title="HT Section 2D Detailing Studio — Triển Khai Mặt Cắt Chi Tiết 2D (Dầm, Cột, Vách, Móng)" Width="1440" Height="880" MinWidth="1260" MinHeight="720" WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBgBrush}" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Detailing.Section2DStudio.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="FormLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+      </Style>
+      <Style x:Key="SubSectionHeaderStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,6,0,4" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="8">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="8,6" Margin="0,0,0,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2">
+          <UniformGrid Rows="1" Width="360">
+            <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" IsChecked="{Binding IsBeamTab, Mode=TwoWay}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolBeam}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                <TextBlock Text="Dầm" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" IsChecked="{Binding IsColumnTab, Mode=TwoWay}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolColumn}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                <TextBlock Text="Cột" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" IsChecked="{Binding IsWallTab, Mode=TwoWay}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolWall}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                <TextBlock Text="Vách" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" IsChecked="{Binding IsFoundationTab, Mode=TwoWay}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SymbolFoundation}" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                <TextBlock Text="Móng" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+          </UniformGrid>
+        </Border>
+        <Grid Column="2" VerticalAlignment="Center">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Text="Tầng:" Style="{StaticResource FormLabelStyle}" />
+          <ComboBox Grid.Column="1" Height="26" ItemsSource="{Binding AvailableLevels}" SelectedItem="{Binding SelectedLevelFilter, Mode=TwoWay}" />
+          <TextBlock Grid.Column="3" Text="Tìm kiếm:" Style="{StaticResource FormLabelStyle}" />
+          <TextBox Grid.Column="4" Height="26" VerticalContentAlignment="Center" ToolTip="Nhập tên cấu kiện (Mark), kích thước tiết diện hoặc tầng để lọc nhanh" Text="{Binding SearchKeyword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+        <UniformGrid Grid.Column="4" Rows="1" VerticalAlignment="Center" MinWidth="360">
+          <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,4,0" ToolTip="Chọn trực tiếp các cấu kiện 3D trên màn hình Revit" Command="{Binding PickElementsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSelect}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Chọn 3D" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,2,0" ToolTip="Quét toàn bộ cấu kiện Dầm, Cột, Vách, Móng trong View hiện hành" Command="{Binding ScanActiveViewCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSearch}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Quét View" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="4,0,0,0" ToolTip="Quét toàn bộ cấu kiện Dầm, Cột, Vách, Móng trong dự án Revit" Command="{Binding ScanModelCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolRefresh}" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,5,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Quét Mô hình" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </Grid>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="360" MinWidth="320" />
+        <ColumnDefinition Width="6" />
+        <ColumnDefinition Width="*" MinWidth="420" />
+        <ColumnDefinition Width="6" />
+        <ColumnDefinition Width="420" MinWidth="380" />
+      </Grid.ColumnDefinitions>
+      <GroupBox Grid.Column="0" Header="DANH SÁCH NHÓM CẤU KIỆN ĐIỂN HÌNH">
+        <Grid Margin="4">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <UniformGrid Grid.Row="0" Rows="1" Margin="0,0,0,6">
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,3,0" Content="Chọn hết" Command="{Binding CheckAllCommand}" />
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" Content="Bỏ chọn" Command="{Binding UncheckAllCommand}" />
+            <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" ToolTip="Sao chép thiết kế thép của cấu kiện đang chọn" Content="Sao chép" Command="{Binding CopyRebarSpecCommand}" />
+            <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="3,0,0,0" ToolTip="Dán thiết kế thép hàng loạt cho tất cả cấu kiện được tích chọn" Content="Dán thép" Command="{Binding PasteRebarSpecToCheckedCommand}" />
+          </UniformGrid>
+          <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="All" RowHeaderWidth="0" ItemsSource="{Binding FilteredElementItems}" SelectedItem="{Binding SelectedElement, Mode=TwoWay}">
+            <DataGrid.RowStyle>
+              <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="{x:Type DataGridRow}">
+                <Setter Property="FrameworkElement.ToolTip" Value="{Binding RebarSummary}" />
+              </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+              <DataGridCheckBoxColumn Header="Chọn" Width="40" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Tên (Mark)" Width="*" MinWidth="70" Binding="{Binding Mark, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Tiết diện" IsReadOnly="True" Width="Auto" MinWidth="72" Binding="{Binding SectionSizeText, Mode=OneWay}" />
+              <DataGridTextColumn Header="Tầng" IsReadOnly="True" Width="Auto" MinWidth="52" Binding="{Binding LevelName, Mode=OneWay}" />
+              <DataGridTextColumn Header="SL" IsReadOnly="True" Width="36" Binding="{Binding Count, Mode=OneWay}" />
+            </DataGrid.Columns>
+          </DataGrid>
+          <Border Grid.Row="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,6,0,0" DataContext="{Binding SelectedElement}">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Mark:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" />
+              <TextBox Grid.Row="0" Grid.Column="1" Height="24" Margin="0,0,0,4" Text="{Binding Mark, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="0" Grid.Column="3" Text="Rộng B:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" />
+              <TextBox Grid.Row="0" Grid.Column="4" Height="24" Margin="0,0,0,4" Text="{Binding WidthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="0" Grid.Column="6" Text="Cao H:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" />
+              <TextBox Grid.Row="0" Grid.Column="7" Height="24" Margin="0,0,0,4" Text="{Binding HeightMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="Dài L:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" ToolTip="Chiều dài tim trục - tim trục (mm)" />
+              <TextBox Grid.Row="1" Grid.Column="1" Height="24" Margin="0,0,0,4" Text="{Binding LengthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="1" Grid.Column="3" Text="Trục:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" />
+              <TextBox Grid.Row="1" Grid.Column="4" Height="24" Margin="0,0,0,4" Text="{Binding GridAxisName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="1" Grid.Column="6" Text="SCK:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" ToolTip="Số cấu kiện giống nhau trong nhóm" />
+              <TextBlock Grid.Row="1" Grid.Column="7" Margin="0,0,0,4" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Text="{Binding Count}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="Gối trái:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" ToolTip="Bề rộng gối đỡ đầu trái (mm) - tự đọc từ Cut Length của Revit, có thể sửa tay" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <TextBox Grid.Row="2" Grid.Column="1" Height="24" Margin="0,0,0,4" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" Text="{Binding SupportLeftMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Grid.Column="3" Text="Gối phải:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" ToolTip="Bề rộng gối đỡ đầu phải (mm)" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <TextBox Grid.Row="2" Grid.Column="4" Height="24" Margin="0,0,0,4" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" Text="{Binding SupportRightMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Grid.Column="6" Text="L0:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,4" ToolTip="Nhịp thông thủy giữa 2 mép gối = L - (gối trái + gối phải)/2" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" />
+              <TextBlock Grid.Row="2" Grid.Column="7" Margin="0,0,0,4" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}" Text="{Binding ClearLengthMm, StringFormat='{}{0:F0}'}" />
+              <TextBlock Grid.Row="3" Grid.Column="0" Text="Trạng thái:" Style="{StaticResource FormLabelStyle}" Margin="0,0,4,0" />
+              <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="7" Foreground="{DynamicResource AccentBrush}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding StatusText}" />
+            </Grid>
+          </Border>
+        </Grid>
+      </GroupBox>
+      <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" />
+      <GroupBox Grid.Column="2" Header="BẢN XEM TRƯỚC MẶT CẮT CHI TIẾT 2D (INTERACTIVE CAD CANVAS)">
+        <Grid Margin="4">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Row="0" Margin="0,0,0,6">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2" Margin="0,0,0,6" Visibility="{Binding HasMultipleSubViews, Converter={StaticResource BoolToVis}}">
+              <UniformGrid Rows="1">
+                <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" ToolTip="Mặt cắt 1-1 tại gối trái" Content="{Binding SubView1Label}" IsChecked="{Binding IsSubView11, Mode=TwoWay}" />
+                <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" ToolTip="Mặt cắt 2-2 tại giữa nhịp" Content="{Binding SubView2Label}" IsChecked="{Binding IsSubView22, Mode=TwoWay}" />
+                <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" ToolTip="Mặt cắt 3-3 tại gối phải / Mặt bằng móng" Content="{Binding SubView3Label}" IsChecked="{Binding IsSubView33, Mode=TwoWay}" />
+              </UniformGrid>
+            </Border>
+            <UniformGrid Grid.Row="1" Rows="1">
+              <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,3,0" ToolTip="Click chọn 2 thanh thép chủ trên mặt cắt Canvas để vẽ thêm 1 vòng Đai Kín (2 nhánh)" Content="+ Đai kín" Click="pv5CJTFb84m" />
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" ToolTip="Click chọn thanh thép chủ trên mặt cắt Canvas để móc thêm Đai C (1 nhánh)" Content="+ Đai C" Click="LEOCJ3BkV95" />
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" ToolTip="Xóa các nhánh đai phụ (Hoặc Click chuột phải vào nhánh đai trên Canvas để xóa từng nhánh)" Content="Xóa đai" Click="BgCCJZAcXvd" />
+              <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" ToolTip="Thu phóng bản vẽ vừa khít khung nhìn Canvas (Double-click chuột trái)" Content="Khít khung" Click="IJ9CJP7biB3" />
+            </UniformGrid>
+          </Grid>
+          <Border Grid.Row="1" Background="#14151B" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" ClipToBounds="True">
+            <models:Section2DCanvas xmlns:models="clr-namespace:HtStructural.Addin.Features.Detailing.Section2DStudio.Models" x:Name="PreviewCanvas" />
+          </Border>
+          <Border Grid.Row="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="8,4" Margin="0,6,0,0">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Lăn chuột: Thu phóng  |  Kéo chuột: Di chuyển  |  Nhấp đúp: Khít khung" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" FontSize="11" />
+              <TextBlock Grid.Column="1" Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold" Text="{Binding SelectedElement.RebarSummary}" />
+            </Grid>
+          </Border>
+        </Grid>
+      </GroupBox>
+      <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="#00FFFFFF" />
+      <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+          <GroupBox Header="1. THIẾT KẾ CỐT THÉP &amp; HÌNH HỌC CHI TIẾT" Margin="0,0,0,8">
+            <StackPanel Margin="6" DataContext="{Binding SelectedElement}">
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Bảo vệ a0 (mm):" Style="{StaticResource FormLabelStyle}" ToolTip="Chiều dày lớp bê tông bảo vệ tính tới mép cốt đai" />
+                <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.CoverMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <StackPanel Visibility="{Binding DataContext.IsBeamTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}">
+                <TextBlock Text="Thép dọc lớp trên (chủ + gia cường gối)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số thanh chủ trên:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamTopMainCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Ø chủ (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamTopMainDia, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="GC gối trái (thanh):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamTopAddLeftCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="GC gối phải:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.BeamTopAddRightCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Ø gia cường gối:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamTopAddDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Vươn L0 / n:" Style="{StaticResource FormLabelStyle}" ToolTip="Chiều dài thép gia cường gối vươn vào nhịp, tính từ mép gối (L0/3 hoặc L0/4)" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableSupportBarRatios, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamSupportBarRatio, Mode=TwoWay}" />
+                </Grid>
+                <TextBlock Text="Cốt thép dọc lớp dưới (Chủ + Gia cường nhịp)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số thanh dưới:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamBotMainCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="ĐK Ø (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamBotMainDia, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="GC bụng nhịp:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamBotAddMidCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="ĐK Ø (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamBotAddDia, Mode=TwoWay}" />
+                </Grid>
+                <TextBlock Text="Thép giá sườn &amp; Cốt đai dầm" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số cặp thép giá:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamSideBarPairs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="ĐK giá Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamSideBarDia, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Đường kính đai Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamStirrupDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Số nhánh:" Style="{StaticResource FormLabelStyle}" ToolTip="Chọn số nhánh đai tự động (2, 3, 4, 6) hoặc Pick trực tiếp trên mặt cắt Canvas (+ Đai kín / + Đai C)" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableStirrupLegs, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.BeamStirrupLegs, Mode=TwoWay}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bước đai gối (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.BeamStirrupSupportSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Bước nhịp:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.BeamStirrupMidSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Dày sàn trái (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding SlabLeftThickMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Sàn phải:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding SlabRightThickMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <TextBlock Text="Neo &amp; nối thép (TCVN 5574:2018)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Cấp bê tông:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableConcreteGrades, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.ConcreteGrade, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Nhóm thép:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableSteelGrades, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.SteelGrade, Mode=TwoWay}" />
+                </Grid>
+                <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2" Margin="0,0,0,4">
+                  <UniformGrid Rows="1">
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamAnchorModeGroup" Content="Tính theo TCVN" ToolTip="Lan = Rs·d / (4·η1·η2·Rbt), Llap = 1.2·L0,an (≥ 15d / 20d)" IsChecked="{Binding RebarSpec.AnchorUseTcvn, Mode=TwoWay}" />
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamAnchorModeGroup" Content="Hệ số k·d" ToolTip="Nhập trực tiếp chiều dài neo / nối theo bội số đường kính" IsChecked="{Binding RebarSpec.AnchorUseFactor, Mode=TwoWay}" />
+                  </UniformGrid>
+                </Border>
+                <Grid Margin="0,0,0,4" Visibility="{Binding RebarSpec.AnchorUseFactor, Converter={StaticResource BoolToVis}}">
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="Neo lớp trên, k:" Style="{StaticResource FormLabelStyle}" ToolTip="Lan = k·d cho thép chủ trên và thép gia cường gối" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Height="24" Margin="0,0,0,4" Text="{Binding RebarSpec.AnchorFactorK, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Grid.Row="0" Grid.Column="3" Text="Nối trên, k:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Row="0" Grid.Column="4" Height="24" Margin="0,0,0,4" Text="{Binding RebarSpec.LapFactorK, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="Neo lớp dưới, k:" Style="{StaticResource FormLabelStyle}" ToolTip="Lan = k·d cho thép chủ dưới và thép gia cường nhịp" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Height="24" Text="{Binding RebarSpec.AnchorFactorBotK, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                  <TextBlock Grid.Row="1" Grid.Column="3" Text="Nối dưới, k:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Height="24" Text="{Binding RebarSpec.LapFactorBotK, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                </Grid>
+                <Grid Margin="0,0,0,4" Visibility="{Binding RebarSpec.AnchorUseTcvn, Converter={StaticResource BoolToVis}}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="α neo lớp dưới:" Style="{StaticResource FormLabelStyle}" ToolTip="0.75 khi thép lớp dưới nằm vùng nén tại gối, 1.0 khi chịu kéo (lớp trên luôn α = 1.0)" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBottomAlphas, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.AnchorAlphaBot, Mode=TwoWay}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Cây thép dài (mm):" Style="{StaticResource FormLabelStyle}" ToolTip="Chiều dài cây thép thương mại để tính số mối nối chồng (mặc định 11700)" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.StockBarLengthMm, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Visibility="{Binding DataContext.IsColumnTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}">
+                <TextBlock Text="Bố trí cốt thép dọc tiết diện cột" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="95" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số thanh cạnh B (X):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.ColBarsX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Cạnh H (Y):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.ColBarsY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="95" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK thép góc Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.ColCornerDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="ĐK thép cạnh:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.ColSideDia, Mode=TwoWay}" />
+                </Grid>
+                <TextBlock Text="Cốt đai cột &amp; Kiểu đai lồng" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="95" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Đường kính đai Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.ColTieDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước đai (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.ColTieSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Kiểu đai lồng:" Style="{StaticResource FormLabelStyle}" ToolTip="Chọn kiểu đai cột tự động hoặc Pick trực tiếp trên mặt cắt Canvas (+ Đai kín / + Đai C)" />
+                  <ComboBox Grid.Column="1" Height="24" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding DataContext.ColumnTiePatternOptions, RelativeSource={RelativeSource AncestorType=Window}}" SelectedValue="{Binding RebarSpec.ColTiePattern, Mode=TwoWay}" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Visibility="{Binding DataContext.IsWallTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}">
+                <TextBlock Text="Vùng biên chịu lực hai đầu vách (Boundary Zone)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều dài biên (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.WallBoundaryLengthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Số cặp thép:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.WallBoundaryPairs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="78" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="68" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="52" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK biên Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.WallBoundaryDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="ĐK đai Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.WallBoundaryTieDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="6" Text="Bước a:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="7" Height="24" Text="{Binding RebarSpec.WallBoundaryTieSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <TextBlock Text="Thép thân vách (Đứng + Ngang + Đai C)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK thép đứng Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.WallWebVertDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước đứng a:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.WallWebVertSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK thép ngang Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.WallWebHorizDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước ngang a:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.WallWebHorizSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK đai C cấu tạo:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.WallCTieDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước đai C:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.WallCTieSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Visibility="{Binding DataContext.IsFoundationTab, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=Window}}">
+                <TextBlock Text="Phân loại kết cấu móng (Móng Đơn / Móng Băng / Móng Cọc)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2" Margin="0,0,0,6">
+                  <UniformGrid Rows="1">
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="FoundSubTypeGroup" Content="Móng Đơn" IsChecked="{Binding IsIsolatedFooting, Mode=TwoWay}" />
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="FoundSubTypeGroup" Content="Móng Băng" IsChecked="{Binding IsStripFooting, Mode=TwoWay}" />
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="FoundSubTypeGroup" Content="Móng Cọc" IsChecked="{Binding IsPileCapFooting, Mode=TwoWay}" />
+                  </UniformGrid>
+                </Border>
+                <TextBlock Text="Lưới thép bản đáy móng (Phương X &amp; Phương Y)" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK đáy phương X:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundBotXDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước X (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundBotXSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK đáy phương Y:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundBotYDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước Y (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundBotYSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Móc bẻ chân L (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundHookHeightMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="BT lót (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundLeanConcreteThickMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <StackPanel Margin="0,0,0,6" Visibility="{Binding IsStripFooting, Converter={StaticResource BoolToVis}}">
+                  <TextBlock Text="Sườn dầm móng băng (Bd × Hd &amp; Cốt thép dầm)" Style="{StaticResource SubSectionHeaderStyle}" />
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="125" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Rộng dầm Bd (mm):" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundStripBeamWidthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Cao dầm Hd:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundStripBeamHeightMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="125" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Số cây trên dầm:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundStripTopCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="ĐK trên Ø:" Style="{StaticResource FormLabelStyle}" />
+                    <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundStripTopDia, Mode=TwoWay}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="125" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Số cây dưới dầm:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundStripBotCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="ĐK dưới Ø:" Style="{StaticResource FormLabelStyle}" />
+                    <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundStripBotDia, Mode=TwoWay}" />
+                  </Grid>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="125" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="ĐK đai dầm Ø:" Style="{StaticResource FormLabelStyle}" />
+                    <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundStripStirrupDia, Mode=TwoWay}" />
+                    <TextBlock Grid.Column="3" Text="Bước đai a:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundStripStirrupSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,6" Visibility="{Binding IsPileCapFooting, Converter={StaticResource BoolToVis}}">
+                  <TextBlock Text="Hệ cọc dưới đài &amp; Thép neo đầu cọc" Style="{StaticResource SubSectionHeaderStyle}" />
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="125" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="90" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Số lượng cọc:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundPileCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="ĐK cọc D (mm):" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundPileDiaMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="78" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="8" />
+                      <ColumnDefinition Width="68" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="8" />
+                      <ColumnDefinition Width="55" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="KC cọc S:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundPileSpacingMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="3" Text="Ngàm đài:" Style="{StaticResource FormLabelStyle}" />
+                    <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundPileEmbedMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="6" Text="ĐK neo:" Style="{StaticResource FormLabelStyle}" />
+                    <ComboBox Grid.Column="7" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundPileAnchorDia, Mode=TwoWay}" />
+                  </Grid>
+                </StackPanel>
+                <CheckBox Content="Bố trí thêm lưới thép lớp trên đài móng" Margin="0,0,0,4" IsChecked="{Binding RebarSpec.FoundHasTopMesh, Mode=TwoWay}" />
+                <Grid Margin="0,0,0,6" Visibility="{Binding RebarSpec.FoundHasTopMesh, Converter={StaticResource BoolToVis}}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="ĐK lớp trên Ø:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundTopXDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="3" Text="Bước trên a:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding RebarSpec.FoundTopXSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <TextBlock Text="Cổ cột &amp; Chiều cao vát móng" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Cổ cột Bc (mm):" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding ColWidthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Cổ cột Hc:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding ColDepthMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="125" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Chiều cao đế H1:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding BaseHeightH1Mm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="Cao vát H2:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="4" Height="24" Text="{Binding ChamferHeightH2Mm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="75" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="52" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="62" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số cây chờ:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="1" Height="24" Text="{Binding RebarSpec.FoundColStarterCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Grid.Column="3" Text="ĐK chờ:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="4" Height="24" ItemsSource="{Binding DataContext.AvailableBarDiameters, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding RebarSpec.FoundColStarterDia, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="6" Text="Bước đai:" Style="{StaticResource FormLabelStyle}" />
+                  <TextBox Grid.Column="7" Height="24" Text="{Binding RebarSpec.FoundColTieSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+              </StackPanel>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="2. KIỂU TRÌNH BÀY 2D &amp; CẤU HÌNH VIEW REVIT">
+            <StackPanel Margin="6">
+              <StackPanel Margin="0,0,0,6" Visibility="{Binding IsBeamTab, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Bố cục chi tiết dầm" Style="{StaticResource SubSectionHeaderStyle}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Số mặt cắt:" Style="{StaticResource FormLabelStyle}" />
+                  <Border Grid.Column="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2">
+                    <UniformGrid Rows="1">
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamSecModeGroup" Content="Tự động" ToolTip="Có thép gia cường: Gối + Nhịp; không có: 1 mặt cắt điển hình" IsChecked="{Binding Presentation.IsBeamModeAuto, Mode=TwoWay}" />
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamSecModeGroup" Content="1 mặt cắt" ToolTip="Chỉ 1 mặt cắt điển hình (thép chủ + đai)" IsChecked="{Binding Presentation.IsBeamModeSingle, Mode=TwoWay}" />
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamSecModeGroup" Content="Gối + Nhịp" ToolTip="2 mặt cắt: Gối (1-1) có GC gối, Nhịp (2-2) có GC nhịp" IsChecked="{Binding Presentation.IsBeamModeTwo, Mode=TwoWay}" />
+                    </UniformGrid>
+                  </Border>
+                </Grid>
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Ghi chú thép:" Style="{StaticResource FormLabelStyle}" />
+                  <Border Grid.Column="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2">
+                    <UniformGrid Rows="1">
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamNoteGroup" Content="Danh sách" ToolTip="Ghi chú dạng danh sách dưới mặt cắt (THÉP LỚP TRÊN / DƯỚI / ĐAI / CẠNH)" IsChecked="{Binding Presentation.IsBeamNoteList, Mode=TwoWay}" />
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamNoteGroup" Content="Tag số hiệu" ToolTip="Tag kệ chữ + vòng tròn số hiệu khớp bảng thống kê" IsChecked="{Binding Presentation.IsBeamNoteTag, Mode=TwoWay}" />
+                    </UniformGrid>
+                  </Border>
+                </Grid>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Xuất bản vẽ:" Style="{StaticResource FormLabelStyle}" />
+                  <Border Grid.Column="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2">
+                    <UniformGrid Rows="1">
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamOutGroup" Content="Từng dầm" ToolTip="Mỗi dầm 1 Drafting View kèm bảng thống kê" IsChecked="{Binding Presentation.IsBeamOutputPerBeam, Mode=TwoWay}" />
+                      <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="BeamOutGroup" Content="Gộp tầng" ToolTip="Các dầm được tích chọn cùng tầng gộp 1 Drafting View: MẶT CẮT DẦM ĐIỂN HÌNH" IsChecked="{Binding Presentation.IsBeamOutputLevelSheet, Mode=TwoWay}" />
+                    </UniformGrid>
+                  </Border>
+                </Grid>
+                <Grid Margin="0,4,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Bảng thống kê:" Style="{StaticResource FormLabelStyle}" ToolTip="Cách bố trí bảng thống kê khi Triển khai loạt / Xuất Sheet 2D từ 2 dầm trở lên" />
+                  <ComboBox Grid.Column="1" Height="24" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding BeamScheduleModeOptions}" SelectedValue="{Binding Presentation.BeamScheduleMode, Mode=TwoWay}" />
+                </Grid>
+              </StackPanel>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Kiểu ghi chú Tag:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="25" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding TagStyleOptions}" SelectedValue="{Binding Presentation.TagStyle, Mode=TwoWay}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Nét biên bê tông:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="25" SelectedValuePath="Value" DisplayMemberPath="Label" ItemsSource="{Binding ConcreteEdgeOptions}" SelectedValue="{Binding Presentation.ConcreteMode, Mode=TwoWay}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="10" />
+                  <ColumnDefinition Width="95" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Tỷ lệ View (1:N):" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding AvailableScales}" SelectedItem="{Binding Presentation.ViewScale, Mode=TwoWay}" />
+                <TextBlock Grid.Column="3" Text="Offset Dim:" Style="{StaticResource FormLabelStyle}" />
+                <TextBox Grid.Column="4" Height="24" Text="{Binding Presentation.DimOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="65" />
+                  <ColumnDefinition Width="1.25*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="60" />
+                  <ColumnDefinition Width="0.75*" />
+                  <ColumnDefinition Width="8" />
+                  <ColumnDefinition Width="52" />
+                  <ColumnDefinition Width="0.75*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Font chữ:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="24" ToolTip="Font chữ chuẩn in ấn bản vẽ CAD/BIM (Mặc định: Arial)" ItemsSource="{Binding AvailableFonts}" SelectedItem="{Binding Presentation.FontFamilyName, Mode=TwoWay}" />
+                <TextBlock Grid.Column="3" Text="Chữ (mm):" Style="{StaticResource FormLabelStyle}" />
+                <TextBox Grid.Column="4" Height="24" ToolTip="Chiều cao chữ nội dung khi in trên giấy theo tỷ lệ View (Chuẩn TCVN: 2.0 mm)" Text="{Binding Presentation.TextHeightPaperMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Column="6" Text="Tiêu đề:" Style="{StaticResource FormLabelStyle}" />
+                <TextBox Grid.Column="7" Height="24" ToolTip="Chiều cao chữ tiêu đề mặt cắt / bảng thống kê khi in trên giấy (Chuẩn TCVN: 2.5 mm)" Text="{Binding Presentation.TitleHeightPaperMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Loại ViewSection:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding AvailableViewFamilyTypes}" SelectedItem="{Binding SelectedViewFamilyType, Mode=TwoWay}" />
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="View Template:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding AvailableViewTemplates}" SelectedItem="{Binding SelectedViewTemplate, Mode=TwoWay}" />
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Quy tắc tên View:" Style="{StaticResource FormLabelStyle}" />
+                <TextBox Grid.Column="1" Height="24" ToolTip="Biến: {CATEGORY} (chữ hoa), {Category}, {Mark}, {L} (dài tim-tim), {Count} (số cấu kiện), {Scale} (tỷ lệ), {SubView}, {Level}, {Size}. Mặc định: CHI TIẾT {CATEGORY} {Mark} L={L} SCK={Count} TL1-{Scale} ({SubView})" Text="{Binding Presentation.ViewNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,0,0,6">
+                <CheckBox Content="Dim kích thước tổng" Margin="0,2" IsChecked="{Binding Presentation.ShowOuterDims, Mode=TwoWay}" />
+                <CheckBox Content="Dim chi tiết / cổ móng" Margin="0,2" IsChecked="{Binding Presentation.ShowDetailDims, Mode=TwoWay}" />
+                <CheckBox Content="Vẽ trục định vị Grid" Margin="0,2" IsChecked="{Binding Presentation.ShowGridLine, Mode=TwoWay}" />
+                <CheckBox Content="Vẽ nét cắt sàn (Dầm)" Margin="0,2" IsChecked="{Binding Presentation.ShowSlabCut, Mode=TwoWay}" />
+                <CheckBox Content="Tách hình đai chi tiết" Margin="0,2" IsChecked="{Binding Presentation.ShowStirrupCallout, Mode=TwoWay}" />
+                <CheckBox Content="Tạo đủ 3 mặt cắt (Dầm)" Margin="0,2" IsChecked="{Binding Presentation.CreateAllBeamSubViews, Mode=TwoWay}" />
+              </UniformGrid>
+              <CheckBox Content="Kèm bảng thống kê cốt thép bên cạnh mặt cắt 2D" Margin="0,0,0,4" IsChecked="{Binding Presentation.ShowRebarScheduleTable, Mode=TwoWay}" />
+              <CheckBox Content="Tự động dàn các ViewSection vừa tạo lên Sheet" Margin="0,0,0,4" IsChecked="{Binding Presentation.PlaceOnSheetAfterCreate, Mode=TwoWay}" />
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Sheet đích:" Style="{StaticResource FormLabelStyle}" ToolTip="Áp dụng riêng cho loại cấu kiện đang chọn (Dầm / Cột / Vách / Móng)" />
+                <Border Grid.Column="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="2">
+                  <UniformGrid Rows="1">
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="SheetTargetGroup" Content="Tạo mới" ToolTip="Tạo sheet mới khi triển khai" IsChecked="{Binding UseNewSheets, Mode=TwoWay}" />
+                    <RadioButton Style="{StaticResource SegmentedButtonStyle}" Height="26" GroupName="SheetTargetGroup" Content="Sheet có sẵn" ToolTip="Chèn vào các sheet đã chọn theo thứ tự; thiếu sheet sẽ nhân bản sheet cuối" IsChecked="{Binding UseExistingSheets, Mode=TwoWay}" />
+                  </UniformGrid>
+                </Border>
+              </Grid>
+              <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="6" />
+                  <ColumnDefinition Width="96" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding TargetSheetSummary}" ToolTip="{Binding TargetSheetSummary}" />
+                <Button Grid.Column="3" Style="{StaticResource DefaultButtonStyle}" Height="26" Content="Chọn sheet" ToolTip="Chọn nhiều sheet có sẵn theo thứ tự để chèn bản vẽ của loại cấu kiện đang chọn" Command="{Binding PickTargetSheetsCommand}" />
+              </Grid>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="125" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Khung tên Sheet:" Style="{StaticResource FormLabelStyle}" />
+                <ComboBox Grid.Column="1" Height="24" ItemsSource="{Binding AvailableTitleBlocks}" SelectedItem="{Binding SelectedTitleBlock, Mode=TwoWay}" />
+              </Grid>
+              <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="170" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Mẫu Preset:" Style="{StaticResource FormLabelStyle}" />
+                  <ComboBox Grid.Column="1" Height="26" IsEditable="True" ItemsSource="{Binding PresetNames}" Text="{Binding SelectedPresetName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  <UniformGrid Grid.Column="3" Rows="1">
+                    <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,2,0" Content="Nạp" Command="{Binding LoadPresetCommand}" />
+                    <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="2,0,2,0" Content="Lưu" Command="{Binding SavePresetCommand}" />
+                    <Button Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="2,0,0,0" Content="Xóa" Command="{Binding DeletePresetCommand}" />
+                  </UniformGrid>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="10,6" Margin="0,8,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MinWidth="160" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="14" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="14" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding StatusMessage}" ToolTip="{Binding StatusMessage}" />
+        <UniformGrid Grid.Column="2" Rows="1">
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="104" Margin="0,0,3,0" ToolTip="Lưu thông số cốt thép và cấu hình vào đối tượng 3D Revit (ExtensibleStorage + Auto-Cache) để không phải nhập lại" Content="Lưu cấu kiện" Command="{Binding SaveElementsToBimCommand}" />
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="104" Margin="3,0,0,0" ToolTip="Trích xuất Bảng tổng hợp thiết kế &amp; Bảng thống kê cốt thép (BBS) ra Excel CSV và báo cáo HTML A4" Content="Xuất thống kê" Command="{Binding ExportScheduleCommand}" />
+        </UniformGrid>
+        <UniformGrid Grid.Column="4" Rows="1">
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="104" Margin="0,0,3,0" ToolTip="Tạo ViewSection 2D cho cấu kiện đang chọn hiện tại" Content="Tạo view đơn" Command="{Binding CreateSingleSectionCommand}" />
+          <Button Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="104" Margin="3,0,3,0" ToolTip="Xuất nhanh toàn bộ mặt cắt được tích chọn sang Drafting View và dàn trang Sheet A3" Content="Xuất Sheet 2D" Command="{Binding ExportDraftingSheetCommand}" />
+          <Button Style="{StaticResource PrimaryButtonStyle}" Height="26" MinWidth="104" Margin="3,0,0,0" ToolTip="Triển khai tự động hàng loạt ViewSection 2D cho toàn bộ các nhóm cấu kiện được tích chọn" Content="Triển khai loạt" Command="{Binding BatchCreateSectionsCommand}" />
+        </UniformGrid>
+        <Button Grid.Column="6" Style="{StaticResource DefaultButtonStyle}" Height="26" MinWidth="80" Content="Đóng" Command="{Binding CloseCommand}" />
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

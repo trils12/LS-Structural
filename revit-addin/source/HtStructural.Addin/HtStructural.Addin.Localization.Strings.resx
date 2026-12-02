@@ -1,0 +1,574 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Common_Msg_ExportReportSuccess" xml:space="preserve"><value>Đã xuất báo cáo thành công!</value></data>
+  <data name="Common_Msg_PleaseEnterSearchText" xml:space="preserve"><value>Vui lòng nhập nội dung cần tìm để thực hiện thay thế.</value></data>
+  <data name="Common_Msg_Model" xml:space="preserve"><value>Mô Hình</value></data>
+  <data name="Common_Msg_SplitFloorResult" xml:space="preserve"><value>Đã chia sàn thành {0} phần.</value></data>
+  <data name="Common_Msg_NotSelectedTagType" xml:space="preserve"><value>Chưa chọn kiểu Tag Thép Chủ.</value></data>
+  <data name="Common_Msg_ErrorPrefix" xml:space="preserve"><value>Lỗi: {0}</value></data>
+  <data name="Common_Msg_NoStructuralColumn" xml:space="preserve"><value>Không có cột kết cấu nào được chọn.</value></data>
+  <data name="Common_Msg_NoSegmentsInArea" xml:space="preserve"><value>Không có segments nào trong vùng chọn. Thử chọn vùng khác.</value></data>
+  <data name="Common_Msg_SelectEdges3D" xml:space="preserve"><value>Chọn các cạnh (Edges) của đối tượng 3D</value></data>
+  <data name="Common_Msg_BeamTooShort" xml:space="preserve"><value>Beam quá ngắn! Pick 2 điểm xa nhau hơn.</value></data>
+  <data name="Common_Msg_BeamNoValidPath" xml:space="preserve"><value>Dầm không có đường dẫn hợp lệ.</value></data>
+  <data name="Common_Msg_CannotCreateSection" xml:space="preserve"><value>Không thể tạo tiết diện '{0}'.</value></data>
+  <data name="Common_Msg_QuantityMustBeMin2" xml:space="preserve"><value>Số lượng phải &gt;= 2.</value></data>
+  <data name="Common_Msg_FeatureComingSoon" xml:space="preserve"><value>Tính năng cài đặt Parameter sẽ được triển khai sau.</value></data>
+  <data name="Common_Msg_SelectRowToHighlight" xml:space="preserve"><value>Vui lòng chọn ít nhất một dòng để highlight.</value></data>
+  <data name="Common_Msg_FoundationTypeExists" xml:space="preserve"><value>Loại móng '{0}' đã tồn tại trong dự án.</value></data>
+  <data name="Common_Msg_Complete" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="Localization_Language_Thai" xml:space="preserve"><value>ภาษาไทย</value></data>
+  <data name="Common_Msg_CannotDetermineGridEndpoint" xml:space="preserve"><value>Không thể xác định điểm đầu/cuối của lưới.</value></data>
+  <data name="Common_Msg_NoRuleActivated" xml:space="preserve"><value>Không có quy tắc (rule) nào được kích hoạt.</value></data>
+  <data name="Common_Msg_CannotDetermineGridDir" xml:space="preserve"><value>Không thể xác định hướng dimension line.</value></data>
+  <data name="Common_Msg_CannotDeleteDefault" xml:space="preserve"><value>Không thể xóa cấu hình 'Default'.</value></data>
+  <data name="Common_Msg_NoLayerInCad" xml:space="preserve"><value>Không tìm thấy layer nào trong CAD link.</value></data>
+  <data name="Common_Msg_RestoredOriginalData" xml:space="preserve"><value>Đã khôi phục dữ liệu gốc thành công!</value></data>
+  <data name="Common_Msg_DeletedGroups" xml:space="preserve"><value>Đã xóa {0} nhóm khỏi danh sách.</value></data>
+  <data name="Common_Msg_SourceParamNotExist" xml:space="preserve"><value>Parameter nguồn không tồn tại hoặc không có giá trị.</value></data>
+  <data name="Common_Msg_CreatedShaftOpening" xml:space="preserve"><value>Đã tạo {0} Shaft Opening.</value></data>
+  <data name="Common_Msg_SelectItemBeforeAddElement" xml:space="preserve"><value>Vui lòng chọn một đầu mục trước khi thêm cấu kiện.</value></data>
+  <data name="Common_Msg_SelectRowToZoom" xml:space="preserve"><value>Vui lòng chọn ít nhất một dòng để zoom.</value></data>
+  <data name="Common_Msg_DeletedFamily" xml:space="preserve"><value>Đã xóa family '{0}' thành công.</value></data>
+  <data name="Common_Msg_PleaseEnterValidNumber" xml:space="preserve"><value>Vui lòng nhập số lượng hợp lệ (số nguyên dương).</value></data>
+  <data name="Common_Msg_LoadingData" xml:space="preserve"><value>Đang tải dữ liệu...</value></data>
+  <data name="Common_Msg_SelectDestParam" xml:space="preserve"><value>Vui lòng chọn Parameter Đích.</value></data>
+  <data name="Common_Msg_NoElementSelected" xml:space="preserve"><value>Không có phần tử nào được chọn.</value></data>
+  <data name="Common_Msg_FoundationNotFound" xml:space="preserve"><value>Không tìm thấy loại móng '{0}' trong dự án.</value></data>
+  <data name="Common_Msg_SelectedWalls" xml:space="preserve"><value>Đã chọn {0} vách.</value></data>
+  <data name="Common_Msg_NoSegments" xml:space="preserve"><value>Chưa có segments. Vui lòng phân tích CAD trước.</value></data>
+  <data name="Common_Msg_SelectedCount" xml:space="preserve"><value>Đã chọn {0} phần tử.</value></data>
+  <data name="Common_Msg_NoDataToProcess" xml:space="preserve"><value>Không có dữ liệu để xử lý.</value></data>
+  <data name="Common_Msg_CannotUpdateDinhMuc" xml:space="preserve"><value>Không thể cập nhật định mức. Có thể mã hiệu mới đã tồn tại.</value></data>
+  <data name="Common_Msg_DeletedDinhMuc" xml:space="preserve"><value>Đã xóa định mức thành công!</value></data>
+  <data name="Common_Msg_ErrorWhenAction" xml:space="preserve"><value>Lỗi khi {0}: {1}</value></data>
+  <data name="Common_Msg_ThumbnailCompleteRefresh" xml:space="preserve"><value>Tạo thumbnail hoàn tất!
+Bấm Refresh để xem kết quả.</value></data>
+  <data name="Common_Msg_ErrorLoadingData" xml:space="preserve"><value>Lỗi khi tải dữ liệu</value></data>
+  <data name="Common_Msg_DeletedSupport" xml:space="preserve"><value>Đã xoá Gối {0}. Danh sách thép đã được reset.</value></data>
+  <data name="Common_Msg_CreatedDimForColumns" xml:space="preserve"><value>Đã tạo {0} kích thước cho {1} cột.</value></data>
+  <data name="Common_Msg_MissingMoveCopyConfig" xml:space="preserve"><value>Thiếu thông tin cấu hình Move/Copy.</value></data>
+  <data name="Common_Msg_SavedConfig" xml:space="preserve"><value>Đã lưu cài đặt '{0}'.</value></data>
+  <data name="Common_Msg_NoParallelLine" xml:space="preserve"><value>Không tìm thấy line song song nào!</value></data>
+  <data name="Common_Msg_NoDataToGroup" xml:space="preserve"><value>Không có dữ liệu để gom.</value></data>
+  <data name="Common_Msg_PleaseSelectSchedule" xml:space="preserve"><value>Vui lòng chọn ít nhất một bảng thống kê.</value></data>
+  <data name="Common_Msg_SelectCategoryBeforeAdd" xml:space="preserve"><value>Vui lòng chọn một hạng mục trước khi thêm đầu mục.</value></data>
+  <data name="Common_Msg_DeleteFloorType" xml:space="preserve"><value>Xóa loại sàn {0}</value></data>
+  <data name="Common_Msg_NoDocOpen" xml:space="preserve"><value>Không có tài liệu đang mở.</value></data>
+  <data name="Common_Msg_PleaseSelectWorkCode" xml:space="preserve"><value>Vui lòng chọn một mã công tác.</value></data>
+  <data name="Common_Msg_SelectDestCategory" xml:space="preserve"><value>Vui lòng chọn một Category Đích.</value></data>
+  <data name="Common_Msg_SelectDimToOffset" xml:space="preserve"><value>Chọn các dim để offset</value></data>
+  <data name="Common_Msg_PleaseOpenSheet" xml:space="preserve"><value>Vui lòng mở một Sheet trước khi chạy công cụ.</value></data>
+  <data name="Common_Msg_CopiedStirrupPairs" xml:space="preserve"><value>Đã sao chép {0} cặp điểm đai sang {1} nhịp khác.</value></data>
+  <data name="Common_Msg_CreatedSections" xml:space="preserve"><value>Đã tạo {0} tiết diện.</value></data>
+  <data name="Common_Msg_CreatedDimForFoundation" xml:space="preserve"><value>Đã tạo {0} kích thước cho {1} móng</value></data>
+  <data name="Common_Msg_CannotDeleteDefaultConfig" xml:space="preserve"><value>Không thể xóa Default config.</value></data>
+  <data name="Common_Msg_CannotJoinAllPaths" xml:space="preserve"><value>Không thể nối tất cả các đường dẫn. Có thể các đường dẫn bị ngắt quãng hoặc phân nhánh.</value></data>
+  <data name="Common_Msg_CreatedDimForFoundations" xml:space="preserve"><value>Đã tạo {0} kích thước cho {1} móng.</value></data>
+  <data name="Common_Msg_SelectDirection" xml:space="preserve"><value>Hãy chọn một hướng di chuyển.</value></data>
+  <data name="Common_Msg_TemplateExistsUpdate" xml:space="preserve"><value>Template '{0}' đã tồn tại. Bấm 'Cập Nhật' để ghi đè.</value></data>
+  <data name="Common_Msg_CannotAccessRevitDoc" xml:space="preserve"><value>Không thể truy cập tài liệu Revit. Vui lòng thử lại.</value></data>
+  <data name="Common_Msg_CannotCreateFloorType" xml:space="preserve"><value>Không thể tạo loại sàn '{0}'.</value></data>
+  <data name="Common_Msg_SelectCategoryFirst" xml:space="preserve"><value>Vui lòng chọn category trước.</value></data>
+  <data name="Common_Msg_SelectElementsToMove" xml:space="preserve"><value>Chọn các phần tử cần di chuyển / sao chép</value></data>
+  <data name="Common_Msg_MergeDimension" xml:space="preserve"><value>Gộp Dimension</value></data>
+  <data name="Common_Msg_CreateGridDim" xml:space="preserve"><value>Tạo kích thước lưới</value></data>
+  <data name="Common_Msg_ConfirmDeleteTemplate" xml:space="preserve"><value>Xóa template '{0}'?</value></data>
+  <data name="Common_Msg_NoViewSelected" xml:space="preserve"><value>Chưa chọn view nào.</value></data>
+  <data name="Common_Label_Name" xml:space="preserve"><value>Tên</value></data>
+  <data name="Common_Label_Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Common_Msg_WallTypeExistsDup" xml:space="preserve"><value>Loại tường '{0}' đã tồn tại.</value></data>
+  <data name="Common_Msg_SuccessConnection" xml:space="preserve"><value>Kết nối thành công nhưng không có dữ liệu. Vui lòng kiểm tra lại URL.</value></data>
+  <data name="Common_Msg_SelectCadAndLayer" xml:space="preserve"><value>Chọn CAD link và layer để bắt đầu.</value></data>
+  <data name="Common_Msg_ExportedExcel" xml:space="preserve"><value>Đã xuất dữ liệu vào file Excel.</value></data>
+  <data name="Common_Msg_FloorTypeExistsDup" xml:space="preserve"><value>Loại sàn '{0}' đã tồn tại.</value></data>
+  <data name="Common_Msg_NoEdgeNearClickFull" xml:space="preserve"><value>Không tìm thấy cạnh nào gần vị trí click. Hãy click gần cạnh panel hơn.</value></data>
+  <data name="Common_Msg_CannotLoadSchedule" xml:space="preserve"><value>Không thể tải danh sách bảng thống kê.</value></data>
+  <data name="Common_Msg_CannotDetermineToolDir" xml:space="preserve"><value>Không thể xác định thư mục cài đặt của Tool.</value></data>
+  <data name="Common_Msg_PleaseAnalyzeCadFirst" xml:space="preserve"><value>Vui lòng 'Phân Tích CAD' trước khi pick điểm!</value></data>
+  <data name="Common_Msg_NoFoundationOfType" xml:space="preserve"><value>Không tìm thấy móng nào thuộc loại đã chọn trên view.</value></data>
+  <data name="Common_Msg_SelectRebarToFilter" xml:space="preserve"><value>Chọn các thanh thép cần lọc</value></data>
+  <data name="Common_Msg_CannotShowDialog" xml:space="preserve"><value>Không thể hiển thị dialog: {0}</value></data>
+  <data name="Common_Msg_NoDimensionSelected" xml:space="preserve"><value>Không có dimension nào được chọn.</value></data>
+  <data name="Common_Msg_CannotDetermineCurrentView" xml:space="preserve"><value>Không xác định được View hiện hành.</value></data>
+  <data name="Common_Msg_ErrorSelectBeam" xml:space="preserve"><value>Lỗi chọn dầm: </value></data>
+  <data name="Common_Msg_CannotDeleteDinhMuc" xml:space="preserve"><value>Không thể xóa định mức này.</value></data>
+  <data name="Common_Msg_AutoJoin" xml:space="preserve"><value>Tự động Join</value></data>
+  <data name="Common_Msg_SplitColumnSuccess" xml:space="preserve"><value>Đã chia thành công {0} cột mới.</value></data>
+  <data name="Common_Msg_SelectParamToAssign" xml:space="preserve"><value>Vui lòng chọn parameter để gán.</value></data>
+  <data name="Common_Msg_AllFamilyHaveThumbnail" xml:space="preserve"><value>Tất cả family đã có ảnh thumbnail.</value></data>
+  <data name="Common_Msg_DeletedUserData" xml:space="preserve"><value>Đã xóa dữ liệu người dùng nhập thành công!</value></data>
+  <data name="Common_Msg_FeatureInDev" xml:space="preserve"><value>Tính năng đang phát triển.</value></data>
+  <data name="Common_Msg_SelectElementFirst" xml:space="preserve"><value>Vui lòng chọn đối tượng trước.</value></data>
+  <data name="Common_Msg_CannotDetermineViewPlane" xml:space="preserve"><value>Không thể xác định mặt phẳng của view.</value></data>
+  <data name="Common_Msg_SelectedObjects" xml:space="preserve"><value>Đã chọn {0} đối tượng.</value></data>
+  <data name="Common_Msg_NoSourceType" xml:space="preserve"><value>Không có Type mẫu nguồn để lấy giá trị.</value></data>
+  <data name="Common_Msg_NoFoundationInView" xml:space="preserve"><value>Không tìm thấy móng nào trong View.</value></data>
+  <data name="Common_Msg_PleaseSelectCategory" xml:space="preserve"><value>Vui lòng chọn ít nhất một loại category.</value></data>
+  <data name="Common_Msg_CreateBeamFromCad" xml:space="preserve"><value>Tạo Dầm Từ CAD</value></data>
+  <data name="Common_Msg_NoItemToReplace" xml:space="preserve"><value>Không có mục nào để thay thế.</value></data>
+  <data name="Common_Msg_StartValueMustBeInt" xml:space="preserve"><value>Giá trị bắt đầu phải là số nguyên.</value></data>
+  <data name="Common_Dialog_Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Common_Msg_SourceValueEmpty" xml:space="preserve"><value>Giá trị nguồn là rỗng.</value></data>
+  <data name="Common_Msg_NoCadLinkFound" xml:space="preserve"><value>Không tìm thấy CAD link.</value></data>
+  <data name="Common_Msg_CannotCreateVarying" xml:space="preserve"><value>Không thể tạo Varying Rebar Set mới.\nXem log để biết chi tiết.</value></data>
+  <data name="Common_Msg_NotSelectedFamily2Layer" xml:space="preserve"><value>Chưa chọn Family Thép Sàn 2 Lớp!</value></data>
+  <data name="Common_Msg_SelectLineStyleFirst" xml:space="preserve"><value>Chọn Line Style đích trước.</value></data>
+  <data name="Common_Status_Processing" xml:space="preserve"><value>Đang xử lý...</value></data>
+  <data name="Common_Msg_PleaseSelectDimOption" xml:space="preserve"><value>Vui lòng chọn ít nhất một tùy chọn để dim.</value></data>
+  <data name="Common_Msg_PleaseEnterCategoryName" xml:space="preserve"><value>Vui lòng nhập tên hạng mục.</value></data>
+  <data name="Common_Msg_SelectBeamTypeForLayer" xml:space="preserve"><value>Vui lòng chọn beam type cho {0}.</value></data>
+  <data name="Common_Msg_NoDimToExport" xml:space="preserve"><value>Không có dimension nào để xuất báo cáo.</value></data>
+  <data name="Common_Msg_SelectLayerGt0" xml:space="preserve"><value>Vui lòng chọn số lớp thép giá &gt; 0</value></data>
+  <data name="Common_Msg_ExternalEventNotInit" xml:space="preserve"><value>ExternalEvent chưa được khởi tạo.</value></data>
+  <data name="Common_Msg_SplitWallByLevel" xml:space="preserve"><value>Chia vách theo tầng</value></data>
+  <data name="Common_Msg_CreateWallType" xml:space="preserve"><value>Tạo loại tường {0}</value></data>
+  <data name="Common_Msg_NoObjectSelected" xml:space="preserve"><value>Không có đối tượng nào được chọn.</value></data>
+  <data name="Common_Msg_AutoCreateFloor" xml:space="preserve"><value>Tạo Sàn Tự Động</value></data>
+  <data name="Common_Msg_SelectSourceParam" xml:space="preserve"><value>Vui lòng chọn Parameter Nguồn.</value></data>
+  <data name="Common_Msg_SelectRebarFilter" xml:space="preserve"><value>Chọn các thanh thép cần lọc</value></data>
+  <data name="Common_Msg_SelectPointForGrid" xml:space="preserve"><value>Chọn điểm để đặt lưới</value></data>
+  <data name="Common_Msg_ConnectionSuccess" xml:space="preserve"><value>Kết nối thành công! URL hoạt động bình thường.</value></data>
+  <data name="Common_Msg_RefreshedData" xml:space="preserve"><value>Đã làm mới dữ liệu!</value></data>
+  <data name="Common_Msg_EnterValidDimSpacing" xml:space="preserve"><value>Vui lòng nhập khoảng cách 2 hàng dim hợp lệ (số dương).</value></data>
+  <data name="Common_Msg_RestoreOrder" xml:space="preserve"><value>Khôi Phục Thứ Tự</value></data>
+  <data name="Common_Msg_NoDocRevitOpen" xml:space="preserve"><value>Không có tài liệu Revit đang mở.</value></data>
+  <data name="Common_Msg_CreateGrid" xml:space="preserve"><value>Tạo Lưới</value></data>
+  <data name="Common_Msg_JoinBeamResult" xml:space="preserve"><value>Kết quả nối dầm</value></data>
+  <data name="Common_Msg_OffsetDimCount" xml:space="preserve"><value>Đã offset {0} dimension(s).</value></data>
+  <data name="Common_Msg_NoRebarToHide" xml:space="preserve"><value>Không tìm thấy thép nào cần ẩn.</value></data>
+  <data name="Common_Msg_CsvInvalidFormat" xml:space="preserve"><value>File CSV không có dữ liệu hợp lệ hoặc định dạng không đúng.</value></data>
+  <data name="Common_Msg_PleaseSelectView" xml:space="preserve"><value>Vui lòng chọn ít nhất một View.</value></data>
+  <data name="Common_Msg_PleaseSelectBeam" xml:space="preserve"><value>Vui lòng chọn ít nhất một dầm.</value></data>
+  <data name="Common_Msg_SavedConfigForBeam" xml:space="preserve"><value>Đã lưu cấu hình cho dầm {0}.</value></data>
+  <data name="Common_Msg_NoConfig" xml:space="preserve"><value>Chưa có cấu hình</value></data>
+  <data name="Localization_Language_Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="Common_Msg_ErrorSaveConfig2" xml:space="preserve"><value>Không thể lưu cài đặt: </value></data>
+  <data name="Common_Msg_SavedTemplate" xml:space="preserve"><value>Đã lưu template '{0}' thành công.</value></data>
+  <data name="Common_Msg_MoveThresholdMin" xml:space="preserve"><value>Ngưỡng move phải &gt;= 1.0</value></data>
+  <data name="Common_Msg_PleaseSelectParam" xml:space="preserve"><value>Vui lòng chọn parameter để gán giá trị.</value></data>
+  <data name="Common_Msg_PleaseSelectRebar" xml:space="preserve"><value>Vui lòng chọn ít nhất một thanh thép.</value></data>
+  <data name="Common_Msg_NoWallTemplate" xml:space="preserve"><value>Không tìm thấy loại Wall nào trong dự án để làm template.</value></data>
+  <data name="Common_Msg_PleaseSelectLayer" xml:space="preserve"><value>Vui lòng chọn ít nhất một layer.</value></data>
+  <data name="Common_Msg_PleaseSelectLevel" xml:space="preserve"><value>Vui lòng chọn ít nhất một Level.</value></data>
+  <data name="Common_Msg_NoSupportToConvert" xml:space="preserve"><value>Không tìm thấy gối dầm nào để chuyển đổi trong cả dự án.</value></data>
+  <data name="Common_Msg_PleaseRunOnSectionView" xml:space="preserve"><value>Vui lòng chạy tool trên View Mặt Cắt/Chi tiết.</value></data>
+  <data name="Common_Msg_CannotGetFloorInfo" xml:space="preserve"><value>Không thể lấy thông tin sàn đã chọn.</value></data>
+  <data name="Common_Msg_NoElementInCategory" xml:space="preserve"><value>Không tìm thấy element nào trong category này.</value></data>
+  <data name="Common_Msg_CreateGridFromCad" xml:space="preserve"><value>HT-Structural: Tạo Lưới từ CAD</value></data>
+  <data name="Common_Msg_PleaseSelectFamilyType" xml:space="preserve"><value>Vui lòng chọn một Family Type.</value></data>
+  <data name="Common_Msg_ExternalEventNotAvailable" xml:space="preserve"><value>Lỗi: ExternalEvent không khả dụng.</value></data>
+  <data name="Common_Msg_PleaseSelectFloorType" xml:space="preserve"><value>Vui lòng chọn Loại Sàn/Móng.</value></data>
+  <data name="Common_Msg_DeleteFoundationType" xml:space="preserve"><value>Xóa loại móng {0}</value></data>
+  <data name="Common_Msg_HandlerNotAvailable" xml:space="preserve"><value>Lỗi: Handler không khả dụng.</value></data>
+  <data name="Common_Msg_CannotCreateWallType" xml:space="preserve"><value>Không thể tạo loại tường '{0}'.</value></data>
+  <data name="Common_Msg_ErrorOpenGuide" xml:space="preserve"><value>Lỗi khi mở file hướng dẫn: </value></data>
+  <data name="Common_Msg_NoRevitDocOpen" xml:space="preserve"><value>Không tìm thấy tài liệu Revit đang mở.</value></data>
+  <data name="Common_Msg_DimFoundation" xml:space="preserve"><value>Dim Móng Cọc</value></data>
+  <data name="Common_Msg_AssignDinhMuc" xml:space="preserve"><value>Gán Mã Định Mức</value></data>
+  <data name="Common_Msg_NoGridToCreate" xml:space="preserve"><value>Không có trục nào để tạo lưới.</value></data>
+  <data name="Common_Msg_BeamNotSelected" xml:space="preserve"><value>Chưa chọn dầm.</value></data>
+  <data name="Common_Msg_UpdatedObjects" xml:space="preserve"><value>Đã cập nhật {0} đối tượng.</value></data>
+  <data name="Common_Msg_DeletedCodeGroup" xml:space="preserve"><value>Đã xóa {0} mã thuộc nhóm '{1}'.</value></data>
+  <data name="Common_Msg_CannotSplitFullMsg" xml:space="preserve"><value>Không thể chia cột tại các level đã chọn. Có thể các level không nằm trong phạm vi của cột.</value></data>
+  <data name="Common_Msg_NoValidFoundation" xml:space="preserve"><value>Không có móng hợp lệ được chọn.</value></data>
+  <data name="Common_Msg_NoDimInScanArea" xml:space="preserve"><value>Không có Dimension nào hợp lệ trong vùng quét.</value></data>
+  <data name="Common_Msg_InvalidDocument" xml:space="preserve"><value>Document không hợp lệ. Vui lòng thử lại.</value></data>
+  <data name="Common_Msg_NoFoundationSlabTemplate" xml:space="preserve"><value>Không tìm thấy loại Foundation Slab nào trong dự án để làm template.</value></data>
+  <data name="Common_Msg_PleaseSelectAtLeastOne" xml:space="preserve"><value>Vui lòng chọn ít nhất một phần tử.</value></data>
+  <data name="Common_Msg_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Common_Msg_PleaseEnterTemplateName2" xml:space="preserve"><value>Vui lòng nhập tên template.</value></data>
+  <data name="Common_Msg_ErrorSaveConfig" xml:space="preserve"><value>Lỗi lưu cài đặt: </value></data>
+  <data name="Common_Msg_SpacingMustBePositive" xml:space="preserve"><value>Spacing phải lớn hơn 0.</value></data>
+  <data name="Common_Msg_NoDimTypeFound" xml:space="preserve"><value>Không tìm thấy loại kích thước. Vui lòng kiểm tra cài đặt.</value></data>
+  <data name="Common_Msg_ConfirmDeleteText" xml:space="preserve"><value>Xác nhận xoá</value></data>
+  <data name="Common_Msg_ConfirmDeleteType" xml:space="preserve"><value>Bạn có muốn xóa type này không?</value></data>
+  <data name="Common_Msg_CannotDeleteEndSupport" xml:space="preserve"><value>Không thể xóa gối đầu hoặc gối cuối.</value></data>
+  <data name="Common_Msg_SelectedColumns" xml:space="preserve"><value>Đã chọn {0} cột.</value></data>
+  <data name="Common_Msg_JoinCollinearBeams" xml:space="preserve"><value>Nối dầm cùng phương</value></data>
+  <data name="Common_Msg_NoColumnFound" xml:space="preserve"><value>Không tìm thấy cột nào.</value></data>
+  <data name="Common_Msg_CreatedArrayGroups3D" xml:space="preserve"><value>Đã tạo {0} nhóm bản sao.</value></data>
+  <data name="Common_Msg_SelectCadLink" xml:space="preserve"><value>Hãy chọn CAD link.</value></data>
+  <data name="Common_Msg_CreateFoundationType" xml:space="preserve"><value>Tạo loại móng {0}</value></data>
+  <data name="Common_Msg_CancelledElementSelect" xml:space="preserve"><value>Đã hủy chọn phần tử.</value></data>
+  <data name="Common_Msg_PleaseOpenSectionView" xml:space="preserve"><value>Vui lòng mở một View Mặt cắt trước khi dùng tính năng này.</value></data>
+  <data name="Common_Msg_PleaseSelectAnnotation" xml:space="preserve"><value>Vui lòng chọn kiểu Annotation.</value></data>
+  <data name="Common_Msg_SectionExistsInList" xml:space="preserve"><value>Tiết diện '{0}' đã có trong danh sách.</value></data>
+  <data name="Common_Msg_Point1Selected" xml:space="preserve"><value>Điểm 1 đã chọn. Click điểm thứ 2 để hoàn thành vùng chọn...</value></data>
+  <data name="Common_Msg_NoLevelFound" xml:space="preserve"><value>Không tìm thấy Level nào trong dự án.</value></data>
+  <data name="Common_Msg_NoTypeToDelete" xml:space="preserve"><value>Family này không có type nào để xóa.</value></data>
+  <data name="Common_Msg_ReverseOrder" xml:space="preserve"><value>Đảo Ngược Thứ Tự Đánh Số</value></data>
+  <data name="Common_Msg_CreatedCopies" xml:space="preserve"><value>Đã tạo {0} bản sao.</value></data>
+  <data name="Common_Msg_NumberedRebar" xml:space="preserve"><value>Đã đánh số {0} thanh thép.</value></data>
+  <data name="Common_Msg_PleaseEnterTemplateName" xml:space="preserve"><value>Vui lòng nhập tên template mới.</value></data>
+  <data name="Common_Msg_NoMatchingCategoryRebar" xml:space="preserve"><value>Không tìm thấy thép phù hợp với các category đã chọn.</value></data>
+  <data name="Common_Msg_NoValidBeam" xml:space="preserve"><value>Không tìm thấy dầm hợp lệ.</value></data>
+  <data name="Common_Msg_ErrorCreateBeam" xml:space="preserve"><value>Lỗi tạo dầm</value></data>
+  <data name="Common_Msg_InputError" xml:space="preserve"><value>Lỗi nhập liệu</value></data>
+  <data name="Common_Msg_PleaseSelectTemplate" xml:space="preserve"><value>Vui lòng chọn template để xuất.</value></data>
+  <data name="Common_Msg_MovedElements" xml:space="preserve"><value>Đã di chuyển {0} phần tử.</value></data>
+  <data name="Common_Msg_ThumbnailComplete" xml:space="preserve"><value>Tạo thumbnail hoàn tất!</value></data>
+  <data name="Common_Msg_InvalidOffsetYValue" xml:space="preserve"><value>Giá trị Offset Y không hợp lệ.</value></data>
+  <data name="Localization_Msg_RestartRequired" xml:space="preserve"><value>Vui lòng khởi động lại Revit để áp dụng ngôn ngữ mới.</value></data>
+  <data name="Common_Msg_LicenseOkSelectElement" xml:space="preserve"><value>License OK. Vui lòng chọn đối tượng.</value></data>
+  <data name="Common_Msg_MissingArrayConfig" xml:space="preserve"><value>Thiếu thông tin cấu hình Array.</value></data>
+  <data name="Common_Msg_ConvertedSupportsProject" xml:space="preserve"><value>Đã chuyển tổng cộng {0} gối của {1} dầm trong dự án.</value></data>
+  <data name="Common_Msg_ErrorCreateRebar" xml:space="preserve"><value>Lỗi khi tạo thép: </value></data>
+  <data name="Common_Msg_CancelledPointSelect" xml:space="preserve"><value>Đã hủy chọn điểm. Vui lòng chọn điểm để tạo lưới đúng vị trí.</value></data>
+  <data name="Common_Msg_CreatedFloors" xml:space="preserve"><value>Đã tạo {0} sàn.</value></data>
+  <data name="Common_Button_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Common_Msg_PleaseAddAtLeastOneLevel" xml:space="preserve"><value>Vui lòng thêm ít nhất một level.</value></data>
+  <data name="Common_Msg_PleaseAddAtLeastOneGrid" xml:space="preserve"><value>Vui lòng thêm ít nhất một lưới.</value></data>
+  <data name="Common_Msg_DistanceMustBePositive" xml:space="preserve"><value>Khoảng cách phải lớn hơn 0.</value></data>
+  <data name="Common_Msg_CannotInitTool" xml:space="preserve"><value>Không thể khởi tạo công cụ.</value></data>
+  <data name="Common_Button_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Common_Msg_CreatedLevels" xml:space="preserve"><value>Đã tạo {0} level thành công.</value></data>
+  <data name="Common_Button_Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Common_Msg_SelectFromLink" xml:space="preserve"><value>Chọn đối tượng từ Link (Nhấn Finish để kết thúc)</value></data>
+  <data name="Common_Msg_Need2LevelsMin" xml:space="preserve"><value>Cần ít nhất 2 level trong view để tạo kích thước.</value></data>
+  <data name="Common_Msg_CannotCreateFoundationType" xml:space="preserve"><value>Không thể tạo loại móng '{0}'.</value></data>
+  <data name="Localization_Label_Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Common_Msg_NoNestedFamily" xml:space="preserve"><value>Không tìm thấy nested family trong các đối tượng đã chọn.</value></data>
+  <data name="Common_Msg_MissingInfo" xml:space="preserve"><value>Thiếu thông tin</value></data>
+  <data name="Common_Msg_DetailError" xml:space="preserve"><value>Chi tiết: {0}</value></data>
+  <data name="Common_Msg_AddedPlane" xml:space="preserve"><value>Đã thêm mặt phẳng ({0}).</value></data>
+  <data name="Common_Msg_Note" xml:space="preserve"><value>Lưu ý</value></data>
+  <data name="Common_Msg_CreatedSampleData" xml:space="preserve"><value>Đã tạo dữ liệu mẫu thành công!</value></data>
+  <data name="Common_Msg_SplitColumnByLevel" xml:space="preserve"><value>Chia cột theo tầng</value></data>
+  <data name="Common_Msg_AnalyzingCad" xml:space="preserve"><value>Đang phân tích CAD...</value></data>
+  <data name="Common_Msg_InvalidOffsetXValue" xml:space="preserve"><value>Giá trị Offset X không hợp lệ.</value></data>
+  <data name="Common_Msg_PleaseSelectCadLink" xml:space="preserve"><value>Vui lòng chọn CAD link.</value></data>
+  <data name="Common_Msg_AssignedParams" xml:space="preserve"><value>Đã gán thành công {0} tham số cho các đối tượng 3D.</value></data>
+  <data name="Common_Msg_ExportExcelSuccess" xml:space="preserve"><value>Xuất file Excel thành công!</value></data>
+  <data name="Common_Msg_Processing" xml:space="preserve"><value>Đang xử lý...</value></data>
+  <data name="Common_Msg_NoEdgeNearClick" xml:space="preserve"><value>Không tìm thấy cạnh nào gần vị trí click.</value></data>
+  <data name="Common_Button_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Common_Msg_DeletedItem" xml:space="preserve"><value>Đã xóa đầu mục thành công!</value></data>
+  <data name="Common_Msg_DeletedWall" xml:space="preserve"><value>Đã xóa loại tường '{0}' thành công.</value></data>
+  <data name="Common_Msg_SectionNameEmpty" xml:space="preserve"><value>Tên tiết diện không được để trống.</value></data>
+  <data name="Common_Msg_FoundationTypeExistsDup" xml:space="preserve"><value>Loại móng '{0}' đã tồn tại.</value></data>
+  <data name="Common_Msg_SelectLineRow" xml:space="preserve"><value>Hãy chọn dòng trong bảng Line.</value></data>
+  <data name="Common_Msg_CreatedArrayGroups" xml:space="preserve"><value>Đã tạo {0} nhóm bản sao.</value></data>
+  <data name="Common_Button_Delete" xml:space="preserve"><value>Xoá</value></data>
+  <data name="Common_Msg_ScannedAllRegions" xml:space="preserve"><value>Đã quét hết tất cả các vùng!</value></data>
+  <data name="Common_Msg_CannotSplitAtSelected" xml:space="preserve"><value>Không thể chia cột tại các level đã chọn. Có thể các level không nằm trong phạm vi của cột.</value></data>
+  <data name="Common_Msg_SelectMin2Beams" xml:space="preserve"><value>Vui lòng chọn ít nhất 2 dầm để nối.</value></data>
+  <data name="Common_Msg_WallTypeExists" xml:space="preserve"><value>Loại tường '{0}' đã tồn tại trong dự án.</value></data>
+  <data name="Common_Msg_NoLevelLineInView" xml:space="preserve"><value>Không tìm thấy đường level trong view.</value></data>
+  <data name="Common_Msg_PleaseSelectGroupToDelete" xml:space="preserve"><value>Vui lòng chọn một nhóm mã hiệu để xóa.</value></data>
+  <data name="Common_Msg_StepMustBePositiveInt" xml:space="preserve"><value>Bước nhảy phải là số nguyên dương.</value></data>
+  <data name="Common_Msg_UpdatedTextAndLine" xml:space="preserve"><value>Đã cập nhật {0} TextNote và {1} Line Style.</value></data>
+  <data name="Common_Msg_CreatedTemplate" xml:space="preserve"><value>Đã tạo template mới: '{0}'</value></data>
+  <data name="Common_Msg_NumberElements" xml:space="preserve"><value>Đánh số cấu kiện</value></data>
+  <data name="Common_Msg_InvalidParamName" xml:space="preserve"><value>Tên parameter không hợp lệ.</value></data>
+  <data name="Common_Msg_CannotReadElements" xml:space="preserve"><value>Không thể đọc thông tin các đối tượng đã chọn.</value></data>
+  <data name="Common_Msg_CreateElevationDim" xml:space="preserve"><value>Tạo kích thước cao độ</value></data>
+  <data name="Common_Msg_BeamSystemNotFound" xml:space="preserve"><value>Không tìm thấy BeamSystemType trong project.</value></data>
+  <data name="Common_Msg_NoLineFromLayer" xml:space="preserve"><value>Không tìm thấy line nào từ layers đã chọn.</value></data>
+  <data name="Common_Msg_GridFailed" xml:space="preserve"><value>{0} lưới thất bại.</value></data>
+  <data name="Common_Msg_ErrorNoBeamSystemType" xml:space="preserve"><value>Lỗi: Không tìm thấy BeamSystemType</value></data>
+  <data name="Common_Msg_InvalidExecutionMode" xml:space="preserve"><value>Chế độ thực thi không hợp lệ.</value></data>
+  <data name="Common_Msg_NoElementMatchFilter" xml:space="preserve"><value>Không có đối tượng nào phù hợp với bộ lọc đã chọn.</value></data>
+  <data name="Common_Msg_CodeMustNotEmpty" xml:space="preserve"><value>Mã hiệu không được để trống!</value></data>
+  <data name="Common_Msg_DeletedFloor" xml:space="preserve"><value>Đã xóa loại sàn '{0}' thành công.</value></data>
+  <data name="Common_Button_Create" xml:space="preserve"><value>Tạo</value></data>
+  <data name="Common_Msg_DeletedBeams" xml:space="preserve"><value>Đã xóa {0} beam.</value></data>
+  <data name="Common_Msg_SelectedBeamsToRerun" xml:space="preserve"><value>Đã chọn {0} dầm. Bấm 'Thực hiện' để chạy lại.</value></data>
+  <data name="Common_Button_Cancel" xml:space="preserve"><value>Huỷ</value></data>
+  <data name="Common_Msg_CancelledSelect" xml:space="preserve"><value>Đã hủy chọn.</value></data>
+  <data name="Common_Msg_SplitWallSuccess" xml:space="preserve"><value>Đã chia thành công {0} vách mới.</value></data>
+  <data name="Common_Msg_CannotAccessUIApp" xml:space="preserve"><value>Không truy cập được UIApplication.</value></data>
+  <data name="Common_Msg_DeleteSection" xml:space="preserve"><value>Xóa tiết diện {0}</value></data>
+  <data name="Common_Msg_ParamNameCannotEmpty" xml:space="preserve"><value>Tên parameter '{0}' không được để trống.</value></data>
+  <data name="Common_Msg_SelectAtLeast1FoundationType" xml:space="preserve"><value>Vui lòng chọn ít nhất một loại móng để dim.</value></data>
+  <data name="Common_Msg_PleaseEnterUrl" xml:space="preserve"><value>Vui lòng nhập URL.</value></data>
+  <data name="Common_Msg_SelectBeamTypeAndLevel" xml:space="preserve"><value>Vui lòng chọn Beam Type và Level.</value></data>
+  <data name="Common_Msg_ErrorLoadCategories" xml:space="preserve"><value>Đã xảy ra lỗi khi tải Categories.</value></data>
+  <data name="Common_Msg_ConfirmDeleteAllGia" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa tất cả thép giá?</value></data>
+  <data name="Common_Msg_AssignedColorCount" xml:space="preserve"><value>Đã gán màu cho {0} đối tượng</value></data>
+  <data name="Common_Msg_SelectDimTypeRequired" xml:space="preserve"><value>Vui lòng chọn loại Dimension.</value></data>
+  <data name="Common_Msg_DeletedCategory" xml:space="preserve"><value>Đã xóa hạng mục thành công!</value></data>
+  <data name="Common_Msg_UpdatedDinhMuc" xml:space="preserve"><value>Đã cập nhật định mức thành công!</value></data>
+  <data name="Common_Msg_AlignResult" xml:space="preserve"><value>Hoàn thành: {0} OK, {1} Đã thẳng, {2} Lỗi.</value></data>
+  <data name="Common_Msg_AllBeamsCreated" xml:space="preserve"><value>Tất cả dầm đã được tạo.</value></data>
+  <data name="Common_Msg_CannotCreateDim" xml:space="preserve"><value>Không thể tạo dimension: {0}</value></data>
+  <data name="Common_Msg_SelectRowOrCategory" xml:space="preserve"><value>Chọn dòng trong bảng hoặc tick Category bên trái.</value></data>
+  <data name="Common_Msg_CannotSaveWithoutDoc" xml:space="preserve"><value>Không thể lưu cài đặt khi không có tài liệu Revit.</value></data>
+  <data name="Common_Msg_ErrorDuringExecution" xml:space="preserve"><value>Đã xảy ra lỗi trong quá trình thực thi.</value></data>
+  <data name="Common_Msg_AppliedChanges" xml:space="preserve"><value>Đã áp dụng thành công {0} thay đổi.</value></data>
+  <data name="Common_Msg_SectionInList" xml:space="preserve"><value>Tiết diện '{0}' đã có trong danh sách.</value></data>
+  <data name="Common_Msg_CannotAnalyzeBeamGroup" xml:space="preserve"><value>Không phân tích được nhóm dầm.</value></data>
+  <data name="Common_Msg_NoObjectInScope" xml:space="preserve"><value>Không có đối tượng nào được chọn hoặc tìm thấy trong phạm vi.</value></data>
+  <data name="Common_Msg_DimGrid" xml:space="preserve"><value>Dim Lưới</value></data>
+  <data name="Common_Msg_DimBeam" xml:space="preserve"><value>Dim Dầm</value></data>
+  <data name="Common_Msg_NoCollinearBeams" xml:space="preserve"><value>Không tìm thấy các dầm cùng phương và nối tiếp nhau.</value></data>
+  <data name="Common_Msg_TemplateExists" xml:space="preserve"><value>Template '{0}' đã tồn tại.</value></data>
+  <data name="Common_Msg_PleaseEnterConfigName" xml:space="preserve"><value>Vui lòng nhập tên cấu hình.</value></data>
+  <data name="Common_Msg_SelectBeamColumn" xml:space="preserve"><value>Chọn Dầm/Cột</value></data>
+  <data name="Common_Msg_AddedDinhMuc" xml:space="preserve"><value>Đã thêm định mức mới thành công!</value></data>
+  <data name="Common_Msg_SelectSourceCategory" xml:space="preserve"><value>Vui lòng chọn một Category Nguồn.</value></data>
+  <data name="Common_Msg_PleaseEnterItemName" xml:space="preserve"><value>Vui lòng nhập tên đầu mục.</value></data>
+  <data name="Common_Msg_ConvertedSupports" xml:space="preserve"><value>Đã chuyển {0} gối thành dầm phụ. Cốt thép đã được reset mặc định.</value></data>
+  <data name="Common_Button_OK" xml:space="preserve"><value>Đồng ý</value></data>
+  <data name="Common_Msg_NoFamilyInstanceFound" xml:space="preserve"><value>Không tìm thấy FamilyInstance nào trong các đối tượng đã chọn.</value></data>
+  <data name="Common_Msg_PleaseSelectDinhMucDelete" xml:space="preserve"><value>Vui lòng chọn một định mức để xóa!</value></data>
+  <data name="Common_Msg_PleaseSelectItemToDelete" xml:space="preserve"><value>Vui lòng chọn ít nhất một mục để xoá.</value></data>
+  <data name="Common_Msg_CreatedLanhTo2" xml:space="preserve"><value>Đã tạo xong {0} dầm lanh tô.</value></data>
+  <data name="Common_Msg_InvalidSectionName" xml:space="preserve"><value>Tên tiết diện không hợp lệ.</value></data>
+  <data name="Common_Msg_HoanThanh" xml:space="preserve"><value>Hoàn Thành</value></data>
+  <data name="Common_Msg_SelectElementsToArray" xml:space="preserve"><value>Chọn các phần tử cần array theo đường dẫn</value></data>
+  <data name="Common_Msg_NoFloorTemplate" xml:space="preserve"><value>Không tìm thấy loại Floor nào trong dự án để làm template.</value></data>
+  <data name="Common_Msg_PleaseSelectRowToNumber" xml:space="preserve"><value>Vui lòng chọn ít nhất một dòng để đánh số.</value></data>
+  <data name="Common_Msg_WallNotFound" xml:space="preserve"><value>Không tìm thấy loại tường '{0}' trong dự án.</value></data>
+  <data name="Common_Msg_ValueMustBeInteger" xml:space="preserve"><value>Giá trị phải là số nguyên.</value></data>
+  <data name="Common_Msg_LoadedSettingsSuccess" xml:space="preserve"><value>Đã tải cài đặt thành công!</value></data>
+  <data name="Common_Msg_SelectRowToDelete" xml:space="preserve"><value>Vui lòng chọn ít nhất một dòng để xóa.</value></data>
+  <data name="Common_Msg_DeletedFoundation" xml:space="preserve"><value>Đã xóa loại móng '{0}' thành công.</value></data>
+  <data name="Common_Dialog_Notice" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Common_Msg_RebarCreateError" xml:space="preserve"><value>Lỗi tạo thép</value></data>
+  <data name="Common_Msg_DeletedAllPlanes" xml:space="preserve"><value>Đã xóa tất cả mặt phẳng.</value></data>
+  <data name="Common_Msg_OnlyFloorPlanView" xml:space="preserve"><value>Chỉ có thể sử dụng trên mặt bằng (Floor Plan hoặc Engineering Plan).</value></data>
+  <data name="Common_Msg_ImportedTemplate" xml:space="preserve"><value>Đã import template: '{0}'</value></data>
+  <data name="Common_Button_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Common_Msg_NoGridInView" xml:space="preserve"><value>Không tìm thấy lưới trục nào trên view.</value></data>
+  <data name="Common_Msg_NoClosedBoundary" xml:space="preserve"><value>Không tìm thấy đường bao kín nào.</value></data>
+  <data name="Common_Msg_UserGuide" xml:space="preserve"><value>Hướng dẫn sử dụng</value></data>
+  <data name="Common_Msg_DeleteError2D" xml:space="preserve"><value>Lỗi Xóa 2D</value></data>
+  <data name="Common_Msg_CannotCreateGrid" xml:space="preserve"><value>Không thể tạo lưới nào.</value></data>
+  <data name="Common_Msg_MovedElements3D" xml:space="preserve"><value>Đã di chuyển {0} phần tử.</value></data>
+  <data name="Common_Msg_ElementNotFloorNotice" xml:space="preserve"><value>Phần tử được chọn không phải là sàn hoặc không có hình học hợp lệ.</value></data>
+  <data name="Common_Msg_NoDimToProcess" xml:space="preserve"><value>Không có dimension nào để xử lý.</value></data>
+  <data name="Common_Msg_IsolatedCount" xml:space="preserve"><value>Đã cô lập {0} đối tượng</value></data>
+  <data name="Common_Msg_ZoomedToRebar" xml:space="preserve"><value>Đã zoom đến {0} thanh thép.</value></data>
+  <data name="Common_Msg_CreateSectionTransaction" xml:space="preserve"><value>Tạo tiết diện {0}</value></data>
+  <data name="Common_Msg_PleaseEnterPrefixSuffix" xml:space="preserve"><value>Vui lòng nhập ít nhất Tiền tố hoặc Hậu tố.</value></data>
+  <data name="Common_Button_DeselectAll" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="Common_Msg_SelectDetailLine" xml:space="preserve"><value>Vui lòng chọn ít nhất một đường Detail Line.</value></data>
+  <data name="Common_Msg_SpacingMustBePositiveNumber" xml:space="preserve"><value>Khoảng cách phải là số lớn hơn 0.</value></data>
+  <data name="Common_Msg_NoRebarFound" xml:space="preserve"><value>Không tìm thấy thép trong mô hình.</value></data>
+  <data name="Common_Msg_NoClosedProfile" xml:space="preserve"><value>Không tìm thấy biên dạng kín nào từ các đối tượng đã chọn.</value></data>
+  <data name="Common_Msg_FloorTypeExists" xml:space="preserve"><value>Loại sàn '{0}' đã tồn tại trong dự án.</value></data>
+  <data name="Common_Msg_ConfirmDelete" xml:space="preserve"><value>Xác nhận xóa</value></data>
+  <data name="Common_Msg_NoDimCreatedCheckCol" xml:space="preserve"><value>Không tạo được kích thước. Kiểm tra lại cột và lưới.</value></data>
+  <data name="Common_Msg_NoMatchingElement" xml:space="preserve"><value>Không tìm thấy cấu kiện nào.</value></data>
+  <data name="Common_Msg_EnableAtLeast1Layer" xml:space="preserve"><value>Vui lòng bật ít nhất một lớp beam system.</value></data>
+  <data name="Localization_Language_Spanish" xml:space="preserve"><value>Español</value></data>
+  <data name="Common_Msg_OperationFailed" xml:space="preserve"><value>Không thể hoàn tất thao tác.</value></data>
+  <data name="Common_Dialog_Result" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="Common_Msg_EnterValidDimDistance" xml:space="preserve"><value>Vui lòng nhập khoảng cách dim tới cột hợp lệ (số dương).</value></data>
+  <data name="Common_Msg_SectionExists" xml:space="preserve"><value>Tiết diện '{0}' đã tồn tại.</value></data>
+  <data name="Common_Msg_DeselectAll" xml:space="preserve"><value>Bỏ chọn tất cả</value></data>
+  <data name="Common_Msg_NotEnoughRebarFound" xml:space="preserve"><value>Không tìm thấy đủ Rebar theo phương đã chọn.\nSố thanh tìm thấy: {0}</value></data>
+  <data name="Common_Msg_DimElevation" xml:space="preserve"><value>Dim Cao Độ</value></data>
+  <data name="Common_Msg_UIAppNotAvailable" xml:space="preserve"><value>Lỗi: UIApplication không khả dụng.</value></data>
+  <data name="Common_Msg_ErrorGeneral" xml:space="preserve"><value>Đã xảy ra lỗi tổng thể.</value></data>
+  <data name="Common_Msg_SectionNotFoundInProject" xml:space="preserve"><value>Không tìm thấy tiết diện '{0}' trong dự án.</value></data>
+  <data name="Common_Msg_ParamWorkNameEmpty" xml:space="preserve"><value>Tên parameter 'Tên công tác' không được để trống.</value></data>
+  <data name="Common_Msg_ErrorSelectPoint" xml:space="preserve"><value>Lỗi khi chọn điểm: </value></data>
+  <data name="Common_Msg_ExportedSchedules" xml:space="preserve"><value>Đã xuất các bảng thống kê.</value></data>
+  <data name="Common_Msg_GuideFileNotFound" xml:space="preserve"><value>Không tìm thấy file hướng dẫn (.pdf hoặc .md).</value></data>
+  <data name="Common_Msg_SharedParamNotFound" xml:space="preserve"><value>Không tìm thấy file Shared Parameter. Chọn thủ công?</value></data>
+  <data name="Common_Msg_ReadDinhMucFromCSV" xml:space="preserve"><value>Đã đọc thành công {0} định mức từ file CSV.</value></data>
+  <data name="Common_Msg_SelectFeatureInDev" xml:space="preserve"><value>Tính năng Select Dim đang được phát triển.</value></data>
+  <data name="Common_Msg_Execute" xml:space="preserve"><value>Thực thi</value></data>
+  <data name="Common_Msg_EnterFixedSize" xml:space="preserve"><value>Vui lòng nhập Kích thước cố định.</value></data>
+  <data name="Common_Msg_NoValidCurveFromLines" xml:space="preserve"><value>Không tìm thấy đường curve hợp lệ từ các Detail Line đã chọn.</value></data>
+  <data name="Common_Msg_DeleteFamilyType" xml:space="preserve"><value>Xóa Family Type {0}</value></data>
+  <data name="Common_Dialog_Completed" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="Common_Msg_ErrorAnalyze" xml:space="preserve"><value>Lỗi phân tích.</value></data>
+  <data name="Common_Msg_NoChangeToApply" xml:space="preserve"><value>Không có thay đổi nào để áp dụng.</value></data>
+  <data name="Common_Msg_SelectAtLeast1Category" xml:space="preserve"><value>Vui lòng chọn ít nhất một Category.</value></data>
+  <data name="Common_Msg_DimFoundationGrid" xml:space="preserve"><value>Dim Móng - Lưới</value></data>
+  <data name="Common_Msg_NoRebarInSelection" xml:space="preserve"><value>Không tìm thấy thép nào trong các đối tượng đã chọn.</value></data>
+  <data name="Common_Msg_DocumentNotFound" xml:space="preserve"><value>Không tìm thấy document.</value></data>
+  <data name="Common_Msg_EnterValidDistance" xml:space="preserve"><value>Vui lòng nhập khoảng cách hợp lệ (số dương).</value></data>
+  <data name="Common_Status_Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Common_Msg_NoDimCreatedCheckGrid" xml:space="preserve"><value>Không tạo được kích thước. Kiểm tra lại móng và lưới.</value></data>
+  <data name="Common_Msg_FloorNotFound" xml:space="preserve"><value>Không tìm thấy loại sàn '{0}' trong dự án.</value></data>
+  <data name="Common_Msg_NoSampleElement" xml:space="preserve"><value>Không tìm thấy đối tượng mẫu (Instance/Type) để copy.</value></data>
+  <data name="Common_Msg_CreatingBeams" xml:space="preserve"><value>Đang tạo dầm...</value></data>
+  <data name="Common_Msg_CreatedSheetWithViews" xml:space="preserve"><value>Đã tạo Sheet {0} với {1} views.</value></data>
+  <data name="Common_Msg_SelectTextStyleFirst" xml:space="preserve"><value>Chọn Text Style đích trước.</value></data>
+  <data name="Common_Msg_SelectDimType" xml:space="preserve"><value>Vui lòng chọn loại kích thước.</value></data>
+  <data name="Common_Dialog_Warning" xml:space="preserve"><value>Cảnh báo</value></data>
+  <data name="Common_Msg_CannotPickWithoutDoc" xml:space="preserve"><value>Không thể pick mặt phẳng khi không có tài liệu Revit.</value></data>
+  <data name="Common_Msg_ErrorSortPath" xml:space="preserve"><value>Lỗi sắp xếp đường dẫn</value></data>
+  <data name="Common_Msg_ExportedTemplate" xml:space="preserve"><value>Đã xuất template: '{0}'</value></data>
+  <data name="Common_Msg_CancelledTargetSelect" xml:space="preserve"><value>Đã hủy chọn đích.</value></data>
+  <data name="Common_Msg_CreateLanhTo" xml:space="preserve"><value>Tạo Dầm Lanh Tô</value></data>
+  <data name="Common_Msg_CreatedCopies3D" xml:space="preserve"><value>Đã tạo {0} bản sao.</value></data>
+  <data name="Common_Msg_SelectFullDimTypes" xml:space="preserve"><value>Vui lòng chọn đầy đủ loại kích thước.</value></data>
+  <data name="Common_Msg_InvalidSnapPoint" xml:space="preserve"><value>Snap point không hợp lệ! Click gần centerline.</value></data>
+  <data name="Common_Msg_CompletedReactiveAnalysis" xml:space="preserve"><value>Đã hoàn thành tạo mặt cắt (Reactive Analysis).</value></data>
+  <data name="Common_Msg_EnterStepThickness" xml:space="preserve"><value>Vui lòng nhập Bước nhảy (các giá trị thickness).</value></data>
+  <data name="Common_Msg_CompletedCount" xml:space="preserve"><value>Đã hoàn tất {0} thao tác.</value></data>
+  <data name="Common_Msg_PleaseSelectDimType" xml:space="preserve"><value>Vui lòng chọn kiểu Dimension.</value></data>
+  <data name="Common_Msg_HiddenRebar" xml:space="preserve"><value>Đã ẩn {0} thanh thép không thuộc {1} host đã chọn ({2}).</value></data>
+  <data name="Common_Msg_CompletedPlacement" xml:space="preserve"><value>Hoàn tất!\n- Đã đặt: {0}\n- Bỏ qua (sai comment): {1}\n- Lỗi: {2}</value></data>
+  <data name="Common_Msg_SelectPathLines" xml:space="preserve"><value>Chọn các đường dẫn (Line / Arc / Spline)</value></data>
+  <data name="Common_Msg_ErrorImport" xml:space="preserve"><value>Lỗi import: </value></data>
+  <data name="Common_Msg_SectionExistsInProject" xml:space="preserve"><value>Tiết diện '{0}' đã tồn tại trong dự án. Vui lòng chọn Family để xem danh sách.</value></data>
+  <data name="Common_Msg_CreateFloorType" xml:space="preserve"><value>Tạo loại sàn {0}</value></data>
+  <data name="Common_Msg_Checking" xml:space="preserve"><value>Đang kiểm tra...</value></data>
+  <data name="Common_Msg_NoBeamSystemTypeFound" xml:space="preserve"><value>Không tìm thấy BeamSystemType trong project.</value></data>
+  <data name="Localization_Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Common_Msg_NoViewOpen" xml:space="preserve"><value>Không có view nào đang mở.</value></data>
+  <data name="Common_Msg_ClickToScan" xml:space="preserve"><value>Click 2 điểm để chọn vùng hoặc bật Pick Mode.</value></data>
+  <data name="Common_Msg_ParamMarkEmpty" xml:space="preserve"><value>Tên parameter 'Mark' không được để trống.</value></data>
+  <data name="Common_Msg_PleaseEnterTemplateBeforeAdd" xml:space="preserve"><value>Vui lòng nhập tên template mới vào ô 'Tên template' trước khi thêm.</value></data>
+  <data name="Common_Msg_NoBeamFound" xml:space="preserve"><value>Không tìm thấy dầm nào.</value></data>
+  <data name="Common_Msg_CreatedBeamsOf" xml:space="preserve"><value>Đã tạo {0}/{1} dầm.</value></data>
+  <data name="Common_Msg_HostNoMark" xml:space="preserve"><value>{0} thanh thép có host không có Mark.</value></data>
+  <data name="Common_Msg_CancelledSelection" xml:space="preserve"><value>Đã hủy chọn điểm.</value></data>
+  <data name="Common_Msg_PickStep2Click2" xml:space="preserve"><value>Click điểm thứ 2 để hoàn thành vùng chọn.</value></data>
+  <data name="Common_Msg_PleaseSelectColumn" xml:space="preserve"><value>Vui lòng chọn ít nhất một cột.</value></data>
+  <data name="Common_Msg_ConnectionTimeout" xml:space="preserve"><value>Kết nối quá thời gian. Vui lòng kiểm tra lại URL hoặc kết nối mạng.</value></data>
+  <data name="Common_Msg_SelectDamMong" xml:space="preserve"><value>Chọn các Dầm Móng cần vẽ thép (có thể chọn nhiều vị trí)</value></data>
+  <data name="Common_Msg_OnlyDeleteExisting" xml:space="preserve"><value>Chỉ có thể xóa các tiết diện đã tồn tại trong dự án.</value></data>
+  <data name="Common_Msg_VisibilityError" xml:space="preserve"><value>Lỗi khi thay đổi hiển thị: {0}</value></data>
+  <data name="Common_Msg_SelectAtLeast1Element" xml:space="preserve"><value>Vui lòng chọn ít nhất một cấu kiện.</value></data>
+  <data name="Common_Msg_ExternalEventHandlerNotAvailable" xml:space="preserve"><value>Lỗi: ExternalEvent handler không khả dụng.</value></data>
+  <data name="Common_Msg_DeletedTypeSuccess" xml:space="preserve"><value>Đã xóa type '{0}' thành công</value></data>
+  <data name="Common_Msg_InvalidOffset" xml:space="preserve"><value>Giá trị Offset không hợp lệ.</value></data>
+  <data name="Common_Msg_NotSelectedViewSection" xml:space="preserve"><value>Chưa chọn loại View Mặt Cắt.</value></data>
+  <data name="Common_Msg_NotEnoughValidBeams" xml:space="preserve"><value>Không đủ dầm hợp lệ (dầm thẳng) để nối.</value></data>
+  <data name="Common_Msg_SelectSectionToCreate" xml:space="preserve"><value>Vui lòng chọn ít nhất một tiết diện chưa tạo để tạo.</value></data>
+  <data name="Common_Msg_NoObjectToDelete" xml:space="preserve"><value>Không có đối tượng nào để xoá.</value></data>
+  <data name="Common_Msg_UserCancelledDelete" xml:space="preserve"><value>Người dùng hủy xóa</value></data>
+  <data name="Common_Msg_PleaseSelectFamily" xml:space="preserve"><value>Vui lòng chọn Family trước khi tạo tiết diện.</value></data>
+  <data name="Common_Msg_NoCategorySelected" xml:space="preserve"><value>Không có loại đối tượng nào được chọn.</value></data>
+  <data name="Common_Msg_CannotDetermineFloorLevel" xml:space="preserve"><value>Không thể xác định Level của sàn.</value></data>
+  <data name="Common_Msg_Need2ElementsForDim" xml:space="preserve"><value>Cần chọn ít nhất 2 đối tượng để tạo dim.</value></data>
+  <data name="Common_Msg_ParamWorkCodeEmpty" xml:space="preserve"><value>Tên parameter 'Mã công tác' không được để trống.</value></data>
+  <data name="Common_Msg_FeatureImportExcelInDev" xml:space="preserve"><value>Tính năng nhập cấu hình từ Excel đang phát triển.</value></data>
+  <data name="Common_Label_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Common_Msg_EnterValidABAngle" xml:space="preserve"><value>Vui lòng nhập giá trị hợp lệ cho A, B và góc xoay.</value></data>
+  <data name="Common_Msg_ConfirmDeleteOriginalAfterArray" xml:space="preserve"><value>Bạn có muốn xóa đối tượng gốc sau khi array không?</value></data>
+  <data name="Common_Msg_CannotSplitAtLevels" xml:space="preserve"><value>Không thể chia cột tại các level đã chọn.</value></data>
+  <data name="Common_Msg_PleaseSelectAnnotationTag" xml:space="preserve"><value>Vui lòng chọn kiểu Annotation để Tag kèm theo.</value></data>
+  <data name="Common_Msg_CreateLevel" xml:space="preserve"><value>Tạo Level</value></data>
+  <data name="Common_Msg_SelectAtLeast1DimDir" xml:space="preserve"><value>Vui lòng chọn ít nhất một hướng để DIM.</value></data>
+  <data name="Common_Msg_UrlInvalid" xml:space="preserve"><value>URL không hợp lệ. Vui lòng nhập URL đầy đủ (bắt đầu bằng http:// hoặc https://).</value></data>
+  <data name="Common_Label_Count" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="Common_Msg_NumberRebar" xml:space="preserve"><value>Đánh số Thép</value></data>
+  <data name="Common_Dialog_Confirm" xml:space="preserve"><value>Xác nhận</value></data>
+  <data name="Common_Msg_EnterStepSizes" xml:space="preserve"><value>Vui lòng nhập Bước nhảy.</value></data>
+  <data name="Common_Msg_ParamSrcDestMustDiff" xml:space="preserve"><value>Parameter Nguồn và Đích không được trùng nhau.</value></data>
+  <data name="Common_Msg_DeleteFamily" xml:space="preserve"><value>Xóa Family {0}</value></data>
+  <data name="Common_Msg_AssignedPartition" xml:space="preserve"><value>Đã gán Partition cho {0} thanh thép.</value></data>
+  <data name="Common_Msg_DeleteWallType" xml:space="preserve"><value>Xóa loại tường {0}</value></data>
+  <data name="Common_Msg_CannotExecuteRetry" xml:space="preserve"><value>Không thể thực thi lệnh. Vui lòng thử lại.</value></data>
+  <data name="Common_Msg_SelectPileAndLevel" xml:space="preserve"><value>Vui lòng chọn đầy đủ loại cọc, loại đài móng và Level.</value></data>
+  <data name="Common_Msg_FoundGridAxes" xml:space="preserve"><value>Đã tìm thấy {0} trục.</value></data>
+  <data name="Common_Msg_ArrayCountMustBeMin2" xml:space="preserve"><value>Số lượng phải là số nguyên ≥ 2.</value></data>
+  <data name="Common_Msg_SelectAtLeast2Rebar" xml:space="preserve"><value>Cần chọn ít nhất 2 thanh thép để gộp.</value></data>
+  <data name="Common_Msg_CadLinkNotFound" xml:space="preserve"><value>Không tìm thấy CAD link đã chọn.</value></data>
+  <data name="Common_Msg_SelectingPoint" xml:space="preserve"><value>Đang chọn điểm...</value></data>
+  <data name="Common_Msg_ExportFileFailed" xml:space="preserve"><value>Xuất file thất bại:</value></data>
+  <data name="Common_Msg_SelectAtLeast1Plane" xml:space="preserve"><value>Vui lòng chọn ít nhất một mặt phẳng.</value></data>
+  <data name="Common_Msg_ResetDimCount" xml:space="preserve"><value>Đã reset {0} dimension(s).</value></data>
+  <data name="Common_Msg_SelectAreaForBeamCol" xml:space="preserve"><value>Quét chọn vùng chứa Dầm và Cột</value></data>
+  <data name="Common_Msg_DeletedObjects" xml:space="preserve"><value>Đã xoá {0} đối tượng.</value></data>
+  <data name="Common_Status_Saving" xml:space="preserve"><value>Đang lưu...</value></data>
+  <data name="Common_Msg_ErrorExport" xml:space="preserve"><value>Lỗi xuất: </value></data>
+  <data name="Common_Msg_ErrorPick" xml:space="preserve"><value>Lỗi Pick: </value></data>
+  <data name="Common_Msg_NoElementSelected3" xml:space="preserve"><value>Không có phần tử nào được chọn.</value></data>
+  <data name="Common_Msg_NoElementSelected2" xml:space="preserve"><value>Chưa chọn phần tử nào!</value></data>
+  <data name="Common_Msg_PleaseSelectLevel2" xml:space="preserve"><value>Vui lòng chọn Level.</value></data>
+  <data name="Common_Msg_NotEnoughLengthArray" xml:space="preserve"><value>Không đủ độ dài để tạo array.</value></data>
+  <data name="Common_Msg_PleaseSelectTagType" xml:space="preserve"><value>Vui lòng chọn loại tag.</value></data>
+  <data name="Common_Status_Loading" xml:space="preserve"><value>Đang tải...</value></data>
+  <data name="Common_Msg_SelectBeforeNested" xml:space="preserve"><value>Vui lòng chọn đối tượng trước khi sử dụng tính năng nested family.</value></data>
+  <data name="Common_Msg_NoDocCantCreateBeamSystem" xml:space="preserve"><value>Không có tài liệu Revit đang mở. Không thể tạo beam system.</value></data>
+  <data name="Common_Msg_DeletedSectionSuccess" xml:space="preserve"><value>Đã xóa tiết diện '{0}' thành công.</value></data>
+  <data name="Common_Msg_ResetView" xml:space="preserve"><value>Đã reset view</value></data>
+  <data name="Common_Msg_ErrorLoadConfig" xml:space="preserve"><value>Không thể tải cài đặt: </value></data>
+  <data name="Common_Msg_CopyCountMustBeMin1" xml:space="preserve"><value>Số lượng bản sao phải là số nguyên ≥ 1.</value></data>
+  <data name="Common_Msg_NoMatchingRebar" xml:space="preserve"><value>Không tìm thấy thép phù hợp.</value></data>
+  <data name="Common_Msg_CannotCreateDimLine" xml:space="preserve"><value>Không thể tạo dimension line.</value></data>
+  <data name="Common_Msg_CannotGetFloorBoundary" xml:space="preserve"><value>Không thể lấy biên của sàn.</value></data>
+  <data name="Common_Msg_ElementNotFloor" xml:space="preserve"><value>Phần tử được chọn không phải là sàn hoặc không có hình học hợp lệ.</value></data>
+  <data name="Common_Msg_Completed2" xml:space="preserve"><value>Đã hoàn thành.</value></data>
+  <data name="Common_Msg_ErrorFormat" xml:space="preserve"><value>Lỗi: {0}</value></data>
+  <data name="Common_Msg_UnobscuredError" xml:space="preserve"><value>Lỗi khi áp dụng Unobscured: {0}</value></data>
+  <data name="Common_Msg_PleaseSelectDinhMucEdit" xml:space="preserve"><value>Vui lòng chọn một định mức để sửa!</value></data>
+  <data name="Common_Msg_PleaseEnterValidFloorCount" xml:space="preserve"><value>Vui lòng nhập số lượng tầng hợp lệ (số nguyên dương).</value></data>
+  <data name="Common_Msg_NoLevelSelectedForSplit" xml:space="preserve"><value>Không có level nào được chọn để chia.</value></data>
+  <data name="Common_Msg_NoMatchingCondition" xml:space="preserve"><value>Không tìm thấy đối tượng nào thỏa mãn điều kiện.</value></data>
+  <data name="Common_Msg_NotSelectSupportDelete" xml:space="preserve"><value>Chưa chọn gối để xoá.</value></data>
+  <data name="Common_Msg_NoLineOnSelectedLayer" xml:space="preserve"><value>Không tìm thấy line/polyline nào trên layer đã chọn.</value></data>
+  <data name="Common_Msg_NoBeamOrColumnFound" xml:space="preserve"><value>Không tìm thấy Dầm hoặc Cột nào.</value></data>
+  <data name="Common_Msg_SuccessDeletedType" xml:space="preserve"><value>Đã xóa type '{0}' thành công.</value></data>
+  <data name="Common_Msg_CannotCalcOffset" xml:space="preserve"><value>Không thể tính toán offset. Vui lòng thử lại.</value></data>
+  <data name="Common_Msg_InvalidUrl" xml:space="preserve"><value>URL không hợp lệ.</value></data>
+  <data name="Common_Msg_SelectTopAndBaseLevel" xml:space="preserve"><value>Vui lòng chọn Top Level và Base Level.</value></data>
+  <data name="Common_Msg_LoadedFamily" xml:space="preserve"><value>Đã load family: {0}</value></data>
+  <data name="Common_Msg_NoValidStepValue" xml:space="preserve"><value>Không tìm thấy giá trị bước nhảy hợp lệ.</value></data>
+  <data name="Common_Msg_HighlightedRebar" xml:space="preserve"><value>Đã highlight {0} thanh thép trong Revit.</value></data>
+  <data name="Common_Msg_SelectTextRow" xml:space="preserve"><value>Hãy chọn dòng trong bảng Text.</value></data>
+  <data name="Common_Msg_SelectAtLeast1Scan" xml:space="preserve"><value>Vui lòng chọn ít nhất 1 loại đối tượng để quét!</value></data>
+  <data name="Common_Msg_SelectAtLeast1Wall" xml:space="preserve"><value>Vui lòng chọn ít nhất một vách.</value></data>
+  <data name="Common_Msg_LoadedFamilies" xml:space="preserve"><value>Đã tải {0} families từ {1} categories</value></data>
+  <data name="Common_Msg_ApplyRebarNumber" xml:space="preserve"><value>Áp dụng thay đổi Rebar Number</value></data>
+  <data name="Common_Msg_NoCadLinkInProject" xml:space="preserve"><value>Không tìm thấy CAD link nào trong dự án.</value></data>
+  <data name="Common_Msg_GroupedRebar" xml:space="preserve"><value>Đã gom {0} nhóm rebar từ {1} dòng ban đầu.</value></data>
+  <data name="Common_Msg_NoSourceInstance" xml:space="preserve"><value>Không có Instance mẫu nguồn để lấy giá trị.</value></data>
+  <data name="Common_Msg_ErrorCopyRollback" xml:space="preserve"><value>Đã xảy ra lỗi trong quá trình copy. Đã Rollback.</value></data>
+  <data name="Common_Msg_LoadedConfig" xml:space="preserve"><value>Đã tải cài đặt '{0}'.</value></data>
+  <data name="Common_Msg_MaHieuExists" xml:space="preserve"><value>Mã hiệu '{0}' đã tồn tại!</value></data>
+  <data name="Common_Msg_ExportFileSuccess" xml:space="preserve"><value>Xuất file thành công!</value></data>
+  <data name="Common_Msg_ReplacedCount" xml:space="preserve"><value>Hoàn thành. Đã thay thế {0} mục.</value></data>
+  <data name="Common_Msg_CannotAnalyzeBeamSpan" xml:space="preserve"><value>Không phân tích được nhịp dầm.</value></data>
+  <data name="Common_Msg_LevelFailed" xml:space="preserve"><value>{0} level thất bại.</value></data>
+  <data name="Common_Msg_SavedSuccessfully" xml:space="preserve"><value>Đã lưu cài đặt thành công!</value></data>
+  <data name="Common_Msg_NoElementFound" xml:space="preserve"><value>Không tìm thấy phần tử nào phù hợp.</value></data>
+  <data name="Common_Msg_NoClosedLoopInArea" xml:space="preserve"><value>Không tìm thấy đường bao kín từ segment này. Thử click segment khác hoặc tăng Tolerance.</value></data>
+  <data name="Common_Label_Description" xml:space="preserve"><value>Mô tả</value></data>
+  <data name="Common_Msg_SelectGridRefPlane" xml:space="preserve"><value>Chọn Lưới/Ref Plane</value></data>
+  <data name="Common_Msg_AddedSections" xml:space="preserve"><value>Đã thêm {0} tiết diện vào danh sách.</value></data>
+  <data name="Common_Msg_NoUserDataInGroup" xml:space="preserve"><value>Không có dữ liệu người dùng nào trong nhóm '{0}' để xóa.</value></data>
+  <data name="Common_Msg_OperationCancelled" xml:space="preserve"><value>Thao tác đã bị huỷ.</value></data>
+  <data name="Common_Msg_NoTargetSelected" xml:space="preserve"><value>Chưa chọn đối tượng đích!</value></data>
+  <data name="Common_Msg_NoTitleBlock" xml:space="preserve"><value>Không tìm thấy TitleBlock.</value></data>
+  <data name="Common_Msg_ScanSelectObjects" xml:space="preserve"><value>Quét chọn các đối tượng để xử lý</value></data>
+  <data name="Common_Msg_LoadedLayers" xml:space="preserve"><value>Đã tải {0} layer từ CAD.</value></data>
+  <data name="Common_Msg_DeletedSections" xml:space="preserve"><value>Đã xóa {0} tiết diện.</value></data>
+  <data name="Common_Msg_ImportResult" xml:space="preserve"><value>Kết Quả Import</value></data>
+  <data name="Common_Msg_CreatedBeams" xml:space="preserve"><value>Đã tạo {0} dầm.</value></data>
+  <data name="Common_Msg_CreateTagTransaction" xml:space="preserve"><value>Tạo Tag {0} - {1}</value></data>
+  <data name="Common_Msg_CreatedGrids" xml:space="preserve"><value>Đã tạo {0} lưới thành công.</value></data>
+  <data name="Common_Msg_SelectDimTypeReq" xml:space="preserve"><value>Vui lòng chọn loại Dimension Type.</value></data>
+  <data name="Common_Msg_SkippedDuplicates" xml:space="preserve"><value>Bỏ qua {0} tiết diện trùng lặp.</value></data>
+  <data name="Common_Msg_CannotCreateLevel" xml:space="preserve"><value>Không thể tạo level nào.</value></data>
+  <data name="Common_Msg_PickStep1" xml:space="preserve"><value>PICK MODE Bước 1/2: Click lên 1 line để quét tìm line song song và tạo centerline</value></data>
+  <data name="Common_Msg_SelectExistingSectionToDelete" xml:space="preserve"><value>Vui lòng chọn ít nhất một tiết diện đã tồn tại để xóa.</value></data>
+  <data name="Common_Msg_Ready" xml:space="preserve"><value>Sẵn sàng.</value></data>
+  <data name="Common_Msg_NoCenterline" xml:space="preserve"><value>Chưa có centerline! Click lên line để quét trước.</value></data>
+  </root>

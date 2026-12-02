@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Floor.Shaft.ShaftOpeningWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Windows" xmlns:vm="clr-namespace:HtStructural.Addin.ViewModels" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Tạo Lỗ Mở Sàn (Shaft &amp; Floor Opening)" ResizeMode="NoResize" SizeToContent="Height" Width="480" WindowStartupLocation="CenterScreen" xmlns:shaft="clr-namespace:HtStructural.Addin.Features.Modeling.Floor.Shaft">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+      <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="12" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="Cài Đặt Lỗ Mở Sàn (Shaft &amp; Floor Opening)" FontSize="15" FontWeight="Bold" Margin="0,0,0,10" />
+    <GroupBox Header="Phương thức tạo lỗ mở" Grid.Row="1" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" Margin="8,4">
+        <RadioButton Content="Shaft Opening (Cắt xuyên tầng)" FontWeight="SemiBold" Margin="0,0,20,0" VerticalAlignment="Center" IsChecked="{Binding IsShaftMode}" />
+        <RadioButton Content="Family Lỗ Mở Sàn (Symbolic Line)" FontWeight="SemiBold" VerticalAlignment="Center" IsChecked="{Binding IsFamilyMode}" />
+      </StackPanel>
+    </GroupBox>
+    <StackPanel Grid.Row="2" Visibility="{Binding IsShaftMode, Converter={StaticResource BoolToVis}}">
+      <GroupBox Header="Cao độ giới hạn (Shaft Constraints)" Margin="0,0,0,10">
+        <Grid Margin="6">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="6" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="105" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="75" />
+            <ColumnDefinition Width="70" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Base Constraint:" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,5,0" ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedBottomLevel}" />
+          <TextBlock Grid.Column="2" Text="Base Offset:" VerticalAlignment="Center" Margin="5,0,5,0" />
+          <TextBox Grid.Column="3" Text="{Binding BottomOffset}" />
+          <TextBlock Grid.Row="2" Text="Top Constraint:" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <ComboBox Grid.Row="2" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,5,0" ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedTopLevel}" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="Top Offset:" VerticalAlignment="Center" Margin="5,0,5,0" />
+          <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding TopOffset}" />
+        </Grid>
+      </GroupBox>
+      <GroupBox Header="Ký hiệu đường chéo lỗ mở" Margin="0,0,0,10">
+        <StackPanel Margin="6">
+          <CheckBox Content="Tạo 2 đường chéo ký hiệu lỗ mở (X)" FontWeight="SemiBold" Margin="0,0,0,8" IsChecked="{Binding DrawDiagonals}" />
+          <Grid IsEnabled="{Binding DrawDiagonals}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="6" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Kiểu nét:" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding SymbolicLines}" SelectedItem="{Binding SelectedSymbolicLine}" />
+            <TextBlock Grid.Row="2" Text="Loại nét:" VerticalAlignment="Center" />
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <RadioButton Content="2D Detail Line (View hiện tại)" Margin="0,0,16,0" VerticalAlignment="Center" IsChecked="{Binding UseDetailLines}" />
+              <RadioButton Content="Model Line (3D)" VerticalAlignment="Center" IsChecked="{Binding UseModelLines}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </GroupBox>
+    </StackPanel>
+    <StackPanel Grid.Row="2" Visibility="{Binding IsFamilyMode, Converter={StaticResource BoolToVis}}">
+      <GroupBox Header="Cấu hình Family Lỗ Mở Sàn" Margin="0,0,0,10">
+        <Grid Margin="6">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="6" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="6" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="6" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Tầng đặt:" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedBottomLevel}" />
+          <TextBlock Grid.Row="2" Text="Chiều sâu cắt (mm):" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CutDepth}" />
+          <TextBlock Grid.Row="4" Text="Family Lỗ Mở:" VerticalAlignment="Center" />
+          <ComboBox Grid.Row="4" Grid.Column="1" DisplayMemberPath="Name" ItemsSource="{Binding OpeningFamilies}" SelectedItem="{Binding SelectedOpeningFamily}" />
+          <TextBlock Grid.Row="6" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="#888888" FontSize="11.5" Text="Đường chéo (X) là Symbolic Line có sẵn bên trong Family, tự co giãn theo kích thước pick và hiển thị xuyên các mặt bằng." />
+        </Grid>
+      </GroupBox>
+    </StackPanel>
+    <DockPanel Grid.Row="4" LastChildFill="False">
+      <Button Content="Quét dầm/sàn" Style="{DynamicResource DefaultButtonStyle}" Padding="10,5" DockPanel.Dock="Left" Command="{Binding ScanElementsCommand}" />
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="Pick 2 góc vẽ lỗ mở" Style="{DynamicResource PrimaryButtonStyle}" FontWeight="SemiBold" Padding="14,6" Margin="0,0,8,0" IsDefault="True" Command="{Binding PickTwoPointsCommand}" />
+        <Button Content="Đóng" Style="{DynamicResource DefaultButtonStyle}" Padding="12,6" IsCancel="True" Command="{Binding CancelCommand}" />
+      </StackPanel>
+    </DockPanel>
+  </Grid>
+</uicore:BaseWindow>

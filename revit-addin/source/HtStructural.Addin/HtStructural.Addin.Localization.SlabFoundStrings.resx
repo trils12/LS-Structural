@@ -1,0 +1,405 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="MongBangDetail_SLng_3" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="MongBangDetail_SLng_2" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="MongBangDetail_SLng_1" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="McnMongCoc_XaDim" xml:space="preserve"><value>Xóa Dim</value></data>
+  <data name="McnMongCoc_XaTag" xml:space="preserve"><value>Xóa Tag</value></data>
+  <data name="McnMongCoc_Text_" xml:space="preserve"><value>🔼</value></data>
+  <data name="McnMongCoc_Trn_1" xml:space="preserve"><value>Trên:</value></data>
+  <data name="McnMongCoc_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="McnMongCoc_NtNgt" xml:space="preserve"><value>✂ Nét Ngắt</value></data>
+  <data name="MbCtMongCoc_XaDetailLines" xml:space="preserve"><value>Xóa Detail Lines</value></data>
+  <data name="MongDonDetail_HyB" xml:space="preserve"><value>HỦY BỎ</value></data>
+  <data name="MongBangDetail_AiNChngPhnhSingleLeg" xml:space="preserve"><value>ĐAI ĐƠN (SINGLE LEG)</value></data>
+  <data name="MongBangDetail_ThmVTr" xml:space="preserve"><value>+ Thêm vị trí</value></data>
+  <data name="MbCtMongCoc_Chn1CnhMngLmPhngChnh" xml:space="preserve"><value>Chọn 1 cạnh móng làm phương chính</value></data>
+  <data name="MbCtMongCoc_DimNhVMpMngTrcPhaTrnphi" xml:space="preserve"><value>Dim định vị (Mép móng ↔ Trục) phía trên+phải</value></data>
+  <data name="MongBangDetail_VTrtrc" xml:space="preserve"><value>Vị trí/Trục</value></data>
+  <data name="MongBangDetail_VTrnhp" xml:space="preserve"><value>Vị trí/Nhịp</value></data>
+  <data name="SlabDetailing_XcNhnGp" xml:space="preserve"><value>Xác nhận Gộp</value></data>
+  <data name="MongBangDetail_GiaCngDiGi" xml:space="preserve"><value>GIA CƯỜNG DƯỚI (GỐI)</value></data>
+  <data name="McnMongCoc_2dUCc" xml:space="preserve"><value>🔩 2D Đầu Cọc</value></data>
+  <data name="MbCtMongCoc_OffsetDimDiMm" xml:space="preserve"><value>Offset dim dưới (mm)</value></data>
+  <data name="MbCtMongCoc_PyTriMm" xml:space="preserve"><value>PY Trái (mm):</value></data>
+  <data name="MbCtMongCoc_PyPhiMm" xml:space="preserve"><value>PY Phải (mm):</value></data>
+  <data name="SlabDetailing_XemThpM" xml:space="preserve"><value>Xem thép mũ</value></data>
+  <data name="MongBangDetail_2LpTrnSpreadingHigh" xml:space="preserve"><value>2. Lớp Trên (Spreading High)</value></data>
+  <data name="MongBangDetail_ThitLpThpChnhDmMng" xml:space="preserve"><value>THIẾT LẬP THÉP CHÍNH (DẦM MÓNG)</value></data>
+  <data name="SlabDetailing_DanhSchSn" xml:space="preserve"><value>DANH SÁCH Ô SÀN</value></data>
+  <data name="MbCtMongCoc_KiuTagPh" xml:space="preserve"><value>Kiểu Tag Phụ:</value></data>
+  <data name="SlabDetailing_ChnCnhB" xml:space="preserve"><value>Chọn cạnh bỏ</value></data>
+  <data name="MongBangDetail_ThitLpThpBnMng" xml:space="preserve"><value>THIẾT LẬP THÉP BẢN MÓNG</value></data>
+  <data name="MongBangDetail_SLngMiBn" xml:space="preserve"><value>Số lượng mỗi bên:</value></data>
+  <data name="MbCtMongCoc_PxTrnMm" xml:space="preserve"><value>PX Trên (mm):</value></data>
+  <data name="MongBangDetail_DanhSchCcNhpSpans" xml:space="preserve"><value>Danh sách các nhịp (Spans):</value></data>
+  <data name="MbCtMongCoc_KiuTagChnh" xml:space="preserve"><value>Kiểu Tag Chính:</value></data>
+  <data name="MongBangDetail_KhongCch" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="McnMongCoc_LpDiThpChm" xml:space="preserve"><value>Lớp dưới - thép chấm</value></data>
+  <data name="McnMongCoc_ToCaoMtTrnMtDiMng" xml:space="preserve"><value>Tạo Cao Độ (mặt trên + mặt dưới móng)</value></data>
+  <data name="MongBangDetail_ThpCuToHng_1" xml:space="preserve"><value>THÉP CẤU TẠO HÔNG</value></data>
+  <data name="MbCtMongCoc_ClickChnMuLpDi" xml:space="preserve"><value>Click để chọn màu lớp dưới</value></data>
+  <data name="MongBangDetail_VngGiaCngNhpLx" xml:space="preserve"><value>Vùng gia cường nhịp (L/x):</value></data>
+  <data name="SlabDetailing_NhpTiThiu" xml:space="preserve"><value>Nhịp tối thiểu</value></data>
+  <data name="SlabDetailing_ChnCnhKoThpMNeoQuaHtNhpSn" xml:space="preserve"><value>Chọn đầu thanh rồi chọn cạnh panel hoặc cạnh dầm đích</value></data>
+  <data name="SlabQuickLayout_ThpMGiaCng" xml:space="preserve"><value>Thép mũ (Gia cường)</value></data>
+  <data name="McnMongCoc_McnMngCcAutoDimtag" xml:space="preserve"><value>MCN Móng Cọc — Auto Dim/Tag</value></data>
+  <data name="SlabDetailing_XungTngDiSnSau" xml:space="preserve"><value>Xuống tầng dưới (Sàn sau)</value></data>
+  <data name="MbCtMongCoc_OffsetDimPhiMm" xml:space="preserve"><value>Offset dim phải (mm)</value></data>
+  <data name="MbCtMongCoc_BtAutodetectTTransformTtPickCn" xml:space="preserve"><value>Bật: auto-detect từ Transform. Tắt: pick cạnh thủ công.</value></data>
+  <data name="MbCtMongCoc_OffsetDimTriMm" xml:space="preserve"><value>Offset dim trái (mm)</value></data>
+  <data name="MbCtMongCoc_OffsetDimTrnMm" xml:space="preserve"><value>Offset dim trên (mm)</value></data>
+  <data name="MbCtMongCoc_KiuBd" xml:space="preserve"><value>Kiểu BD:</value></data>
+  <data name="MbCtMongCoc_KhongCchTagTMpMngMm" xml:space="preserve"><value>Khoảng cách tag từ mép móng (mm)</value></data>
+  <data name="MongBangDetail_NgKnh_1" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="MongBangDetail_NgKnh_3" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="MongBangDetail_NgKnh_2" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="MongBangDetail_NgKnh_5" xml:space="preserve"><value>Đường Kính</value></data>
+  <data name="MongBangDetail_NgKnh_4" xml:space="preserve"><value>Đường Kính</value></data>
+  <data name="MongBangDetail_NgKnh_7" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="MongBangDetail_NgKnh_6" xml:space="preserve"><value>Đường Kính</value></data>
+  <data name="MbCtMongCoc_LpTrn" xml:space="preserve"><value>── Lớp trên ──</value></data>
+  <data name="MbCtMongCoc_LpDiY" xml:space="preserve"><value>Lớp dưới Y:</value></data>
+  <data name="MbCtMongCoc_LpDiX" xml:space="preserve"><value>Lớp dưới X:</value></data>
+  <data name="MbCtMongCoc_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="MbCtMongCoc_Text_" xml:space="preserve"><value>🔼</value></data>
+  <data name="MbCtMongCoc_XaTag" xml:space="preserve"><value>Xóa Tag</value></data>
+  <data name="MbCtMongCoc_XaDim" xml:space="preserve"><value>Xóa Dim</value></data>
+  <data name="SlabDetailing_HtstructuralBTrThpSnTNg" xml:space="preserve"><value>HT-Structural: Bố trí thép sàn tự động</value></data>
+  <data name="MongBangDetail_KchHotThpCuToHng" xml:space="preserve"><value>Kích hoạt thép cấu tạo hông</value></data>
+  <data name="SlabDetailing_Tn" xml:space="preserve"><value>Tên</value></data>
+  <data name="SlabDetailing_Dy" xml:space="preserve"><value>Dày</value></data>
+  <data name="SlabDetailing_Di" xml:space="preserve"><value>Dài</value></data>
+  <data name="MbCtMongCoc_GhiHaBd" xml:space="preserve"><value>Ghi đè đồ họa BD</value></data>
+  <data name="McnMongCoc_OffsetChiuCaoMm" xml:space="preserve"><value>Offset chiều cao (mm):</value></data>
+  <data name="FoundationQuickLayout_1ThpLpTrnTop" xml:space="preserve"><value>1. Thép lớp trên (Top)</value></data>
+  <data name="MbCtMongCoc_TagLpDiY" xml:space="preserve"><value>Tag lớp dưới Y</value></data>
+  <data name="MbCtMongCoc_TagLpDiX" xml:space="preserve"><value>Tag lớp dưới X</value></data>
+  <data name="MongBangDetail_ThitLpThpAiDmMng" xml:space="preserve"><value>THIẾT LẬP THÉP ĐAI (DẦM MÓNG)</value></data>
+  <data name="MongDonDetail_MtBngPlan" xml:space="preserve"><value>MẶT BẰNG (PLAN)</value></data>
+  <data name="MongDonDetail_ChiuCaoTng" xml:space="preserve"><value>Chiều cao tổng:</value></data>
+  <data name="MongBangDetail_1LpDiSpreadingLow" xml:space="preserve"><value>1. Lớp Dưới (Spreading Low)</value></data>
+  <data name="MbCtMongCoc_ToBendingDetailTrnMtBng" xml:space="preserve"><value>Tạo Bending Detail trên mặt bằng</value></data>
+  <data name="MongDonDetail_OLpThpXY" xml:space="preserve"><value>⇅ Đảo Lớp Thép (X ↔ Y)</value></data>
+  <data name="MbCtMongCoc_DimLiTrcGridMpMng" xml:space="preserve"><value>Dim lưới trục (Grid ↔ Mép móng)</value></data>
+  <data name="SlabDetailing_ClickCnhTrnCanvasNeoSutNhp" xml:space="preserve"><value>Click đầu thanh thép mũ, sau đó click cạnh panel hoặc cạnh dầm đích</value></data>
+  <data name="MongBangDetail_HnhMinhHa" xml:space="preserve"><value>(Hình minh họa)</value></data>
+  <data name="SlabDetailing_LnTngTrnSnTrc" xml:space="preserve"><value>Lên tầng trên (Sàn trước)</value></data>
+  <data name="SlabDetailing_ClickCcSnTrnCanvasChnSauNhnXcN" xml:space="preserve"><value>Click các ô sàn trên canvas để chọn, sau đó nhấn 'Xác nhận Gộp'</value></data>
+  <data name="MbCtMongCoc_ScanView" xml:space="preserve"><value>🔍 Scan View</value></data>
+  <data name="MbCtMongCoc_PickCnh" xml:space="preserve"><value>📐 Pick cạnh</value></data>
+  <data name="MbCtMongCoc_ConfigTemplate" xml:space="preserve"><value>📋 Config Template</value></data>
+  <data name="McnMongCoc_ThcHin" xml:space="preserve"><value>▶ THỰC HIỆN</value></data>
+  <data name="McnMongCoc_TagHng" xml:space="preserve"><value>Tag hông</value></data>
+  <data name="McnMongCoc_TagThp" xml:space="preserve"><value>🏷 Tag Thép</value></data>
+  <data name="MbCtMongCoc_DchTagPyTheoPhngYMm" xml:space="preserve"><value>Dịch tag PY theo phương Y (mm)</value></data>
+  <data name="MongBangDetail_NeoThpLpDiXD" xml:space="preserve"><value>Neo thép lớp dưới (x D):</value></data>
+  <data name="MongBangDetail_NgKnh" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="FoundationQuickLayout_2ThpLpDiBottom" xml:space="preserve"><value>2. Thép lớp dưới (Bottom)</value></data>
+  <data name="MongBangDetail_A2Gia" xml:space="preserve"><value>a2 (Giữa):</value></data>
+  <data name="MongBangDetail_XaCuHnh" xml:space="preserve"><value>Xóa cấu hình</value></data>
+  <data name="MbCtMongCoc_DchY" xml:space="preserve"><value>Dịch Y:</value></data>
+  <data name="MbCtMongCoc_DchX" xml:space="preserve"><value>Dịch X:</value></data>
+  <data name="MbCtMongCoc_LpDi" xml:space="preserve"><value>── Lớp dưới ──</value></data>
+  <data name="McnMongCoc_BRngCcToaMm" xml:space="preserve"><value>Bề rộng cọc tối đa (mm):</value></data>
+  <data name="MongDonDetail_1ThpPhngXBRng" xml:space="preserve"><value>1. Thép Phương X (Bề rộng)</value></data>
+  <data name="McnMongCoc_KhongCchTMpMngRaNgoiChoNtNgtDm" xml:space="preserve"><value>Khoảng cách từ mép móng ra ngoài cho nét ngắt dầm</value></data>
+  <data name="SlabDetailing_GnThngTin" xml:space="preserve"><value>Gán thông tin</value></data>
+  <data name="MongBangDetail_ChiuDiTNgTnhHocNhpTay" xml:space="preserve"><value>Chiều dài tự động tính hoặc nhập tay</value></data>
+  <data name="MongBangDetail_HyB" xml:space="preserve"><value>HỦY BỎ</value></data>
+  <data name="MongBangDetail_OnB" xml:space="preserve"><value>Đoạn bẻ:</value></data>
+  <data name="MongBangDetail_Nhp" xml:space="preserve"><value>Nhịp</value></data>
+  <data name="MongBangDetail_AiN" xml:space="preserve"><value>ĐAI ĐƠN</value></data>
+  <data name="MongBangDetail_CiT" xml:space="preserve"><value>CÀI ĐẶT</value></data>
+  <data name="McnMongCoc_OffsetCnhDiMm" xml:space="preserve"><value>Offset cạnh dưới (mm):</value></data>
+  <data name="MongBangDetail_LoiMcHook" xml:space="preserve"><value>Loại móc (Hook): </value></data>
+  <data name="McnMongCoc_KhongCchTNhMngLnVTrNtNgtCt" xml:space="preserve"><value>Khoảng cách từ đỉnh móng lên vị trí nét ngắt cột</value></data>
+  <data name="SlabQuickLayout_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="SlabQuickLayout_ToMc" xml:space="preserve"><value>Tạo móc:</value></data>
+  <data name="SlabQuickLayout_DiMc" xml:space="preserve"><value>Dài móc:</value></data>
+  <data name="SlabDetailing_XemThpDi" xml:space="preserve"><value>Xem thép dưới</value></data>
+  <data name="SlabDetailing_V_4" xml:space="preserve"><value>Vẽ</value></data>
+  <data name="SlabDetailing_V_2" xml:space="preserve"><value>Vẽ</value></data>
+  <data name="SlabDetailing_V_3" xml:space="preserve"><value>Vẽ</value></data>
+  <data name="SlabDetailing_V_1" xml:space="preserve"><value>Vẽ</value></data>
+  <data name="SlabDetailing_Rng" xml:space="preserve"><value>Rộng</value></data>
+  <data name="SlabDetailing_Sut" xml:space="preserve"><value>Suốt</value></data>
+  <data name="SlabDetailing_BDi" xml:space="preserve"><value>Bỏ dưới</value></data>
+  <data name="SlabDetailing_BKe" xml:space="preserve"><value>Bẻ ke</value></data>
+  <data name="SlabDetailing_Cao" xml:space="preserve"><value>Cao độ</value></data>
+  <data name="SlabDetailing_OLp" xml:space="preserve"><value>Đảo lớp</value></data>
+  <data name="MongBangDetail_4ThpChLpTrn" xml:space="preserve"><value>4. Thép Chủ Lớp Trên</value></data>
+  <data name="MongBangDetail_LpBoVCover" xml:space="preserve"><value>Lớp bảo vệ (Cover):</value></data>
+  <data name="SlabDetailing_BtChClickChnPanelTrnCanvasGp" xml:space="preserve"><value>Bật chế độ click chọn Panel trên canvas để gộp</value></data>
+  <data name="McnMongCoc_NtNgtSn" xml:space="preserve"><value>Nét ngắt tại sàn</value></data>
+  <data name="McnMongCoc_Import" xml:space="preserve"><value>📥 Import</value></data>
+  <data name="MbCtMongCoc_Cleanup" xml:space="preserve"><value>🧹 Cleanup</value></data>
+  <data name="McnMongCoc_LpTrnThpChm" xml:space="preserve"><value>Lớp trên - thép chấm</value></data>
+  <data name="MongBangDetail_ThitLpGiaCngTrnNhp" xml:space="preserve"><value>THIẾT LẬP GIA CƯỜNG TRÊN (NHỊP)</value></data>
+  <data name="McnMongCoc_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="MongBangDetail_BKeXungMm" xml:space="preserve"><value>Bẻ ke xuống (mm):</value></data>
+  <data name="SlabQuickLayout_LpBoVMm" xml:space="preserve"><value>Lớp bảo vệ (mm):</value></data>
+  <data name="SlabDetailing_TNgGp" xml:space="preserve"><value>Tự động gộp</value></data>
+  <data name="SlabDetailing_Text_" xml:space="preserve"><value>▲</value></data>
+  <data name="McnMongCoc_Export" xml:space="preserve"><value>📤 Export</value></data>
+  <data name="SlabDetailing_BThpM" xml:space="preserve"><value>Bỏ thép mũ</value></data>
+  <data name="SlabDetailing_BoVMm" xml:space="preserve"><value>Bảo vệ (mm)</value></data>
+  <data name="SlabDetailing_OLp_1" xml:space="preserve"><value>Đảo lớp</value></data>
+  <data name="SlabDetailing_Knhbc" xml:space="preserve"><value>Đ.kính/Bc</value></data>
+  <data name="SlabDetailing_HSMLn" xml:space="preserve"><value>Hệ số mũ (L/n)</value></data>
+  <data name="MbCtMongCoc_DimBaoNgoiTngKchThcTNgOffset" xml:space="preserve"><value>Dim bao ngoài (Tổng kích thước — tự động offset)</value></data>
+  <data name="SlabDetailing_NeoSnBMm" xml:space="preserve"><value>Neo sàn B (mm)</value></data>
+  <data name="MbCtMongCoc_Dimension" xml:space="preserve"><value>📐 Dimension</value></data>
+  <data name="SlabDetailing_NeoDmAMm" xml:space="preserve"><value>Neo dầm A (mm)</value></data>
+  <data name="SlabDetailing_ExtendHatToCantileverBoundary_ToolTip" xml:space="preserve"><value>Tự kéo đầu ngoài của thép mũ qua dầm biên tới mép sàn console, có trừ lớp bảo vệ neo.</value></data>
+  <data name="MbCtMongCoc_PhnLoiThpComment" xml:space="preserve"><value>🔖 Phân loại thép (Comment)</value></data>
+  <data name="SlabDetailing_DiBKeMm" xml:space="preserve"><value>Dài bẻ ke (mm)</value></data>
+  <data name="MongBangDetail_KhuVcHinThMtNgMngGiCtNhpDmFull" xml:space="preserve"><value>Khu vực hiển thị mặt đứng móng, gối cột, nhịp dầm... (Full Width)</value></data>
+  <data name="MongBangDetail_ThpChnhDm" xml:space="preserve"><value>THÉP CHÍNH (DẦM)</value></data>
+  <data name="McnMongCoc_KiuSpotelevation" xml:space="preserve"><value>Kiểu SpotElevation:</value></data>
+  <data name="SlabDetailing_NeoSutNhp" xml:space="preserve"><value>Neo suốt nhịp</value></data>
+  <data name="MongBangDetail_KhongCch_1" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="MongBangDetail_KhongCch_2" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="MongBangDetail_KhongCch_3" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="McnMongCoc_DimChiuCaoBnTri" xml:space="preserve"><value>Dim chiều cao (bên trái)</value></data>
+  <data name="McnMongCoc_ChnMng" xml:space="preserve"><value>🏗 Chọn Móng</value></data>
+  <data name="McnMongCoc_CaoSpotelevation" xml:space="preserve"><value>📍 Cao Đô (SpotElevation)</value></data>
+  <data name="MongBangDetail_KchHotGcGi" xml:space="preserve"><value>Kích hoạt GC Gối</value></data>
+  <data name="McnMongCoc_DimCnhDi" xml:space="preserve"><value>Dim cạnh dưới</value></data>
+  <data name="MongDonDetail_2ThpPhngYChiuDi" xml:space="preserve"><value>2. Thép Phương Y (Chiều dài)</value></data>
+  <data name="MbCtMongCoc_Di" xml:space="preserve"><value>Dưới:</value></data>
+  <data name="MbCtMongCoc_Ng" xml:space="preserve"><value>✖ Đóng</value></data>
+  <data name="MbCtMongCoc_Ai" xml:space="preserve"><value>Đai:</value></data>
+  <data name="MbCtMongCoc_Lu" xml:space="preserve"><value>💾 Lưu</value></data>
+  <data name="MbCtMongCoc_Xa" xml:space="preserve"><value>🗑 Xóa</value></data>
+  <data name="FoundationQuickLayout_PhngX_1" xml:space="preserve"><value>Phương X:</value></data>
+  <data name="FoundationQuickLayout_PhngY_1" xml:space="preserve"><value>Phương Y:</value></data>
+  <data name="MongBangDetail_QunLCuHnh" xml:space="preserve"><value>Quản lý Cấu hình</value></data>
+  <data name="MongDonDetail_Di_1" xml:space="preserve"><value>Dài:</value></data>
+  <data name="MbCtMongCoc_TnTemplate" xml:space="preserve"><value>Tên template:</value></data>
+  <data name="MongDonDetail_VThp" xml:space="preserve"><value>VẼ THÉP</value></data>
+  <data name="McnMongCoc_Thm" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="McnMongCoc_Trn" xml:space="preserve"><value>Trên //:</value></data>
+  <data name="McnMongCoc_NgY" xml:space="preserve"><value>Đứng Y:</value></data>
+  <data name="McnMongCoc_NgX" xml:space="preserve"><value>Đứng X:</value></data>
+  <data name="McnMongCoc_Hng" xml:space="preserve"><value>Hông:</value></data>
+  <data name="MbCtMongCoc_BendingDetailChiTitBThp" xml:space="preserve"><value>📏 Bending Detail (Chi tiết bẻ thép)</value></data>
+  <data name="SlabDetailing_ThpChngChookGh" xml:space="preserve"><value>Thép chống (C-Hook / Ghế)</value></data>
+  <data name="SlabQuickLayout_PhngX" xml:space="preserve"><value>Phương X:</value></data>
+  <data name="SlabQuickLayout_PhngY" xml:space="preserve"><value>Phương Y:</value></data>
+  <data name="SlabQuickLayout_HSMLn" xml:space="preserve"><value>Hệ số mũ (L/n):</value></data>
+  <data name="SlabQuickLayout_CuToM" xml:space="preserve"><value>Cấu tạo mũ:</value></data>
+  <data name="SlabDetailing_ChVCyIDinVngRiChoNhBt" xml:space="preserve"><value>Chỉ vẽ cây đại diện vùng rải cho nhẹ bớt</value></data>
+  <data name="FoundationQuickLayout_KhongCch" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_BTrCtThpMngNhanh" xml:space="preserve"><value>⚡ Bố trí cốt thép móng nhanh</value></data>
+  <data name="SlabDetailing_DanhSchThngTinBTrThpSn" xml:space="preserve"><value>Danh sách thông tin bố trí thép sàn</value></data>
+  <data name="FoundationQuickLayout_KnhY" xml:space="preserve"><value>Đ.kính Y</value></data>
+  <data name="FoundationQuickLayout_KnhX" xml:space="preserve"><value>Đ.kính X</value></data>
+  <data name="FoundationQuickLayout_BChn" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="FoundationQuickLayout_SLng" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="FoundationQuickLayout_PDng" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="McnMongCoc_TagLpDi" xml:space="preserve"><value>Tag lớp dưới</value></data>
+  <data name="McnMongCoc_LpTrnThpSongSong" xml:space="preserve"><value>Lớp trên - thép song song</value></data>
+  <data name="FoundationQuickLayout_OnBKe_1" xml:space="preserve"><value>Đoạn bẻ ke</value></data>
+  <data name="FoundationQuickLayout_OnBKe_2" xml:space="preserve"><value>Đoạn bẻ ke</value></data>
+  <data name="FoundationQuickLayout_OnBKe_3" xml:space="preserve"><value>Đoạn bẻ ke</value></data>
+  <data name="MongBangDetail_NgKnhHook" xml:space="preserve"><value>Đường kính / Hook:</value></data>
+  <data name="SlabDetailing_Text__1" xml:space="preserve"><value>▼</value></data>
+  <data name="MongBangDetail_LoiMcHook_1" xml:space="preserve"><value>Loại móc (Hook): </value></data>
+  <data name="SlabDetailing_TNgGpCcPanelNmCnhNhauKhngBNgnC" xml:space="preserve"><value>Tự động gộp các panel nằm cạnh nhau không bị ngăn cách bởi dầm</value></data>
+  <data name="McnMongCoc_Text__1" xml:space="preserve"><value>🔽</value></data>
+  <data name="MbCtMongCoc_Tri" xml:space="preserve"><value>Trái:</value></data>
+  <data name="MbCtMongCoc_Trn" xml:space="preserve"><value>Trên:</value></data>
+  <data name="MbCtMongCoc_Thm" xml:space="preserve"><value>➕ Thêm</value></data>
+  <data name="MbCtMongCoc_Phi" xml:space="preserve"><value>Phải:</value></data>
+  <data name="MongDonDetail_ThngTinHnhHc" xml:space="preserve"><value>Thông tin hình học</value></data>
+  <data name="SlabDetailing_ThpMSut" xml:space="preserve"><value>Thép mũ suốt</value></data>
+  <data name="SlabDetailing_ThpLpDi" xml:space="preserve"><value>Thép lớp dưới</value></data>
+  <data name="SlabQuickLayout_ThpLpTrnMcNh" xml:space="preserve"><value>Thép lớp trên (Mặc định)</value></data>
+  <data name="McnMongCoc_TypeMng" xml:space="preserve"><value>Type Móng:</value></data>
+  <data name="MongBangDetail_Xa" xml:space="preserve"><value>Xóa</value></data>
+  <data name="MbCtMongCoc_KhongCchNtNgtTMpMng" xml:space="preserve"><value>Khoảng cách nét ngắt từ mép móng</value></data>
+  <data name="McnMongCoc_CleanupXaCTrcKhiChy" xml:space="preserve"><value>🧹 Cleanup (xóa cũ trước khi chạy)</value></data>
+  <data name="MbCtMongCoc_TagLpTrnX" xml:space="preserve"><value>Tag lớp trên X</value></data>
+  <data name="MbCtMongCoc_TagLpTrnY" xml:space="preserve"><value>Tag lớp trên Y</value></data>
+  <data name="FoundationQuickLayout_3ThpGiaCngReinforcement" xml:space="preserve"><value>3. Thép gia cường (Reinforcement)</value></data>
+  <data name="MongBangDetail_MtCtNgang" xml:space="preserve"><value>MẶT CẮT NGANG</value></data>
+  <data name="MbCtMongCoc_MbctMngCcAutoDimtag" xml:space="preserve"><value>MBCT Móng Cọc — Auto Dim/Tag</value></data>
+  <data name="McnMongCoc_TnTemplate" xml:space="preserve"><value>Tên template:</value></data>
+  <data name="McnMongCoc_ConfigTemplate" xml:space="preserve"><value>📋 Config Template</value></data>
+  <data name="SlabDetailing_V" xml:space="preserve"><value>Vẽ</value></data>
+  <data name="MbCtMongCoc_MbctMngCc" xml:space="preserve"><value>MBCT Móng Cọc</value></data>
+  <data name="McnMongCoc_OffsetSnMm" xml:space="preserve"><value>Offset sàn (mm):</value></data>
+  <data name="McnMongCoc_OffsetCtMm" xml:space="preserve"><value>Offset cột (mm):</value></data>
+  <data name="McnMongCoc_OffsetDmMm" xml:space="preserve"><value>Offset dầm (mm):</value></data>
+  <data name="MbCtMongCoc_ToNtNgtDmGiaoMng" xml:space="preserve"><value>Tạo nét ngắt dầm giao móng</value></data>
+  <data name="McnMongCoc_XaDetailLines" xml:space="preserve"><value>Xóa Detail Lines</value></data>
+  <data name="MongBangDetail_KchHotAiN" xml:space="preserve"><value>Kích hoạt đai đơn</value></data>
+  <data name="McnMongCoc_ThpBnHng" xml:space="preserve"><value>Thép bên hông</value></data>
+  <data name="FoundationQuickLayout_LoiAi" xml:space="preserve"><value>Loại đai</value></data>
+  <data name="FoundationQuickLayout_OnBKe" xml:space="preserve"><value>Đoạn bẻ ke</value></data>
+  <data name="FoundationQuickLayout_NgKnh" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="FoundationQuickLayout_BKe_1" xml:space="preserve"><value>Bẻ ke</value></data>
+  <data name="FoundationQuickLayout_PhngY" xml:space="preserve"><value>Phương Y:</value></data>
+  <data name="FoundationQuickLayout_PhngX" xml:space="preserve"><value>Phương X:</value></data>
+  <data name="MongBangDetail_3ThpChLpDi" xml:space="preserve"><value>3. Thép Chủ Lớp Dưới</value></data>
+  <data name="MongDonDetail_KhongCch" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="MongDonDetail_KhongCch_1" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="McnMongCoc_Xa" xml:space="preserve"><value>🗑 Xóa</value></data>
+  <data name="McnMongCoc_Lu" xml:space="preserve"><value>💾 Lưu</value></data>
+  <data name="McnMongCoc_Ng" xml:space="preserve"><value>✖ Đóng</value></data>
+  <data name="McnMongCoc_Di" xml:space="preserve"><value>Dưới //:</value></data>
+  <data name="FoundationDetail_McMng" xml:space="preserve"><value>MC Móng</value></data>
+  <data name="FoundationDetail_SnSng" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="FoundationQuickLayout_KhongCch_4" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_5" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_6" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_7" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_1" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_2" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="FoundationQuickLayout_KhongCch_3" xml:space="preserve"><value>Khoảng cách</value></data>
+  <data name="MongBangDetail_HtStructuralBTrThpMngBng" xml:space="preserve"><value>HT Structural - Bố trí thép Móng Băng</value></data>
+  <data name="SlabDetailing_ChuynIL4ThnhThpMChySutSnChoHp" xml:space="preserve"><value>Chuyển đổi L/4 thành thép mũ chạy suốt ô sàn (cho ô hẹp)</value></data>
+  <data name="McnMongCoc_ThpNgChngOffsetY" xml:space="preserve"><value>Thép đứng chống - Offset Y</value></data>
+  <data name="MongBangDetail_ThpBnMng" xml:space="preserve"><value>THÉP BẢN MÓNG</value></data>
+  <data name="MbCtMongCoc_DchTagPxTheoPhngXMm" xml:space="preserve"><value>Dịch tag PX theo phương X (mm)</value></data>
+  <data name="SlabDetailing_LmTrnMm" xml:space="preserve"><value>Làm tròn (mm)</value></data>
+  <data name="MbCtMongCoc_DimVTrCcCcMpMng" xml:space="preserve"><value>Dim vị trí cọc (Cọc ↔ Mép móng)</value></data>
+  <data name="McnMongCoc_LpDiThpSongSong" xml:space="preserve"><value>Lớp dưới - thép song song</value></data>
+  <data name="MongBangDetail_VngGiaCngGiLx" xml:space="preserve"><value>Vùng gia cường gối (L/x):</value></data>
+  <data name="SlabDetailing_XemThpTrn" xml:space="preserve"><value>Xem thép trên</value></data>
+  <data name="MongBangDetail_ThitLpGiaCngDiGi" xml:space="preserve"><value>THIẾT LẬP GIA CƯỜNG DƯỚI (GỐI)</value></data>
+  <data name="MbCtMongCoc_NtNgtDmsn" xml:space="preserve"><value>✂ Nét Ngắt Dầm/Sàn</value></data>
+  <data name="McnMongCoc_KiuTagChnh" xml:space="preserve"><value>Kiểu Tag Chính:</value></data>
+  <data name="MbCtMongCoc_ChnMng" xml:space="preserve"><value>🏗 Chọn Móng</value></data>
+  <data name="SlabDetailing_ChnCnhAlignL4SongSong" xml:space="preserve"><value>Chọn cạnh để align L/4 song song</value></data>
+  <data name="SlabDetailing_ThpCuToM" xml:space="preserve"><value>Thép cấu tạo mũ</value></data>
+  <data name="SlabDetailing_ThpLpTrn" xml:space="preserve"><value>Thép lớp trên</value></data>
+  <data name="MongBangDetail_ThpAiDm" xml:space="preserve"><value>THÉP ĐAI (DẦM)</value></data>
+  <data name="MbCtMongCoc_Export" xml:space="preserve"><value>📤 Export</value></data>
+  <data name="SlabDetailing_ClickCnhTrnCanvasBThpMCnh" xml:space="preserve"><value>Click cạnh trên canvas để BỎ thép mũ ở cạnh đó</value></data>
+  <data name="FoundationQuickLayout_NgKnh_1" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="FoundationQuickLayout_NgKnh_3" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="FoundationQuickLayout_NgKnh_2" xml:space="preserve"><value>Đường kính</value></data>
+  <data name="McnMongCoc_Dimension" xml:space="preserve"><value>📐 Dimension</value></data>
+  <data name="MongDonDetail_McPhi_1" xml:space="preserve"><value>Móc Phải</value></data>
+  <data name="MongDonDetail_McTri_1" xml:space="preserve"><value>Móc Trái</value></data>
+  <data name="FoundationQuickLayout_4ThpNgBnHngSideVertical" xml:space="preserve"><value>4. Thép đứng bên hông (Side Vertical)</value></data>
+  <data name="MbCtMongCoc_KiuDim" xml:space="preserve"><value>Kiểu Dim:</value></data>
+  <data name="SlabDetailing_ExtendHatToCantileverBoundary" xml:space="preserve"><value>Kéo thép mũ tới biên console</value></data>
+  <data name="FoundationQuickLayout_6ThpCuToConstruction" xml:space="preserve"><value>6. Thép cấu tạo (Construction)</value></data>
+  <data name="MongDonDetail_Di" xml:space="preserve"><value>Dài:</value></data>
+  <data name="SlabDetailing_BThpDi" xml:space="preserve"><value>Bỏ thép dưới</value></data>
+  <data name="SlabDetailing_BTrThp" xml:space="preserve"><value>Bố trí thép</value></data>
+  <data name="MbCtMongCoc_LpTrnX" xml:space="preserve"><value>Lớp trên X:</value></data>
+  <data name="MbCtMongCoc_LpTrnY" xml:space="preserve"><value>Lớp trên Y:</value></data>
+  <data name="MongDonDetail_CuHnhThpBnMng" xml:space="preserve"><value>CẤU HÌNH THÉP BẢN MÓNG</value></data>
+  <data name="MongBangDetail_KiuBTr" xml:space="preserve"><value>Kiểu bố trí</value></data>
+  <data name="SlabDetailing_CiTThpSn" xml:space="preserve"><value>CÀI ĐẶT THÉP SÀN</value></data>
+  <data name="SlabQuickLayout_PhngX_2" xml:space="preserve"><value>Phương X:</value></data>
+  <data name="SlabQuickLayout_PhngX_1" xml:space="preserve"><value>Phương X:</value></data>
+  <data name="SlabQuickLayout_PhngY_2" xml:space="preserve"><value>Phương Y:</value></data>
+  <data name="SlabQuickLayout_PhngY_1" xml:space="preserve"><value>Phương Y:</value></data>
+  <data name="SlabQuickLayout_CiTBTrThpNhanh" xml:space="preserve"><value>Cài đặt bố trí thép nhanh</value></data>
+  <data name="MongBangDetail_NhpKhongCchChoTonBRiUHocVngGia" xml:space="preserve"><value>Nhập khoảng cách cho toàn bộ (Rải đều) hoặc vùng giữa (Theo Zone)</value></data>
+  <data name="FoundationQuickLayout_ChnMngPDng" xml:space="preserve"><value>Chọn móng áp dụng</value></data>
+  <data name="MongBangDetail_BKeXungMm_1" xml:space="preserve"><value>Bẻ ke xuống (mm):</value></data>
+  <data name="MongBangDetail_MTri" xml:space="preserve"><value>Mỏ Trái</value></data>
+  <data name="MongBangDetail_MPhi" xml:space="preserve"><value>Mỏ Phải</value></data>
+  <data name="MongBangDetail_A1Gi" xml:space="preserve"><value> a1 (Gối):</value></data>
+  <data name="MongBangDetail_Xa_1" xml:space="preserve"><value>Xóa</value></data>
+  <data name="MongBangDetail_SLng" xml:space="preserve"><value>Số lượng:</value></data>
+  <data name="MongBangDetail_ThMc" xml:space="preserve"><value>Thư mục:</value></data>
+  <data name="MongBangDetail_VThp" xml:space="preserve"><value>VẼ THÉP</value></data>
+  <data name="MbCtMongCoc_Import" xml:space="preserve"><value>📥 Import</value></data>
+  <data name="MongBangDetail_MtNgDc" xml:space="preserve"><value>MẶT ĐỨNG DỌC</value></data>
+  <data name="MongBangDetail_NeoThpLpTrnXD" xml:space="preserve"><value>Neo thép lớp trên (x D):</value></data>
+  <data name="MongBangDetail_KchThcAmpTrcGeometry" xml:space="preserve"><value>Kích thước &amp; Trục (Geometry)</value></data>
+  <data name="MongBangDetail_GiaCngTrnNhp" xml:space="preserve"><value>GIA CƯỜNG TRÊN (NHỊP)</value></data>
+  <data name="SlabDetailing_ChnCnhPanelBThpMCnh" xml:space="preserve"><value>Chọn cạnh panel để bỏ thép mũ ở cạnh đó</value></data>
+  <data name="MongBangDetail_8ThpAiN" xml:space="preserve"><value>8. Thép Đai Đơn</value></data>
+  <data name="MongBangDetail_ThmVTr_1" xml:space="preserve"><value>+ Thêm vị trí</value></data>
+  <data name="McnMongCoc_XaDetailComponents" xml:space="preserve"><value>Xóa Detail Components</value></data>
+  <data name="McnMongCoc_ToNtNgtDmct" xml:space="preserve"><value>Tạo nét ngắt dầm/cột</value></data>
+  <data name="MbCtMongCoc_TypeMng" xml:space="preserve"><value>Type Móng:</value></data>
+  <data name="MbCtMongCoc_TagThp" xml:space="preserve"><value>🏷 Tag Thép</value></data>
+  <data name="MongBangDetail_ChnTrc" xml:space="preserve"><value>Chọn Trục</value></data>
+  <data name="MbCtMongCoc_ThcHin" xml:space="preserve"><value>▶ THỰC HIỆN</value></data>
+  <data name="MbCtMongCoc_XoayDimTNg" xml:space="preserve"><value>🔄 Xoay dim tự động</value></data>
+  <data name="FoundationQuickLayout_5ThpNgangBnHngSideHorizontal" xml:space="preserve"><value>5. Thép ngang bên hông (Side Horizontal)</value></data>
+  <data name="MongBangDetail_Pick2ImXcNhLiTrcVChiuDi" xml:space="preserve"><value>Pick 2 điểm để xác định lại trục và chiều dài</value></data>
+  <data name="McnMongCoc_T2dFamilyUCc" xml:space="preserve"><value>Đặt 2D family đầu cọc</value></data>
+  <data name="SlabQuickLayout_ThpChngChair" xml:space="preserve"><value>Thép chống (Chair):</value></data>
+  <data name="MongBangDetail_CiTChung" xml:space="preserve"><value>CÀI ĐẶT CHUNG</value></data>
+  <data name="SlabDetailing_ClickCnhTrnCanvasAlignL4" xml:space="preserve"><value>Click cạnh trên canvas để align L/4</value></data>
+  <data name="MongBangDetail_6ThpDcSideBar" xml:space="preserve"><value>6. Thép Dọc (Side Bar)</value></data>
+  <data name="MbCtMongCoc_ClickChnMuLpTrn" xml:space="preserve"><value>Click để chọn màu lớp trên</value></data>
+  <data name="MongDonDetail_CiTChung" xml:space="preserve"><value>Cài đặt chung</value></data>
+  <data name="MongBangDetail_DanhMc" xml:space="preserve"><value>DANH MỤC</value></data>
+  <data name="MbCtMongCoc_PxDiMm" xml:space="preserve"><value>PX Dưới (mm):</value></data>
+  <data name="MongBangDetail_7ThpAiCSideTie" xml:space="preserve"><value>7. Thép Đai C (Side Tie)</value></data>
+  <data name="SlabDetailing_BTrn" xml:space="preserve"><value>Bỏ trên</value></data>
+  <data name="SlabDetailing_CuTo" xml:space="preserve"><value>Cấu tạo</value></data>
+  <data name="SlabDetailing_ChGp" xml:space="preserve"><value>Chế độ Gộp</value></data>
+  <data name="SlabDetailing_DiMc" xml:space="preserve"><value>Dài móc</value></data>
+  <data name="SlabDetailing_IDin" xml:space="preserve"><value>Đại diện</value></data>
+  <data name="FoundationQuickLayout_HyB" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="FoundationQuickLayout_BKe" xml:space="preserve"><value>Bẻ ke</value></data>
+  <data name="FoundationQuickLayout_TtC" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="SlabQuickLayout_CiTKhc" xml:space="preserve"><value>Cài đặt khác</value></data>
+  <data name="MongDonDetail_NgKnh_1" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="McnMongCoc_TagLpTrn" xml:space="preserve"><value>Tag lớp trên</value></data>
+  <data name="MongDonDetail_MtCtSection" xml:space="preserve"><value>MẶT CẮT (SECTION)</value></data>
+  <data name="MongBangDetail_ThpCuToHng" xml:space="preserve"><value>THÉP CẤU TẠO HÔNG</value></data>
+  <data name="McnMongCoc_TagThpNg" xml:space="preserve"><value>Tag thép đứng</value></data>
+  <data name="SlabDetailing_ThpMGiaCng" xml:space="preserve"><value>Thép mũ / Gia cường</value></data>
+  <data name="McnMongCoc_McnMngCc" xml:space="preserve"><value>MCN Móng Cọc</value></data>
+  <data name="SlabDetailing_XaPanels" xml:space="preserve"><value>Xóa Panels</value></data>
+  <data name="McnMongCoc_ThpNgChngOffsetXMmTMpPhi" xml:space="preserve"><value>Thép đứng chống - Offset X (mm từ mép phải)</value></data>
+  <data name="MongDonDetail_HtStructuralBTrThpMngN" xml:space="preserve"><value>HT Structural - Bố trí thép Móng Đơn</value></data>
+  <data name="McnMongCoc_ScanView" xml:space="preserve"><value>🔍 Scan View</value></data>
+  <data name="MongBangDetail_KhongCchVngGiChDngKhiChnTheoZo" xml:space="preserve"><value>Khoảng cách vùng gối (chỉ dùng khi chọn Theo Zone)</value></data>
+  <data name="MongDonDetail_LpBoVCover" xml:space="preserve"><value>Lớp bảo vệ (Cover):</value></data>
+  <data name="MbCtMongCoc_Text__1" xml:space="preserve"><value>🔽</value></data>
+  <data name="MbCtMongCoc_OffsetMp" xml:space="preserve"><value>Offset mép:</value></data>
+  <data name="MongDonDetail_NgKnh" xml:space="preserve"><value>Đường kính:</value></data>
+  <data name="MongDonDetail_McPhi" xml:space="preserve"><value>Móc Phải</value></data>
+  <data name="MongDonDetail_McTri" xml:space="preserve"><value>Móc Trái</value></data>
+  <data name="MongDonDetail_KchThcRngXDi" xml:space="preserve"><value>Kích thước (Rộng x Dài):</value></data>
+  <data name="MongBangDetail_ChiuDiL" xml:space="preserve"><value>Chiều dài (L):</value></data>
+  <data name="McnMongCoc_Di_1" xml:space="preserve"><value>Dưới:</value></data>
+  <data name="MbCtMongCoc_XaDetailComponents" xml:space="preserve"><value>Xóa Detail Components</value></data>
+  <data name="SlabQuickLayout_SnB" xml:space="preserve"><value>Sàn B:</value></data>
+  <data name="SlabQuickLayout_HyB" xml:space="preserve"><value>Hủy bỏ</value></data>
+  <data name="SlabQuickLayout_DmA" xml:space="preserve"><value>Dầm A:</value></data>
+  <data name="FoundationQuickLayout_7ThpCuToKhcOtherConstruction" xml:space="preserve"><value>7. Thép cấu tạo khác (Other Construction)</value></data>
+  <data name="MongBangDetail_KchHotGcNhp" xml:space="preserve"><value>Kích hoạt GC Nhịp</value></data>
+  <data name="SlabQuickLayout_ThpLpDi" xml:space="preserve"><value>Thép lớp dưới</value></data>
+  </root>

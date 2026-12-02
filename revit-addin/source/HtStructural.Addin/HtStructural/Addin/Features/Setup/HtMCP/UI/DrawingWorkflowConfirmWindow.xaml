@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Setup.HtMCP.UI.DrawingWorkflowConfirmWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Xác Nhận Cấu Hình Quy Trình Lập Bản Vẽ Kết Cấu" Width="920" Height="680" MinWidth="820" MinHeight="580" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Setup.HtMCP.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,0,0,10">
+      <DockPanel LastChildFill="True">
+        <Path DockPanel.Dock="Left" Data="{StaticResource SymbolSheetBatch}" Width="20" Height="20" Stretch="Uniform" Margin="0,0,10,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.75" VerticalAlignment="Center" />
+        <StackPanel>
+          <TextBlock FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource PrimaryBrush}" Text="{Binding PresetTitle}" />
+          <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" Text="{Binding PresetSubtitle}" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.08*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="1.15*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Margin="0,0,0,10">
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolFloorPlan}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" VerticalAlignment="Center" />
+              <TextBlock Text="1. CHỌN TẦNG &amp; VIEW MẶT BẰNG" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <Grid Margin="6,6,6,4">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,6">
+              <TextBlock Text="Tích chọn tầng cần lập mặt bằng:" VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+              <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Content="Bỏ chọn hết" Height="24" Padding="8,0" Click="HCMLo0Mg0cx" />
+              <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Content="Chọn tất cả" Height="24" Padding="8,0" Margin="0,0,6,0" Click="tXdLoXVo45V" />
+            </DockPanel>
+            <Border Grid.Row="1" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+                <ItemsControl ItemsSource="{Binding Levels}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="6,5">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="85" />
+                            <ColumnDefinition Width="*" />
+                          </Grid.ColumnDefinitions>
+                          <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,0" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding LevelName}" />
+                            <TextBlock FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="4,1,0,0" Text="{Binding ElevationDisplay}" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="2" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding ViewStatusText}" Foreground="{Binding StatusColor}" ToolTip="{Binding ViewStatusText}" />
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Border>
+            <Grid Row="2" Margin="0,8,0,0">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="6" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="105" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="55" />
+                <ColumnDefinition Width="70" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Tiền tố tên View:" VerticalAlignment="Center" FontSize="11.5" />
+              <TextBox Grid.Row="0" Grid.Column="1" Height="25" VerticalContentAlignment="Center" Margin="0,0,8,0" Text="{Binding ViewNamePrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="0" Grid.Column="2" Text="Tỷ lệ 1:" VerticalAlignment="Center" FontSize="11.5" />
+              <TextBox Grid.Row="0" Grid.Column="3" Height="25" VerticalContentAlignment="Center" Text="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="View Template:" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding ViewTemplates}" SelectedItem="{Binding SelectedViewTemplate, Mode=TwoWay}" />
+            </Grid>
+          </Grid>
+        </GroupBox>
+        <GroupBox Grid.Row="1">
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolDimension}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" VerticalAlignment="Center" />
+              <TextBlock Text="2. QUYẾT ĐỊNH CÁC BƯỚC DIM, TAG &amp; KÝ HIỆU" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="8,6,8,6">
+            <CheckBox Margin="0,3" Content="Tự động đánh số hiệu cấu kiện (Mark: Cọc P1..Pn / Móng M1, GM1 / Cột C1.. / Dầm D..)" IsChecked="{Binding AutoMarkElements, Mode=TwoWay}" />
+            <CheckBox Margin="0,3" Content="Bật đầu trục Bubble 4 phía &amp; Tạo chuỗi Dim hệ lưới trục 4 cạnh (Top, Bottom, Left, Right)" IsChecked="{Binding DimGridLines, Mode=TwoWay}" />
+            <CheckBox Margin="0,3" IsChecked="{Binding DimStructuralDetails, Mode=TwoWay}" Content="{Binding DetailDimLabel}" />
+            <CheckBox Margin="0,3" IsChecked="{Binding TagStructuralElements, Mode=TwoWay}" Content="{Binding DetailTagLabel}" />
+            <CheckBox Margin="0,3" Content="Đặt ký hiệu 2D trên mặt bằng (Cao độ sàn FL/Hs, Hatch sàn âm, Chữ X lỗ mở, Ranh đất)" IsChecked="{Binding Place2DSymbols, Mode=TwoWay}" />
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+      <Grid Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Margin="0,0,0,10">
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolExcelTakeoff}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" VerticalAlignment="Center" />
+              <TextBlock Text="3. BẢNG THỐNG KÊ CẤU KIỆN (ƯU TIÊN DÙNG BẢNG CÓ SẴN)" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="8,6,8,6">
+            <CheckBox FontWeight="SemiBold" Margin="0,0,0,6" Content="Đặt Bảng thống kê cấu kiện chính vào Sheet" IsChecked="{Binding AttachSchedule, Mode=TwoWay}" />
+            <Grid Margin="18,0,0,8" IsEnabled="{Binding AttachSchedule}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Bảng chính:" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding PrimaryScheduleChoices}" SelectedItem="{Binding SelectedPrimarySchedule, Mode=TwoWay}" />
+            </Grid>
+            <CheckBox FontWeight="SemiBold" Margin="0,2,0,6" Content="Đặt thêm Bảng thống kê thứ 2 vào Sheet (VD: Thống kê Dầm móng / Sàn)" IsChecked="{Binding AttachSecondarySchedule, Mode=TwoWay}" />
+            <Grid Margin="18,0,0,2" IsEnabled="{Binding AttachSecondarySchedule}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Bảng thứ 2:" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding SecondaryScheduleChoices}" SelectedItem="{Binding SelectedSecondarySchedule, Mode=TwoWay}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="1" Margin="0,0,0,10">
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolLegend}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" VerticalAlignment="Center" />
+              <TextBlock Text="4. BẢNG GHI CHÚ VẬT LIỆU &amp; LEGEND (ƯU TIÊN DÙNG CÓ SẴN)" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="8,6,8,6">
+            <CheckBox FontWeight="SemiBold" Margin="0,0,0,6" Content="Đặt Khung Ghi chú Vật liệu sử dụng / Thông số thiết kế vào Sheet" IsChecked="{Binding PlaceMaterialNotes, Mode=TwoWay}" />
+            <Grid Margin="18,0,0,8" IsEnabled="{Binding PlaceMaterialNotes}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Nguồn Ghi chú:" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding NoteChoices}" SelectedItem="{Binding SelectedNoteChoice, Mode=TwoWay}" />
+            </Grid>
+            <CheckBox FontWeight="SemiBold" Margin="0,2,0,6" Content="Kéo thêm View Legend / DraftingView ghi chú chung vào Sheet" IsChecked="{Binding AttachExtraLegend, Mode=TwoWay}" />
+            <Grid Margin="18,0,0,2" IsEnabled="{Binding AttachExtraLegend}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="Chọn Legend:" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Column="1" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding ExtraLegendChoices}" SelectedItem="{Binding SelectedExtraLegendChoice, Mode=TwoWay}" />
+            </Grid>
+          </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="2">
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSheet}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1.5" VerticalAlignment="Center" />
+              <TextBlock Text="5. CẤU HÌNH DÀN TRANG SHEET &amp; KHUNG TÊN" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="8,6,8,6">
+            <CheckBox FontWeight="SemiBold" Margin="0,0,0,8" Content="Tự động dàn View vào Sheet &amp; Căn giữa tiêu đề Viewport" IsChecked="{Binding ComposeSheet, Mode=TwoWay}" />
+            <Grid IsEnabled="{Binding ComposeSheet}">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="95" />
+                <ColumnDefinition Width="65" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Khung tên (A3):" VerticalAlignment="Center" FontSize="11.5" />
+              <ComboBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" DisplayMemberPath="DisplayName" Height="26" ItemsSource="{Binding TitleBlocks}" SelectedItem="{Binding SelectedTitleBlock, Mode=TwoWay}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="Số hiệu Sheet:" VerticalAlignment="Center" FontSize="11.5" />
+              <TextBox Grid.Row="2" Grid.Column="1" Height="25" VerticalContentAlignment="Center" Margin="0,0,10,0" Text="{Binding SheetPrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Grid.Column="2" Text="Số View / Tờ:" VerticalAlignment="Center" FontSize="11.5" />
+              <TextBox Grid.Row="2" Grid.Column="3" Height="25" VerticalContentAlignment="Center" Text="{Binding ViewsPerSheet, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="4" Grid.Column="0" Text="Tên tờ bản vẽ:" VerticalAlignment="Center" FontSize="11.5" />
+              <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Height="25" VerticalContentAlignment="Center" Text="{Binding SheetTitlePrefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="8,6" Margin="0,12,0,0">
+              <TextBlock Text="Lưu ý: Các Bảng thống kê và Khung Ghi chú có nhãn [Có sẵn trong file] sẽ được tải trực tiếp từ dự án vào Sheet, tuyệt đối không tạo trùng mới." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,10,0,0">
+      <DockPanel LastChildFill="False">
+        <TextBlock VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding SummaryFooterText}" />
+        <Button DockPanel.Dock="Right" Style="{DynamicResource PrimaryButtonStyle}" Height="30" Padding="16,0" Click="kXrLo2JrjmV">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolCheck}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.75" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Xác nhận &amp; Thực thi" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button DockPanel.Dock="Right" Style="{DynamicResource DefaultButtonStyle}" Height="30" Padding="14,0" Margin="0,0,8,0" Click="fquLof2iAU2">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="{StaticResource SymbolClose}" Width="12" Height="12" Stretch="Uniform" Margin="0,0,6,0" StrokeThickness="1.5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock Text="Hủy bỏ" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </DockPanel>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

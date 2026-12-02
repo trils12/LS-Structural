@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations.TCVNDataBaseWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.TD_Title}" Height="650" Width="700" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:loadcombinations="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.LoadCombinations">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="{x:Type Paragraph}" TargetType="{x:Type Paragraph}">
+        <Setter Property="Block.Margin" Value="0,0,0,6" />
+        <Setter Property="Block.LineHeight" Value="20" />
+      </Style>
+      <Style x:Key="{x:Type TableCell}" TargetType="{x:Type TableCell}">
+        <Setter Property="TableCell.Padding" Value="5" />
+        <Setter Property="TableCell.BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="TableCell.BorderThickness" Value="1" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Margin="16" Background="{StaticResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+      <FlowDocumentScrollViewer VerticalScrollBarVisibility="Auto">
+        <FlowDocument FontFamily="Segoe UI" FontSize="13" PagePadding="20">
+          <Paragraph FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}">1. Hệ Số Tầm Quan Trọng (Cấp Hậu Quả - k)</Paragraph>
+          <Paragraph>Hệ số này nhân trực tiếp vào mọi thành phần của tổ hợp TTGH1 (UCOMBO). Không áp dụng cho TTGH2.</Paragraph>
+          <List MarkerStyle="Disc">
+            <ListItem>
+              <Paragraph>
+                <Bold>C1 (Nhà phụ trợ):</Bold> k = 0.85</Paragraph>
+            </ListItem>
+            <ListItem>
+              <Paragraph>
+                <Bold>C2 (Bình thường):</Bold> k = 1.0</Paragraph>
+            </ListItem>
+            <ListItem>
+              <Paragraph>
+                <Bold>C3 (Quan trọng):</Bold> k = 1.15</Paragraph>
+            </ListItem>
+          </List>
+          <Paragraph FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,15,0,5">2. Hệ Số Độ Tin Cậy Tải Trọng (γf)</Paragraph>
+          <Paragraph>Áp dụng cho TTGH1. Trạng thái TTGH2 luôn lấy γf = 1.0.</Paragraph>
+          <Table BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CellSpacing="0">
+            <Table.Columns>
+              <TableColumn Width="150" />
+              <TableColumn Width="300" />
+              <TableColumn Width="100" />
+            </Table.Columns>
+            <TableRowGroup FontWeight="Bold" Background="{StaticResource RowAltBgBrush}">
+              <TableRow>
+                <TableCell>
+                  <Paragraph>Ký hiệu</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Mô tả theo TCVN</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>γf (TTGH1)</Paragraph>
+                </TableCell>
+              </TableRow>
+            </TableRowGroup>
+            <TableRowGroup>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>SW</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Tĩnh tải: Trọng lượng bản thân</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>1.10</Paragraph>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>TTG/TTS</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Tĩnh tải: Hoàn thiện tường/sàn</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>1.15</Paragraph>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>HT_AL</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Hoạt tải: Nhóm A, B, H, I, L</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>1.30</Paragraph>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>HT_CD</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Hoạt tải: Nhóm C, D</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>1.30</Paragraph>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>HT_F</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Hoạt tải: Bãi đỗ xe &lt; 3T</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>1.30</Paragraph>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>W_X, W_Y</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Tải trọng Gió tiêu chuẩn</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>2.10</Paragraph>
+                </TableCell>
+              </TableRow>
+            </TableRowGroup>
+          </Table>
+          <Paragraph FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,15,0,5">3. Hệ Số Tổ Hợp (ψ)</Paragraph>
+          <Paragraph FontSize="14" FontWeight="SemiBold">3.1. Tổ hợp Cơ bản (UCOMBO &amp; SCOMBO) – TCVN 2737:2023 Điều 6.4.1</Paragraph>
+          <Paragraph>Khi tổ hợp có từ 2 tải trọng tạm thời (biến động) trở lên, các tải trọng tạm thời được xếp hạng ưu tiên và áp dụng hệ số tổ hợp giảm dần (theo Điều 6.4.1.2):</Paragraph>
+          <Table BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CellSpacing="0">
+            <Table.Columns>
+              <TableColumn Width="220" />
+              <TableColumn Width="130" />
+              <TableColumn Width="150" />
+              <TableColumn Width="160" />
+            </Table.Columns>
+            <TableRowGroup FontWeight="Bold" Background="{StaticResource RowAltBgBrush}">
+              <TableRow>
+                <TableCell>
+                  <Paragraph>Tải trọng tạm thời (Biến động)</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Chủ đạo (Hạng 1)</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Đi kèm thứ 2 (Hạng 2)</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>Đi kèm từ thứ 3 (Hạng ≥ 3)</Paragraph>
+                </TableCell>
+              </TableRow>
+            </TableRowGroup>
+            <TableRowGroup>
+              <TableRow>
+                <TableCell>
+                  <Paragraph>Hoạt tải sàn / Tải gió</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>ψ = 1.0</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>ψ = 0.9</Paragraph>
+                </TableCell>
+                <TableCell>
+                  <Paragraph>ψ = 0.7</Paragraph>
+                </TableCell>
+              </TableRow>
+            </TableRowGroup>
+          </Table>
+          <Paragraph FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}">* Ghi chú: Thứ tự ưu tiên xếp hạng khi sinh tổ hợp tự động: Hoạt tải sàn được ưu tiên xếp trước (Hạng 1 hoặc 2), Gió xếp sau (Hạng 2 hoặc 3).</Paragraph>
+          <Paragraph FontSize="14" FontWeight="SemiBold" Margin="0,15,0,0">3.2. Tổ hợp Khai thác dài hạn &amp; Động đất (ψ2) – TCVN 2737:2023 Bảng 4</Paragraph>
+          <Paragraph>Hệ số ψ2 biểu thị tỷ lệ phần dài hạn của hoạt tải sàn, dùng để tính toán võng/nứt dài hạn (TTTX_TTDH) hoặc tổ hợp đặc biệt động đất (EQ_COMBO):</Paragraph>
+          <List MarkerStyle="Disc">
+            <ListItem>
+              <Paragraph>Tĩnh tải (SW, TTG, TTS): ψ = 1.0</Paragraph>
+            </ListItem>
+            <ListItem>
+              <Paragraph>Hoạt tải nhóm A, B, C, D, H, I, L (Nhà ở, văn phòng, hội họp, thương mại...): ψ2 = 0.35</Paragraph>
+            </ListItem>
+            <ListItem>
+              <Paragraph>Hoạt tải nhóm E (Kho, sản xuất, lưu trữ nặng): ψ2 = 0.35</Paragraph>
+            </ListItem>
+            <ListItem>
+              <Paragraph>Hoạt tải nhóm F (Bãi đỗ xe phương tiện ≤ 3 tấn): ψ2 = 0.60</Paragraph>
+            </ListItem>
+          </List>
+          <Paragraph FontStyle="Italic" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,10,0,0">* Chú ý: Cấu hình trên tính toán theo TCVN 2737:2023. Gió được nhân hệ số γf = 2.1. Hệ số k là hệ số tầm quan trọng (cấp hậu quả) áp dụng cho TTGH1.</Paragraph>
+        </FlowDocument>
+      </FlowDocumentScrollViewer>
+    </Border>
+    <Border Grid.Row="1" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="16,12">
+        <Button Content="{x:Static loc:GeneralStrings.TD_BtnClose}" Style="{StaticResource OutlineButtonStyle}" Width="100" Command="{Binding CloseCommand}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</local:BaseWindow>

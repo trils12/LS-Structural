@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Estimation.Quantity.AdminDinhMucWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:EstimationStrings.AdminDinhMuc_QunTrCSDLiuNhMc}" Height="700" Width="1000" MinHeight="500" MinWidth="800" WindowStartupLocation="CenterOwner" xmlns:quantity="clr-namespace:HtStructural.Addin.Features.Estimation.Quantity">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="200" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid Row="0" Column="1" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBox Name="SearchTextBox" Grid.Column="0" Padding="8" FontSize="{StaticResource FontSizeMedium}" VerticalContentAlignment="Center" TextChanged="bnbncVJqvW4" />
+      <Button Name="ClearSearchButton" Grid.Column="1" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_Xa}" Margin="5,0,0,0" Padding="10,5" Click="HS0ncshmNoQ" />
+    </Grid>
+    <GroupBox Grid.Row="1" Grid.Column="0" Header="{x:Static loc:EstimationStrings.AdminDinhMuc_MHiu}" Margin="0,0,10,0">
+      <ListBox Name="PrefixListBox" SelectionMode="Single" SelectionChanged="cZsncHiLkUn">
+        <FrameworkElement.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="{x:Static loc:EstimationStrings.AdminDinhMuc_XaTonBNhmNy}" Click="JYFnclQ28kn" />
+          </ContextMenu>
+        </FrameworkElement.ContextMenu>
+      </ListBox>
+    </GroupBox>
+    <Grid Row="1" Column="1">
+      <DataGrid Name="MainDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single" IsReadOnly="True" AlternationCount="2">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AdminDinhMuc_MHiu}" Width="*" MinWidth="120" Binding="{Binding MaHieu}" />
+          <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AdminDinhMuc_TnCngTc}" Width="3*" MinWidth="300" Binding="{Binding TenCongTac}" />
+          <DataGridTextColumn Header="{x:Static loc:EstimationStrings.AdminDinhMuc_NV}" Width="0.5*" MinWidth="80" Binding="{Binding DonVi}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+    <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button Name="SetPathButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_CiTNgDn}" Padding="15,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.AdminDinhMuc_ChnThMcChaFileDinhmucdb}" Click="XWLnceYS4DI" />
+      <Button Name="ResetDatabaseButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_KhiPhcGc}" Padding="15,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.AdminDinhMuc_XaTonBDLiuHinTiVNpLiDLiuGcTPhn}" Click="Fi8ncinRFIH" />
+      <Button Name="ImportCsvButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_ImportCsv}" Padding="15,5" Margin="0,0,5,0" Click="scSnc91WYxE" />
+      <Button Name="DeleteUserDefinedButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_XaDLiuNhp}" Padding="15,5" Margin="0,0,5,0" ToolTip="{x:Static loc:EstimationStrings.AdminDinhMuc_ChXaCcNhMcDoNgiDngNhpHocImport}" Click="Bc2ncM26Ow7" />
+      <Button Name="AddButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_ThmMi}" Padding="15,5" Margin="0,0,5,0" Click="FYdncU5db2r" />
+      <Button Name="EditButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_Sa}" Padding="15,5" Margin="0,0,5,0" Click="D2OncLKVLVa" />
+      <Button Name="DeleteButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_Xa_1}" Padding="15,5" Margin="0,0,5,0" Click="AGXncCdpMyI" />
+      <Button Name="RefreshButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_LmMi}" Padding="15,5" Margin="0,0,5,0" Click="r6MncjOWg9o" />
+      <Button Name="CloseButton" Content="{x:Static loc:EstimationStrings.AdminDinhMuc_Ng}" Padding="15,5" Click="AZFncNmsQkS" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

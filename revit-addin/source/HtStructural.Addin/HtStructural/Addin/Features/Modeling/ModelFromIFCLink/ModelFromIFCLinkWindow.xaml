@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.ModelFromIFCLink.ModelFromIFCLinkWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" Title="HT Design | Dựng Lại Mô Hình Từ IFC Link" Height="600" Width="950" xmlns:modelfromifclink="clr-namespace:HtStructural.Addin.Features.Modeling.ModelFromIFCLink">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <GroupBox Header="Chọn Tệp Link IFC Để Quét Hình Học" Grid.Row="0" Margin="0,0,0,15">
+      <Grid Margin="5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ComboBox Grid.Column="0" DisplayMemberPath="Name" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0" ItemsSource="{Binding AvailableLinks}" SelectedItem="{Binding SelectedLink}" />
+        <Button Grid.Column="1" Content="Quét Lại Link" Width="120" Height="30" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ScanCommand}" />
+      </Grid>
+    </GroupBox>
+    <GroupBox Header="Bảng Mapping Tiết Diện Cấu Kiện" Grid.Row="1">
+      <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single" RowHeight="32" ItemsSource="{Binding MappingGroups}">
+        <DataGrid.Columns>
+          <DataGridCheckBoxColumn Header="Dựng" Width="50" ElementStyle="{StaticResource {x:Type CheckBox}}" EditingElementStyle="{StaticResource {x:Type CheckBox}}" Binding="{Binding IsMapped, UpdateSourceTrigger=PropertyChanged}" />
+          <DataGridTextColumn Header="Phân Loại" IsReadOnly="True" Width="80" Binding="{Binding CategoryName}" />
+          <DataGridTextColumn Header="Tiết Diện IFC" IsReadOnly="True" Width="180" Binding="{Binding DimensionsString}" />
+          <DataGridTextColumn Header="Số Lượng" IsReadOnly="True" Width="80" Binding="{Binding Count}" />
+          <DataGridTemplateColumn Header="Family Đích (Revit Host)" Width="*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <ComboBox DisplayMemberPath="Name" VerticalContentAlignment="Center" Height="26" Margin="2,0" ItemsSource="{Binding AvailableFamilies}" SelectedItem="{Binding SelectedFamily, UpdateSourceTrigger=PropertyChanged}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Type Đích" Width="*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <ComboBox DisplayMemberPath="Name" VerticalContentAlignment="Center" Height="26" Margin="2,0" ItemsSource="{Binding AvailableSymbols}" SelectedItem="{Binding SelectedSymbol, UpdateSourceTrigger=PropertyChanged}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </GroupBox>
+    <Grid Row="2" Margin="0,15,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="Trạng thái: " FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+        <TextBlock Foreground="{StaticResource PrimaryBrush}" TextWrapping="Wrap" Text="{Binding StatusMessage}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Grid.Column="1">
+        <Button Content="Dựng Hình" Width="150" Height="32" Style="{StaticResource SuccessButtonStyle}" FontWeight="Bold" Margin="0,0,10,0" Command="{Binding ReconstructCommand}" />
+        <Button Content="Đóng" Width="100" Height="32" Style="{StaticResource DangerButtonStyle}" FontWeight="Bold" Click="DVglhiNGL5C" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</uicore:BaseWindow>

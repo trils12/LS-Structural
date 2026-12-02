@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.AutoOrthogonalMembers.UI.AutoOrthogonalWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Căn Chỉnh Analytical Member Vuông Góc" Height="450" Width="650" WindowStartupLocation="CenterScreen" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.AutoOrthogonalMembers.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,15">
+      <TextBlock Text="Danh sách Dầm / Cột (Analytical Member) được quét" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Góc dung sai (Tolerance) cho phép nắn thẳng:" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0" />
+        <TextBox Width="50" Height="26" VerticalAlignment="Center" Padding="5,0" Text="{Binding ToleranceDegree, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Độ" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="5,0,0,0" />
+        <TextBlock Text="(Những thanh có góc lệch nhỏ hơn mức này sẽ được tự động chọn)" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="15,0,0,0" FontStyle="Italic" />
+      </StackPanel>
+    </StackPanel>
+    <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Extended" RowHeight="30" Margin="0,0,0,15" Background="{DynamicResource BackgroundSecondaryBrush}" ItemsSource="{Binding Members}">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Chọn" Width="60">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="ID" Width="80" IsReadOnly="True" Binding="{Binding Id}" />
+        <DataGridTextColumn Header="Tên Cấu Kiện" Width="150" IsReadOnly="True" Binding="{Binding Name}" />
+        <DataGridTextColumn Header="Độ lệch &amp; Trạng thái" Width="*" IsReadOnly="True" Binding="{Binding StatusText}" />
+      </DataGrid.Columns>
+    </DataGrid>
+    <Grid Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" Grid.Column="0">
+        <TextBlock Text="Điểm Neo (Pivot Point):" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,10,0" />
+        <ComboBox Width="160" Height="28" SelectedIndex="{Binding SelectedPivotIndex, UpdateSourceTrigger=PropertyChanged}">
+          <ComboBoxItem Content="Giữ Điểm Đầu (Start)" />
+          <ComboBoxItem Content="Giữ Điểm Cuối (End)" />
+          <ComboBoxItem Content="Giữ Trung Tâm (Center)" />
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right">
+        <Button Content="Hủy" Width="80" Height="30" Margin="0,0,10,0" Style="{DynamicResource SecondaryButtonStyle}" Click="vT8jpimjv6r" />
+        <Button Content="Căn Chỉnh" Width="120" Height="30" Style="{DynamicResource PrimaryButtonStyle}" Click="GAHjpCR4P0J" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</local_core:BaseWindow>

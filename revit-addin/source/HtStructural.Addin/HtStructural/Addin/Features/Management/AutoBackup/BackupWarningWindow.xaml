@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Management.AutoBackup.BackupWarningWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" Title="HT - Nhắc Sao Lưu" Width="360" Height="215" MinWidth="340" MinHeight="195" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" xmlns:autobackup="clr-namespace:HtStructural.Addin.Features.Management.AutoBackup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="8" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Name="DocGroupBox" Grid.Row="0" Header="ĐẾN HẠN SAO LƯU" Margin="0">
+        <UniformGrid Rows="1" Columns="2">
+          <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6,5" Margin="0,0,3,0">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Name="TxtElapsed" Text="30 phút" FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="Chưa lưu" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,1,0,0" />
+            </StackPanel>
+          </Border>
+          <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="6,5" Margin="3,0,0,0">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Name="TxtChanges" Text="0" FontFamily="{StaticResource MonoFontFamily}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="Thay đổi" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,1,0,0" />
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+      </GroupBox>
+      <UniformGrid Grid.Row="2" Rows="1" Columns="3">
+        <Button Content="Sao lưu" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,3,0" Click="fE7LxO03789" />
+        <Button Content="Chỉ lưu" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,3,0" Click="FNyLxqhJwpb" />
+        <Button Content="Hoãn 10p" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="3,0,0,0" Click="IkHLxgdHGla" />
+      </UniformGrid>
+    </Grid>
+    <ctrl:StatusFooter x:Name="FooterBar" Grid.Row="1" StatusText="Thư mục: ...\_HT_Backup" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

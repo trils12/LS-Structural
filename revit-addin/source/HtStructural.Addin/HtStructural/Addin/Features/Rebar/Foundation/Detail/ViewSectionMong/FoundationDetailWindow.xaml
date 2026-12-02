@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Foundation.Detail.ViewSectionMong.FoundationDetailWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:local="clr-namespace:HtStructural.Addin.Windows" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Tạo Chi Tiết Móng (v26)" Height="700" Width="850" ResizeMode="CanResize" ShowInTaskbar="False" Topmost="True" xmlns:viewsectionmong="clr-namespace:HtStructural.Addin.Features.Rebar.Foundation.Detail.ViewSectionMong">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <local:InverseScaleConverter x:Key="InverseScaleConverter" />
+      <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Padding" Value="6,5" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ctrl:HeaderPanel Grid.Row="0" Title="CHI TIẾT MÓNG CỌC" Subtitle="Tạo mặt bằng (Callout) và mặt cắt ngang tự động" />
+    <Grid Row="1" Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0" Margin="0,0,10,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="Danh sách móng đã chọn" Grid.Row="0" Margin="0,0,0,10">
+          <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="28" VerticalContentAlignment="Center" Margin="0,3" ItemsSource="{Binding Foundations}" SelectedItem="{Binding SelectedFoundation}">
+            <DataGrid.Columns>
+              <DataGridCheckBoxColumn Header="Tạo 2 MC" Width="70" Binding="{Binding IsCreateTwoSections, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Tên Móng" Width="150" IsReadOnly="True" Binding="{Binding Name}" />
+              <DataGridTextColumn Header="Tầng" Width="*" IsReadOnly="True" Binding="{Binding LevelName}" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </GroupBox>
+        <GroupBox Header="Mặt bằng (Click cạnh để làm hướng mặt cắt)" Grid.Row="1">
+          <Border Background="#00FFFFFF" ClipToBounds="True" MouseWheel="VLeyigKAcb" MouseLeftButtonDown="ndpyeXBj7W" MouseLeftButtonUp="DLfyMWEpBk" MouseMove="DtPylR5giv">
+            <Canvas Name="DrawingCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+              <UIElement.RenderTransform>
+                <TransformGroup>
+                  <ScaleTransform x:Name="CanvasScaleTransform" ScaleX="1" ScaleY="1" />
+                  <TranslateTransform x:Name="YQBy7y9rDX" X="0" Y="0" />
+                </TransformGroup>
+              </UIElement.RenderTransform>
+              <ItemsControl ItemsSource="{Binding SelectedFoundation.Edges}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Canvas />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Line X1="{Binding X1}" Y1="{Binding Y1}" X2="{Binding X2}" Y2="{Binding Y2}">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Line}">
+                          <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                          <Setter Property="StrokeThickness" Value="{Binding ElementName=CanvasScaleTransform, Path=ScaleX, Converter={StaticResource InverseScaleConverter}, ConverterParameter=2}" />
+                          <Style.Triggers>
+                            <DataTrigger Value="True" Binding="{Binding IsSelected}">
+                              <Setter Property="Stroke" Value="#FFFF0000" />
+                              <Setter Property="StrokeThickness" Value="{Binding ElementName=CanvasScaleTransform, Path=ScaleX, Converter={StaticResource InverseScaleConverter}, ConverterParameter=4}" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                    </Line>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl ItemsSource="{Binding SelectedFoundation.ColumnEdges}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Canvas />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Line Stroke="#FF808080" StrokeDashArray="4 2" X1="{Binding X1}" Y1="{Binding Y1}" X2="{Binding X2}" Y2="{Binding Y2}">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type Line}">
+                          <Setter Property="StrokeThickness" Value="{Binding ElementName=CanvasScaleTransform, Path=ScaleX, Converter={StaticResource InverseScaleConverter}, ConverterParameter=2}" />
+                        </Style>
+                      </FrameworkElement.Style>
+                    </Line>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Canvas Name="AnnotationCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Canvas>
+          </Border>
+        </GroupBox>
+      </Grid>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="5">
+          <GroupBox Header="Cấu hình (Configuration)" Margin="0,0,0,15">
+            <StackPanel Margin="5">
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox IsReadOnly="True" VerticalContentAlignment="Center" Grid.Column="0" Margin="0,0,5,0" Text="{Binding ConfigDirectory, Mode=OneWay}" />
+                <Button Content="..." Width="40" Grid.Column="1" Click="ICTyNwjftt" />
+              </Grid>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Name="ConfigComboBox" IsEditable="True" Grid.Column="0" Margin="0,0,5,0" ItemsSource="{Binding SavedConfigs}" Text="{Binding SelectedConfigName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="AVXIttKIVA" />
+                <Button Content="Lưu / Cập nhật" Grid.Column="1" Width="110" Margin="0,0,5,0" Click="iDyyV8PVH1" />
+                <Button Content="Xóa" Grid.Column="2" Width="60" Click="z5cyn7IsUB" />
+              </Grid>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Thiết lập View (View Settings)" Margin="0,0,0,15">
+            <Grid Margin="5">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Mặt bằng (Callout) Type:" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <ComboBox Name="CalloutTypeComboBox" DisplayMemberPath="DisplayName" Margin="0,0,0,10" />
+                <TextBlock Text="View Template:" Margin="0,0,0,5" />
+                <ComboBox Name="CalloutTemplateComboBox" DisplayMemberPath="DisplayName" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Mặt cắt (Section) Type:" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <ComboBox Name="SectionTypeComboBox" DisplayMemberPath="DisplayName" Margin="0,0,0,10" />
+                <TextBlock Text="View Template:" Margin="0,0,0,5" />
+                <ComboBox Name="SectionTemplateComboBox" DisplayMemberPath="DisplayName" />
+              </StackPanel>
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="Kích thước và Đặt tên (Dimensions &amp; Naming)" Margin="0,0,0,15">
+            <Grid Margin="5">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,15">
+                <TextBlock Text="Mở rộng vùng nhìn (Offset mm):" Margin="0,0,0,5" />
+                <TextBox Name="OffsetTextBox" Padding="4" />
+              </StackPanel>
+              <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                <TextBlock Text="Độ sâu mặt cắt (Far Clip mm):" Margin="0,0,0,5" />
+                <TextBox Name="FarClipOffsetTextBox" Padding="4" />
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,15">
+                <TextBlock Text="Tỷ lệ Mặt bằng (1/x):" Margin="0,0,0,5" />
+                <TextBox Padding="4" Text="{Binding CalloutScale, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,15">
+                <TextBlock Text="Tỷ lệ Mặt cắt (1/x):" Margin="0,0,0,5" />
+                <TextBox Padding="4" Text="{Binding SectionScale, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,15">
+                <TextBlock Text="Vị trí cắt (Offset mm từ cạnh):" Margin="0,0,0,5" />
+                <TextBox Padding="4" Text="{Binding SectionCutOffset, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+              <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Text="Ghi chú: Ký tự {Mark} sẽ tự động được thay bằng Tên Móng (Mark)." FontStyle="Italic" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
+              <Grid Row="4" ColumnSpan="3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="100" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Tên Callout:" VerticalAlignment="Center" Margin="0,0,10,10" />
+                <TextBox Name="CalloutNameTextBox" Grid.Row="0" Grid.Column="1" Padding="4" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Tên MCD (MC1):" VerticalAlignment="Center" Margin="0,0,10,10" />
+                <TextBox Name="SectionNameTextBox" Grid.Row="1" Grid.Column="1" Padding="4" Margin="0,0,0,10" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Tên MCN (MC2):" VerticalAlignment="Center" />
+                <TextBox Name="Section2NameTextBox" Grid.Row="2" Grid.Column="1" Padding="4" />
+              </Grid>
+            </Grid>
+          </GroupBox>
+          <GroupBox Header="Đặt lên Sheet (Tùy chọn)">
+            <StackPanel Margin="5">
+              <TextBlock Text="Chọn bản vẽ (Sheet):" Margin="0,0,0,5" />
+              <ComboBox Name="SheetComboBox" DisplayMemberPath="DisplayName" />
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="15,12">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Hủy" Width="90" Height="30" IsCancel="True" Margin="0,0,10,0" />
+        <Button Content="TẠO MẶT CẮT" Width="120" Height="30" IsDefault="True" Style="{DynamicResource PrimaryButtonStyle}" Click="fsoyjF9oC9" />
+      </StackPanel>
+    </Border>
+    <ctrl:StatusFooter x:Name="MyStatusFooter" Grid.Row="3" StatusText="Sẵn sàng" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

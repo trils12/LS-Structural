@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:BaseWindow x:Class="HtStructural.Addin.Features.Management.RC2DLibrary.UI.RC2DLibraryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:HtStructural.Addin.UI.Core" Title="HT Structural — Thư viện RC 2D" Width="1080" Height="760" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterOwner" xmlns:ui2="clr-namespace:HtStructural.Addin.Features.Management.RC2DLibrary.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource BodyBgBrush}" Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="145" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Margin="0,0,0,10" IsEnabled="{Binding CanEdit}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="95" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="90" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="32" />
+        <RowDefinition Height="32" />
+        <RowDefinition Height="32" />
+      </Grid.RowDefinitions>
+      <TextBlock Text="Gói ZIP / folder" VerticalAlignment="Center" />
+      <TextBox Grid.Column="1" VerticalContentAlignment="Center" Margin="0,3,6,3" Text="{Binding PackagePath, UpdateSourceTrigger=PropertyChanged}" />
+      <Button Grid.Column="2" Content="Chọn gói" Style="{StaticResource DefaultButtonStyle}" Height="26" Command="{Binding BrowsePackageCommand}" />
+      <TextBlock Grid.Row="1" Text="Template .rft" VerticalAlignment="Center" />
+      <TextBox Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center" Margin="0,3,6,3" Text="{Binding TemplatePath, UpdateSourceTrigger=PropertyChanged}" />
+      <Button Grid.Row="1" Grid.Column="2" Content="Chọn mẫu" Style="{StaticResource DefaultButtonStyle}" Height="26" Command="{Binding BrowseTemplateCommand}" />
+      <TextBlock Grid.Row="2" Text="Thư mục xuất" VerticalAlignment="Center" />
+      <TextBox Grid.Row="2" Grid.Column="1" VerticalContentAlignment="Center" Margin="0,3,6,3" Text="{Binding OutputPath, UpdateSourceTrigger=PropertyChanged}" />
+      <Button Grid.Row="2" Grid.Column="2" Content="Chọn nơi lưu" Style="{StaticResource DefaultButtonStyle}" Height="26" Command="{Binding BrowseOutputCommand}" />
+    </Grid>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*" />
+        <ColumnDefinition Width="2*" />
+      </Grid.ColumnDefinitions>
+      <Grid Margin="0,0,10,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" Text="{Binding Summary}" />
+        <DataGrid Grid.Row="1" SelectionMode="Single" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" ItemsSource="{Binding Components}" SelectedItem="{Binding SelectedComponent}" IsEnabled="{Binding CanEdit}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Mã" Width="125" Binding="{Binding Code}" />
+            <DataGridTextColumn Header="Family" Width="*" Binding="{Binding FamilyName}" />
+            <DataGridTextColumn Header="Hỗ trợ" Width="100" Binding="{Binding SupportText}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+      <Border Grid.Column="1" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="18">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Margin="0,0,0,12" Text="{Binding PreviewTitle}" />
+          <Image Grid.Row="1" Stretch="Uniform" Source="{Binding Preview}" />
+          <TextBlock Grid.Row="2" Text="Ảnh xem trước chưa xác nhận Family đã chạy trong Revit." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,12,0,0" />
+        </Grid>
+      </Border>
+    </Grid>
+    <TextBox Grid.Row="2" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,10,0,8" Text="{Binding Log, Mode=OneWay}" />
+    <Grid Row="3">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="420" />
+      </Grid.ColumnDefinitions>
+      <CheckBox Content="Nạp Family được tạo vào project" VerticalAlignment="Center" IsChecked="{Binding LoadIntoProject}" IsEnabled="{Binding CanEdit}" />
+      <UniformGrid Grid.Column="1" Rows="1">
+        <Button Content="Kiểm tra gói" Style="{StaticResource DefaultButtonStyle}" Height="26" Margin="0,0,6,0" Command="{Binding InspectCommand}" />
+        <Button Content="Tạo Family" Style="{StaticResource PrimaryButtonStyle}" Height="26" Margin="0,0,6,0" Command="{Binding GenerateCommand}" />
+        <Button Content="Hủy" Style="{StaticResource DefaultButtonStyle}" Height="26" Command="{Binding CancelCommand}" />
+      </UniformGrid>
+    </Grid>
+  </Grid>
+</ui:BaseWindow>

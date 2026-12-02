@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Beam.Stirrup.BeamStirrupCanvasWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_HtStructuralBTrAiDmCanvas}" SizeToContent="WidthAndHeight" ResizeMode="CanResizeWithGrip" MinWidth="800" MinHeight="600" xmlns:stirrup="clr-namespace:HtStructural.Addin.Features.Rebar.Beam.Stirrup">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="400" />
+    </Grid.ColumnDefinitions>
+    <Grid Column="0" Margin="0,0,10,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThngTinDm}" Margin="0,0,0,5" Padding="5">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_TnDm}" Grid.Column="0" />
+          <TextBlock FontWeight="Bold" Grid.Column="1" Margin="5,0,10,0" Text="{Binding HostMark}" />
+          <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_LpBoV}" Grid.Column="2" />
+          <TextBox Grid.Column="3" Margin="5,0,0,0" Text="{Binding Cover}" />
+        </Grid>
+      </GroupBox>
+      <Grid Row="1" Margin="0,0,0,5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_CuHnhThp}" Grid.Column="0" Margin="0,0,5,0" Padding="5">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" SharedSizeGroup="LabelGroup" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_NgKnhAi}" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,5,5" />
+            <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" ItemsSource="{Binding BarTypes}" SelectedItem="{Binding SelectedBarType}" />
+            <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_McAiBao}" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,5,5" />
+            <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,5" ItemsSource="{Binding HookTypes}" SelectedItem="{Binding SelectedOuterHook}" />
+            <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_McAiNg}" Grid.Row="2" VerticalAlignment="Center" Margin="0,0,5,5" />
+            <ComboBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,5" ItemsSource="{Binding HookTypes}" SelectedItem="{Binding SelectedInnerHook}" />
+            <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_HnhDng}" Grid.Row="3" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding RebarShapes}" SelectedItem="{Binding SelectedRebarShape}" />
+            <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.Column="1" Margin="0,5,0,0">
+              <CheckBox Content="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_RiUAiNgang}" VerticalAlignment="Center" IsChecked="{Binding IsInnerLegsUniform}" />
+              <TextBox Width="40" Margin="5,0,0,0" VerticalAlignment="Center" ToolTip="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_KhongCchChoAiNhnhMm}" Text="{Binding InnerLegsSpacing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Text="mm" VerticalAlignment="Center" Margin="2,0,0,0" />
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThaoTc}" Grid.Column="1" Padding="5">
+          <StackPanel VerticalAlignment="Center">
+            <Button Content="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThmNhnhNg}" Height="25" Margin="0,0,0,5" Command="{Binding AddVerticalLegCommand}" />
+            <Button Content="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThmNhnhNgang}" Height="25" Margin="0,0,0,5" Command="{Binding AddHorizontalLegCommand}" />
+            <Button Content="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_XaresetAi}" Height="25" Command="{Binding ClearLegsCommand}" />
+          </StackPanel>
+        </GroupBox>
+      </Grid>
+      <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThngSRi}" Grid.Row="2" Margin="0,0,0,5" Padding="5">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_HSNhpLn}" Grid.Column="0" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" Margin="5,0,10,0" Text="{Binding ZoneDivisor}" />
+          <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_LmTrnLgMm}" Grid.Column="2" VerticalAlignment="Center" />
+          <TextBox Grid.Column="3" Margin="5,0,0,0" Text="{Binding SupportRounding}" />
+        </Grid>
+      </GroupBox>
+      <GroupBox Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_DanhSchNhp}" Grid.Row="3" Margin="0,0,0,10">
+        <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" GridLinesVisibility="All" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" RowHeight="25" MaxHeight="200" ItemsSource="{Binding Spans}">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type DataGridCell}" TargetType="{x:Type DataGridCell}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Padding" Value="2" />
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                      <Border Padding="{TemplateBinding Control.Padding}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="True">
+                        <ContentPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                      </Border>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="STT" Width="35" IsReadOnly="True" Binding="{Binding Index}" />
+            <DataGridTextColumn Header="L (mm)" Width="60" IsReadOnly="True" Binding="{Binding Length, StringFormat=N0}" />
+            <DataGridTemplateColumn Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_KiuBTr}" Width="110">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <ComboBox ItemsSource="{Binding AvailableDistributionModes, Mode=OneWay}" SelectedItem="{Binding DistributionMode, UpdateSourceTrigger=PropertyChanged}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Offset" Width="50" Binding="{Binding EndOffset}" />
+            <DataGridTextColumn Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_LGi}" Width="50" IsReadOnly="True" Foreground="{StaticResource TextSecondaryBrush}" Binding="{Binding LeftSupportLength}" />
+            <DataGridTextColumn Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_LGia}" Width="50" IsReadOnly="True" Foreground="{StaticResource TextSecondaryBrush}" Binding="{Binding CenterLength}" />
+            <DataGridTextColumn Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_Gi}" Width="50" Binding="{Binding SpacingSupportDisplay}" />
+            <DataGridTextColumn Header="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_Gia}" Width="50" Binding="{Binding SpacingCenterDisplay}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </GroupBox>
+      <Button Grid.Row="4" Content="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_ThcHinCreate}" Height="40" FontWeight="Bold" Background="{StaticResource InfoLightBrush}" Command="{Binding CreateCommand}" />
+    </Grid>
+    <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource PanelBgBrush}">
+      <Grid>
+        <ItemsControl ItemsSource="{Binding DisplayLines}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <Canvas Background="#00FFFFFF" Width="300" Height="400" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Line Stroke="{StaticResource ErrorBrush}" StrokeThickness="2" X1="{Binding X1}" Y1="{Binding Y1}" X2="{Binding X2}" Y2="{Binding Y2}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{x:Static loc:BeamRebarStrings.BeamStirrupCanvas_MtCtDmCanvas}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5" Foreground="{StaticResource TextSecondaryBrush}" />
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

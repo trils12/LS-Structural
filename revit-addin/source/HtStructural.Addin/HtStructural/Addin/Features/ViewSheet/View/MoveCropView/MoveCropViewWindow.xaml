@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.ViewSheet.View.MoveCropView.MoveCropViewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" Title="Chỉnh sửa Crop View" Width="450" Height="600" xmlns:movecropview="clr-namespace:HtStructural.Addin.Features.ViewSheet.View.MoveCropView">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TabControl Name="tab_control" Grid.Row="0" Margin="5">
+      <TabItem Header="Di chuyển (Move)">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Label Content="dX (mm):" Grid.Column="0" VerticalAlignment="Center" />
+          <TextBox Name="txt_dX" Grid.Column="1" Margin="5" Text="0" VerticalContentAlignment="Center" />
+          <Label Content="dY (mm):" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBox Name="txt_dY" Grid.Column="3" Margin="5" Text="0" VerticalContentAlignment="Center" />
+          <Label Content="dZ (mm):" Grid.Column="4" VerticalAlignment="Center" Margin="0,0,5,0" />
+          <TextBox Name="txt_dZ" Grid.Column="5" Margin="5" Text="0" VerticalContentAlignment="Center" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Mở rộng / Thu hẹp (Offset)">
+        <Grid Margin="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Label Content="Khoảng cách Offset (mm):" Grid.Column="0" VerticalAlignment="Center" />
+          <TextBox Name="txt_offset" Grid.Column="1" Margin="5" Text="100" VerticalContentAlignment="Center" />
+          <Label Content="Nhập số dương (+) để mở rộng, số âm (-) để thu hẹp." Grid.Column="0" Grid.ColumnSpan="2" Margin="0,35,0,0" FontStyle="Italic" FontSize="{StaticResource FontSizeCaption}" />
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <GroupBox Grid.Row="1" Header="Chọn Viewport áp dụng" Margin="5,10,5,10" Padding="5">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ListBox Name="lst_views" Background="{StaticResource PanelBgBrush}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" Margin="3">
+                <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Name}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ListBox>
+      </ScrollViewer>
+    </GroupBox>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,0,5,5">
+      <Button Name="btn_check_all" Content="Chọn Tất Cả" Margin="0,0,5,0" Width="120" Height="28" />
+      <Button Name="btn_uncheck_all" Content="Bỏ Chọn Tất Cả" Width="120" Height="28" />
+    </StackPanel>
+    <Label Name="lbl_status" Grid.Row="3" Content="Đang tải..." FontStyle="Italic" Margin="5,0,5,0" />
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,10,5,5">
+      <Button Name="btn_apply" Content="Áp dụng" Width="120" Height="32" FontWeight="Bold" Margin="0,0,10,0" Style="{StaticResource PrimaryButtonStyle}" />
+      <Button Name="btn_close" Content="Đóng" Width="120" Height="32" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

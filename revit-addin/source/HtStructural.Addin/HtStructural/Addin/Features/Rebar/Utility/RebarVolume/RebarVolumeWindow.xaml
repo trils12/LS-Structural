@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Rebar.Utility.RebarVolume.RebarVolumeWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" Title="Tính Thể Tích Thép Theo Cấu Kiện" Height="300" Width="400" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:rebarvolume="clr-namespace:HtStructural.Addin.Features.Rebar.Utility.RebarVolume">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="Cấu hình Tham số và Đối tượng gán:" FontWeight="Bold" Margin="0,0,0,10" />
+    <StackPanel Grid.Row="1" Margin="10,0,0,0">
+      <TextBlock Text="Tên Tham Số:" Margin="0,5,0,2" />
+      <TextBox Margin="0,0,0,15" Width="200" HorizontalAlignment="Left" ToolTip="Tên tham số để lưu thể tích cốt thép trên cấu kiện" Text="{Binding ParameterName}" />
+      <TextBlock Text="Chọn đối tượng (Host Category):" Margin="0,0,0,5" />
+      <CheckBox Content="Structural Columns (Cột)" Margin="0,2" IsChecked="{Binding IncludeColumns}" />
+      <CheckBox Content="Structural Framing (Dầm)" Margin="0,2" IsChecked="{Binding IncludeFraming}" />
+      <CheckBox Content="Structural Foundations (Móng)" Margin="0,2" IsChecked="{Binding IncludeFoundations}" />
+      <CheckBox Content="Floors (Sàn)" Margin="0,2" IsChecked="{Binding IncludeFloors}" />
+      <CheckBox Content="Walls (Vách)" Margin="0,2" IsChecked="{Binding IncludeWalls}" />
+    </StackPanel>
+    <Grid Row="2" Margin="0,15,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Foreground="#FF006400" VerticalAlignment="Center" Margin="5,0" Text="{Binding StatusMessage}" />
+      <Button Grid.Column="1" Content="Thoát" Style="{StaticResource OutlineButtonStyle}" Width="80" Margin="0,0,10,0" Click="uV4eLnx3Yxj" />
+      <Button Grid.Column="2" Content="Tính Toán" Style="{StaticResource PrimaryButtonStyle}" Width="100" Click="LkdeLVqBk8W" />
+    </Grid>
+  </Grid>
+</local_core:BaseWindow>

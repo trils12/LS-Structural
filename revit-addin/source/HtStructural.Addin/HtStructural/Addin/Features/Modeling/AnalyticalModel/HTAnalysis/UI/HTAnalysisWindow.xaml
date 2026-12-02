@@ -1,0 +1,445 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.HTAnalysisWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:theme="clr-namespace:HtStructural.Addin.UI.Themes" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:local="clr-namespace:HtStructural.Addin.UI.Core" xmlns:uic="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:controls="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" Title="STRUCTURAL 3D FEM" Height="860" Width="1440" MinHeight="680" MinWidth="1100" Background="#14151B" xmlns:ui="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+        <ResourceDictionary Source="/LSTool;component/Features/Modeling/AnalyticalModel/HTAnalysis/UI/Styles/FemStyles.xaml" />
+        <themes:CadDialog xmlns:themes="clr-namespace:HtStructural.Addin.UI.Themes" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <UIElement.InputBindings>
+    <KeyBinding Key="F5" Command="{Binding RunAnalysisCommand}" />
+    <KeyBinding Key="F6" Command="{Binding RunModalCommand}" />
+    <KeyBinding Key="C" Command="{Binding ToggleShowColumnsCommand}" />
+    <KeyBinding Key="B" Command="{Binding ToggleShowBeamsCommand}" />
+    <KeyBinding Key="S" Command="{Binding ToggleShowSlabsCommand}" />
+    <KeyBinding Key="G" Command="{Binding ToggleShowGridsCommand}" />
+    <KeyBinding Key="F" Command="{Binding OpenForceSettingsCommand}" />
+    <KeyBinding Modifiers="Control" Key="W" Command="{Binding ToggleDisplayOptionsCommand}" />
+    <KeyBinding Modifiers="Control" Key="I" Command="{Binding ToggleRightInspectorCommand}" />
+    <KeyBinding Modifiers="Control" Key="S" Command="{Binding SaveSessionCommand}" />
+    <KeyBinding Modifiers="Control" Key="Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Modifiers="Control" Key="Y" Command="{Binding RedoCommand}" />
+    <KeyBinding Key="Delete" Command="{Binding DeleteSelectedElementCommand}" />
+    <KeyBinding Key="Escape" Command="{Binding CancelCurrentDrawingCommand}" />
+  </UIElement.InputBindings>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="28" />
+      <RowDefinition Height="42" />
+      <RowDefinition Height="42" />
+      <RowDefinition Height="*" MinHeight="200" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource Cad.Bg.Panel}" BorderBrush="{StaticResource Cad.Border}" BorderThickness="0,0,0,1" Padding="4,0,10,0">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Foreground="{StaticResource Cad.Text.Muted}" VerticalAlignment="Center" Text="{Binding ProjectTitle}" />
+        <Menu Style="{StaticResource Cad.Menu}">
+          <MenuItem Header="_Tệp">
+            <MenuItem Header="Lưu phiên" InputGestureText="Ctrl+S" Command="{Binding SaveSessionCommand}" />
+            <MenuItem Header="Nạp phiên đã lưu trong Revit" Command="{Binding LoadSessionFromRevitCommand}" />
+            <Separator />
+            <MenuItem Header="Nạp file .htfem…" Command="{Binding ImportSessionCommand}" />
+            <MenuItem Header="Xuất file .htfem…" Command="{Binding ExportSessionCommand}" />
+            <Separator />
+            <MenuItem Header="Xuất sang ETABS…" Command="{Binding ExportEtabsCommand}" />
+            <MenuItem Header="Xuất sang Robot…" Command="{Binding ExportRobotCommand}" />
+            <MenuItem Header="Xuất Excel" Command="{Binding ExportExcelCommand}" />
+            <Separator />
+            <MenuItem Header="Copy AI Prompt (MCP FEM)" Command="{Binding CopyAiSeedPromptCommand}" />
+            <MenuItem Header="Mở file log" Command="{Binding OpenLogFileCommand}" />
+          </MenuItem>
+          <MenuItem Header="_Sửa">
+            <MenuItem Header="Hoàn tác" InputGestureText="Ctrl+Z" Command="{Binding UndoCommand}" />
+            <MenuItem Header="Làm lại" InputGestureText="Ctrl+Y" Command="{Binding RedoCommand}" />
+            <Separator />
+            <MenuItem Header="Xóa phần tử đang chọn" InputGestureText="Del" Command="{Binding DeleteSelectedElementCommand}" />
+            <MenuItem Header="Bỏ chọn" Command="{Binding ClearSelectionCommand}" />
+            <Separator />
+            <MenuItem Header="Chia dầm tại giao điểm" Command="{Binding SplitSelectedBeamsAtIntersectionsCommand}" />
+            <MenuItem Header="Nối dầm thẳng hàng" Command="{Binding JoinSelectedBeamsCommand}" />
+          </MenuItem>
+          <MenuItem Header="_Hiển thị">
+            <MenuItem Header="Cột" InputGestureText="C" Command="{Binding ToggleShowColumnsCommand}" IsChecked="{Binding IsShowColumns, Mode=OneWay}" />
+            <MenuItem Header="Dầm" InputGestureText="B" Command="{Binding ToggleShowBeamsCommand}" IsChecked="{Binding IsShowBeams, Mode=OneWay}" />
+            <MenuItem Header="Sàn" InputGestureText="S" Command="{Binding ToggleShowSlabsCommand}" IsChecked="{Binding IsShowSlabs, Mode=OneWay}" />
+            <MenuItem Header="Lưới trục" InputGestureText="G" Command="{Binding ToggleShowGridsCommand}" IsChecked="{Binding IsShowGrids, Mode=OneWay}" />
+            <MenuItem Header="Nút" Command="{Binding ToggleShowNodesCommand}" IsChecked="{Binding IsShowNodes, Mode=OneWay}" />
+            <MenuItem Header="Gối tựa" Command="{Binding ToggleShowSupportsCommand}" IsChecked="{Binding IsShowSupports, Mode=OneWay}" />
+            <MenuItem Header="Lưới FEM" Command="{Binding ToggleShowFemMeshCommand}" IsChecked="{Binding IsShowFemMesh, Mode=OneWay}" />
+            <MenuItem Header="Tải trọng" Command="{Binding ToggleShowLoadsCommand}" IsChecked="{Binding IsShowLoads, Mode=OneWay}" />
+            <Separator />
+            <MenuItem Header="Object Inspector" InputGestureText="Ctrl+I" Command="{Binding ToggleRightInspectorCommand}" IsChecked="{Binding IsRightInspectorOpen, Mode=OneWay}" />
+            <MenuItem Header="Bảng dữ liệu" Command="{Binding ToggleBottomDockCommand}" IsChecked="{Binding IsBottomDockExpanded, Mode=OneWay}" />
+            <MenuItem Header="Tùy chọn hiển thị…" InputGestureText="Ctrl+W" Command="{Binding OpenDisplayOptionsCommand}" />
+            <Separator />
+            <MenuItem Header="Phóng toàn cảnh" Command="{Binding FitViewCommand}" />
+            <MenuItem Header="Đổi nền khung nhìn" Command="{Binding ToggleCanvasThemeCommand}" />
+          </MenuItem>
+          <MenuItem Header="Hình _học">
+            <MenuItem Header="Tạo mô hình nhanh…" Command="{Binding OpenQuickModelGeneratorCommand}" />
+            <MenuItem Header="Mô hình trống" Command="{Binding CreateBlankManualModelCommand}" />
+            <MenuItem Header="Thêm tầng" Command="{Binding AddStoryCommand}" />
+            <Separator />
+            <MenuItem Header="Chọn" CommandParameter="select" Command="{Binding SelectToolCommand}" />
+            <MenuItem Header="Vẽ cột" CommandParameter="column" Command="{Binding SelectToolCommand}" />
+            <MenuItem Header="Vẽ dầm" CommandParameter="beam" Command="{Binding SelectToolCommand}" />
+            <MenuItem Header="Vẽ sàn" CommandParameter="slab" Command="{Binding SelectToolCommand}" />
+            <MenuItem Header="Gối tựa" CommandParameter="support" Command="{Binding SelectToolCommand}" />
+            <MenuItem Header="Chia lưới vỏ" CommandParameter="mesh" Command="{Binding SelectToolCommand}" />
+            <Separator />
+            <MenuItem Header="Ngàm chân cột tầng dưới" Command="{Binding AutoRestrainBaseColumnsCommand}" />
+          </MenuItem>
+          <MenuItem Header="Định _nghĩa">
+            <MenuItem Header="Vật liệu…" Command="{Binding DefineMaterialsCommand}" />
+            <MenuItem Header="Tiết diện dầm…" CommandParameter="add_beam" Command="{Binding OpenSectionModalCommand}" />
+            <MenuItem Header="Tiết diện cột…" CommandParameter="add_column" Command="{Binding OpenSectionModalCommand}" />
+            <MenuItem Header="Tiết diện sàn…" CommandParameter="add_slab" Command="{Binding OpenSectionModalCommand}" />
+            <Separator />
+            <MenuItem Header="Áp vật liệu cho toàn bộ cấu kiện" Command="{Binding ApplyMaterialsCommand}" />
+          </MenuItem>
+          <MenuItem Header="Tải _trọng">
+            <MenuItem Header="Trường hợp tải…" Command="{Binding DefineLoadCasesCommand}" />
+            <MenuItem Header="Tổ hợp tải…" Command="{Binding DefineLoadCombosCommand}" />
+            <MenuItem Header="Tổ hợp tải trong tài liệu Revit…" Command="{Binding OpenLoadCombosDialogCommand}" />
+            <MenuItem Header="Sinh tổ hợp theo TCVN 2737:2023" Command="{Binding GenerateTcvnCombosCommand}" />
+            <MenuItem Header="Nạp trường hợp tải từ Revit" Command="{Binding ReloadRevitLoadCasesCommand}" />
+            <Separator />
+            <MenuItem Header="Tải gió…" Command="{Binding OpenWindLoadToolCommand}" />
+            <MenuItem Header="Vẽ tải" CommandParameter="load" Command="{Binding SelectToolCommand}" />
+          </MenuItem>
+          <MenuItem Header="_Phân tích">
+            <MenuItem Header="Kiểm tra mô hình" Command="{Binding CheckModelCommand}" />
+            <MenuItem Header="Tính toán FEM" InputGestureText="F5" Command="{Binding RunAnalysisCommand}" />
+            <MenuItem Header="Dao động riêng" InputGestureText="F6" Command="{Binding RunModalCommand}" />
+            <Separator />
+            <MenuItem Header="Thiết lập hiển thị nội lực…" InputGestureText="F" Command="{Binding OpenForceSettingsCommand}" />
+          </MenuItem>
+          <MenuItem Header="Thiết _kế TCVN">
+            <MenuItem Header="Thiết lập thiết kế…" FontWeight="SemiBold" ToolTip="Tổ hợp thiết kế, lớp bảo vệ, cốt thép và tùy chọn cho từng loại cấu kiện" Command="{Binding OpenDesignCombosDialogCommand}" />
+            <MenuItem Header="   Lớp bê tông bảo vệ…" Command="{Binding OpenCoverConfigDialogCommand}" />
+            <MenuItem Header="   Quy cách cốt thép…" Command="{Binding OpenRebarSpecConfigDialogCommand}" />
+            <Separator />
+            <MenuItem Header="Tính thép dầm" Command="{Binding CalculateBeamRebarCommand}" />
+            <MenuItem Header="Tính thép cột" Command="{Binding CalculateColumnRebarCommand}" />
+            <MenuItem Header="Tính thép sàn" Command="{Binding CalculateSlabRebarCommand}" />
+            <MenuItem Header="Tính toàn bộ" Command="{Binding CalculateAllRebarCommand}" />
+            <Separator />
+            <MenuItem Header="Thuyết minh tính toán…" Command="{Binding ExportFullCalculationReportCommand}" />
+          </MenuItem>
+          <MenuItem Header="_Móng">
+            <MenuItem Header="Thiết lập móng…" Command="{Binding OpenFoundationSettingsDialogCommand}" />
+            <MenuItem Header="Nạp phản lực chân cột" Command="{Binding ImportBaseReactionsCommand}" />
+            <Separator />
+            <MenuItem Header="Tự bố trí đài cọc" Command="{Binding AutoLayoutPileCapsCommand}" />
+            <MenuItem Header="Tự bố trí móng băng" Command="{Binding AutoLayoutStripFootingsCommand}" />
+            <MenuItem Header="Tự bố trí móng đơn" Command="{Binding AutoLayoutSingleFootingsCommand}" />
+            <MenuItem Header="Tự bố trí dầm giằng" Command="{Binding AutoLayoutTieBeamsCommand}" />
+            <Separator />
+            <MenuItem Header="Xuất sang SAFE…" Command="{Binding ExportFoundationToSafeCommand}" />
+          </MenuItem>
+          <MenuItem Header="_Revit">
+            <MenuItem Header="Đồng bộ mô hình từ Revit" Command="{Binding RefreshFromRevitCommand}" />
+            <MenuItem Header="Tìm phần tử / chẩn đoán" Command="{Binding OpenFinderCommand}" />
+            <Separator />
+            <MenuItem Header="Đẩy thép dầm lên Revit" Command="{Binding PushBeamRebarToRevitCommand}" />
+            <MenuItem Header="Đẩy thép cột lên Revit" Command="{Binding PushColumnRebarToRevitCommand}" />
+            <MenuItem Header="Đẩy toàn bộ thép lên Revit" Command="{Binding PushAllRebarToRevitCommand}" />
+          </MenuItem>
+        </Menu>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="#1C1E26" BorderBrush="{StaticResource Cad.Border}" BorderThickness="0,0,0,1" Padding="6,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource Cad.Button.Primary}" Height="30" MinWidth="0" Padding="12,0" ToolTip="Chạy giải FEM 3D (F5)" Command="{Binding RunAnalysisCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M0,0 L9,5 L0,10" Fill="#FFFFFFFF" Width="9" Height="10" Margin="0,0,7,0" VerticalAlignment="Center" />
+              <TextBlock Text="Tính toán (F5)" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Border Style="{StaticResource Cad.ToolSeparator}" Margin="10,0" />
+          <TextBlock Text="BỐ CỤC" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Cad.Text.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <ComboBox Width="260" Height="30" Style="{StaticResource Cad.ComboBox}" MaxDropDownHeight="520" AutomationProperties.Name="Bố cục làm việc" ToolTip="Chọn bố cục theo bước làm việc (thay cho các tab cũ)" SelectedValuePath="Tag" SelectedValue="{Binding ActiveModule, Mode=TwoWay}">
+            <ComboBoxItem Style="{StaticResource Cad.ComboGroupHeader}" Content="MÔ HÌNH KẾT CẤU" />
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="1. Hình học">
+              <FrameworkElement.Tag>
+                <system:Int32 xmlns:system="clr-namespace:System;assembly=System.Private.CoreLib">1</system:Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="2. Tiết diện &amp; Vật liệu">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">2</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="3. Tải trọng &amp; Tổ hợp">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">3</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboGroupHeader}" Content="PHÂN TÍCH" />
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="4. Lời giải FEM">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">4</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="5. Nội lực &amp; Chuyển vị">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">5</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboGroupHeader}" Content="THIẾT KẾ TCVN" />
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="6. Cốt thép dầm / cột / sàn">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">6</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="7. Thuyết minh tính toán">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">7</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboGroupHeader}" Content="MÓNG" />
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="8. Móng cọc">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">8</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="9. Móng băng">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">9</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+            <ComboBoxItem Style="{StaticResource Cad.ComboLayoutItem}" Content="10. Móng đơn">
+              <FrameworkElement.Tag>
+                <Int32 xmlns="clr-namespace:System;assembly=System.Private.CoreLib">10</Int32>
+              </FrameworkElement.Tag>
+            </ComboBoxItem>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Lưu phiên (Ctrl+S)" AutomationProperties.Name="Lưu phiên" Command="{Binding SaveSessionCommand}">
+            <Path Data="{StaticResource SymbolSave}" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.4" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Hoàn tác (Ctrl+Z)" AutomationProperties.Name="Hoàn tác" Command="{Binding UndoCommand}">
+            <Path Data="M5,3 L2,6 L5,9 M2,6 L10,6 A4,4 0 0 1 10,14L7,14" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.4" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Làm lại (Ctrl+Y)" AutomationProperties.Name="Làm lại" Command="{Binding RedoCommand}">
+            <Path Data="M11,3 L14,6 L11,9 M14,6 L6,6 A4,4 0 0 0 6,14L9,14" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.4" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+          </Button>
+          <Border Style="{StaticResource Cad.ToolSeparator}" />
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Đồng bộ hình học phân tích từ mô hình Revit" Command="{Binding RefreshFromRevitCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolRevit}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Stroke="#CBD5E1" Margin="0,0,6,0" />
+              <TextBlock Text="Đồng bộ Revit" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Nạp phiên đã lưu trong tài liệu Revit" Command="{Binding LoadSessionFromRevitCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolImport}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Stroke="#4FD18B" Margin="0,0,6,0" />
+              <TextBlock Text="Nạp phiên" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Tìm phần tử / chẩn đoán lưới FEM" Command="{Binding OpenFinderCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolSearch}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Margin="0,0,6,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="Tìm phần tử" VerticalAlignment="Center" />
+              <Border Background="{StaticResource Cad.Error}" CornerRadius="7" Padding="5,0" Margin="6,0,0,0" VerticalAlignment="Center" Visibility="{Binding HasDiagnostics, Converter={StaticResource BoolToVis}}">
+                <TextBlock FontSize="10" FontWeight="Bold" Foreground="#FFFFFFFF" Text="{Binding DiagnosticsBadgeDisplay}" />
+              </Border>
+            </StackPanel>
+          </Button>
+          <Border Style="{StaticResource Cad.ToolSeparator}" />
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Định nghĩa vật liệu" Command="{Binding DefineMaterialsCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M2,2 L14,2 L14,14 L2,14 M2,8 L8,2 M2,14 L14,2 M8,14 L14,8" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.3" Stroke="{StaticResource Cad.Accent}" Margin="0,0,6,0" />
+              <TextBlock Text="Vật liệu" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" CommandParameter="add_beam" ToolTip="Định nghĩa tiết diện" Command="{Binding OpenSectionModalCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M3,2 L13,2 M3,14 L13,14 M8,2 L8,14" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Stroke="{StaticResource Cad.Accent}" Margin="0,0,6,0" />
+              <TextBlock Text="Tiết diện" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Tổ hợp tải trọng" Command="{Binding DefineLoadCombosCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="M3,4 L13,4 M3,8 L13,8 M3,12 L9,12 M12,10 L12,15 M9.5,12.5 L14.5,12.5" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Stroke="{StaticResource Cad.Accent}" Margin="0,0,6,0" />
+              <TextBlock Text="Tổ hợp" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Border Style="{StaticResource Cad.ToolSeparator}" />
+          <Button Style="{StaticResource Cad.ToolButton}" ToolTip="Xuất thuyết minh tính toán FEM 3D (HTML A4)" Command="{Binding ExportFullCalculationReportCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Path Data="{StaticResource SymbolReport}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.4" Stroke="#FFB35C" Margin="0,0,6,0" />
+              <TextBlock Text="Thuyết minh" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <controls2:HtFemSubToolBar Grid.Row="2" xmlns:controls2="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" />
+    <Grid Row="3">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="42" />
+      </Grid.ColumnDefinitions>
+      <controls3:HtFemInspectorPanel Grid.Column="0" xmlns:controls3="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" Visibility="{Binding IsRightInspectorOpen, Converter={StaticResource BoolToVis}}" />
+      <Grid Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" MinHeight="120" />
+          <RowDefinition MinHeight="26" Height="{Binding BottomDrawerRowHeight, Mode=TwoWay}" />
+        </Grid.RowDefinitions>
+        <controls4:HtFemCanvasViewport xmlns:controls4="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" x:Name="CanvasViewport" Grid.Row="0" />
+        <Grid Row="1">
+          <GridSplitter Height="5" VerticalAlignment="Top" HorizontalAlignment="Stretch" Background="{StaticResource Cad.Border}" Cursor="SizeNS" ShowsPreview="False" Panel.ZIndex="100" Visibility="{Binding IsBottomDockExpanded, Converter={StaticResource BoolToVis}}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type GridSplitter}">
+                <Style.Triggers>
+                  <Trigger Property="UIElement.IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4A5268" />
+                  </Trigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </GridSplitter>
+          <controls5:HtFemSpreadsheetDrawer xmlns:controls5="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" Visibility="{Binding IsBottomDockExpanded, Converter={StaticResource BoolToVis}}" />
+        </Grid>
+      </Grid>
+      <controls6:HtFemToolOptionsPanel Grid.Column="2" xmlns:controls6="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.HTAnalysis.UI.Controls" />
+      <Border Grid.Column="3" Background="#1C1E26" BorderBrush="{StaticResource Cad.Border}" BorderThickness="1,0,0,0">
+        <StackPanel HorizontalAlignment="Center" Margin="0,6,0,0">
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="select" ToolTip="Chọn &amp; lọc (Esc)" AutomationProperties.Name="Chọn" Tag="{Binding IsSelectActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Path Data="M3,3 L8.5,16.5 L10.7,10.7 L16.5,8.5 L3,3" Fill="#4D388BFD" Stroke="#CBD5E1" StrokeThickness="1.2" StrokeLineJoin="Round" />
+            </Canvas>
+          </Button>
+          <Rectangle Width="24" Height="1" Fill="{StaticResource Cad.Border.Input}" Margin="0,4" />
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="column" ToolTip="Cột — chọn điểm / quét lưới trục" AutomationProperties.Name="Vẽ cột" Tag="{Binding IsColumnToolActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Line X1="9" Y1="1" X2="9" Y2="17" Stroke="#6E7388" StrokeThickness="1" StrokeDashArray="2,2" />
+              <Line X1="1" Y1="9" X2="17" Y2="9" Stroke="#6E7388" StrokeThickness="1" StrokeDashArray="2,2" />
+              <Rectangle Canvas.Left="4.5" Canvas.Top="4.5" Width="9" Height="9" Fill="#8FB4FF" Stroke="#FFFFFFFF" StrokeThickness="1.2" />
+            </Canvas>
+          </Button>
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="beam" ToolTip="Dầm — 2 điểm / theo ô / quét lưới trục" AutomationProperties.Name="Vẽ dầm" Tag="{Binding IsBeamToolActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Line X1="3" Y1="15" X2="15" Y2="3" Stroke="#F08A24" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+              <Ellipse Canvas.Left="1" Canvas.Top="13" Width="4" Height="4" Fill="#FFFFFFFF" />
+              <Ellipse Canvas.Left="13" Canvas.Top="1" Width="4" Height="4" Fill="#FFFFFFFF" />
+            </Canvas>
+          </Button>
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="slab" ToolTip="Sàn — chữ nhật / đa giác / theo ô / lỗ mở" AutomationProperties.Name="Vẽ sàn" Tag="{Binding IsSlabToolActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Polygon Points="3,4 15,2 15,14 3,16" Fill="#334FD18B" Stroke="#4FD18B" StrokeThickness="1.3" />
+            </Canvas>
+          </Button>
+          <Rectangle Width="24" Height="1" Fill="{StaticResource Cad.Border.Input}" Margin="0,4" />
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="load" ToolTip="Tải trọng — tải thanh (q) / tải mặt (p)" AutomationProperties.Name="Vẽ tải" Tag="{Binding IsLoadToolActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Line X1="2" Y1="3" X2="16" Y2="3" Stroke="#FFB35C" StrokeThickness="1.3" />
+              <Line X1="4" Y1="3" X2="4" Y2="11" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Polyline Points="2.5,9 4,11 5.5,9" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Line X1="9" Y1="3" X2="9" Y2="11" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Polyline Points="7.5,9 9,11 10.5,9" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Line X1="14" Y1="3" X2="14" Y2="11" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Polyline Points="12.5,9 14,11 15.5,9" Stroke="#FFB35C" StrokeThickness="1.2" />
+              <Line X1="1" Y1="14" X2="17" Y2="14" Stroke="#F08A24" StrokeThickness="2.2" />
+            </Canvas>
+          </Button>
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="support" ToolTip="Gối tựa nút" AutomationProperties.Name="Gối tựa" Tag="{Binding IsSupportActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Polygon Points="9,4 4,12.5 14,12.5" Fill="#55FF5D73" Stroke="#FF5D73" StrokeThickness="1.2" />
+              <Line X1="2" Y1="15" X2="16" Y2="15" Stroke="#FFFFFFFF" StrokeThickness="1.2" />
+            </Canvas>
+          </Button>
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="mesh" ToolTip="Chia lưới vỏ tự động" AutomationProperties.Name="Chia lưới" Tag="{Binding IsMeshActive}" Command="{Binding SelectToolCommand}">
+            <Canvas Width="18" Height="18">
+              <Rectangle Canvas.Left="2" Canvas.Top="2" Width="14" Height="14" Stroke="#CBD5E1" StrokeThickness="1.2" Fill="#26388BFD" />
+              <Line X1="2" Y1="9" X2="16" Y2="9" Stroke="#A0A4B8" StrokeThickness="1" StrokeDashArray="2,2" />
+              <Line X1="9" Y1="2" X2="9" Y2="16" Stroke="#A0A4B8" StrokeThickness="1" StrokeDashArray="2,2" />
+            </Canvas>
+          </Button>
+          <Rectangle Width="24" Height="1" Fill="{StaticResource Cad.Border.Input}" Margin="0,4" />
+          <Button Style="{StaticResource PaletteButtonStyle}" ToolTip="Vật liệu" AutomationProperties.Name="Vật liệu" Command="{Binding DefineMaterialsCommand}">
+            <Path Data="M2,2 L14,2 L14,14 L2,14 M2,8 L8,2 M2,14 L14,2 M8,14 L14,8" Width="16" Height="16" Stretch="Uniform" Stroke="#D0D4E4" StrokeThickness="1.2" />
+          </Button>
+          <Button Style="{StaticResource PaletteButtonStyle}" CommandParameter="add_beam" ToolTip="Tiết diện" AutomationProperties.Name="Tiết diện" Command="{Binding OpenSectionModalCommand}">
+            <Path Data="M3,2 L13,2 M3,14 L13,14 M8,2 L8,14" Width="16" Height="16" Stretch="Uniform" Stroke="#D0D4E4" StrokeThickness="1.4" />
+          </Button>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <uic:StatusFooter Grid.Row="4" StatusText="{Binding StatusMessage}">
+      <FrameworkElement.Style>
+        <Style TargetType="{x:Type uic:StatusFooter}">
+          <Setter Property="uic:StatusFooter.StatusType" Value="Success" />
+          <Style.Triggers>
+            <DataTrigger Value="True" Binding="{Binding HasDiagnostics}">
+              <Setter Property="uic:StatusFooter.StatusType" Value="Error" />
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </FrameworkElement.Style>
+      <uic:StatusFooter.FooterContent>
+        <StackPanel Orientation="Horizontal">
+          <Button Style="{StaticResource Cad.ToolButton}" Height="20" ToolTip="Mở bảng Tìm phần tử / chẩn đoán" Command="{Binding OpenFinderCommand}">
+            <TextBlock Text="Chẩn đoán" FontSize="11" />
+          </Button>
+          <Border Style="{StaticResource Cad.StatusCell}">
+            <TextBlock Text="Đơn vị: kN · m" VerticalAlignment="Center" />
+          </Border>
+          <Border Style="{StaticResource Cad.StatusCell}">
+            <TextBlock Text="TCVN 5574:2018 · 2737:2023" VerticalAlignment="Center" />
+          </Border>
+          <Border Style="{StaticResource Cad.StatusCell}">
+            <TextBlock Text="FEM 3D đàn hồi tuyến tính" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+      </uic:StatusFooter.FooterContent>
+    </uic:StatusFooter>
+    <Grid Row="0" RowSpan="5" Background="#B30F1218" ZIndex="99999" Visibility="{Binding IsCalculatingRebar, Converter={StaticResource BoolToVis}}">
+      <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="440" Background="{StaticResource Cad.Bg.Dialog}" BorderBrush="{StaticResource Cad.Border.Input}" BorderThickness="1" CornerRadius="8" Padding="20,18">
+        <UIElement.Effect>
+          <DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="4" Opacity="0.75" />
+        </UIElement.Effect>
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Path Data="{StaticResource SymbolTrussAnalysis}" Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Cad.Accent}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Cad.Text}" VerticalAlignment="Center" Text="{Binding CalculationTitle}" />
+          </StackPanel>
+          <DockPanel LastChildFill="True" Margin="0,0,0,8">
+            <TextBlock DockPanel.Dock="Right" FontSize="12.5" FontWeight="Bold" Foreground="#5FA8FF" VerticalAlignment="Center" Text="{Binding CalculationProgressPercent, StringFormat='{}{0:F0}%'}" />
+            <TextBlock FontSize="11" Foreground="{StaticResource Cad.Text.Section}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0" Text="{Binding CalculationStatusText}" />
+          </DockPanel>
+          <ProgressBar Height="6" Minimum="0" Maximum="100" Background="{StaticResource Cad.Bg.Input}" Foreground="{StaticResource Cad.Primary}" BorderThickness="0" Value="{Binding CalculationProgressPercent}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type ProgressBar}">
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ProgressBar}">
+                      <Border Background="{TemplateBinding Control.Background}" CornerRadius="3">
+                        <Grid Name="PART_Track">
+                          <Rectangle Name="PART_Indicator" Fill="{TemplateBinding Control.Foreground}" HorizontalAlignment="Left" RadiusX="3" RadiusY="3" />
+                        </Grid>
+                      </Border>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </FrameworkElement.Style>
+          </ProgressBar>
+          <DockPanel Margin="0,12,0,0" Visibility="{Binding IsAnalysisCancellable, Converter={StaticResource BoolToVis}}">
+            <Button DockPanel.Dock="Right" Content="Hủy tính toán" Style="{StaticResource Cad.Button}" MinWidth="110" ToolTip="Dừng sau trường hợp tải đang giải (Esc)" Command="{Binding CancelAnalysisCommand}" />
+            <TextBlock Text="Bộ giải chạy nền — có thể hủy giữa các trường hợp tải." FontSize="11" Foreground="{StaticResource Cad.Text.Muted}" VerticalAlignment="Center" />
+          </DockPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</local:BaseWindow>

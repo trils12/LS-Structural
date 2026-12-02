@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Beam.FromCad.JoinCollinearBeamsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:ModelingStrings.JoinCollinearBeams_NiDmCngPhng}" SizeToContent="WidthAndHeight" MinWidth="380" ResizeMode="NoResize" Background="{StaticResource FooterBgBrush}" xmlns:fromcad="clr-namespace:HtStructural.Addin.Features.Modeling.Beam.FromCad">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="RadioStyle" TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="0,8,0,8" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="DescriptionStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A0A0A0" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Margin" Value="20,0,0,12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style x:Key="ButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinWidth" Value="90" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" Padding="16,12">
+      <TextBlock Text="{x:Static loc:ModelingStrings.JoinCollinearBeams_ChnChNiDm}" Foreground="#FFFFFFFF" FontSize="{StaticResource FontSizeLarge}" FontWeight="SemiBold" />
+    </Border>
+    <StackPanel Grid.Row="1" Margin="20,16,20,0">
+      <RadioButton Name="SameSectionRadio" Style="{StaticResource RadioStyle}" IsChecked="True" GroupName="JoinMode">
+        <TextBlock Text="{x:Static loc:ModelingStrings.JoinCollinearBeams_NiDmCngTitDin}" FontWeight="Medium" />
+      </RadioButton>
+      <TextBlock Style="{StaticResource DescriptionStyle}">Chỉ nối các dầm có cùng Family Type với nhau. Các dầm khác tiết diện sẽ không được nối.</TextBlock>
+      <RadioButton Name="DifferentSectionRadio" Style="{StaticResource RadioStyle}" GroupName="JoinMode">
+        <TextBlock Text="{x:Static loc:ModelingStrings.JoinCollinearBeams_NiDmKhcTitDinChnHLnNht}" FontWeight="Medium" />
+      </RadioButton>
+      <TextBlock Style="{StaticResource DescriptionStyle}">Nối các dầm cùng phương bất kể tiết diện. Dầm mới sẽ sử dụng tiết diện có chiều cao h lớn nhất trong chuỗi.</TextBlock>
+    </StackPanel>
+    <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" Padding="16,12">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="CancelButton" Content="{x:Static loc:ModelingStrings.JoinCollinearBeams_Hy}" Style="{StaticResource ButtonStyle}" Background="{StaticResource SidebarBgBrush}" Margin="0,0,10,0" Click="K6UF0H3Juq" />
+        <Button Name="OkButton" Content="{x:Static loc:ModelingStrings.JoinCollinearBeams_ChnDm}" Style="{StaticResource ButtonStyle}" Click="u4EFXRWZqJ" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Annotation.Dimension.Beam.AutoDimTagRebarDam.AutoDimRebarWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ctrl="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Auto Dim &amp; Tag Beam Section" SizeToContent="WidthAndHeight" MinWidth="240" ResizeMode="CanResize" xmlns:autodimtagrebardam="clr-namespace:HtStructural.Addin.Features.Annotation.Dimension.Beam.AutoDimTagRebarDam">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="1" Margin="10">
+      <Expander Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTSettings}" IsExpanded="True">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTTemplate}" Grid.Column="0">
+            <StackPanel Margin="5">
+              <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TnTemplate}" Margin="0,0,0,2" />
+              <TextBox Margin="0,0,0,5" Text="{Binding SelectedConfigName, UpdateSourceTrigger=PropertyChanged}" />
+              <WrapPanel Margin="0,0,0,5">
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_Thm}" Margin="0,0,3,0" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebar_ToTemplateMi}" Command="{Binding AddConfigCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_CpNht}" Margin="0,0,3,0" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebar_LuCiTHinTi}" Command="{Binding SaveSettingsCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_Xa}" Padding="8,2" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebar_XaTemplateAngChn}" Command="{Binding DeleteConfigCommand}" />
+              </WrapPanel>
+              <WrapPanel Margin="0,0,0,5">
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_TiVo}" Width="55" Margin="0,0,3,0" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebar_ImportTFileJson}" Command="{Binding ImportConfigCommand}" />
+                <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_Xut}" Width="45" ToolTip="Export ra file .json" Command="{Binding ExportConfigCommand}" />
+              </WrapPanel>
+              <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_ThitLp}" Margin="0,5,0,2" />
+              <ListBox Height="150" Margin="0,0,0,5" ItemsSource="{Binding SavedConfigs}" SelectedItem="{Binding SelectedConfigItem, Mode=TwoWay}" />
+              <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,10">
+                <Button Content="Up" Width="70" Margin="0,0,5,0" Command="{Binding MoveUpCommand}" />
+                <Button Content="Down" Width="70" Command="{Binding MoveDownCommand}" />
+              </WrapPanel>
+              <Separator Margin="0,5,0,5" />
+              <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TyChnThcHin}" FontWeight="Bold" Margin="0,0,0,5" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_ToDim}" Margin="0,2" IsChecked="{Binding IsCreateDim}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_TagThpCh}" Margin="0,2" IsChecked="{Binding IsCreateMainTag}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_TagThpAi}" Margin="0,2" IsChecked="{Binding IsCreateStirrupTag}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_TagThpGi}" Margin="0,2" IsChecked="{Binding IsCreateSideTag}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_ToCao}" Margin="0,2" IsChecked="{Binding IsCreateSpotElevation}" />
+              <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_ToNtCt}" Margin="0,2" IsChecked="{Binding IsCreateBreakLine}" />
+              <ToggleButton Name="DetailToggle" IsChecked="True" Content="{x:Static loc:DetailingStrings.AutoDimRebar_CiTChiTit}" Style="{DynamicResource ToggleButtonStyle}" HorizontalAlignment="Stretch" Height="32" Margin="0,5,0,0" VerticalContentAlignment="Center" ToolTip="{x:Static loc:DetailingStrings.AutoDimRebar_HinnPanelCiTChiTitBnPhi}" />
+              <Separator Margin="0,10,0,5" />
+              <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_ThcHin}" Height="30" Margin="0,0,0,5" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding ExecuteCommand}" />
+              <Button Content="{x:Static loc:DetailingStrings.AutoDimRebar_Ng}" Height="25" Margin="0,5,0,0" Command="{Binding CloseCommand}" />
+            </StackPanel>
+          </GroupBox>
+          <DockPanel Grid.Column="1" LastChildFill="True" Margin="10,0,0,0" Visibility="{Binding IsChecked, ElementName=DetailToggle, Converter={StaticResource BoolToVis}}">
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static loc:DetailingStrings.AutoDimRebar_CiTMtCtDm}" FontWeight="Bold" FontSize="{StaticResource FontSizeLarge}" Margin="0,0,0,10" />
+            <GroupBox DockPanel.Dock="Top" Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTChung}" Margin="0,0,0,10" Padding="5">
+              <StackPanel>
+                <DockPanel Margin="0,5">
+                  <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_ThMc}" Width="80" VerticalAlignment="Center" />
+                  <Button Content="..." Width="25" Height="25" DockPanel.Dock="Right" Margin="5,0,0,0" Command="{Binding BrowseConfigFolderCommand}" />
+                  <TextBox IsReadOnly="True" Height="25" VerticalContentAlignment="Center" Text="{Binding ConfigFolderPath}" ToolTip="{Binding ConfigFolderPath}" />
+                </DockPanel>
+                <DockPanel Margin="0,5">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="10" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TLView}" Width="80" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding ViewScale}" />
+                    </DockPanel>
+                    <DockPanel Grid.Column="2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_ChnSheet}" Width="80" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheet}" />
+                    </DockPanel>
+                  </Grid>
+                </DockPanel>
+              </StackPanel>
+            </GroupBox>
+            <StackPanel>
+              <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTDim}" Padding="5" Margin="0,0,0,5">
+                <StackPanel Orientation="Horizontal">
+                  <DockPanel Margin="0,5,15,5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KiuDim}" Width="80" VerticalAlignment="Center" />
+                    <ComboBox DisplayMemberPath="DisplayName" Width="200" Height="25" ItemsSource="{Binding DimensionTypes}" SelectedItem="{Binding SelectedDimensionType}" />
+                  </DockPanel>
+                  <DockPanel Margin="0,5,15,5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KcchXMm}" Width="90" VerticalAlignment="Center" />
+                    <TextBox Width="60" Height="25" VerticalContentAlignment="Center" Text="{Binding DimOffsetXMM}" />
+                  </DockPanel>
+                  <DockPanel Margin="0,5,0,5">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KcchYMm}" Width="90" VerticalAlignment="Center" />
+                    <TextBox Width="60" Height="25" VerticalContentAlignment="Center" Text="{Binding DimOffsetYMM}" />
+                  </DockPanel>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTTag}" Padding="5" Margin="0,0,0,5">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0">
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagL}" Width="85" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedTagType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagAiP}" Width="85" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedStirrupTagType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagAiT}" Width="85" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedLeftStirrupTagType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagChm}" Width="85" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding MultiRebarTagTypes}" SelectedItem="{Binding SelectedMultiRebarTagType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagGcCng}" Width="85" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Height="25" ItemsSource="{Binding TagTypes}" SelectedItem="{Binding SelectedSameLayerTagType}" />
+                    </DockPanel>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KcchTag}" Width="95" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding TagOffsetMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KcchAiX}" Width="95" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding StirrupTagOffsetMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_OffsetYTagAi}" Width="95" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding StirrupTagOffsetYMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_OffYAiNgang}" Width="95" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding CrosstieTagOffsetYMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_OffYAiNg}" Width="95" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding VerticalCrosstieTagOffsetYMM}" />
+                    </DockPanel>
+                  </StackPanel>
+                  <StackPanel Grid.Column="4">
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_DiVaiTag}" Width="90" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding StirrupTagShoulderLengthMM}" />
+                    </DockPanel>
+                    <CheckBox Content="{x:Static loc:DetailingStrings.AutoDimRebar_TagAiBnTri}" Margin="0,5,0,5" IsChecked="{Binding IsStirrupTagLeft}" />
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="MRA Offset Y: " Width="90" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding MraOffsetYMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="MRA Lớp 2 Y: " Width="90" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding MraInsideOffsetYMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_TagGcCngY}" Width="90" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding StrengtheningTagOffsetYMM}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                      <TextBlock Text="Offset Y Thép d.hông:" Width="120" VerticalAlignment="Center" />
+                      <TextBox Height="25" VerticalContentAlignment="Center" Text="{Binding SideRebarOffsetYMM}" />
+                    </DockPanel>
+                  </StackPanel>
+                </Grid>
+              </GroupBox>
+              <GroupBox Header="{x:Static loc:DetailingStrings.AutoDimRebar_CiTChiTit_1}" Padding="5">
+                <StackPanel Orientation="Horizontal">
+                  <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_NtCtSn}" FontWeight="Bold" Margin="0,0,0,5" />
+                    <DockPanel Margin="0,5">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KiuFamily}" Width="80" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Width="200" Height="25" ItemsSource="{Binding BreakLineTypes}" SelectedItem="{Binding SelectedBreakLineType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,5">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KcchMm}" Width="80" VerticalAlignment="Center" />
+                      <TextBox Width="60" Height="25" VerticalContentAlignment="Center" Text="{Binding BreakLineOffsetMM}" />
+                    </DockPanel>
+                  </StackPanel>
+                  <StackPanel>
+                    <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_CaoMtCt}" FontWeight="Bold" Margin="0,0,0,5" />
+                    <DockPanel Margin="0,5">
+                      <TextBlock Text="{x:Static loc:DetailingStrings.AutoDimRebar_KiuCao}" Width="80" VerticalAlignment="Center" />
+                      <ComboBox DisplayMemberPath="DisplayName" Width="200" Height="25" ItemsSource="{Binding SpotElevationTypes}" SelectedItem="{Binding SelectedSpotElevationType}" />
+                    </DockPanel>
+                    <DockPanel Margin="0,5">
+                      <TextBlock Text="Offset X (mm): " Width="80" VerticalAlignment="Center" />
+                      <TextBox Width="60" Height="25" VerticalContentAlignment="Center" Text="{Binding SpotElevationOffsetXMM}" />
+                    </DockPanel>
+                  </StackPanel>
+                </StackPanel>
+              </GroupBox>
+            </StackPanel>
+          </DockPanel>
+        </Grid>
+      </Expander>
+    </StackPanel>
+    <ctrl:StatusFooter Grid.Row="2" StatusText="{x:Static loc:DetailingStrings.AutoDimRebar_SnSng}" StatusType="Info" />
+  </Grid>
+</uicore:BaseWindow>

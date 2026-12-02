@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.Foundation.ModelBeTongLot.ModelBeTongLotWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Title="Tạo Bê Tông Lót" Height="600" Width="900" WindowStartupLocation="CenterScreen" xmlns:modelbetonglot="clr-namespace:HtStructural.Addin.Features.Modeling.Foundation.ModelBeTongLot">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Control.Background>
+    <SolidColorBrush Color="{DynamicResource BodyBgColor}" />
+  </Control.Background>
+  <Grid Background="{StaticResource BodyBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <controls:HeaderPanel Grid.Row="0" Title="Tạo Bê Tông Lót Móng, Dầm" Subtitle="Quét chọn cấu kiện -&gt; Điều chỉnh khoảng lùi -&gt; Áp dụng">
+      <Control.Background>
+        <SolidColorBrush Color="{DynamicResource WindowBgColor}" />
+      </Control.Background>
+    </controls:HeaderPanel>
+    <Grid Row="1" Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="230" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="250" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" CornerRadius="4" Padding="10" Margin="0,0,10,0">
+        <Border.Background>
+          <SolidColorBrush Color="{DynamicResource WindowBgColor}" />
+        </Border.Background>
+        <StackPanel>
+          <TextBlock Text="Thông số Lớp Lót" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10" />
+          <Button Content="Chọn Cấu Kiện" Style="{StaticResource PrimaryButtonStyle}" Height="32" Margin="0,0,0,15" ToolTip="Ẩn cửa sổ và quét lại vùng móng/dầm trong bản vẽ." Command="{Binding PickObjectsCommand}" />
+          <TextBlock Text="Loại sàn bê tông lót:" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,2" />
+          <ComboBox DisplayMemberPath="Name" Margin="0,0,0,10" ItemsSource="{Binding FloorTypes}" SelectedItem="{Binding SelectedFloorType, Mode=TwoWay}" />
+          <TextBlock Text="Offset mỗi bên (mm):" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,2" />
+          <controls2:NumericUpDown xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Minimum="0" Maximum="1000" Value="{Binding OffsetValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <TextBlock Text="Cắt nhanh lót theo:" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,20,0,5" />
+          <TextBlock Text="Bỏ qua lót nếu cạnh dầm nhỏ hơn (mm):" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,2" />
+          <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <controls2:NumericUpDown Minimum="0" Maximum="5000" Margin="0,0,5,0" Value="{Binding AutoTrimThreshold, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" />
+            <Button Grid.Column="1" Content="Cắt Auto" Style="{StaticResource AccentButtonStyle}" Padding="10,0" Height="26" ToolTip="Tự động hủy lót đối với các cạnh bề rộng dầm thỏa mãn điều kiện nhỏ hơn con số bên cạnh." Command="{Binding AutoTrimCommand}" />
+          </Grid>
+          <CheckBox Content="Cạnh Dầm" Margin="0,10,0,0" Foreground="{StaticResource TextSecondaryBrush}" IsChecked="{Binding IsPickBeamAllowed}" />
+          <CheckBox Content="Cạnh Móng" Margin="0,5,0,0" Foreground="{StaticResource TextSecondaryBrush}" IsChecked="{Binding IsPickFoundationAllowed}" />
+          <CheckBox Content="Lưới Trục" Margin="0,5,0,0" Foreground="{StaticResource TextSecondaryBrush}" IsChecked="{Binding IsPickGridAllowed}" />
+          <TextBlock Text="* Nhấp hình đồ thị ở khung vẽ phải để bật/tắt nới lót." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,15,0,0" FontStyle="Italic" FontSize="11" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Background="#1A1D24" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True" Margin="0,0,10,0">
+        <Grid>
+          <Border Background="#00FFFFFF" MouseWheel="PHSe0ytcxpe" MouseLeftButtonDown="Fmoe0WglEGr" MouseLeftButtonUp="zHwe08LTegT" MouseMove="qxne05kx9bi">
+            <Canvas Name="DrawingCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFFFF">
+              <UIElement.RenderTransform>
+                <TransformGroup>
+                  <ScaleTransform x:Name="CanvasScaleTransform" ScaleX="1" ScaleY="1" />
+                  <TranslateTransform x:Name="KvXe0Asfj5p" X="0" Y="0" />
+                </TransformGroup>
+              </UIElement.RenderTransform>
+            </Canvas>
+          </Border>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="5,5,5,5">
+        <Border.Background>
+          <SolidColorBrush Color="{DynamicResource WindowBgColor}" />
+        </Border.Background>
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Cấu kiện tìm thấy:" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="5,5,0,10" />
+          <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" Background="#00FFFFFF" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding TargetSections}">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Width="30">
+                <DataGridColumn.HeaderTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="Đổ" Foreground="{StaticResource TextSecondaryBrush}" />
+                  </DataTemplate>
+                </DataGridColumn.HeaderTemplate>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="Loại" IsReadOnly="True" Width="45" Binding="{Binding Category}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Tiết Diện" IsReadOnly="True" Width="*" Binding="{Binding SectionName}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="SL" IsReadOnly="True" Width="25" Binding="{Binding Count}">
+                <DataGridBoundColumn.ElementStyle>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                    <Setter Property="HorizontalAlignment" Value="Center" />
+                  </Style>
+                </DataGridBoundColumn.ElementStyle>
+              </DataGridTextColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Hủy" Style="{StaticResource DangerButtonStyle}" Width="100" Margin="0,0,10,0" Command="{Binding CancelCommand}" />
+        <Button Content="Áp Dụng" Style="{StaticResource SuccessButtonStyle}" Width="120" Command="{Binding ApplyCommand}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

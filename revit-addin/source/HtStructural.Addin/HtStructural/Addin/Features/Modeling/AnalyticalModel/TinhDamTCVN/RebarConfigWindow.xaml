@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN.RebarConfigWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN" xmlns:local_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.RC_Title}" Height="700" Width="1100" WindowStartupLocation="CenterOwner" xmlns:tinhdamtcvn="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhDamTCVN">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12,8,12,8">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,0,0,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12">
+          <Run Text="Mục đích kết hợp:" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" /> <Run Text=" Quét các Bề Rộng Dầm thực tế từ mô hình (ví dụ 200, 220, 300, 400, 1000mm) để thiết lập số thanh Thép Dọc (CS, L1, L2, L3) và các lựa chọn Thép Đai (Số nhánh, ĐK đai, Bước đai gối/nhịp). Thuật toán sẽ tự động chọn phương án kinh tế nhất." /></TextBlock>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <Button Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,0,8,0" FontWeight="Bold" Command="{Binding ScanModelBeamWidthsCommand}">
+            <TextBlock Text="🔍 Quét Bề Rộng Dầm Từ Mô Hình" />
+          </Button>
+          <Button Style="{StaticResource DefaultButtonStyle}" Padding="12,6" Command="{Binding ResetDefaultCommand}">
+            <TextBlock Text="Khôi Phục Dải Chuẩn TCVN" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="6.8*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="3.2*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="1*" />
+          <RowDefinition Height="10" />
+          <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+              <TextBlock Text="1. BẢNG QUY TẮC THÉP DỌC (SỐ CÂY MỖI LỚP THEO BỀ RỘNG B)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" />
+              <TextBlock Text="(CS = Góc, L1 = Kẹp giữa, L2 = Lớp 2)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" HorizontalAlignment="Right" />
+            </DockPanel>
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" RowHeaderWidth="0" ItemsSource="{Binding LongitudinalRules}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Bề rộng (b)" Width="95" FontWeight="SemiBold" Binding="{Binding MinWidthStr, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bmin" Width="55" Binding="{Binding MinB, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bmax" Width="55" Binding="{Binding MaxB, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="CS (Chủ)" Width="75" FontWeight="Bold" Binding="{Binding AllowedCS, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="L1 (Kẹp giữa)" Width="85" Binding="{Binding L1_Count, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="L2 (Lớp 2)" Width="75" Binding="{Binding L2_Count, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="L3 (Lớp 3)" Width="75" Binding="{Binding L3_Count, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Ghi chú cấu tạo" Width="1*" Binding="{Binding Note, UpdateSourceTrigger=PropertyChanged}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Border>
+        <Border Grid.Row="2" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+              <TextBlock Text="2. BẢNG QUY TẮC THÉP ĐAI (THEO BỀ RỘNG B)" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" />
+              <TextBlock Text="✓ Không cố định 1 kiểu: Tự động chọn nhánh &amp; bước đai kinh tế nhất" Foreground="#10B981" FontWeight="SemiBold" FontSize="11" HorizontalAlignment="Right" />
+            </DockPanel>
+            <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" RowHeaderWidth="0" ItemsSource="{Binding StirrupRules}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Bề rộng (b)" Width="95" FontWeight="SemiBold" Binding="{Binding MinWidthStr, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bmin" Width="55" Binding="{Binding MinB, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bmax" Width="55" Binding="{Binding MaxB, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Số nhánh cho phép" Width="110" FontWeight="Bold" Binding="{Binding AllowedLegs, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="ĐK đai (d)" Width="85" Binding="{Binding AllowedDiameters, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bước đai Gối (a)" Width="110" Binding="{Binding SupportSpacings, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Bước đai Nhịp (a)" Width="110" Binding="{Binding MidSpacings, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Nguyên tắc chọn đai của Tool" Width="1*" Binding="{Binding RuleLogic, UpdateSourceTrigger=PropertyChanged}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Border>
+      </Grid>
+      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,4,0">
+          <Border Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+            <StackPanel>
+              <Border Background="{StaticResource PrimaryBrush}" CornerRadius="3,3,0,0" Padding="8,6">
+                <TextBlock Text="ĐƯỜNG KÍNH THÉP DỌC CHO PHÉP (d)" FontWeight="Bold" Foreground="#FFFFFFFF" FontSize="11" />
+              </Border>
+              <ItemsControl Margin="8" ItemsSource="{Binding AvailableLongRebars}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <CheckBox Margin="0,3,10,3" FontWeight="SemiBold" Content="{Binding Label}" IsChecked="{Binding IsSelected}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+          <Border Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+            <StackPanel>
+              <Border Background="{StaticResource PrimaryBrush}" CornerRadius="3,3,0,0" Padding="8,6">
+                <TextBlock Text="QUY TẮC GHÉP THÉP DỌC" FontWeight="Bold" Foreground="#FFFFFFFF" FontSize="11" />
+              </Border>
+              <StackPanel Margin="10,8">
+                <CheckBox Content="Lớp 1 đầy số cây mới chuyển sang Lớp 2" Margin="0,0,0,8" FontWeight="SemiBold" IsChecked="{Binding FillL1BeforeL2}" />
+                <CheckBox Content="Đồng bộ thép chủ (CS) qua các nhịp dầm" Margin="0,0,0,10" IsChecked="{Binding EqualSupportReinforcement}" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="C/lệch đ/kính trong 1 thớ (mm):" VerticalAlignment="Center" />
+                  <TextBox Grid.Column="1" Width="50" HorizontalContentAlignment="Center" Text="{Binding MaxDiameterDiffInLayer, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="C/lệch đ/kính giữa các thớ (mm):" VerticalAlignment="Center" />
+                  <TextBox Grid.Column="1" Width="50" HorizontalContentAlignment="Center" Text="{Binding MaxDiameterDiffBetweenLayers, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <RadioButton GroupName="RAd" Content="ĐK tăng cường ≤ ĐK chạy suốt" Margin="0,0,0,6" IsChecked="{Binding NotAllowBiggerAddRebar}" />
+                <RadioButton GroupName="RAd" Content="ĐK tăng cường có thể &gt; ĐK chạy suốt" IsChecked="{Binding AllowBiggerAddRebar}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+            <StackPanel>
+              <Border Background="{StaticResource PrimaryBrush}" CornerRadius="3,3,0,0" Padding="8,6">
+                <TextBlock Text="TIÊU CHUẨN &amp; KIỂM TOÁN TCVN" FontWeight="Bold" Foreground="#FFFFFFFF" FontSize="11" />
+              </Border>
+              <StackPanel Margin="10,8">
+                <CheckBox Content="Tự động kiểm tra nứt (acrc ≤ 0.3mm)" Margin="0,0,0,8" FontWeight="SemiBold" IsChecked="{Binding AutoCheckCrack}" />
+                <CheckBox Content="Cấu tạo kháng chấn (đai dày đầu dầm 2h)" Margin="0,0,0,10" IsChecked="{Binding IsSeismicDetailing}" />
+                <Grid Margin="0,0,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Mác thép đai (Rsw):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <TextBlock Grid.Column="1" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Text="{Binding StirrupGradeDisplay}" />
+                </Grid>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="{StaticResource FooterBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,10" Margin="-12,10,-12,-8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontStyle="Italic" Text="{Binding StatusMessage}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Mặc Định" Style="{StaticResource DangerButtonStyle}" Margin="0,0,8,0" Padding="14,6" Command="{Binding ResetDefaultCommand}" />
+          <Button Content="Lưu Cấu Hình" Style="{StaticResource PrimaryButtonStyle}" Padding="18,6" FontWeight="Bold" Command="{Binding SaveCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</local_core:BaseWindow>

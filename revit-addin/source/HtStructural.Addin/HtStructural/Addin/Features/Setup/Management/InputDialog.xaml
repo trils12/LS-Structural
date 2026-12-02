@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.Setup.Management.InputDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="Input" SizeToContent="WidthAndHeight" ResizeMode="NoResize" xmlns:management="clr-namespace:HtStructural.Addin.Features.Setup.Management">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="15">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Label Name="lblPrompt" Grid.Row="0" Content="Prompt" />
+    <TextBox Name="txtResponse" Grid.Row="1" MinWidth="250" KeyDown="kFL755yCVI" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button Name="btnOk" Content="OK" IsDefault="True" Padding="10,5" Click="BNI78j9hKg" />
+      <Button Content="Cancel" IsCancel="True" Padding="10,5" Margin="5,0,0,0" />
+    </StackPanel>
+  </Grid>
+</uicore:BaseWindow>

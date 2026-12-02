@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<uicore:BaseWindow x:Class="HtStructural.Addin.Features.ViewSheet.View.FloorFilterLegend.FloorFilterLegendWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:uicore="clr-namespace:HtStructural.Addin.UI.Core" xmlns:loc="clr-namespace:HtStructural.Addin.Localization" Title="{x:Static loc:GeneralStrings.FloorLegend_Title}" Height="720" Width="1280" WindowStartupLocation="CenterScreen" xmlns:floorfilterlegend="clr-namespace:HtStructural.Addin.Features.ViewSheet.View.FloorFilterLegend">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="0">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="380" />
+    </Grid.ColumnDefinitions>
+    <DataGrid Name="floorsDataGrid" Grid.Column="0" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" SelectionMode="Extended" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="#00FFFFFF">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Floor Type" IsReadOnly="True" Width="130" Binding="{Binding FloorTypeName}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,0" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="Level" IsReadOnly="True" Width="90" Binding="{Binding LevelName}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,0" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="Offset" IsReadOnly="True" Width="60" Binding="{Binding HeightOffsetMM, StringFormat=F0}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,0" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTemplateColumn Header="Pattern" Width="160">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox DisplayMemberPath="Name" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Padding="3,0" Margin="2" ItemsSource="{Binding AvailablePatterns}" SelectedItem="{Binding SelectedPattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Màu Hatch" Width="130">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Padding="3,0" Margin="2" ItemsSource="{Binding AvailableColors}" SelectedItem="{Binding SelectedColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                      <Rectangle Width="16" Height="16" Stroke="#FF000000" StrokeThickness="0.5" Margin="0,0,5,0" Fill="{Binding Brush}" />
+                      <TextBlock Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Text="{Binding Name}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Preview" Width="70">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Rectangle Width="50" Height="24" Stroke="{StaticResource BorderDarkBrush}" StrokeThickness="0.5" Fill="{Binding PreviewBrush}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Tạo Filter?">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <TextBlock Text="Tạo Filter?" Margin="5,0" />
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding IsFilterEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Click="zPKEGWP4n5" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Filter Name" IsReadOnly="True" Width="*" FontStyle="Italic" Binding="{Binding FilterName}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="5,0" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <Border Grid.Column="1" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" BorderThickness="1,0,0,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="12,12,12,6">
+          <StackPanel>
+            <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderDarkBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="QUẢN LÝ CẤU HÌNH (TEMPLATE)" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                <TextBlock Text="Tên cấu hình:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ComboBox Name="cbSavedConfigs" Grid.Column="0" MinHeight="30" IsEditable="True" Margin="0,0,6,0" SelectionChanged="NMYE3wL4dG" />
+                  <Button Name="btnSaveConfig" Grid.Column="1" Content="Lưu cấu hình" Style="{DynamicResource PrimaryButtonStyle}" Padding="14,5" MinHeight="30" ToolTip="Lưu toàn bộ cài đặt và bảng gán mẫu Hatch vào cấu hình này" Click="MRTEZ9PtnF" />
+                </Grid>
+                <Grid Margin="0,0,0,2">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Button Name="btnLoadConfig" Grid.Column="0" Content="Nạp lại" Style="{DynamicResource DefaultButtonStyle}" Margin="0,0,3,0" Padding="0,5" ToolTip="Nạp cài đặt từ cấu hình đang chọn" Click="tMhEPI4U9B" />
+                  <Button Name="btnDeleteConfig" Grid.Column="1" Content="Xóa" Style="{DynamicResource DefaultButtonStyle}" Margin="2,0,2,0" Padding="0,5" ToolTip="Xóa cấu hình đang chọn" Click="XtuER6nKLy" />
+                  <Button Name="btnImportConfig" Grid.Column="2" Content="Nhập" Style="{DynamicResource DefaultButtonStyle}" Margin="2,0,2,0" Padding="0,5" ToolTip="Nhập cấu hình từ file .json" Click="KIbEJhXeO0" />
+                  <Button Name="btnExportConfig" Grid.Column="3" Content="Xuất" Style="{DynamicResource DefaultButtonStyle}" Margin="3,0,0,0" Padding="0,5" ToolTip="Xuất cấu hình ra file .json" Click="kDgEDQnlw1" />
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderDarkBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="THIẾT LẬP FILTER &amp; GỘP SÀN" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                <TextBlock Text="Phương thức gộp danh sách sàn:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <StackPanel Margin="0,0,0,10">
+                  <RadioButton Name="rbGroupTypeLevelOffset" Content="1. Lấy Loại sàn + Tầng + Chênh code" IsChecked="True" Margin="0,0,0,4" Checked="JwtE9opsiH" />
+                  <RadioButton Name="rbGroupTypeOffset" Content="2. Chỉ lấy Loại sàn + Chênh code" Checked="JwtE9opsiH" />
+                </StackPanel>
+                <TextBlock Text="Quy cách đặt tên Filter:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBox Name="txtFilterNameTpl" MinHeight="28" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" Margin="0,0,0,8" />
+                <TextBlock Text="Quy cách tên View Legend:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBox Name="txtLegendNameTpl" MinHeight="28" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" Margin="0,0,0,10" />
+                <TextBlock Text="Áp dụng Filter vào View:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <CheckBox Name="chkActiveView" Content="{x:Static loc:GeneralStrings.FloorLegend_ActiveView}" IsChecked="True" Margin="0,0,0,4" />
+                <Grid Margin="0,2,0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Name="chkApplyToView" Grid.Column="0" Content="{x:Static loc:GeneralStrings.FloorLegend_ApplyToView}" VerticalAlignment="Center" />
+                  <ComboBox Name="cbViews" Grid.Column="1" DisplayMemberPath="Name" MinHeight="28" IsEnabled="{Binding ElementName=chkApplyToView, Path=IsChecked}" />
+                </Grid>
+                <Grid Margin="0,2,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Name="chkViewTemplate" Grid.Column="0" Content="View Template" VerticalAlignment="Center" />
+                  <ComboBox Name="cbViewTemplates" Grid.Column="1" DisplayMemberPath="Name" MinHeight="28" IsEnabled="{Binding ElementName=chkViewTemplate, Path=IsChecked}" />
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderDarkBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="CÀI ĐẶT VIEW LEGEND" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                <TextBlock Text="Đồng bộ từ View Legend mẫu:" Margin="0,0,0,4" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ComboBox Name="cbSourceLegendViews" Grid.Column="0" MinHeight="28" DisplayMemberPath="Name" Margin="0,0,6,0" />
+                  <Button Name="btnSyncFromLegend" Grid.Column="1" Content="Đọc Mẫu Hatch" Style="{DynamicResource DefaultButtonStyle}" Padding="12,4" MinHeight="28" Click="s6tEhOJMT4" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Kích thước ô (R x C):" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <Grid Column="1">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Name="txtLegendBoxWidth" Grid.Column="0" Text="150" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" MinHeight="28" />
+                    <TextBlock Grid.Column="1" Text="x" VerticalAlignment="Center" Margin="5,0" />
+                    <TextBox Name="txtLegendBoxHeight" Grid.Column="2" Text="50" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" MinHeight="28" />
+                  </Grid>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Khoảng cách ô:" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <TextBox Name="txtLegendBoxSpacing" Grid.Column="1" Text="50" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" MinHeight="28" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Kiểu Text ghi chú:" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <ComboBox Name="cbLegendTextTypes" Grid.Column="1" DisplayMemberPath="Name" MinHeight="28" />
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Khoảng cách chữ:" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <TextBox Name="txtLegendTextOffset" Grid.Column="1" Text="20" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" MinHeight="28" />
+                </Grid>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="145" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="Tỉ lệ View (1:X):" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  <TextBox Name="txtLegendScale" Grid.Column="1" Text="10" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource BorderDarkBrush}" Padding="5,2" MinHeight="28" />
+                </Grid>
+                <CheckBox Name="chkCreateLegend" Content="{x:Static loc:GeneralStrings.FloorLegend_CreateLegendCheck}" IsChecked="True" Margin="0,0,0,4" />
+                <ComboBox Name="cbLegendViews" DisplayMemberPath="Name" MinHeight="28" IsEnabled="{Binding ElementName=chkCreateLegend, Path=IsChecked}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <Grid Row="1" Margin="12,6,12,12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Button Name="btnRefreshPreview" Grid.Row="0" Grid.Column="0" Content="Làm mới Hatch" Margin="0,0,4,8" Style="{DynamicResource DefaultButtonStyle}" Padding="0,7" />
+          <Button Name="btnCreateFilter" Grid.Row="0" Grid.Column="1" Content="Tạo FILTER" Margin="4,0,0,8" Style="{DynamicResource PrimaryButtonStyle}" Padding="0,7" />
+          <Button Name="btnCreateLegend" Grid.Row="1" Grid.Column="0" Content="Tạo LEGEND" Margin="0,0,4,0" Style="{DynamicResource PrimaryButtonStyle}" Padding="0,7" />
+          <Button Name="btnCancel" Grid.Row="1" Grid.Column="1" Content="{x:Static loc:GeneralStrings.FloorLegend_CancelBtn}" Margin="4,0,0,0" Style="{DynamicResource DefaultButtonStyle}" Padding="0,7" />
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</uicore:BaseWindow>

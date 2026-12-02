@@ -1,0 +1,847 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui_core:BaseWindow x:Class="HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhMongCocRobot.TinhMongCocRobotWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:analyticalmodel="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhMongCocRobot" xmlns:tinhmongcoc="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.Tinhmongcoc" xmlns:ui_core="clr-namespace:HtStructural.Addin.UI.Core" xmlns:ui="clr-namespace:HtStructural.Addin.UI.Controls" xmlns:conv="clr-namespace:HtStructural.Addin.UI.Converters" Title="TÍNH MÓNG CỌC (ROBOT STRUCTURAL)" Height="700" Width="1060" WindowStartupLocation="CenterScreen" xmlns:tinhmongcocrobot="clr-namespace:HtStructural.Addin.Features.Modeling.AnalyticalModel.TinhMongCocRobot">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/LSTool;component/UI/Themes/Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{StaticResource WindowBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TabControl Grid.Row="0" Margin="6" SelectionChanged="y8L9qKpsH4w">
+      <TabItem Header="Đầu Vào">
+        <Grid Margin="8" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,8,0">
+            <StackPanel>
+              <GroupBox Header="① Vật Liệu Cọc (tính Pvl)" Margin="0,0,0,6">
+                <StackPanel>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Loại cọc:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding PileTypes}" SelectedItem="{Binding Pile.Type}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Tiết diện cọc:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding PileSections}" SelectedItem="{Binding SelectedPileSection, UpdateSourceTrigger=PropertyChanged}" />
+                  </Grid>
+                  <controls:LabeledTextBox xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" Label="Cạnh/Đường kính d:" Unit="mm" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.Diameter}" />
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Bê tông cọc:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding ConcreteGrades}" SelectedItem="{Binding Pile.ConcreteGrade}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Cốt thép cọc:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding RebarGrades}" SelectedItem="{Binding Pile.RebarGrade}" />
+                  </Grid>
+                  <controls:LabeledTextBox Label="Số thanh thép:" Unit="thanh" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.RebarCount}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Đường kính thép:" Unit="mm" Margin="0,0,0,3" LabelWidth="140" Text="{Binding Pile.RebarDiameter}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="② Tính SCT Cọc" Margin="0,0,0,6">
+                <StackPanel>
+                  <controls:LabeledTextBox Label="Chiều dài cọc L:" Unit="m" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.Length}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Cao độ đỉnh cọc:" Unit="m" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.TopElevation, UpdateSourceTrigger=PropertyChanged}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Cao độ mũi cọc:" Unit="m" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.TipElevation, UpdateSourceTrigger=PropertyChanged}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Hệ số mũi η:" Margin="0,0,0,5" LabelWidth="140" Text="{Binding Pile.EtaFactor}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Phương pháp SCT:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding CalcMethods}" SelectedItem="{Binding DesignParams.CalcMethod}" />
+                  </Grid>
+                  <controls:LabeledTextBox Label="γk:" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.GammaK}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Rk nhập tay:" Unit="kN" Margin="0,0,0,3" LabelWidth="140" Text="{Binding CustomRk, UpdateSourceTrigger=PropertyChanged}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <Border Background="{StaticResource PanelBgBrush}" CornerRadius="3" Padding="6" Margin="0,2,0,0">
+                    <TextBlock FontSize="9" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Text="💡 Chọn PP 'Nhập tay': nhập trực tiếp Rk khi chưa có khảo sát địa chất. Chọn PP 'SPT': nhập bảng SPT + lớp đất bên phải." />
+                  </Border>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="③ Bố Trí Móng Cọc">
+                <StackPanel>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Cấp độ bền BT đài:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding ConcreteGrades}" SelectedItem="{Binding DesignParams.CapConcreteGrade}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Mác thép đài cọc:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding RebarGrades}" SelectedItem="{Binding DesignParams.CapRebarGrade}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Đ.kính thép đài:" Padding="0" VerticalAlignment="Center" />
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding DesignParams.AllowedRebarDiameters}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Margin="0,0,10,0" Content="{Binding Name}" IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Grid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="140" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Cấp công trình:" Padding="0" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding ImportanceClasses}" SelectedItem="{Binding DesignParams.ImpClass}" />
+                  </Grid>
+                  <controls:LabeledTextBox Label="γtb (kN/m³):" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.GammaTb}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Chiều sâu đài df:" Unit="m" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.DepthFoundation}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Chiều cao đài hd:" Unit="m" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.PileCapHeight}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Hệ số k (mô men):" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.MomentFactor}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Spacing a = 3d =" Unit="mm" Margin="0,0,0,5" LabelWidth="140" Text="{Binding DesignParams.SpacingA}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                  <controls:LabeledTextBox Label="Edge margin c:" Unit="mm (≥d/2, ≥150)" Margin="0,0,0,3" LabelWidth="140" Text="{Binding DesignParams.EdgeMarginC}" xmlns:controls="clr-namespace:HtStructural.Addin.UI.Controls" />
+                </StackPanel>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+          <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <GroupBox Header="Sức Chịu Tải Cọc" Margin="0,0,0,8">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="Rk =" Width="30" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Width="90" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="{Binding BearingCapacity.Rk, StringFormat='{}{0:F1} kN'}" />
+                    <TextBlock Text="Rk = qb×Ab + u×Σ(fi×li) — CT 7.3, TCVN 10304" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" VerticalAlignment="Center" FontStyle="Italic" />
+                  </DockPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="Rd =" Width="30" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Width="90" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Text="{Binding BearingCapacity.Rd, StringFormat='{}{0:F1} kN'}" />
+                    <TextBlock Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" VerticalAlignment="Center" FontStyle="Italic">
+                      <Run Text="Rd = Rk/γk = " />
+                      <Run Text="{Binding BearingCapacity.Rk, StringFormat=F1, Mode=OneWay}" />
+                      <Run Text="/" />
+                      <Run Text="{Binding DesignParams.GammaK, StringFormat=F1, Mode=OneWay}" />
+                    </TextBlock>
+                  </DockPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <TextBlock Text="Pvl =" Width="30" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Width="90" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding BearingCapacity.Pvl, StringFormat='{}{0:F1} kN'}" />
+                    <TextBlock Text="Pvl = φ(Rb×Ab + Rs×As) — TCVN 5574" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" VerticalAlignment="Center" FontStyle="Italic" />
+                  </DockPanel>
+                  <TextBlock Foreground="{StaticResource SuccessBrush}" FontSize="10" Margin="0,2,0,0" Text="✓ SCT quyết định = min(Rd, Pvl)" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Bảng SPT Hố Khoan" Margin="0,0,0,8">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,4">
+                    <Label Content="Hố khoan:" Padding="0" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox Width="100" VerticalAlignment="Center" Text="{Binding BoreholeId}" />
+                  </StackPanel>
+                  <DataGrid DockPanel.Dock="Top" AutoGenerateColumns="False" CanUserAddRows="True" MaxHeight="200" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding SptDataPoints}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="Cao độ (m)" Width="100" Binding="{Binding Depth}" />
+                      <DataGridTextColumn Header="N-SPT" Width="80" Binding="{Binding SptValue}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,4,0,0">
+                    <Button Content="Thêm điểm" Margin="0,0,4,0" Command="{Binding AddSptPointCommand}" />
+                    <Button Content="Xóa điểm" Margin="0,0,4,0" Command="{Binding RemoveSptPointCommand}" />
+                    <Button Content="📥 Import Excel" Style="{StaticResource AccentButtonStyle}" Margin="8,0,0,0" Command="{Binding ImportSptExcelCommand}" />
+                  </StackPanel>
+                </DockPanel>
+              </GroupBox>
+              <GroupBox Header="Bảng Phân Lớp Đất">
+                <DockPanel>
+                  <DataGrid DockPanel.Dock="Top" AutoGenerateColumns="False" CanUserAddRows="False" MaxHeight="200" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding SoilLayers}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="#" Width="60" Binding="{Binding Name}" />
+                      <DataGridComboBoxColumn Header="Loại đất" Width="100" ItemsSource="{Binding Source={x:Static analyticalmodel:TinhMongCocRobotViewModel.SoilTypeValues}}" SelectedItemBinding="{Binding Type, UpdateSourceTrigger=PropertyChanged}" />
+                      <DataGridTextColumn Header="IL" Width="45" Binding="{Binding IL}" />
+                      <DataGridTextColumn Header="N-SPT" Width="50" Binding="{Binding SPT}" />
+                      <DataGridTextColumn Header="Cu (kPa)" Width="60" Binding="{Binding Cu}" />
+                      <DataGridTextColumn Header="Dày (m)" Width="55" Binding="{Binding Thickness}" />
+                      <DataGridTextColumn Header="Sâu TB" Width="55" Binding="{Binding AverageDepth}" />
+                      <DataGridCheckBoxColumn Header="Dính?" Width="45" Binding="{Binding IsCohesive, UpdateSourceTrigger=PropertyChanged}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+                    <Button Content="Thêm lớp" Margin="0,0,4,0" Command="{Binding AddSoilLayerCommand}" />
+                    <Button Content="Xóa lớp" Margin="0,0,4,0" Command="{Binding RemoveSoilLayerCommand}" />
+                    <Button Content="Tính Rk theo SPT" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding CalculateSptCommand}" />
+                  </StackPanel>
+                </DockPanel>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Biểu Đồ SCT">
+        <Grid Margin="8" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="1.2*" />
+          </Grid.ColumnDefinitions>
+          <GroupBox Grid.Column="0" Header="Biểu Đồ SCT vs Chiều Sâu" Margin="0,0,8,0">
+            <Border Background="{StaticResource PanelBgBrush}" CornerRadius="4" MinHeight="350">
+              <Canvas Name="SctChartCanvas" ClipToBounds="True" SizeChanged="VCS9qoxHFb2" />
+            </Border>
+          </GroupBox>
+          <GroupBox Grid.Column="1" Header="Chi Tiết SCT Theo Chiều Sâu (SPT)">
+            <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding SegmentResults}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Sâu (m)" Width="55" Binding="{Binding Depth}" />
+                <DataGridTextColumn Header="Lớp" Width="35" Binding="{Binding LayerIndex}" />
+                <DataGridTextColumn Header="Loại đất" Width="65" Binding="{Binding SoilTypeName}" />
+                <DataGridTextColumn Header="N_tb" Width="45" Binding="{Binding N_tb}" />
+                <DataGridTextColumn Width="60" Binding="{Binding Qb, StringFormat=F0}">
+                  <DataGridColumn.Header>
+                    <TextBlock Text="qb (kPa)" ToolTip="qb = K1 × N_tb&#xA;Sức kháng mũi đơn vị&#xA;Bảng 3 — TCVN 10304:2014" />
+                  </DataGridColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Width="65" Binding="{Binding RkbCum, StringFormat=F0}">
+                  <DataGridColumn.Header>
+                    <TextBlock Text="Rk,b (kN)" ToolTip="Rk,b = qb × Ab&#xA;Sức kháng mũi cọc&#xA;Ab = diện tích tiết diện mũi cọc" />
+                  </DataGridColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Width="55" Binding="{Binding Fi, StringFormat=F0}">
+                  <DataGridColumn.Header>
+                    <TextBlock Text="fi (kPa)" ToolTip="fi = K2 × N_spt&#xA;Ma sát thành đơn vị lớp i&#xA;Bảng 4 — TCVN 10304:2014" />
+                  </DataGridColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Width="65" Binding="{Binding RkfCum, StringFormat=F0}">
+                  <DataGridColumn.Header>
+                    <TextBlock Text="Rk,f (kN)" ToolTip="Rk,f = u × Σ(fi × li)&#xA;Sức kháng thành bên cọc&#xA;u = chu vi tiết diện cọc&#xA;li = chiều dày lớp đất i" />
+                  </DataGridColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Width="65" Binding="{Binding RkCum, StringFormat=F0}">
+                  <DataGridColumn.Header>
+                    <TextBlock Text="Rk (kN)" ToolTip="Rk = Rk,b + Rk,f&#xA;SCT tiêu chuẩn cọc&#xA;CT 7.3 — TCVN 10304:2014" />
+                  </DataGridColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Ghi chú" Width="75" Binding="{Binding Remark}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </GroupBox>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Nội Lực Robot">
+        <Grid Margin="8" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="{StaticResource PanelBgBrush}" CornerRadius="4" Padding="8,6" Margin="0,0,0,8">
+            <DockPanel>
+              <Button DockPanel.Dock="Left" Content="Kết nối Robot" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" Command="{Binding ConnectRobotCommand}" />
+              <Border DockPanel.Dock="Left" CornerRadius="10" Padding="8,2" Margin="0,0,10,0" Background="#332E7D32" Visibility="{Binding IsRobotConnected, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="● Đã kết nối" Foreground="{StaticResource SuccessBrush}" FontSize="11" />
+              </Border>
+              <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0" Text="{Binding StatusMessage}" />
+              <Button DockPanel.Dock="Right" Content="Đọc Nội Lực" Style="{StaticResource AccentButtonStyle}" Command="{Binding ReadForcesCommand}" />
+              <TextBlock />
+            </DockPanel>
+          </Border>
+          <Grid Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="250" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ScrollViewer Grid.Column="0" Margin="0,0,8,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
+                <GroupBox Header="Tổ Hợp" Margin="0,0,0,6">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,4,0,0">
+                      <Button Content="Chọn hết" Margin="0,0,4,0" FontSize="10" Padding="6,2" Command="{Binding SelectAllCombosCommand}" />
+                      <Button Content="Bỏ hết" FontSize="10" Padding="6,2" Command="{Binding DeselectAllCombosCommand}" />
+                    </StackPanel>
+                    <ListBox Name="ComboListBox" DockPanel.Dock="Top" MaxHeight="220" SelectionMode="Extended" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding ComboFilters}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Grid Margin="0,1" Width="220">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="40" />
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0" VerticalAlignment="Center" Content="{Binding Name}" IsChecked="{Binding IsChecked}" Click="sWf9qdWveFa" />
+                            <TextBox Grid.Column="1" Height="18" Padding="0" VerticalContentAlignment="Center" FontSize="10" ToolTip="HS Gió (1.2)" Text="{Binding WindMultiplier, StringFormat=F1}" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ListBox>
+                  </DockPanel>
+                </GroupBox>
+                <GroupBox Header="Tầng">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,4,0,0">
+                      <Button Content="Chọn hết" Margin="0,0,4,0" FontSize="10" Padding="6,2" Command="{Binding SelectAllStoriesCommand}" />
+                      <Button Content="Bỏ hết" FontSize="10" Padding="6,2" Command="{Binding DeselectAllStoriesCommand}" />
+                    </StackPanel>
+                    <ListBox Name="StoryListBox" DockPanel.Dock="Top" MaxHeight="220" SelectionMode="Extended" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding StoryFilters}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <CheckBox Margin="0,1" Content="{Binding Name}" IsChecked="{Binding IsChecked}" Click="sWf9qdWveFa" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ListBox>
+                  </DockPanel>
+                </GroupBox>
+              </StackPanel>
+            </ScrollViewer>
+            <DataGrid Grid.Column="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding FilteredReactions}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Story" Width="70" Binding="{Binding Story}" />
+                <DataGridTextColumn Header="Label" Width="70" Binding="{Binding Label}" />
+                <DataGridTextColumn Header="Unique" Width="70" Binding="{Binding UniqueName}" />
+                <DataGridTextColumn Header="Combo" Width="100" Binding="{Binding Combo}" />
+                <DataGridTextColumn Header="P (kN)" Width="90" Binding="{Binding P, StringFormat=F0}" />
+                <DataGridTextColumn Header="V2 (kN)" Width="80" Binding="{Binding V2, StringFormat=F0}" />
+                <DataGridTextColumn Header="V3 (kN)" Width="80" Binding="{Binding V3, StringFormat=F0}" />
+                <DataGridTextColumn Header="M2 (kNm)" Width="90" Binding="{Binding M2, StringFormat=F0}" />
+                <DataGridTextColumn Header="M3 (kNm)" Width="90" Binding="{Binding M3, StringFormat=F0}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+          <TextBlock Grid.Row="2" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" Margin="0,6,0,0" Text="Ghi chú: P âm = nén (Robot) → lấy |P| khi tính móng" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Kết Quả Bố Trí">
+        <Grid Margin="8" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Margin="0,0,8,0">
+            <TabControl Background="#00FFFFFF" BorderThickness="0">
+              <TabItem Header="Bảng kết quả tính toán">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                  <StackPanel>
+                    <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderBrush="{StaticResource BorderBrush}" MinHeight="300" MaxHeight="450" VerticalScrollBarVisibility="Auto" ItemsSource="{Binding CheckResults}" SelectedItem="{Binding SelectedCheckResult}">
+                      <DataGrid.Columns>
+                        <DataGridTextColumn Header="Móng" Width="55" Binding="{Binding Label}" />
+                        <DataGridTextColumn Header="Label" Width="50" Binding="{Binding EtabsLabel}" />
+                        <DataGridTextColumn Header="Combo" Width="65" Binding="{Binding Combo}" />
+                        <DataGridTextColumn Header="HS Gió" Width="45" Binding="{Binding WindMultiplier, StringFormat=F1}">
+                          <DataGridBoundColumn.ElementStyle>
+                            <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                              <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                              <Setter Property="FontWeight" Value="SemiBold" />
+                            </Style>
+                          </DataGridBoundColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="n cọc" Width="45" Binding="{Binding PileCount}" />
+                        <DataGridTextColumn Header="P (kN)" Width="65" Binding="{Binding ReactionP, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Bố trí" Width="55" Binding="{Binding Layout}" />
+                        <DataGridTextColumn Header="Lđ×Bđ (m)" Width="70" Binding="{Binding LdBdText}" />
+                        <DataGridTextColumn Header="Nđ,max (kN)" Width="80" Binding="{Binding NdMax, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Nđ,min (kN)" Width="80" Binding="{Binding NdMin, StringFormat=F1}" />
+                        <DataGridTextColumn Header="FS" Width="55" Binding="{Binding Efficiency, StringFormat=F2}" />
+                        <DataGridTextColumn Header="Chọc thủng" Width="75" Binding="{Binding PunchingStatus}" />
+                        <DataGridTextColumn Header="M_x (kNm)" Width="70" Binding="{Binding MomentX, StringFormat=F1}" />
+                        <DataGridTextColumn Header="As_x (cm²)" Width="65" Binding="{Binding AsX, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Thép X" Width="65" Binding="{Binding RebarX}" />
+                        <DataGridTextColumn Header="M_y (kNm)" Width="70" Binding="{Binding MomentY, StringFormat=F1}" />
+                        <DataGridTextColumn Header="As_y (cm²)" Width="65" Binding="{Binding AsY, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Thép Y" Width="65" Binding="{Binding RebarY}" />
+                        <DataGridTextColumn Header="Trạng thái" Width="65" Binding="{Binding StatusText}" />
+                      </DataGrid.Columns>
+                    </DataGrid>
+                    <Expander Header="Diễn Giải Tính Toán (Chi tiết)" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0" IsExpanded="False">
+                      <Border Background="{StaticResource PanelBgBrush}" CornerRadius="4" Padding="8" MinHeight="100" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,4,0,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="300">
+                          <TextBlock TextWrapping="Wrap" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding SelectedCheckResult.Details, FallbackValue=Chọn một dòng trong bảng kết quả để xem chi tiết tính toán.}" />
+                        </ScrollViewer>
+                      </Border>
+                    </Expander>
+                  </StackPanel>
+                </ScrollViewer>
+              </TabItem>
+              <TabItem Header="Móng sẽ model vào Robot">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                  <StackPanel>
+                    <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MinHeight="300" MaxHeight="500" VerticalScrollBarVisibility="Auto" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding ModelFoundations}" SelectedItem="{Binding SelectedCheckResult}">
+                      <DataGrid.Columns>
+                        <DataGridTextColumn Header="Cột" Width="60" Binding="{Binding Label}" />
+                        <DataGridTextColumn Header="Label" Width="50" Binding="{Binding EtabsLabel}" />
+                        <DataGridTextColumn Header="Combo" Width="65" Binding="{Binding Combo}" />
+                        <DataGridTextColumn Header="HS Gió" Width="45" Binding="{Binding WindMultiplier, StringFormat=F1}">
+                          <DataGridBoundColumn.ElementStyle>
+                            <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                              <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                              <Setter Property="FontWeight" Value="SemiBold" />
+                            </Style>
+                          </DataGridBoundColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="n cọc" Width="45" Binding="{Binding PileCount}" />
+                        <DataGridTextColumn Header="P (kN)" Width="65" Binding="{Binding ReactionP, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Bố trí" Width="55" Binding="{Binding Layout}" />
+                        <DataGridTextColumn Header="Lđ×Bđ (m)" Width="70" Binding="{Binding LdBdText}" />
+                        <DataGridTextColumn Header="NdMax" Width="60" Binding="{Binding NdMax, StringFormat=F1}" />
+                        <DataGridTextColumn Header="FS" Width="50" Binding="{Binding Efficiency, StringFormat=F2}" />
+                        <DataGridTextColumn Header="M_x (kNm)" Width="70" Binding="{Binding MomentX, StringFormat=F1}" />
+                        <DataGridTextColumn Header="As_x (cm²)" Width="65" Binding="{Binding AsX, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Thép X" Width="65" Binding="{Binding RebarX}" />
+                        <DataGridTextColumn Header="M_y (kNm)" Width="70" Binding="{Binding MomentY, StringFormat=F1}" />
+                        <DataGridTextColumn Header="As_y (cm²)" Width="65" Binding="{Binding AsY, StringFormat=F1}" />
+                        <DataGridTextColumn Header="Thép Y" Width="65" Binding="{Binding RebarY}" />
+                      </DataGrid.Columns>
+                    </DataGrid>
+                    <Expander Header="Diễn Giải Tính Toán (Chi tiết)" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0" IsExpanded="False">
+                      <Border Background="{StaticResource PanelBgBrush}" CornerRadius="4" Padding="8" MinHeight="100" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,4,0,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="300">
+                          <TextBlock TextWrapping="Wrap" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Text="{Binding SelectedCheckResult.Details, FallbackValue=Chọn một dòng trong bảng để xem chi tiết tính toán.}" />
+                        </ScrollViewer>
+                      </Border>
+                    </Expander>
+                  </StackPanel>
+                </ScrollViewer>
+              </TabItem>
+            </TabControl>
+          </Border>
+          <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <GroupBox Header="Sơ Đồ Bố Trí Cọc">
+                <StackPanel>
+                  <Border Background="#FF2A2A2A" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" MinHeight="280" Padding="4">
+                    <Canvas Name="PileLayoutCanvas" MinHeight="260" ClipToBounds="True" SizeChanged="CT29qtLs0xh" />
+                  </Border>
+                  <TextBlock Name="PileLayoutSummary" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" Margin="0,4,0,0" HorizontalAlignment="Center" Text="Chọn 1 dòng trong bảng kết quả để xem sơ đồ" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Bảng Tải Đầu Cọc" Style="{StaticResource LightGroupBoxStyle}" Margin="0,6,0,0">
+                <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" BorderBrush="{StaticResource BorderBrush}" MaxHeight="200" ItemsSource="{Binding SelectedPileHeadForces}">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Cọc" Width="50" Binding="{Binding PileName}" />
+                    <DataGridTextColumn Header="xi (m)" Width="60" Binding="{Binding Xi, StringFormat=F1}" />
+                    <DataGridTextColumn Header="yi (m)" Width="60" Binding="{Binding Yi, StringFormat=F1}" />
+                    <DataGridTextColumn Header="Nd (kN)" Width="75" Binding="{Binding Nd, StringFormat=F1}" />
+                    <DataGridTextColumn Header="%Rd" Width="55" Binding="{Binding PercentRd, StringFormat=F1}" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Mặt Bằng Kết Cấu">
+        <Grid Margin="10" TextElement.Foreground="{StaticResource TextPrimaryBrush}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <ScrollViewer Grid.Column="0" Margin="0,0,10,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <GroupBox Header="Định Nghĩa Tiết Diện (Robot)" Margin="0,0,0,10">
+                <StackPanel>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="55" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Mặt bằng:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ComboBox Grid.Column="1" Margin="0,0,10,0" ItemsSource="{Binding RobotStoryItems}" SelectedItem="{Binding SelectedModelStory}" />
+                    <TextBlock Grid.Column="2" Text="Vật Liệu:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ComboBox Grid.Column="3" ItemsSource="{Binding RobotConcreteMatNames}" SelectedItem="{Binding SelectedConcreteMat}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Sàn (Đài):" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ComboBox Grid.Column="1" Margin="0,0,6,0" ItemsSource="{Binding RobotSlabSections}" SelectedItem="{Binding SelectedSlabSection}" />
+                    <Button Grid.Column="2" Content="Tạo Mới" Padding="8,2" Width="60" Command="{Binding CreateSlabSectionCommand}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Dầm móng:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ComboBox Grid.Column="1" Margin="0,0,6,0" IsEditable="True" ItemsSource="{Binding EtabsFrameSections}" SelectedItem="{Binding SelectedFrameSection}" />
+                    <Button Grid.Column="2" Content="Tạo Mới" Style="{StaticResource PrimaryButtonStyle}" Padding="8,2" Width="60" Command="{Binding CreateBeamSectionCommand}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="40" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="15" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Size Dầm B:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBox Grid.Column="1" Margin="0,0,6,0" Text="{Binding BeamWidth, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="2" Text="H(mm):" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBox Grid.Column="3" Margin="0,0,6,0" Text="{Binding BeamHeight, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Column="4" Text="→" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Grid.Column="5" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="{Binding BeamSectionDisplay}" />
+                  </Grid>
+                  <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="80" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Point Spring:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding RobotSpringProperties}" SelectedItem="{Binding SelectedSpringProperty}" />
+                  </Grid>
+                  <Button Content="Lấy Liên Kết Robot " Style="{StaticResource AccentButtonStyle}" Height="31.96" Command="{Binding ConnectRobotCommand}" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Kiểu Bố Trí Đài Cọc" Margin="0,0,0,10">
+                <StackPanel>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Thư viện:" VerticalAlignment="Center" Margin="0,0,8,6" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,0,0,6" DisplayMemberPath="Value" SelectedValuePath="Key" ToolTip="Thay đổi hình dáng đài móng theo thư viện cho số lượng cọc hiện tại" ItemsSource="{Binding SelectedCheckResult.AvailableLayouts}" SelectedValue="{Binding SelectedCheckResult.SelectedLayoutId}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Góc xoay (°):" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                    <controls2:NumericUpDown Grid.Row="1" Grid.Column="1" Margin="0,0,10,0" xmlns:controls2="clr-namespace:HtStructural.Addin.UI.Controls" Minimum="-360" Maximum="360" Increment="15" ToolTip="Nhập góc xoay đài cọc so với mặt bằng (Độ)" Value="{Binding SelectedCheckResult.UserRotation, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Đối xứng:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                    <CheckBox Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" ToolTip="Đối xứng sơ đồ cọc qua trục Y của đài (Mirror X)" IsChecked="{Binding SelectedCheckResult.IsMirrored}" />
+                    <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,6,0,0" Content="Áp dụng góc xoay cho móng đã chọn" Style="{StaticResource AccentButtonStyle}" ToolTip="Áp dụng giá trị góc xoay hiện tại cho tất cả móng đang chọn trên danh sách" Click="pqk9qE80VHW" />
+                  </Grid>
+                  <TextBlock Text="Chọn nhiều móng trên danh sách (Ctrl+Click), nhập góc xoay rồi bấm Áp dụng." Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,5,0,0" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Đặt Lệch Tâm Đài Cọc" Margin="0,0,0,10">
+                <StackPanel>
+                  <CheckBox Content="Hiển thị vùng điều chỉnh lệch tâm" Margin="0,5" IsChecked="{Binding SelectedCheckResult.IsOffsetMode}" />
+                  <Grid IsEnabled="{Binding SelectedCheckResult.IsOffsetMode}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Cạnh tựa:" VerticalAlignment="Center" Margin="0,0,5,5" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" SelectedIndex="{Binding SelectedCheckResult.SelectedEdgeIndex}">
+                      <ComboBoxItem Content="Cạnh Dưới (Bottom)" />
+                      <ComboBoxItem Content="Cạnh Trên (Top)" />
+                      <ComboBoxItem Content="Cạnh Trái (Left)" />
+                      <ComboBoxItem Content="Cạnh Phải (Right)" />
+                    </ComboBox>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Biên tựa:" VerticalAlignment="Center" Margin="0,0,5,5" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,5" SelectedIndex="{Binding SelectedCheckResult.SelectedPositionIndex}">
+                      <ComboBoxItem Content="Dưới/Trái" />
+                      <ComboBoxItem Content="Giữa (Middle)" />
+                      <ComboBoxItem Content="Trên/Phải" />
+                    </ComboBox>
+                  </Grid>
+                  <TextBlock Text="Tick chọn móng trên danh sách (hoặc click trên Canvas). Thay đổi thông số cạnh tựa và biên tựa để thay đổi độ lệch tâm so với cột." Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,5,0,0" />
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Danh Sách Móng (X,Y Robot)" Margin="0,0,0,10">
+                <StackPanel>
+                  <DataGrid Name="FoundationsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MaxHeight="250" SelectionMode="Extended" Background="#1A1D24" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ItemsSource="{Binding ModelFoundations}" SelectedItem="{Binding SelectedCheckResult}">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="Móng" Width="50" Binding="{Binding Label}" />
+                      <DataGridTextColumn Header="X (m)" Width="55" Binding="{Binding X, StringFormat=F2}" />
+                      <DataGridTextColumn Header="Y (m)" Width="55" Binding="{Binding Y, StringFormat=F2}" />
+                      <DataGridTextColumn Header="Xoay (°)" Width="55" Binding="{Binding UserRotation, StringFormat=F0}" />
+                      <DataGridTextColumn Header="Lệch X" Width="55" Binding="{Binding UserOffsetX, StringFormat=F2}" />
+                      <DataGridTextColumn Header="Lệch Y" Width="55" Binding="{Binding UserOffsetY, StringFormat=F2}" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </StackPanel>
+              </GroupBox>
+              <GroupBox Header="Vẽ Dầm Móng (Grade Beams)" Margin="0,0,0,10">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,5" VerticalAlignment="Center">
+                    <TextBlock Text="Danh sách dầm móng:" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Text="(Chọn dòng để Cập nhật/Xóa)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" Margin="5,0,0,0" VerticalAlignment="Center" FontStyle="Italic" />
+                  </StackPanel>
+                  <DataGrid Name="GradeBeamsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" MaxHeight="200" Background="#1A1D24" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,0,5" ItemsSource="{Binding GradeBeams}">
+                    <DataGrid.RowStyle>
+                      <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="{x:Type DataGridRow}">
+                        <Setter Property="DataGridRow.IsSelected" Value="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                      </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="K.Hiệu" IsReadOnly="True" Width="55" Binding="{Binding Id}" />
+                      <DataGridTextColumn Header="Đầu" IsReadOnly="True" Width="40" Binding="{Binding StartNodeLabel}" />
+                      <DataGridTextColumn Header="Cuối" IsReadOnly="True" Width="40" Binding="{Binding EndNodeLabel}" />
+                      <DataGridTextColumn Header="Tiết diện" Width="*" Binding="{Binding SectionName}" />
+                      <DataGridTemplateColumn Width="46">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Button Content="Xóa" Padding="8,0" Margin="2" Height="22" VerticalAlignment="Center" FontSize="11" Command="{Binding DataContext.DeleteBeamCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                  <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Xóa Hết" Height="28" Margin="0,0,5,0" Padding="15,0" ToolTip="Xóa toàn bộ dầm móng trên danh sách (để vẽ lại từ đầu)" Command="{Binding ClearAllBeamsCommand}" />
+                    <Button Grid.Column="1" Content="Cập Nhật Tiết Diện Dầm Chọn" Height="28" Style="{StaticResource AccentButtonStyle}" ToolTip="Lấy kích thước B, H bên trên gán cho các dầm đang được bôi màu trên bảng danh sách này" Command="{Binding UpdateSelectedBeamsCommand}" CommandParameter="{Binding ElementName=GradeBeamsDataGrid}" />
+                  </Grid>
+                  <TextBlock Text="Cách vẽ: Bật nút [Chế Độ Kéo Dầm] bên phải, click nối 2 cột/móng liên tiếp trên mặt bằng." Foreground="{StaticResource TextSecondaryBrush}" FontSize="10" TextWrapping="Wrap" />
+                </StackPanel>
+              </GroupBox>
+            </StackPanel>
+          </ScrollViewer>
+          <Grid Column="1">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <WrapPanel Grid.Row="0" Margin="5,5,5,0">
+              <TextBlock Text="Cấu kiện:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+              <CheckBox Content="Lưới trục" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowGrid}" />
+              <CheckBox Content="Cột/Móng" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowColumns}" />
+              <CheckBox Content="Đài" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowSlabs}" />
+              <CheckBox Content="Dầm" VerticalAlignment="Center" Margin="0,0,15,0" IsChecked="{Binding ShowBeams}" />
+              <TextBlock Text="Chữ đài:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+              <CheckBox Content="Tên" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowFoundationMark}" />
+              <CheckBox Content="Kích thước" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowFoundationSize}" />
+              <CheckBox Content="Chọc thủng" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowPunchingStatus}" />
+              <CheckBox Content="Fs" VerticalAlignment="Center" Margin="0,0,15,0" IsChecked="{Binding ShowFs}" />
+              <TextBlock Text="Chữ dầm:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+              <CheckBox Content="Tên" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowBeamMark}" />
+              <CheckBox Content="Kích thước" VerticalAlignment="Center" Margin="0,0,8,0" IsChecked="{Binding ShowBeamSize}" />
+            </WrapPanel>
+            <Border Grid.Row="1" Background="#1A1D24" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+              <Canvas Name="PlanCanvas" Background="#00FFFFFF" ClipToBounds="True" SizeChanged="NiE9gVYGYkd" MouseWheel="vyB9gnl4Bpi" MouseRightButtonDown="kTI9gs8huxj" MouseRightButtonUp="dUo9gHNg5gu" MouseLeftButtonDown="egb9gLBjMDU" MouseMove="gPq9gURrIWx" />
+            </Border>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+              <Button Content="Tự Động Nối Dầm" Height="28" Margin="0,0,10,0" Padding="10,0" ToolTip="Tự động vẽ dầm móng nối các cột/móng liền kề trên hệ trục toạ độ Móng" Command="{Binding AutoLayoutBeamsCommand}" />
+              <ToggleButton Name="tglDrawBeam" Content="[Vẽ] Chế Độ Dầm Móng" Width="170" Height="28" Margin="0,0,10,0" Style="{StaticResource ToggleButtonStyle}" />
+              <TextBlock Text="Kéo thả chuột phải để Pan | Cuộn chuột để Zoom" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" FontSize="{StaticResource FontSizeSmall}" Margin="0,0,15,0" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Kiểm Tra Cọc (Robot)">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <TextBlock Text="Cài đặt Kiểm Tra Phản Lực Cọc:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,15,0" />
+              <TextBlock Text="Hệ số quan trọng (γn) =" VerticalAlignment="Center" Margin="0,0,5,0" />
+              <TextBox Width="40" VerticalAlignment="Center" Margin="0,0,15,0" Text="{Binding CheckGammaN, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}" />
+              <TextBlock Text="Lực ngang giới hạn (Qr) =" VerticalAlignment="Center" Margin="0,0,5,0" />
+              <TextBox Width="50" VerticalAlignment="Center" Margin="0,0,5,0" Text="{Binding CheckQr, UpdateSourceTrigger=PropertyChanged, StringFormat=N1}" />
+              <TextBlock Text="kN" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Cộng thêm Trọng lượng cọc (W_pile) =" VerticalAlignment="Center" Margin="0,0,5,0" ToolTip="Dùng nếu Robot chưa khai báo khối lượng cọc" />
+              <TextBox Width="50" VerticalAlignment="Center" Margin="0,0,5,0" Text="{Binding CheckWPile, UpdateSourceTrigger=PropertyChanged, StringFormat=N1}" />
+              <TextBlock Text="kN/Cọc" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,20,0" />
+              <TextBlock Text="Rd thiết kế:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" Margin="0,0,5,0" />
+              <TextBlock VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,5,0" Text="{Binding BearingCapacity.Rd, StringFormat=N1}" />
+              <TextBlock Text="kN" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+          </StackPanel>
+          <Grid Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="320" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Column="0" Margin="0,0,10,0">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <GroupBox Grid.Row="0" Header="Tùy Chọn Robot" Margin="0,0,0,10" BorderBrush="{StaticResource BorderBrush}" Foreground="{StaticResource TextPrimaryBrush}">
+                <StackPanel Margin="5">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Kết Nối" Height="26" Padding="15,0" Margin="0,0,10,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ConnectRobotCommand}" />
+                    <TextBlock Text="● Lỗi kết nối" Foreground="{StaticResource ErrorBrush}" VerticalAlignment="Center" Visibility="{Binding IsRobotConnected, Converter={StaticResource InverseBoolToVisibility}}" />
+                    <TextBlock Text="● Đã kết nối" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center" Visibility="{Binding IsRobotConnected, Converter={StaticResource BoolToVisibility}}" />
+                  </StackPanel>
+                  <TextBlock Text="Tổ Hợp Tải Trọng (Combos):" Margin="0,0,0,5" Foreground="{StaticResource TextSecondaryBrush}" />
+                  <ListBox Name="Tab6ComboListBox" MaxHeight="120" SelectionMode="Extended" BorderBrush="{StaticResource BorderBrush}" Margin="0,0,0,8" ItemsSource="{Binding ComboFilters}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Grid Margin="0,1" Width="260">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="40" />
+                          </Grid.ColumnDefinitions>
+                          <CheckBox Grid.Column="0" Margin="0,1" VerticalAlignment="Center" Content="{Binding Name}" IsChecked="{Binding IsChecked}" Click="lQW9gNnJqBY" />
+                          <TextBox Grid.Column="1" Height="18" Padding="0" VerticalContentAlignment="Center" FontSize="10" ToolTip="HS Gió (1.2)" Text="{Binding WindMultiplier, StringFormat=F1}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ListBox>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Tầng vẽ mặt bằng:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <ComboBox Width="120" VerticalAlignment="Center" ItemsSource="{Binding RobotStoryItems}" SelectedItem="{Binding SelectedCheckStory}" SelectionChanged="eLe9gcPAtyV" />
+                  </StackPanel>
+                  <Button Content="Đồng bộ Phản Lực Cọc (Tất cả Springs)" Style="{StaticResource AccentButtonStyle}" Height="31.96" FontWeight="SemiBold" Command="{Binding ReadRobotPlanAndReactionsCommand}" />
+                </StackPanel>
+              </GroupBox>
+              <Button Grid.Row="1" Content="[Thủ công] Đọc Cọc theo Điểm đang Select" Height="28" Margin="0,0,0,10" Foreground="{StaticResource TextSecondaryBrush}" ToolTip="Chỉ đọc phản lực các Cọc (Points) đang được quét chọn thủ công bên trong Robot" Command="{Binding ReadPileReactionsCommand}" />
+              <GroupBox Grid.Row="2" Header="Diễn Giải Tính Toán" BorderBrush="{StaticResource BorderBrush}" Foreground="{StaticResource TextPrimaryBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                  <TextBlock TextWrapping="Wrap" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="5,8,5,5" VerticalAlignment="Top" Text="{Binding SelectedPileCheckResult.Details, FallbackValue='Chọn một dòng trong bảng kết quả bên phải để xem chi tiết diễn giải và công thức kiểm tra lực nén, nhổ, cắt tại cọc đó.'}" />
+                </ScrollViewer>
+              </GroupBox>
+            </Grid>
+            <DataGrid Grid.Column="1" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Extended" BorderBrush="{StaticResource BorderBrush}" ItemsSource="{Binding PileCheckResults}" SelectedItem="{Binding SelectedPileCheckResult}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Point" IsReadOnly="True" Width="80" Binding="{Binding PointName}" />
+                <DataGridTextColumn Header="(Combo)" IsReadOnly="True" Width="100" Binding="{Binding NdMaxCombo}" />
+                <DataGridTextColumn Header="N.max" IsReadOnly="True" Width="80" Binding="{Binding NdMax, StringFormat=N1}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="HorizontalAlignment" Value="Center" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="H.Suất (%)" IsReadOnly="True" Width="100" Binding="{Binding StatusHieuSuat}" />
+                <DataGridTextColumn Header="Q.Tải (N)" IsReadOnly="True" Width="100" Binding="{Binding StatusNen}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="FontWeight" Value="SemiBold" />
+                      <Style.Triggers>
+                        <DataTrigger Value="ĐẠT" Binding="{Binding StatusNen}">
+                          <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Value="KHÔNG ĐẠT" Binding="{Binding StatusNen}">
+                          <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="(Combo)" IsReadOnly="True" Width="100" Binding="{Binding NdMinCombo}" />
+                <DataGridTextColumn Header="N.min" IsReadOnly="True" Width="80" Binding="{Binding NdMin, StringFormat=N1}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="HorizontalAlignment" Value="Center" />
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Check Nhổ" IsReadOnly="True" Width="100" Binding="{Binding StatusNho}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="FontWeight" Value="SemiBold" />
+                      <Style.Triggers>
+                        <DataTrigger Value="KHÔNG BỊ NHỔ" Binding="{Binding StatusNho}">
+                          <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Value="BỊ NHỔ" Binding="{Binding StatusNho}">
+                          <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Q.max" IsReadOnly="True" Width="80" Binding="{Binding QMax, StringFormat=N1}" />
+                <DataGridTextColumn Header="Cắt (Q)" IsReadOnly="True" Width="*" Binding="{Binding StatusCat}">
+                  <DataGridBoundColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+                      <Setter Property="FontWeight" Value="SemiBold" />
+                      <Style.Triggers>
+                        <DataTrigger Value="ĐẠT" Binding="{Binding StatusCat}">
+                          <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Value="KHÔNG ĐẠT" Binding="{Binding StatusCat}">
+                          <Setter Property="Foreground" Value="{StaticResource ErrorBrush}" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </DataGridBoundColumn.ElementStyle>
+                </DataGridTextColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Sơ Đồ Kết Quả (Robot)">
+        <Grid Margin="10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+            <TextBlock Text="▸ Sơ Đồ Kiểm Tra Cọc" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <CheckBox Content="Lưới" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding ShowGrid}" />
+            <CheckBox Content="Đài TT" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Đài cọc từ tính toán" IsChecked="{Binding ShowSlabs}" />
+            <CheckBox Content="Đài Robot" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Đài cọc từ mô hình Robot (tham khảo vị trí)" IsChecked="{Binding ShowRobotSlabs}" />
+            <CheckBox Content="Cột" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding ShowColumns}" />
+            <CheckBox Content="Dầm" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding ShowBeams}" />
+            <CheckBox Content="Phản Lực" Margin="0,0,10,0" VerticalAlignment="Center" IsChecked="{Binding ShowCheckText}" />
+            <TextBlock Text="│" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Margin="2,0,6,0" />
+            <TextBlock Text="Tầng:" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <ComboBox Width="120" VerticalAlignment="Center" ItemsSource="{Binding RobotStoryItems}" SelectedItem="{Binding SelectedCheckStory}" SelectionChanged="eLe9gcPAtyV" />
+          </StackPanel>
+          <Border Grid.Row="1" Background="{StaticResource PanelBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+            <Canvas Name="CheckPlanCanvas" Background="#00FFFFFF" MouseWheel="HkF9gMnNVT6" MouseRightButtonDown="AnU9g9eZHIf" MouseRightButtonUp="OQi9gx4hkKB" MouseMove="MTf9gmJpcvI" />
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <ui:StatusFooter Grid.Row="1" StatusText="{Binding StatusMessage}">
+      <ui:StatusFooter.FooterContent>
+        <StackPanel Orientation="Horizontal">
+          <Button Content="💾 Lưu Phiên" Height="30" Margin="0,0,10,0" ToolTip="Lưu lại cấu hình móng đang chọn cùng với nội lực Robot hiện tại kết hợp tổ hợp" Command="{Binding SaveSessionCommand}" />
+          <Button Content="📂 Nạp Phiên" Height="30" Margin="0,0,10,0" ToolTip="Nạp lại kết quả phiên làm việc trước đó (.robotpile)" Command="{Binding LoadSessionCommand}" />
+          <Button Content="Tính Toán" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" Command="{Binding CalculateFoundationCommand}" />
+          <Button Content="Nhập CAD" Style="{StaticResource AccentButtonStyle}" Margin="0,0,10,0" Height="30" ToolTip="Nhập mặt bằng đài cọc và dầm từ AutoCAD sau khi đã hiệu chỉnh" Command="{Binding ImportAutoCADCommand}" />
+          <Button Content="Xóa CAD" Style="{StaticResource DangerButtonStyle}" Margin="0,0,10,0" Height="30" ToolTip="Xóa sạch dữ liệu AutoCAD đã nhập (Dầm), khôi phục lại vị trí móng nguyên gốc tử Robot" Command="{Binding ClearAutoCADDataCommand}" />
+          <Button Content="Xuất CAD" Style="{StaticResource SuccessButtonStyle}" Margin="0,0,10,0" Height="30" ToolTip="Xuất mặt bằng đài cọc, cọc, dầm, lưới trục sang AutoCAD để hiệu chỉnh" Command="{Binding ExportAutoCADCommand}" />
+          <Button Content="Model Robot" Style="{StaticResource AccentButtonStyle}" Margin="0,0,10,0" Height="30" Command="{Binding ApplyToRobotCommand}" />
+          <Button Content="Đóng" Height="30" Click="UyB9q4oas33" />
+        </StackPanel>
+      </ui:StatusFooter.FooterContent>
+    </ui:StatusFooter>
+  </Grid>
+</ui_core:BaseWindow>
